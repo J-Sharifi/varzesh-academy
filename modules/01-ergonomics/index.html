@@ -1,0 +1,3844 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>آکادمی سه‌بعدی وضعیت بدنی صحیح</title>
+  <style>
+    /* Vazirmatn: Local First -> Online CDN Fallback */
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Regular.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Medium.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2') format('woff2');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-SemiBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-SemiBold.woff2') format('woff2');
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Bold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+      font-weight: 800; font-style: normal; font-display: swap;
+    }
+
+    :root {
+      --bg-main: #A8CEFA;
+      --surface: rgba(255, 255, 255, 0.48);
+      --surface-soft: rgba(255, 255, 255, 0.38);
+      --glass-strong: rgba(255, 255, 255, 0.64);
+      --glass-border: rgba(255, 255, 255, 0.86);
+      --glass-edge: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(255, 255, 255, 0.36);
+      --border: rgba(255, 255, 255, 0.78);
+      --border-strong: rgba(169, 198, 232, 0.72);
+      --primary: #1D6FE8;
+      --primary-dark: #144FB0;
+      --primary-light: rgba(226, 239, 255, 0.72);
+      --accent: #FF7A1A;
+      --accent-dark: #D45B07;
+      --accent-light: rgba(255, 239, 224, 0.74);
+      --success: #16B364;
+      --success-dark: #0E8549;
+      --success-light: rgba(225, 249, 236, 0.72);
+      --sky: #0EA5E9;
+      --danger: #EF4444;
+      --danger-dark: #B91C1C;
+      --danger-light: rgba(254, 230, 230, 0.70);
+      --ink: #0B1B34;
+      --muted: #3F5573;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow-card: 0 14px 36px rgba(13, 38, 76, 0.10), 0 3px 10px rgba(29, 111, 232, 0.06);
+      --shadow-soft: 0 6px 18px rgba(13, 38, 76, 0.07);
+      --font-stack: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-stack);
+      background: linear-gradient(135deg, #9AC2FA 0%, #B4D7FE 34%, #95DAF7 68%, #BBB9FD 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #bgAmbientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .tabs-shell,
+    .main-content,
+    .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header (Frosted Specular Glass) */
+    .site-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(235, 245, 255, 0.48) 100%);
+      border-bottom: 1.5px solid var(--glass-border);
+      box-shadow: 0 10px 28px rgba(13, 38, 76, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.65);
+      padding: 13px 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #2575FC 0%, #0EA5E9 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.68);
+      border-bottom: 3px solid var(--primary-dark);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 22px rgba(29, 111, 232, 0.30), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+    }
+
+    .brand-title {
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.64);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 8px rgba(15, 37, 71, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 11px;
+      border-radius: 999px;
+    }
+
+    /* 3-Tab Navigation (Frosted Tray) */
+    .tabs-shell {
+      margin: 14px auto 0;
+      width: 100%;
+      max-width: 1340px;
+      padding: 0 16px;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.36) 100%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      padding: 7px;
+      border-radius: 20px;
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+
+    .tab-btn {
+      font-family: var(--font-stack);
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 10px;
+      min-height: 48px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tab-btn svg {
+      flex-shrink: 0;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.56);
+      border-color: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2176FF 0%, #0EA5E9 100%);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--primary-dark), 0 10px 22px rgba(29, 111, 232, 0.30), inset 0 1.5px 0 rgba(255, 255, 255, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 18px 0 40px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: tabFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-block {
+      margin-bottom: 26px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .title-icon-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 5px 12px rgba(15, 37, 71, 0.14), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    .tib-blue   { background: linear-gradient(145deg, #2575FC, #0EA5E9); box-shadow: 0 5px 12px rgba(29, 111, 232, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.5); }
+    .tib-green  { background: linear-gradient(145deg, #16B364, #06B6D4); box-shadow: 0 5px 12px rgba(22, 179, 100, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.5); }
+    .tib-amber  { background: linear-gradient(145deg, #FF7A1A, #F59E0B); box-shadow: 0 5px 12px rgba(255, 122, 26, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.5); }
+    .tib-indigo { background: linear-gradient(145deg, #4F46E5, #2563EB); box-shadow: 0 5px 12px rgba(79, 70, 229, 0.26), inset 0 1.5px 1px rgba(255, 255, 255, 0.5); }
+    .tib-red    { background: linear-gradient(145deg, #EF4444, #F97316); box-shadow: 0 5px 12px rgba(239, 68, 68, 0.26), inset 0 1.5px 1px rgba(255, 255, 255, 0.5); }
+
+    .section-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(230, 241, 255, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: var(--primary-dark);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.54) 0%, rgba(242, 249, 255, 0.32) 100%);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card), var(--glass-edge);
+      min-width: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    /* Tactile Frosted Glass Buttons */
+    .btn {
+      font-family: var(--font-stack);
+      border: 1px solid transparent;
+      border-radius: 13px;
+      padding: 9px 13px;
+      min-height: 42px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn svg {
+      flex-shrink: 0;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--ink);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 0 rgba(168, 194, 224, 0.65), 0 4px 10px rgba(15, 37, 71, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+    .btn-soft:hover:not(.active-chip):not(.active-success):not(.active-error) {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: #FFFFFF;
+    }
+    .btn-soft:active { box-shadow: 0 1px 0 rgba(168, 194, 224, 0.75); }
+
+    .btn-soft.active-chip {
+      background: linear-gradient(145deg, rgba(224, 239, 255, 0.88), rgba(206, 232, 255, 0.72));
+      border-color: rgba(29, 111, 232, 0.72);
+      color: var(--primary-dark);
+      box-shadow: 0 3px 0 rgba(132, 180, 248, 0.78), 0 6px 14px rgba(29, 111, 232, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .btn-soft.active-success {
+      background: linear-gradient(145deg, rgba(224, 250, 236, 0.88), rgba(200, 245, 222, 0.72));
+      border-color: rgba(22, 179, 100, 0.72);
+      color: var(--success-dark);
+      box-shadow: 0 3px 0 rgba(130, 222, 175, 0.8), 0 6px 14px rgba(22, 179, 100, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .btn-soft.btn-err-choice {
+      background: linear-gradient(145deg, rgba(255, 244, 244, 0.64), rgba(255, 236, 236, 0.44));
+      border-color: rgba(248, 180, 180, 0.75);
+      color: #7F1D1D;
+    }
+    .btn-soft.btn-err-choice:hover:not(.active-error) {
+      background: rgba(254, 234, 234, 0.82);
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
+    .btn-soft.active-error {
+      background: linear-gradient(145deg, rgba(254, 224, 224, 0.92), rgba(254, 205, 205, 0.78));
+      border-color: rgba(239, 68, 68, 0.80);
+      color: var(--danger-dark);
+      box-shadow: 0 3px 0 rgba(244, 165, 165, 0.85), 0 6px 14px rgba(239, 68, 68, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Simulator Sticky Two-Column Workspace (>1024px) */
+    .sim-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(380px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sim-stage-card {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: sticky;
+      top: 94px;
+    }
+
+    .sim-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(410px, 60vh, 550px);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #DCECFB;
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 8px 20px rgba(15, 37, 71, 0.08);
+      touch-action: none;
+    }
+
+    #simCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .sim-overlay-top {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      left: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-pill {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(15, 37, 71, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      white-space: nowrap;
+    }
+
+    .sim-status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(22, 179, 100, 0.65);
+      flex-shrink: 0;
+    }
+
+    .sim-play-fab {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 6;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      appearance: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(232, 243, 255, 0.68));
+      backdrop-filter: blur(14px) saturate(165%);
+      -webkit-backdrop-filter: blur(14px) saturate(165%);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 37, 71, 0.16), inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .sim-play-fab:hover {
+      transform: translateY(-1px) scale(1.04);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(224, 240, 255, 0.85));
+      box-shadow: 0 10px 24px rgba(29, 111, 232, 0.22), inset 0 1.5px 0 #FFFFFF;
+    }
+
+    .sim-play-fab:active {
+      transform: scale(0.95);
+    }
+
+    .sim-play-fab.is-paused {
+      background: linear-gradient(135deg, #2176FF 0%, #0EA5E9 100%);
+      border-color: rgba(255, 255, 255, 0.65);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(29, 111, 232, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .sim-offline-fallback,
+    .sim-recovery-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: rgba(244, 248, 252, 0.90);
+      backdrop-filter: blur(12px);
+      color: var(--ink);
+      gap: 10px;
+      z-index: 8;
+    }
+
+    .sim-recovery-overlay {
+      inset: auto 14px 14px 14px;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      text-align: right;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(29, 111, 232, 0.38);
+      box-shadow: 0 10px 26px rgba(15, 37, 71, 0.16);
+      z-index: 9;
+    }
+
+    .sim-recovery-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .sim-camera-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .active-lesson-bar {
+      background: linear-gradient(135deg, rgba(232, 242, 255, 0.72) 0%, rgba(255, 255, 255, 0.56) 100%);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border-inline-start: 4px solid var(--success);
+      border-radius: 15px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 18px rgba(15, 37, 71, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .lesson-bar-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 280px;
+    }
+
+    .lesson-bar-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: linear-gradient(145deg, #16B364, #0EA5E9);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(22, 179, 100, 0.25);
+    }
+
+    .lesson-bar-title {
+      font-size: 0.89rem;
+      font-weight: 800;
+      color: var(--success-dark);
+    }
+
+    .lesson-bar-desc {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .active-lesson-bar.is-error {
+      background: linear-gradient(135deg, rgba(254, 228, 228, 0.78) 0%, rgba(255, 245, 245, 0.60) 100%);
+      border-color: rgba(255, 255, 255, 0.84);
+      border-inline-start: 4px solid var(--danger);
+    }
+
+    .active-lesson-bar.is-error .lesson-bar-icon {
+      background: linear-gradient(145deg, #EF4444, #F97316);
+      box-shadow: 0 4px 10px rgba(239, 68, 68, 0.26);
+    }
+
+    .active-lesson-bar.is-error .lesson-bar-title {
+      color: var(--danger-dark);
+    }
+
+    /* Simulator Controls Column */
+    .sim-controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sim-controls-col .card {
+      padding: 11px 13px;
+      border-radius: 18px;
+    }
+
+    .sim-controls-col .btn {
+      min-height: 35px;
+      padding: 5px 9px;
+      font-size: 0.79rem;
+    }
+
+    .sim-controls-col .toggle-btn {
+      padding: 6px 9px;
+      font-size: 0.77rem;
+    }
+
+    .sim-controls-col .section-title {
+      font-size: 0.96rem;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .step-item {
+      font-family: var(--font-stack);
+      width: 100%;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.50);
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      border-radius: 12px;
+      padding: 6px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(15, 37, 71, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: all 0.16s ease;
+    }
+
+    .step-item:hover:not(.active) {
+      border-color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.74);
+    }
+
+    .step-item.active {
+      align-items: flex-start;
+      background: linear-gradient(145deg, rgba(226, 239, 255, 0.86), rgba(212, 234, 255, 0.70));
+      border-color: rgba(29, 111, 232, 0.65);
+      box-shadow: 0 4px 12px rgba(29, 111, 232, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .step-num {
+      width: 23px;
+      height: 23px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1.5px solid rgba(169, 198, 232, 0.78);
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-item.active .step-num {
+      background: linear-gradient(145deg, #2176FF, #0EA5E9);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      margin-top: 2px;
+      box-shadow: 0 3px 8px rgba(29, 111, 232, 0.25);
+    }
+
+    .step-title {
+      font-size: 0.81rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: block;
+    }
+
+    .step-desc {
+      display: none;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    .step-item.active .step-desc {
+      display: block;
+    }
+
+    .compact-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .btn-span-full {
+      grid-column: 1 / -1;
+    }
+
+    .toggle-btn {
+      font-family: var(--font-stack);
+      background: rgba(255, 255, 255, 0.50);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.84);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(15, 37, 71, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      transition: all 0.16s ease;
+    }
+
+    .toggle-btn:hover:not(.on) {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+    }
+
+    .toggle-btn-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toggle-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.65);
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+
+    .toggle-btn.on {
+      background: linear-gradient(145deg, rgba(226, 239, 255, 0.86), rgba(208, 233, 255, 0.70));
+      border-color: rgba(29, 111, 232, 0.65);
+      color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(29, 111, 232, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .toggle-btn.on .toggle-indicator {
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(22, 179, 100, 0.7);
+    }
+
+    .joints-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Tab 2 & Tab 3 Frosted Glass Cards */
+    .rule-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.54) 0%, rgba(244, 250, 255, 0.34) 100%);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-card), var(--glass-edge);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rule-card:hover {
+      transform: translateY(-2px);
+      border-color: #FFFFFF;
+      box-shadow: 0 18px 40px rgba(13, 38, 76, 0.13), var(--glass-edge);
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 18px rgba(15, 37, 71, 0.08), inset 0 1.5px 1px rgba(255, 255, 255, 0.92);
+    }
+
+    .rule-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(226, 239, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-inline-end: 6px;
+      flex-shrink: 0;
+    }
+
+    .rule-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rule-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    .myth-card {
+      background: linear-gradient(145deg, rgba(255, 244, 230, 0.70) 0%, rgba(255, 255, 255, 0.50) 100%);
+      border-color: rgba(255, 211, 173, 0.9);
+    }
+
+    .rule-card-warn {
+      background: linear-gradient(145deg, rgba(255, 248, 224, 0.72) 0%, rgba(255, 255, 255, 0.52) 100%);
+      border-color: rgba(252, 213, 144, 0.9);
+    }
+
+    .rule-card-danger {
+      background: linear-gradient(145deg, rgba(254, 228, 228, 0.68) 0%, rgba(255, 245, 245, 0.48) 100%);
+      border-color: rgba(250, 187, 187, 0.88);
+    }
+
+    .myth-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(254, 226, 226, 0.92);
+      border: 1px solid rgba(252, 165, 165, 0.85);
+      color: #B91C1C;
+      margin-bottom: 4px;
+    }
+
+    .truth-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(209, 250, 229, 0.88);
+      color: #065F46;
+      margin-top: 6px;
+      margin-bottom: 2px;
+    }
+
+    /* Tables in Tab 2 & Tab 3 */
+    .glass-table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.56);
+      margin-top: 12px;
+    }
+
+    .glass-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: right;
+    }
+
+    .glass-table th,
+    .glass-table td {
+      padding: 10px 13px;
+      border-bottom: 1px solid rgba(169, 198, 232, 0.42);
+    }
+
+    .glass-table th {
+      background: rgba(226, 239, 255, 0.72);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .glass-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .load-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 800;
+    }
+    .lp-ok   { background: rgba(209, 250, 229, 0.9); color: #065F46; }
+    .lp-mid  { background: rgba(254, 243, 199, 0.9); color: #92400E; }
+    .lp-high { background: rgba(254, 226, 226, 0.9); color: #991B1B; }
+
+    /* Tab 3 Calculator & Safety */
+    .calc-box {
+      background: linear-gradient(145deg, rgba(232, 242, 255, 0.68) 0%, rgba(255, 255, 255, 0.48) 100%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+
+    .calc-inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .calc-input-card {
+      background: rgba(255, 255, 255, 0.58);
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .calc-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .num-input {
+      width: 100%;
+      font-family: var(--font-stack);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1.5px solid rgba(169, 198, 232, 0.8);
+      border-radius: 10px;
+      padding: 8px 11px;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 111, 232, 0.14);
+    }
+
+    .calc-results-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .calc-panel {
+      background: rgba(255, 255, 255, 0.64);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(15, 37, 71, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .zone-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .zone-item {
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid transparent;
+    }
+
+    .zone-green { background: rgba(220, 249, 234, 0.82); border-color: rgba(134, 239, 172, 0.9); color: #065F46; }
+    .zone-yellow { background: rgba(254, 243, 199, 0.82); border-color: rgba(252, 211, 77, 0.9); color: #92400E; }
+    .zone-red { background: rgba(254, 226, 226, 0.82); border-color: rgba(252, 165, 165, 0.9); color: #991B1B; }
+
+    .pack-check-status {
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      display: none;
+    }
+
+    .calc-metrics-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .calc-metric {
+      background: rgba(240, 247, 255, 0.78);
+      border: 1px solid rgba(191, 219, 254, 0.85);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .calc-metric-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .calc-metric-lbl {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tip-banner {
+      background: rgba(226, 239, 255, 0.72);
+      border: 1px solid rgba(191, 219, 254, 0.88);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .alert-box {
+      background: linear-gradient(145deg, rgba(254, 226, 226, 0.78) 0%, rgba(255, 240, 240, 0.62) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(249, 176, 176, 0.92);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: #881818;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 12px;
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .disclaimer-note {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      border-radius: 12px;
+      padding: 9px 14px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.64) 0%, rgba(238, 246, 255, 0.48) 100%);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border-top: 1.5px solid var(--glass-border);
+      padding: 16px 0;
+      margin-top: auto;
+      box-shadow: 0 -6px 24px rgba(13, 38, 76, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .sim-workspace,
+      .calc-results-split,
+      .calc-inputs-grid {
+        grid-template-columns: 1fr;
+      }
+      .sim-stage-card {
+        position: static;
+      }
+      .sim-canvas-wrap {
+        height: 430px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .site-header {
+        position: static;
+      }
+      .grid-2,
+      .grid-3,
+      .calc-metrics-3 {
+        grid-template-columns: 1fr;
+      }
+      .tabs-bar {
+        grid-template-columns: 1fr;
+      }
+      .sim-camera-row,
+      .compact-btn-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .sim-canvas-wrap {
+        height: 360px;
+      }
+      .hud-pill {
+        font-size: 0.72rem;
+        padding: 4px 10px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="../../shared/academy-theme.css">
+  <script src="../../shared/academy-theme.js"></script>
+</head>
+<body>
+  <canvas id="bgAmbientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Official Header -->
+  <header class="site-header">
+    <div class="app-container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="6.2" r="2.6" fill="#FFFFFF"/>
+            <path d="M14 9.5v6.8l3.6 5.2" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.2 13.5h7.2" stroke="#BAE6FD" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M8.5 22h11" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">آکادمی سه‌بعدی وضعیت بدنی صحیح <span data-school-name></span></h1>
+          <div class="brand-meta">
+            <span class="meta-pill">مدیریت: <span data-principal-name></span></span>
+            <span class="meta-pill">دبیر تربیت بدنی: <span data-teacher-name></span></span>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn-soft" href="../../index.html" style="text-decoration:none;white-space:nowrap;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+        <span>بازگشت به پرتال اصلی</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 3 Main Tabs -->
+  <nav class="tabs-shell" aria-label="بخش‌های اصلی">
+    <div class="tabs-bar" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="simulator">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.5L3 7.2l9 4.7 9-4.7-9-4.7z" fill="currentColor" fill-opacity="0.22"/>
+          <path d="M3 16.8l9 4.7 9-4.7"/><path d="M3 12l9 4.7 9-4.7"/>
+        </svg>
+        <span>شبیه‌ساز سه‌بعدی و آموزش عملی</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="theory">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" fill="currentColor" fill-opacity="0.18"/>
+        </svg>
+        <span>قوانین طلایی و دانستنی‌های بدن من</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="parents">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.20"/>
+          <path d="M9.5 12l1.8 1.8 3.6-3.8"/>
+        </svg>
+        <span>راهنمای والدین، استاندارد وسایل و ایمنی</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="app-container">
+
+      <!-- ==================== TAB 1 (Student): 3D Simulator ==================== -->
+      <section id="tab-simulator" class="tab-panel active" role="tabpanel">
+        <div class="sim-workspace">
+
+          <!-- Sticky 3D Viewport Column -->
+          <div class="card sim-stage-card">
+            <div class="sim-canvas-wrap" id="simCanvasWrap">
+              <canvas id="simCanvas"></canvas>
+              <div class="sim-overlay-top">
+                <div class="hud-pill">
+                  <span class="sim-status-dot" id="simStatusDot"></span>
+                  <span>چرخش ۳۶۰° با لمس یا موس</span>
+                </div>
+                <div class="hud-pill nums" id="simPatternBadge">نشستن پشت میز | حالت درست</div>
+              </div>
+              <button class="sim-play-fab" id="playPauseBtn" type="button" aria-label="توقف موقت" title="توقف موقت">
+                <svg id="playPauseIcon" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/>
+                </svg>
+              </button>
+              <div class="sim-offline-fallback" id="simFallback">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1D6FE8" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+                <h3>بارگذاری نمایش سه‌بعدی انجام نشد</h3>
+                <p style="font-size:0.88rem;color:var(--muted);">اتصال اینترنت را بررسی کن یا صفحه را دوباره باز کن. تب‌های آموزشی و ماشین‌حساب همچنان کار می‌کنند.</p>
+                <p id="simFallbackErr" style="font-size:0.74rem;color:#64748B;direction:ltr;margin-top:2px;word-break:break-word;"></p>
+              </div>
+              <div class="sim-recovery-overlay" id="simRecoveryOverlay" role="status" aria-live="polite">
+                <span class="sim-recovery-text">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                  <span>در حال بازیابی تصویر سه‌بعدی...</span>
+                </span>
+                <button type="button" class="btn btn-soft active-chip" id="reload3DBtn" style="min-height:34px;padding:5px 12px;font-size:0.78rem;">
+                  <span>تلاش مجدد</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sim-camera-row" id="cameraPresets">
+              <button type="button" class="btn btn-soft active-chip" data-cam="side">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="6" r="2.5" fill="currentColor" fill-opacity="0.2"/><path d="M12 10v6l3 4"/></svg>
+                <span>نمای بغل (بهترین نما)</span>
+              </button>
+              <button type="button" class="btn btn-soft" data-cam="threeQuarter">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="currentColor" fill-opacity="0.16"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+                <span>نمای سه‌رخ</span>
+              </button>
+              <button type="button" class="btn btn-soft" data-cam="front">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="8" r="3.5" fill="currentColor" fill-opacity="0.18"/><path d="M6 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/></svg>
+                <span>نمای روبه‌رو</span>
+              </button>
+              <button type="button" class="btn btn-soft" data-cam="neckBack">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="6.5" fill="currentColor" fill-opacity="0.14"/><path d="M16 16l4.5 4.5"/><circle cx="11" cy="11" r="2.2" fill="currentColor"/></svg>
+                <span>نمای نزدیک گردن و کمر</span>
+              </button>
+            </div>
+
+            <!-- Live Kid-Friendly Status Guide Bar -->
+            <div class="active-lesson-bar" id="activeLessonBar">
+              <div class="lesson-bar-main">
+                <span class="lesson-bar-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;flex:1;">
+                  <span class="lesson-bar-title" id="activeLessonTitle">نشستن استاندارد:</span>
+                  <span class="lesson-bar-desc" id="activeLessonDesc">گوش در امتداد شانه، تکیه کامل کمر به پشتی، زاویه ۹۰ درجه زانو و تماس کامل کف پاها با زمین.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Column: EXACT 4-Section Order -->
+          <div class="sim-controls-col">
+
+            <!-- ۱. ابزارهای کمکی -->
+            <div class="card">
+              <div class="section-head" style="margin-bottom:8px;">
+                <h2 class="section-title">
+                  <span class="title-icon-badge tib-blue" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2" fill="currentColor"/><circle cx="10" cy="12" r="2" fill="currentColor"/><circle cx="18" cy="17" r="2" fill="currentColor"/></svg>
+                  </span>
+                  <span>۱. ابزارهای کمکی</span>
+                </h2>
+              </div>
+
+              <div class="compact-btn-grid" style="margin-bottom:7px;">
+                <button type="button" class="btn btn-soft active-chip btn-span-full" id="toolPlayPauseBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/></svg>
+                  <span id="toolPlayLabel">پخش / توقف (در حال پخش)</span>
+                </button>
+                <button type="button" class="btn btn-soft" id="speedSlowBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.12"/><path d="M12 8v4l2.8 1.8"/></svg>
+                  <span>آهسته (0.5x)</span>
+                </button>
+                <button type="button" class="btn btn-soft active-chip" id="speedNormalBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><polygon points="13 3 4 14 11 14 10 21 20 10 13 10 13 3" fill="currentColor" fill-opacity="0.22"/></svg>
+                  <span>عادی (1x)</span>
+                </button>
+              </div>
+
+              <div class="compact-btn-grid">
+                <button type="button" class="toggle-btn on" id="toggleGuideBtn">
+                  <span class="toggle-btn-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18"/><circle cx="12" cy="6" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="18" r="2" fill="currentColor"/></svg>
+                    <span>خط راهنمای راستای بدن</span>
+                  </span>
+                  <span class="toggle-indicator"></span>
+                </button>
+                <button type="button" class="toggle-btn" id="toggleJointsBtn">
+                  <span class="toggle-btn-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="7" cy="7" r="3" fill="currentColor" fill-opacity="0.22"/><circle cx="17" cy="17" r="3" fill="currentColor" fill-opacity="0.22"/><path d="M9.2 9.2l5.6 5.6"/></svg>
+                    <span>نمایش مفاصل</span>
+                  </span>
+                  <span class="toggle-indicator"></span>
+                </button>
+              </div>
+
+              <div class="joints-legend">
+                <span class="legend-dot"><i style="background:#38BDF8;"></i> گردن</span>
+                <span class="legend-dot"><i style="background:#1D6FE8;"></i> شانه و آرنج</span>
+                <span class="legend-dot"><i style="background:#16B364;"></i> کمر، لگن و زانو</span>
+                <span class="legend-dot"><i style="background:#F5B700;"></i> مچ پا</span>
+              </div>
+            </div>
+
+            <!-- ۲. مقایسه فرم درست و خطاهای رایج -->
+            <div class="card">
+              <div class="section-head" style="margin-bottom:7px;">
+                <h2 class="section-title">
+                  <span class="title-icon-badge tib-green" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M5 8l7-3 7 3"/><path d="M4 14l3-6 3 6a3 3 0 0 1-6 0z" fill="currentColor" fill-opacity="0.22"/><path d="M14 14l3-6 3 6a3 3 0 0 1-6 0z" fill="currentColor" fill-opacity="0.22"/></svg>
+                  </span>
+                  <span>۲. مقایسه فرم درست و خطاهای رایج</span>
+                </h2>
+              </div>
+
+              <div class="compact-btn-grid" id="compareModeList">
+                <button type="button" class="btn btn-soft active-success btn-span-full" data-mode="correct">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.18"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></svg>
+                  <span>حالت درست</span>
+                </button>
+                <button type="button" class="btn btn-soft btn-err-choice" data-mode="err1">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round"><path d="M12 3L2.5 19.5h19L12 3z" fill="#EF4444" fill-opacity="0.16"/><path d="M12 10v4m0 3h.01"/></svg>
+                  <span>خطای ۱: قوز کردن و جلو بردن سر</span>
+                </button>
+                <button type="button" class="btn btn-soft btn-err-choice" data-mode="err2">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round"><path d="M12 3L2.5 19.5h19L12 3z" fill="#EF4444" fill-opacity="0.16"/><path d="M12 10v4m0 3h.01"/></svg>
+                  <span>خطای ۲: میز و صندلی خیلی بلند</span>
+                </button>
+                <button type="button" class="btn btn-soft btn-err-choice" data-mode="err3">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round"><path d="M12 3L2.5 19.5h19L12 3z" fill="#EF4444" fill-opacity="0.16"/><path d="M12 10v4m0 3h.01"/></svg>
+                  <span>خطای ۳: کوله یک‌طرفه یا شل و سنگین</span>
+                </button>
+                <button type="button" class="btn btn-soft btn-err-choice" data-mode="err4">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.2" stroke-linecap="round"><path d="M12 3L2.5 19.5h19L12 3z" fill="#EF4444" fill-opacity="0.16"/><path d="M12 10v4m0 3h.01"/></svg>
+                  <span>خطای ۴: بلند کردن وسیله با کمر خم</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ۳. انتخاب حرکت (۴ وضعیت روزمره) -->
+            <div class="card">
+              <div class="section-head" style="margin-bottom:7px;">
+                <h2 class="section-title">
+                  <span class="title-icon-badge tib-amber" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="5" r="2.5" fill="currentColor" fill-opacity="0.22"/><path d="M12 9v6l3 5M9 13h6"/></svg>
+                  </span>
+                  <span>۳. انتخاب حرکت (۴ وضعیت روزمره)</span>
+                </h2>
+              </div>
+
+              <div class="compact-btn-grid" id="movementList">
+                <button type="button" class="btn btn-soft active-chip" data-move="sit">
+                  <span class="nums">۱. نشستن پشت میز</span>
+                </button>
+                <button type="button" class="btn btn-soft" data-move="stand">
+                  <span class="nums">۲. ایستادن درست</span>
+                </button>
+                <button type="button" class="btn btn-soft" data-move="backpack">
+                  <span class="nums">۳. بستن و بردن کوله‌پشتی</span>
+                </button>
+                <button type="button" class="btn btn-soft" data-move="lift">
+                  <span class="nums">۴. بلند کردن وسیله از زمین</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ۴. گام‌های آموزشی فشرده -->
+            <div class="card">
+              <div class="section-head" style="margin-bottom:8px;">
+                <h2 class="section-title">
+                  <span class="title-icon-badge tib-indigo" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19h5v-5h5v-5h6"/></svg>
+                  </span>
+                  <span>۴. گام‌های آموزشی فشرده</span>
+                </h2>
+                <span class="section-tag" id="stepsMoveTag" style="font-size:0.74rem;padding:2px 9px;">نشستن پشت میز</span>
+              </div>
+              <div class="step-list" id="stepsContainer"></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2 (Student): Golden Rules & Body Facts ==================== -->
+      <section id="tab-theory" class="tab-panel" role="tabpanel">
+        <!-- 1. Five Golden Rules -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">
+              <span class="title-icon-badge tib-amber" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5" fill="currentColor" fill-opacity="0.24"/></svg>
+              </span>
+              <span>پنج قانون طلایی برای مراقبت از ستون فقرات</span>
+            </h2>
+            <span class="section-tag">ویژه دانش‌آموزان</span>
+          </div>
+
+          <div class="grid-5">
+            <article class="rule-card">
+              <div class="icon-box" style="background:linear-gradient(145deg,rgba(219,234,254,0.92),rgba(191,219,254,0.72));color:#1D6FE8;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 4v10h10v6"/><path d="M4 17h14"/></svg>
+              </div>
+              <h3 class="rule-title"><span class="rule-num nums">۱</span>قانون سه تا ۹۰ (هنگام نشستن)</h3>
+              <p class="rule-desc">کف پاها صاف روی زمین، زانوها ۹۰ درجه، کمر چسبیده به پشتی و آرنج‌ها ۹۰ درجه روی میز باشد.</p>
+            </article>
+
+            <article class="rule-card">
+              <div class="icon-box" style="background:linear-gradient(145deg,rgba(209,250,229,0.92),rgba(167,243,208,0.72));color:#16B364;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="6" r="2.6" fill="currentColor" fill-opacity="0.22"/><path d="M12 9v10M8 14h8"/></svg>
+              </div>
+              <h3 class="rule-title"><span class="rule-num nums">۲</span>قانون گوش بالای شانه</h3>
+              <p class="rule-desc">هنگام مطالعه یا ایستادن سرت را صاف نگه دار؛ کتاب و تبلت را بالا بیاور، نه اینکه گردنت را خم کنی.</p>
+            </article>
+
+            <article class="rule-card">
+              <div class="icon-box" style="background:linear-gradient(145deg,rgba(255,237,213,0.92),rgba(254,215,170,0.72));color:#EA580C;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="7" width="12" height="13" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M9 7V5a3 3 0 0 1 6 0v2M6 12h12"/></svg>
+              </div>
+              <h3 class="rule-title"><span class="rule-num nums">۳</span>قانون دوهای جادویی (کوله‌پشتی)</h3>
+              <p class="rule-desc">هر دو بند پهن روی هر دو شانه، بند کمر و سینه بسته، کتاب‌های سنگین چسبیده به پشت کوله و ته کوله بالاتر از خط کمر.</p>
+            </article>
+
+            <article class="rule-card">
+              <div class="icon-box" style="background:linear-gradient(145deg,rgba(224,242,254,0.92),rgba(186,230,253,0.72));color:#0284C7;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 18V7m0 0l-4 4m4-4l4 4"/><rect x="6" y="18" width="12" height="3" rx="1.2" fill="currentColor" fill-opacity="0.2"/></svg>
+              </div>
+              <h3 class="rule-title"><span class="rule-num nums">۴</span>قانون موتور پاها (بلند کردن وسیله)</h3>
+              <p class="rule-desc">زانوهایت را خم کن، وسیله را به شکمت بچسبان و با زور پاها بلند شو، نه با خم کردن کمر.</p>
+            </article>
+
+            <article class="rule-card">
+              <div class="icon-box" style="background:linear-gradient(145deg,rgba(237,233,254,0.92),rgba(221,214,254,0.72));color:#6D28D9;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v5l3.5 2"/></svg>
+              </div>
+              <h3 class="rule-title"><span class="rule-num nums">۵</span>قانون زنگ ۳۰ دقیقه حرکت</h3>
+              <p class="rule-desc nums">هر ۳۰ دقیقه از پشت میز بلند شو، چند کشش آرام انجام بده و کمی در اتاق راه برو.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- 2. How My Body Works -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">
+              <span class="title-icon-badge tib-blue" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.16"/><path d="M12 8v4m0 4h.01"/></svg>
+              </span>
+              <span>بدن من چطور کار می‌کند؟ (چرا قوز کردن به گردن فشار می‌آورد؟)</span>
+            </h2>
+          </div>
+
+          <div class="card">
+            <p class="rule-desc nums" style="color:var(--ink);font-weight:600;">
+              سر یک دانش‌آموز حدود <strong>۳٫۵ کیلوگرم</strong> وزن دارد (تقریباً اندازه یک هندوانه کوچک!). هرچه سرت را بیشتر به جلو خم کنی، گردنت باید فشار خیلی بیشتری تحمل کند.
+            </p>
+
+            <div style="margin-top:12px;font-size:0.88rem;font-weight:800;color:var(--primary-dark);">
+              اگر گردنت را خم کنی، سرت چقدر سنگین حس می‌شود؟ <span style="font-weight:600;color:var(--muted);font-size:0.8rem;">(اعداد تقریبی برای دانش‌آموز ۹ تا ۱۰ ساله)</span>
+            </div>
+
+            <div class="glass-table-wrap">
+              <table class="glass-table nums">
+                <thead>
+                  <tr>
+                    <th>حالت سر و گردن</th>
+                    <th>وزن فشاری که گردنت حس می‌کند</th>
+                    <th>مقایسه با حالت عادی</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>صاف و مستقیم (۰ درجه)</td>
+                    <td><strong>حدود ۳٫۵ کیلوگرم</strong></td>
+                    <td><span class="load-pill lp-ok">عادی — ۱ برابر</span></td>
+                  </tr>
+                  <tr>
+                    <td>کمی خم به جلو (۱۵ درجه)</td>
+                    <td><strong>حدود ۶ کیلوگرم</strong></td>
+                    <td><span class="load-pill lp-ok">نزدیک به ۲ برابر</span></td>
+                  </tr>
+                  <tr>
+                    <td>خم متوسط (۳۰ درجه)</td>
+                    <td><strong>حدود ۸٫۳ کیلوگرم</strong></td>
+                    <td><span class="load-pill lp-mid">بیش از ۲ برابر</span></td>
+                  </tr>
+                  <tr>
+                    <td>خم زیاد روی تبلت یا میز کوتاه (۴۵ درجه)</td>
+                    <td><strong>حدود ۱۰ کیلوگرم</strong></td>
+                    <td><span class="load-pill lp-high">نزدیک به ۳ برابر</span></td>
+                  </tr>
+                  <tr>
+                    <td>خیلی خم به پایین (۶۰ درجه)</td>
+                    <td><strong>حدود ۱۱ کیلوگرم</strong></td>
+                    <td><span class="load-pill lp-high">بیش از ۳ برابر!</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tip-banner" style="margin-top:14px;">
+              <strong>درباره بلند کردن وسیله:</strong> وقتی با پاهای صاف از کمر خم می‌شوی و وسیله را دور از شکم می‌گیری، فشار زیادی به پایین کمرت وارد می‌شود؛ اما وقتی زانوها را خم می‌کنی و وسیله را به بدن نزدیک می‌کنی، پاهای قوی تو کار را انجام می‌دهند.
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Misconceptions for Students -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">
+              <span class="title-icon-badge tib-green" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="9"/><path d="M12 17h.01"/></svg>
+              </span>
+              <span>باورهای نادرست و پاسخ درست آن‌ها</span>
+            </h2>
+          </div>
+
+          <div class="grid-2">
+            <article class="rule-card myth-card">
+              <div>
+                <span class="myth-badge">باور نادرست ✕</span>
+                <h3 class="rule-title">اگر گردن یا کمرم درد نمی‌گیرد، یعنی حتماً درست نشسته‌ام!</h3>
+              </div>
+              <div>
+                <span class="truth-badge">پاسخ درست ✓</span>
+                <p class="rule-desc">نه همیشه! قوز کردن و جلو آمدن سر کم‌کم عادت می‌شود و در شروع معمولاً هیچ دردی ندارد؛ خیلی از بچه‌ها فکر می‌کنند صاف نشسته‌اند اما سرشان جلو آمده است.</p>
+              </div>
+            </article>
+
+            <article class="rule-card myth-card">
+              <div>
+                <span class="myth-badge">باور نادرست ✕</span>
+                <h3 class="rule-title">پشتی صندلی باید کاملاً صاف و مثل خط‌کش عمود باشد!</h3>
+              </div>
+              <div>
+                <span class="truth-badge">پاسخ درست ✓</span>
+                <p class="rule-desc nums">نه دقیقاً؛ پشتی صندلی خوب باید خیلی کم (حدود ۵ تا ۱۰ درجه) به عقب شیب داشته باشد تا گودی کمرت راحت روی آن تکیه بدهد.</p>
+              </div>
+            </article>
+
+            <article class="rule-card myth-card">
+              <div>
+                <span class="myth-badge">باور نادرست ✕</span>
+                <h3 class="rule-title">کوله‌پشتی هرچه بزرگ‌تر باشد بهتر است!</h3>
+              </div>
+              <div>
+                <span class="truth-badge">پاسخ درست ✓</span>
+                <p class="rule-desc">نه؛ کوله خیلی بزرگ باعث می‌شود وسایل اضافه بگذاری و سنگین شود. کوله باید اندازه قد خودت باشد.</p>
+              </div>
+            </article>
+
+            <article class="rule-card myth-card">
+              <div>
+                <span class="myth-badge">باور نادرست ✕</span>
+                <h3 class="rule-title">برای بلند کردن وسیله باید تا ته روی زمین بنشینیم و کمر هیچ تکانی نخورد!</h3>
+              </div>
+              <div>
+                <span class="truth-badge">پاسخ درست ✓</span>
+                <p class="rule-desc">نه؛ لازم نیست خیلی عمیق بنشینی و به زانوهایت فشار بیاوری. همین که زانوها را به اندازه کافی خم کنی، کمرت را طبیعی و صاف نگه داری و وسیله را به شکمت نزدیک کنی، بهترین حالت است.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3 (Parents): Calculator, Standards & Safety ==================== -->
+      <section id="tab-parents" class="tab-panel" role="tabpanel">
+        <!-- 1. Parents Ergonomics Calculator -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">
+              <span class="title-icon-badge tib-blue" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2" fill="currentColor" fill-opacity="0.14"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M8 18h6"/></svg>
+              </span>
+              <span>ماشین‌حساب کاربردی ارگونومی فرزند شما</span>
+            </h2>
+            <span class="section-tag">ویژه والدین گرامی</span>
+          </div>
+
+          <div class="calc-box">
+            <div class="calc-inputs-grid">
+              <div class="calc-input-card">
+                <div class="calc-label-row">
+                  <label for="weightSlider">وزن دانش‌آموز:</label>
+                  <span class="nums" id="weightReadout" style="color:var(--primary);font-size:1rem;">۳۰ کیلوگرم</span>
+                </div>
+                <input id="weightSlider" class="range-slider" type="range" min="15" max="65" step="1" value="30">
+                <div class="nums" style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);font-weight:700;">
+                  <span>۱۵ کیلوگرم</span><span>۴۰ کیلوگرم</span><span>۶۵ کیلوگرم</span>
+                </div>
+              </div>
+
+              <div class="calc-input-card">
+                <div class="calc-label-row">
+                  <label for="packWeightInput">وزن فعلی کوله‌پشتی پر (اختیاری):</label>
+                </div>
+                <input id="packWeightInput" class="num-input nums" type="number" min="0" max="25" step="0.1" placeholder="مثلاً ۳٫۵ کیلوگرم">
+                <span style="font-size:0.75rem;color:var(--muted);font-weight:600;">برای بررسی فوری وضعیت کوله‌پشتی فرزندتان عدد را به کیلوگرم وارد کنید.</span>
+              </div>
+
+              <div class="calc-input-card">
+                <div class="calc-label-row">
+                  <label for="heightSlider">قد ایستاده دانش‌آموز:</label>
+                  <span class="nums" id="heightReadout" style="color:var(--success-dark);font-size:1rem;">۱۳۵ سانتی‌متر</span>
+                </div>
+                <input id="heightSlider" class="range-slider" type="range" min="105" max="175" step="1" value="135">
+                <div class="nums" style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--muted);font-weight:700;">
+                  <span>۱۰۵ سانتی‌متر</span><span>۱۴۰ سانتی‌متر</span><span>۱۷۵ سانتی‌متر</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-results-split">
+              <!-- Result Part 1: Backpack Weight -->
+              <div class="calc-panel nums">
+                <h3 class="rule-title" style="color:var(--primary-dark);">نتیجه اول: وزن مجاز کوله‌پشتی</h3>
+                <div class="zone-list">
+                  <div class="zone-item zone-green">
+                    <span>محدوده سبز (ایمن و مناسب دبستان — تا ۱۰٪ وزن بدن)</span>
+                    <strong id="packGreenOut">حداکثر ۳ کیلوگرم</strong>
+                  </div>
+                  <div class="zone-item zone-yellow">
+                    <span>محدوده زرد (احتیاط، فقط مسیر کوتاه با بستن بند کمری — ۱۰ تا ۱۵٪)</span>
+                    <strong id="packYellowOut">۳ تا ۴٫۵ کیلوگرم</strong>
+                  </div>
+                  <div class="zone-item zone-red">
+                    <span>محدوده قرمز (غیرمجاز و آسیب‌زا — بالای ۱۵٪)</span>
+                    <strong id="packRedOut">بیش از ۴٫۵ کیلوگرم ممنوع</strong>
+                  </div>
+                </div>
+                <div id="packCheckBox" class="pack-check-status"></div>
+              </div>
+
+              <!-- Result Part 2: Desk & Chair Size -->
+              <div class="calc-panel nums">
+                <h3 class="rule-title" style="color:var(--success-dark);">نتیجه دوم: اندازه مناسب میز و صندلی مطالعه</h3>
+                <div style="font-size:0.81rem;font-weight:700;color:var(--muted);" id="deskGroupLabel">بازه قدی ۱۲۱ تا ۱۳۵ سانتی‌متر (معمولاً پایه اول تا سوم)</div>
+                <div class="calc-metrics-3">
+                  <div class="calc-metric">
+                    <div class="calc-metric-val" id="chairSeatOut">۳۵ سانتی‌متر</div>
+                    <div class="calc-metric-lbl">ارتفاع نشیمنگاه صندلی</div>
+                  </div>
+                  <div class="calc-metric">
+                    <div class="calc-metric-val" id="deskHeightOut">۵۹ سانتی‌متر</div>
+                    <div class="calc-metric-lbl">ارتفاع رویه میز</div>
+                  </div>
+                  <div class="calc-metric">
+                    <div class="calc-metric-val" id="deskWidthOut">۶۰ سانتی‌متر</div>
+                    <div class="calc-metric-lbl">حداقل عرض میز</div>
+                  </div>
+                </div>
+                <div class="tip-banner">
+                  <strong>نکته کاربردی منزل:</strong> اگر از میز بزرگسال استفاده می‌کنید، حتماً یک <strong>زیرپایی محکم</strong> زیر پای فرزندتان بگذارید تا پاها آویزان نماند و زانوها در زاویه ۹۰ درجه قرار بگیرند.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Full Desk & Chair Table + 2 Buying Tips -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">
+              <span class="title-icon-badge tib-green" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+              </span>
+              <span>جدول کامل اندازه میز و صندلی بر اساس قد</span>
+            </h2>
+          </div>
+
+          <div class="card">
+            <div class="glass-table-wrap" style="margin-top:0;">
+              <table class="glass-table nums">
+                <thead>
+                  <tr>
+                    <th>قد ایستاده دانش‌آموز</th>
+                    <th>مقطع معمول</th>
+                    <th>ارتفاع نشیمنگاه صندلی</th>
+                    <th>ارتفاع میز</th>
+                    <th>حداقل عرض میز</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>۱۰۸ تا ۱۲۰ سانتی‌متر</strong></td>
+                    <td>پیش‌دبستانی و پایه اول</td>
+                    <td>۳۱ سانتی‌متر</td>
+                    <td>۵۳ سانتی‌متر</td>
+                    <td>۶۰ سانتی‌متر</td>
+                  </tr>
+                  <tr>
+                    <td><strong>۱۲۱ تا ۱۳۵ سانتی‌متر</strong></td>
+                    <td>پایه اول تا سوم</td>
+                    <td>۳۵ سانتی‌متر</td>
+                    <td>۵۹ سانتی‌متر</td>
+                    <td>۷۰ سانتی‌متر</td>
+                  </tr>
+                  <tr>
+                    <td><strong>۱۳۶ تا ۱۵۰ سانتی‌متر</strong></td>
+                    <td>پایه چهارم تا ششم</td>
+                    <td>۳۸ سانتی‌متر</td>
+                    <td>۶۴ سانتی‌متر</td>
+                    <td>۷۰ سانتی‌متر</td>
+                  </tr>
+                  <tr>
+                    <td><strong>۱۵۱ تا ۱۷۵ سانتی‌متر</strong></td>
+                    <td>ششم قدبلند و بالاتر</td>
+                    <td>۴۳ سانتی‌متر</td>
+                    <td>۷۱ سانتی‌متر</td>
+                    <td>۷۰ سانتی‌متر</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid-2" style="margin-top:14px;">
+              <div class="tip-banner">
+                <strong>نکته مهم هنگام خرید:</strong> میز و صندلی را همیشه بر اساس <strong>قد فرزند</strong> انتخاب کنید نه پایه تحصیلی (چون اختلاف قد بچه‌های یک کلاس ممکن است تا ۲۵ سانتی‌متر باشد). همچنین دقت کنید برخی فروشگاه‌های اینترنتی به‌اشتباه عدد ۵۵ تا ۶۵ سانتی‌متر (ارتفاع میز) را به‌جای ارتفاع نشیمنگاه صندلی می‌نویسند؛ در حالی که ارتفاع نشیمنگاه مناسب دبستان بین <strong>۳۱ تا ۳۸ سانتی‌متر</strong> است.
+              </div>
+              <div class="tip-banner">
+                <strong>اصلاح یک نگرانی رایج والدین:</strong> کوله سنگین یا یک‌طرفه به‌تنهایی باعث کجی استخوانی دائمی ستون فقرات نمی‌شود، اما به‌سرعت موجب قوز، کج ایستادن عادتی و دردهای گردن، شانه و کمر می‌شود و باید جدی گرفته شود.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Backpack Buying & Packing Checklist -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">
+              <span class="title-icon-badge tib-amber" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="7" width="12" height="13" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M9 7V5a3 3 0 0 1 6 0v2M9 14l2 2 4-4"/></svg>
+              </span>
+              <span>چک‌لیست خرید و چیدمان کوله‌پشتی استاندارد</span>
+            </h2>
+          </div>
+
+          <div class="grid-3">
+            <article class="rule-card">
+              <h3 class="rule-title">اندازه متناسب با قد کودک</h3>
+              <p class="rule-desc">بدنه کوله باید متناسب با بالاتنه فرزندتان باشد؛ از خرید کوله‌های خیلی بزرگ پرهیز کنید تا وسایل اضافه در آن جمع نشود و وزن کیف بالا نرود.</p>
+            </article>
+            <article class="rule-card">
+              <h3 class="rule-title">بندهای پهن، کمربند و پشتی نرم</h3>
+              <p class="rule-desc nums">دو بند شانه پهن (حداقل ۵ سانتی‌متر) با لایه نرم و طول کاملاً برابر، همراه با بند کمری، بند سینه‌ای و پشتی نرم ضدتعریق برای جلوگیری از تماس گوشه کتاب‌ها با کمر.</p>
+            </article>
+            <article class="rule-card">
+              <h3 class="rule-title">چیدمان و سبک‌سازی هفتگی</h3>
+              <p class="rule-desc">کتاب‌های سنگین‌تر در جیب پشتی و چسبیده به کمر، وسایل سبک‌تر در جیب‌های جلویی و به‌طور متعادل در دو طرف چیده شوند و وسایل غیرضروری هر هفته خالی گردد.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- 4. Warning Signs & Medical Consultation -->
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">
+              <span class="title-icon-badge tib-red" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.2"/><path d="M12 8v4m0 4h.01"/></svg>
+              </span>
+              <span>علائم هشدار و زمان مراجعه به پزشک</span>
+            </h2>
+          </div>
+
+          <div class="grid-2">
+            <article class="rule-card">
+              <h3 class="rule-title" style="color:var(--primary-dark);">۱. نشانه‌های ظاهری نیازمند بررسی تخصصی</h3>
+              <p class="rule-desc">جلو ماندن همیشگی سر و گوش نسبت به شانه، قوز پشت که با صاف ایستادن برطرف نشود، هم‌سطح نبودن شانه‌ها یا لگن، انحراف زانوها به داخل یا خارج، یا صافی کف پا؛ مشورت با پزشک یا کارشناس فیزیوتراپی در سن رشد بهترین نتیجه را دارد.</p>
+            </article>
+            <article class="rule-card rule-card-warn">
+              <h3 class="rule-title" style="color:#92400E;">۲. نشانه‌های سنگینی کوله یا خستگی</h3>
+              <p class="rule-desc nums">خم شدن اجباری کودک به جلو هنگام حمل کیف، خستگی زودرس، بی‌میلی ناگهانی به بازی، یا لنگیدن و برهم خوردن تعادل؛ وزن کوله را فوراً به زیر ۱۰ درصد وزن بدن کاهش دهید و در صورت ادامه، به پزشک مراجعه کنید.</p>
+            </article>
+          </div>
+
+          <div class="alert-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="currentColor" fill-opacity="0.16"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span><strong>۳. علائم هشدار فوری:</strong> گردن‌درد، کمردرد یا سردرد مکرر (به‌ویژه در زمان‌هایی که کوله روی دوش نیست)، بی‌حسی، گزگز یا ضعف در دست‌ها و پاها، سختی در چرخاندن سر، یا درد پشت همراه با تنگی نفس و فشار قفسه سینه ← <strong>مراجعه فوری به پزشک متخصص</strong>.</span>
+          </div>
+
+          <p class="disclaimer-note">مطالب این بخش صرفاً جنبه آموزشی و اطلاع‌رسانی دارد و جایگزین معاینه پزشک متخصص نیست.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Official Footer -->
+  <footer class="site-footer">
+    <div class="app-container footer-inner">
+      <span data-school-name></span>
+      <span>مدیریت: <span data-principal-name></span> | دبیر تربیت بدنی: <span data-teacher-name></span></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function toFaDigits(val) {
+        var map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(val).replace(/\d/g, function (d) { return map[Number(d)]; }).replace(/\./g, '٫');
+      }
+
+      /* ================= Shared Independent App State ================= */
+      var isSimulatorVisible = true;
+      var resizeSimulator = function () {};
+      var onStateChanged = function () {};
+      var onJointToggleChanged = function () {};
+
+      var activeMove = 'sit';      // 'sit' | 'stand' | 'backpack' | 'lift'
+      var activeMode = 'correct';  // 'correct' | 'err1' | 'err2' | 'err3' | 'err4'
+      var activeStepIdx = 0;
+      var simPlaying = true;
+      var simSpeed = 1.0;
+      var showGuideLine = true;
+      var showJoints = false;
+
+      /* ================= Tab Switching ================= */
+      var tabButtons = document.querySelectorAll('.tab-btn');
+      var tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          tabButtons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          tabPanels.forEach(function (panel) {
+            panel.classList.toggle('active', panel.id === 'tab-' + target);
+          });
+          isSimulatorVisible = (target === 'simulator');
+          if (isSimulatorVisible) {
+            resizeSimulator();
+          }
+        });
+      });
+
+      /* ================= Parents Ergonomics Calculator (Independent of Three.js) ================= */
+      var weightSlider = document.getElementById('weightSlider');
+      var weightReadout = document.getElementById('weightReadout');
+      var packWeightInput = document.getElementById('packWeightInput');
+      var heightSlider = document.getElementById('heightSlider');
+      var heightReadout = document.getElementById('heightReadout');
+
+      var packGreenOut = document.getElementById('packGreenOut');
+      var packYellowOut = document.getElementById('packYellowOut');
+      var packRedOut = document.getElementById('packRedOut');
+      var packCheckBox = document.getElementById('packCheckBox');
+
+      var deskGroupLabel = document.getElementById('deskGroupLabel');
+      var chairSeatOut = document.getElementById('chairSeatOut');
+      var deskHeightOut = document.getElementById('deskHeightOut');
+      var deskWidthOut = document.getElementById('deskWidthOut');
+
+      function formatKg(num) {
+        var rounded = Math.round(num * 10) / 10;
+        return toFaDigits(Number.isInteger(rounded) ? rounded : rounded.toFixed(1));
+      }
+
+      function getDeskSpec(h) {
+        if (h <= 120) {
+          return { range: '۱۰۸ تا ۱۲۰ سانتی‌متر (پیش‌دبستانی و پایه اول)', seat: 31, desk: 53, width: 60 };
+        }
+        if (h <= 135) {
+          return { range: '۱۲۱ تا ۱۳۵ سانتی‌متر (پایه اول تا سوم)', seat: 35, desk: 59, width: 70 };
+        }
+        if (h <= 150) {
+          return { range: '۱۳۶ تا ۱۵۰ سانتی‌متر (پایه چهارم تا ششم)', seat: 38, desk: 64, width: 70 };
+        }
+        return { range: '۱۵۱ تا ۱۷۵ سانتی‌متر (ششم قدبلند و بالاتر)', seat: 43, desk: 71, width: 70 };
+      }
+
+      function updateParentsCalculator() {
+        var w = parseFloat(weightSlider.value) || 30;
+        var h = parseInt(heightSlider.value, 10) || 135;
+
+        weightReadout.textContent = toFaDigits(w) + ' کیلوگرم';
+        heightReadout.textContent = toFaDigits(h) + ' سانتی‌متر';
+
+        var maxGreen = w * 0.10;
+        var maxYellow = w * 0.15;
+
+        packGreenOut.textContent = 'حداکثر ' + formatKg(maxGreen) + ' کیلوگرم';
+        packYellowOut.textContent = formatKg(maxGreen) + ' تا ' + formatKg(maxYellow) + ' کیلوگرم';
+        packRedOut.textContent = 'بیش از ' + formatKg(maxYellow) + ' کیلوگرم ممنوع';
+
+        var rawPack = (packWeightInput.value || '').trim();
+        if (rawPack !== '') {
+          var pw = parseFloat(rawPack);
+          if (!isNaN(pw) && pw >= 0) {
+            var pct = Math.round((pw / w) * 1000) / 10;
+            packCheckBox.style.display = 'block';
+            if (pw <= maxGreen) {
+              packCheckBox.className = 'pack-check-status zone-green';
+              packCheckBox.textContent = 'وضعیت فعلی کوله (' + formatKg(pw) + ' کیلوگرم = ' + formatKg(pct) + '٪ وزن بدن): ایمن و مناسب است.';
+            } else if (pw <= maxYellow) {
+              packCheckBox.className = 'pack-check-status zone-yellow';
+              packCheckBox.textContent = 'وضعیت فعلی کوله (' + formatKg(pw) + ' کیلوگرم = ' + formatKg(pct) + '٪ وزن بدن): در محدوده احتیاط است؛ فقط برای مسافت کوتاه و حتماً با بستن بند کمری استفاده شود.';
+            } else {
+              packCheckBox.className = 'pack-check-status zone-red';
+              packCheckBox.textContent = 'وضعیت فعلی کوله (' + formatKg(pw) + ' کیلوگرم = ' + formatKg(pct) + '٪ وزن بدن): بیش از حد مجاز است! کتاب‌ها و وسایل اضافی را سبک کنید.';
+            }
+          } else {
+            packCheckBox.style.display = 'none';
+          }
+        } else {
+          packCheckBox.style.display = 'none';
+        }
+
+        var spec = getDeskSpec(h);
+        deskGroupLabel.textContent = 'بازه قدی ' + spec.range;
+        chairSeatOut.textContent = toFaDigits(spec.seat) + ' سانتی‌متر';
+        deskHeightOut.textContent = toFaDigits(spec.desk) + ' سانتی‌متر';
+        deskWidthOut.textContent = toFaDigits(spec.width) + ' سانتی‌متر';
+      }
+
+      weightSlider.addEventListener('input', updateParentsCalculator);
+      heightSlider.addEventListener('input', updateParentsCalculator);
+      packWeightInput.addEventListener('input', updateParentsCalculator);
+      updateParentsCalculator();
+
+      /* ================= Educational Steps & Messages Catalog ================= */
+      var MOVE_LABELS = {
+        sit: 'نشستن پشت میز',
+        stand: 'ایستادن درست',
+        backpack: 'بستن و بردن کوله‌پشتی',
+        lift: 'بلند کردن وسیله از زمین'
+      };
+
+      var STEPS_DATA = {
+        sit: [
+          { title: 'تکیه دادن کامل کمر', desc: 'باسنت را تا آخر صندلی عقب ببر تا کمرت به پشتی تکیه بدهد.' },
+          { title: 'کف پا صاف روی زمین', desc: 'هر دو کف پا را صاف روی زمین (یا زیرپایی) بگذار تا زانو و مچ پایت شکل گوشه مربع (۹۰ درجه) بسازند.' },
+          { title: 'آرنج راحت روی میز', desc: 'شانه‌هایت را رها کن و ساعد دستت را راحت با زاویه ۹۰ درجه روی میز بگذار.' },
+          { title: 'نگاه به جلو', desc: 'سرت را صاف نگه دار؛ به‌جای خم کردن گردن، کتاب یا تبلتت را کمی بالا بیاور.' }
+        ],
+        stand: [
+          { title: 'پاها به اندازه عرض شانه', desc: 'پاهایت را کمی باز کن و وزن بدنت را مساوی روی هر دو پا پخش کن.' },
+          { title: 'زانوهای صاف و شکم جمع', desc: 'زانوهایت را صاف نگه دار و شکمت را خیلی آرام جمع کن تا کمرت ثابت بماند.' },
+          { title: 'شانه‌های باز و آرام', desc: 'شانه‌هایت را کمی به عقب و پایین بده تا سینه‌ات باز شود.' },
+          { title: 'گوش بالای شانه', desc: 'مستقیم به جلو نگاه کن طوری که گوش‌هایت دقیقاً بالای شانه‌هایت باشند.' }
+        ],
+        backpack: [
+          { title: 'هر دو بند روی شانه‌ها', desc: 'همیشه هر دو بند پهن کوله را روی هر دو شانه بینداز.' },
+          { title: 'تنظیم اندازه بندها', desc: 'بندها را مساوی سفت کن تا ته کوله روی گودی کمرت قرار بگیرد و پایین‌تر آویزان نشود.' },
+          { title: 'بستن بند کمر و سینه', desc: 'بند کمری و سینه‌ای کوله را ببند تا بخشی از وزن روی لگن بیفتد.' },
+          { title: 'راه‌رفتن منظم', desc: 'با سر صاف و نگاه به جلو راه برو و دست و پای مخالف را هماهنگ تکان بده.' }
+        ],
+        lift: [
+          { title: 'ایستادن روبه‌روی وسیله', desc: 'نزدیک وسیله بایست و هر دو کف پا را صاف و به عرض شانه روی زمین بگذار.' },
+          { title: 'خم کردن زانوها', desc: 'به‌جای خم کردن کمر، زانوهایت را خم کن و پایین برو در حالی که کمرت صاف و طبیعی می‌ماند.' },
+          { title: 'نزدیک کردن به شکم', desc: 'وسیله را نزدیک شکمت نگه دار تا سبک‌تر حس شود و به کمرت فشار نیاید.' },
+          { title: 'بلند شدن با نیروی پاها', desc: 'بدون اینکه کمرت را بچرخانی، با نیروی عضلات پاها به آرامی بلند شو.' }
+        ]
+      };
+
+      var STATUS_MESSAGES = {
+        correct_sit: {
+          title: 'نشستن استاندارد:',
+          desc: 'گوش در امتداد شانه، تکیه کامل کمر به پشتی، زاویه ۹۰ درجه زانو و تماس کامل کف پاها با زمین.',
+          isError: false
+        },
+        correct_stand: {
+          title: 'ایستادن استاندارد:',
+          desc: 'هم‌راستایی گوش، شانه و لگن، محور مستقیم زانوها و توزیع یکنواخت وزن روی هر دو کف پا.',
+          isError: false
+        },
+        correct_backpack: {
+          title: 'حمل استاندارد کوله‌پشتی:',
+          desc: 'استفاده هم‌زمان از هر دو بند مساوی، چسبیدن کوله به گودی کمر و بسته بودن بند کمری.',
+          isError: false
+        },
+        correct_lift: {
+          title: 'بلند کردن ایمن جسم:',
+          desc: 'خم شدن متعادل زانوها، حفظ راستای طبیعی کمر و نزدیک نگه داشتن جسم به بدن.',
+          isError: false
+        },
+        err1: {
+          title: 'خطای قوز و سر به جلو:',
+          desc: 'خم شدن بیش‌ازحد گردن، فشار وارد بر مهره‌های گردن را تا حدود ۳ برابر وزن سر افزایش می‌دهد.',
+          isError: true
+        },
+        err2: {
+          title: 'خطای میز و صندلی بیش‌ازحد بلند:',
+          desc: 'آویزان ماندن پاها، فشار لبه صندلی به پشت زانو و بالا رفتن غیرطبیعی شانه‌ها.',
+          isError: true
+        },
+        err3: {
+          title: 'خطای حمل کوله یک‌طرفه یا شل:',
+          desc: 'برهم خوردن تقارن شانه‌ها، کج شدن ستون فقرات و خم شدن جبرانی تنه به جلو.',
+          isError: true
+        },
+        err4: {
+          title: 'خطای بلند کردن با پاهای صاف و کمر خم:',
+          desc: 'انتقال فشار و تنش شدید به مهره‌ها و بافت‌های پایین کمر.',
+          isError: true
+        }
+      };
+
+      /* ================= Simulator UI Wiring ================= */
+      var patternBadge = document.getElementById('simPatternBadge');
+      var lessonBar = document.getElementById('activeLessonBar');
+      var lessonTitle = document.getElementById('activeLessonTitle');
+      var lessonDesc = document.getElementById('activeLessonDesc');
+      var stepsContainer = document.getElementById('stepsContainer');
+      var stepsMoveTag = document.getElementById('stepsMoveTag');
+
+      function renderSteps() {
+        var list = STEPS_DATA[activeMove] || STEPS_DATA.sit;
+        if (stepsMoveTag) stepsMoveTag.textContent = MOVE_LABELS[activeMove] || '';
+        stepsContainer.textContent = '';
+
+        list.forEach(function (st, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-item' + (idx === activeStepIdx ? ' active' : '');
+
+          var numSpan = document.createElement('span');
+          numSpan.className = 'step-num nums';
+          numSpan.textContent = toFaDigits(idx + 1);
+
+          var textWrap = document.createElement('span');
+          var titleSpan = document.createElement('span');
+          titleSpan.className = 'step-title';
+          titleSpan.textContent = st.title + ':';
+
+          var descSpan = document.createElement('span');
+          descSpan.className = 'step-desc';
+          descSpan.textContent = st.desc;
+
+          textWrap.appendChild(titleSpan);
+          textWrap.appendChild(descSpan);
+          btn.appendChild(numSpan);
+          btn.appendChild(textWrap);
+
+          btn.addEventListener('click', function () {
+            activeStepIdx = idx;
+            renderSteps();
+          });
+
+          stepsContainer.appendChild(btn);
+        });
+      }
+
+      function syncSimulatorUI() {
+        document.querySelectorAll('#movementList .btn').forEach(function (b) {
+          b.classList.toggle('active-chip', b.getAttribute('data-move') === activeMove);
+        });
+
+        document.querySelectorAll('#compareModeList .btn').forEach(function (b) {
+          var m = b.getAttribute('data-mode');
+          b.classList.remove('active-success', 'active-error');
+          if (m === activeMode) {
+            b.classList.add(m === 'correct' ? 'active-success' : 'active-error');
+          }
+        });
+
+        var msgKey = activeMode === 'correct' ? ('correct_' + activeMove) : activeMode;
+        var msg = STATUS_MESSAGES[msgKey] || STATUS_MESSAGES.correct_sit;
+        var modeBadgeText = activeMode === 'correct' ? 'حالت درست' : 'نشان‌دادن خطا';
+
+        if (patternBadge) {
+          patternBadge.textContent = MOVE_LABELS[activeMove] + ' | ' + modeBadgeText;
+        }
+        if (lessonTitle) lessonTitle.textContent = msg.title;
+        if (lessonDesc) lessonDesc.textContent = msg.desc;
+        if (lessonBar) lessonBar.classList.toggle('is-error', msg.isError);
+
+        renderSteps();
+        onStateChanged();
+      }
+
+      document.querySelectorAll('#movementList .btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMove = btn.getAttribute('data-move') || 'sit';
+          activeMode = 'correct';
+          activeStepIdx = 0;
+          syncSimulatorUI();
+        });
+      });
+
+      document.querySelectorAll('#compareModeList .btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-mode') || 'correct';
+          activeMode = mode;
+          if (mode === 'err1') {
+            if (activeMove !== 'sit' && activeMove !== 'stand') {
+              activeMove = 'sit';
+            }
+          } else if (mode === 'err2') {
+            activeMove = 'sit';
+          } else if (mode === 'err3') {
+            activeMove = 'backpack';
+          } else if (mode === 'err4') {
+            activeMove = 'lift';
+          }
+          activeStepIdx = 0;
+          syncSimulatorUI();
+        });
+      });
+
+      var playBtn = document.getElementById('playPauseBtn');
+      var playIcon = document.getElementById('playPauseIcon');
+      var statusDot = document.getElementById('simStatusDot');
+      var toolPlayPauseBtn = document.getElementById('toolPlayPauseBtn');
+      var toolPlayLabel = document.getElementById('toolPlayLabel');
+
+      function setPlayingState(playing) {
+        simPlaying = playing;
+        var label = simPlaying ? 'توقف موقت' : 'ادامه حرکت';
+        if (playBtn) {
+          playBtn.setAttribute('aria-label', label);
+          playBtn.setAttribute('title', label);
+          playBtn.classList.toggle('is-paused', !simPlaying);
+        }
+        if (playIcon) {
+          playIcon.innerHTML = simPlaying
+            ? '<rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/>'
+            : '<polygon points="8,4.5 20,12 8,19.5"/>';
+        }
+        if (statusDot) {
+          statusDot.style.background = simPlaying ? '#16B364' : '#FF7A1A';
+          statusDot.style.boxShadow = simPlaying
+            ? '0 0 8px rgba(22, 179, 100, 0.65)'
+            : '0 0 8px rgba(255, 122, 26, 0.72)';
+        }
+        if (toolPlayPauseBtn) {
+          toolPlayPauseBtn.classList.toggle('active-chip', simPlaying);
+        }
+        if (toolPlayLabel) {
+          toolPlayLabel.textContent = simPlaying ? 'پخش / توقف (در حال پخش)' : 'پخش / توقف (متوقف)';
+        }
+      }
+
+      if (playBtn) {
+        playBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+        playBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setPlayingState(!simPlaying);
+        });
+      }
+      if (toolPlayPauseBtn) {
+        toolPlayPauseBtn.addEventListener('click', function () {
+          setPlayingState(!simPlaying);
+        });
+      }
+
+      var speedSlowBtn = document.getElementById('speedSlowBtn');
+      var speedNormalBtn = document.getElementById('speedNormalBtn');
+      if (speedSlowBtn && speedNormalBtn) {
+        speedSlowBtn.addEventListener('click', function () {
+          simSpeed = 0.5;
+          speedSlowBtn.classList.add('active-chip');
+          speedNormalBtn.classList.remove('active-chip');
+        });
+        speedNormalBtn.addEventListener('click', function () {
+          simSpeed = 1.0;
+          speedNormalBtn.classList.add('active-chip');
+          speedSlowBtn.classList.remove('active-chip');
+        });
+      }
+
+      var toggleGuideBtn = document.getElementById('toggleGuideBtn');
+      if (toggleGuideBtn) {
+        toggleGuideBtn.addEventListener('click', function () {
+          showGuideLine = !showGuideLine;
+          toggleGuideBtn.classList.toggle('on', showGuideLine);
+          onStateChanged();
+        });
+      }
+
+      var toggleJointsBtn = document.getElementById('toggleJointsBtn');
+      if (toggleJointsBtn) {
+        toggleJointsBtn.addEventListener('click', function () {
+          showJoints = !showJoints;
+          toggleJointsBtn.classList.toggle('on', showJoints);
+          onJointToggleChanged(showJoints);
+        });
+      }
+
+      // Keyboard Shortcuts (ArrowLeft/ArrowRight for steps, Space for Play/Pause)
+      window.addEventListener('keydown', function (e) {
+        if (!isSimulatorVisible) return;
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          setPlayingState(!simPlaying);
+        } else if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
+          e.preventDefault();
+          var total = (STEPS_DATA[activeMove] || []).length || 4;
+          var delta = (e.code === 'ArrowLeft') ? 1 : -1; // RTL: Left moves to next step
+          activeStepIdx = (activeStepIdx + delta + total) % total;
+          renderSteps();
+        }
+      });
+
+      syncSimulatorUI();
+
+      /* ================= Animated Luminous Backdrop ================= */
+      function initAmbientBackdrop() {
+        var bgCanvas = document.getElementById('bgAmbientCanvas');
+        if (!bgCanvas) return;
+        var ctx = bgCanvas.getContext('2d');
+        if (!ctx) return;
+
+        function makeGlowSprite(size, c0, c1, c2, midStop) {
+          var off = document.createElement('canvas');
+          off.width = size;
+          off.height = size;
+          var octx = off.getContext('2d');
+          var half = size * 0.5;
+          var g = octx.createRadialGradient(half, half, 0, half, half, half);
+          g.addColorStop(0, c0);
+          g.addColorStop(midStop, c1);
+          g.addColorStop(1, c2);
+          octx.fillStyle = g;
+          octx.fillRect(0, 0, size, size);
+          return off;
+        }
+
+        var auraSprites = [
+          makeGlowSprite(160, 'rgba(29, 111, 232, 0.54)',  'rgba(29, 111, 232, 0.20)',  'rgba(29, 111, 232, 0)',  0.46),
+          makeGlowSprite(160, 'rgba(6, 182, 212, 0.52)',   'rgba(6, 182, 212, 0.19)',   'rgba(6, 182, 212, 0)',   0.46),
+          makeGlowSprite(160, 'rgba(16, 185, 129, 0.46)',  'rgba(16, 185, 129, 0.16)',  'rgba(16, 185, 129, 0)',  0.46),
+          makeGlowSprite(160, 'rgba(255, 122, 26, 0.44)',  'rgba(255, 122, 26, 0.15)',  'rgba(255, 122, 26, 0)',  0.45),
+          makeGlowSprite(160, 'rgba(99, 102, 241, 0.48)',  'rgba(99, 102, 241, 0.17)',  'rgba(99, 102, 241, 0)',  0.46)
+        ];
+
+        var sparkSprites = [
+          makeGlowSprite(64, 'rgba(255, 255, 255, 1)', 'rgba(2, 132, 199, 0.85)',  'rgba(2, 132, 199, 0)',  0.34),
+          makeGlowSprite(64, 'rgba(255, 255, 255, 1)', 'rgba(249, 115, 22, 0.84)', 'rgba(249, 115, 22, 0)', 0.34),
+          makeGlowSprite(64, 'rgba(255, 255, 255, 1)', 'rgba(16, 185, 129, 0.80)', 'rgba(16, 185, 129, 0)', 0.34),
+          makeGlowSprite(64, 'rgba(255, 255, 255, 1)', 'rgba(37, 99, 235, 0.84)',  'rgba(37, 99, 235, 0)',  0.34)
+        ];
+
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+        function resizeBg() {
+          vw = Math.max(320, window.innerWidth);
+          vh = Math.max(320, window.innerHeight);
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          bgCanvas.width = Math.round(vw * dpr);
+          bgCanvas.height = Math.round(vh * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeBg();
+        window.addEventListener('resize', resizeBg);
+
+        var auras = Array.from({ length: 7 }, function (_, i) {
+          return {
+            x: ((i + 0.5) / 7) * vw,
+            y: ((i * 0.31) % 1) * vh,
+            vx: (i % 2 === 0 ? 1 : -1) * (34 + (i % 3) * 14),
+            vy: (i % 3 === 0 ? -1 : 1) * (22 + (i % 4) * 9),
+            r: 220 + (i % 3) * 60,
+            sprite: auraSprites[i % auraSprites.length],
+            phase: i * 1.15
+          };
+        });
+
+        var bokehDiscs = Array.from({ length: 9 }, function (_, i) {
+          return {
+            x: ((i + 0.4) / 9) * vw,
+            y: Math.random() * vh,
+            vx: (i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 7),
+            vy: -(20 + (i % 3) * 9),
+            r: 22 + (i % 4) * 8,
+            tint: ['rgba(37,99,235,0.20)', 'rgba(6,182,212,0.22)', 'rgba(255,122,26,0.18)', 'rgba(16,185,129,0.20)'][i % 4],
+            rim:  ['rgba(255,255,255,0.50)', 'rgba(186,230,253,0.58)', 'rgba(254,215,170,0.54)', 'rgba(167,243,208,0.54)'][i % 4],
+            phase: i * 0.9
+          };
+        });
+
+        var sparks = Array.from({ length: 36 }, function (_, i) {
+          return {
+            x: Math.random() * vw,
+            y: Math.random() * vh,
+            vx: (Math.random() - 0.5) * 48,
+            vy: -(22 + Math.random() * 36),
+            size: 22 + Math.random() * 24,
+            coreR: 2.2 + Math.random() * 2.4,
+            sprite: sparkSprites[i % sparkSprites.length],
+            phase: Math.random() * Math.PI * 2,
+            freq: 1.8 + Math.random() * 1.8,
+            alphaBase: 0.65 + Math.random() * 0.30
+          };
+        });
+
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var lastT = performance.now();
+        var clock = 0;
+
+        function renderBg(now) {
+          if (!reduceMotion) requestAnimationFrame(renderBg);
+          if (document.hidden) {
+            lastT = now;
+            return;
+          }
+          var dt = Math.min((now - lastT) / 1000, 0.05);
+          lastT = now;
+          clock += dt;
+
+          ctx.clearRect(0, 0, vw, vh);
+
+          for (var i = 0; i < auras.length; i++) {
+            var a = auras[i];
+            if (!reduceMotion) {
+              a.x += (a.vx + Math.sin(clock * 0.55 + a.phase) * 18) * dt;
+              a.y += (a.vy + Math.cos(clock * 0.45 + a.phase) * 16) * dt;
+              var pad = a.r * 0.65;
+              if (a.x < -pad) a.x = vw + pad;
+              if (a.x > vw + pad) a.x = -pad;
+              if (a.y < -pad) a.y = vh + pad;
+              if (a.y > vh + pad) a.y = -pad;
+            }
+            ctx.drawImage(a.sprite, a.x - a.r, a.y - a.r, a.r * 2, a.r * 2);
+          }
+
+          ctx.lineWidth = 1.5;
+          for (var bIdx = 0; bIdx < bokehDiscs.length; bIdx++) {
+            var b = bokehDiscs[bIdx];
+            if (!reduceMotion) {
+              b.x += (b.vx + Math.sin(clock * 0.7 + b.phase) * 14) * dt;
+              b.y += b.vy * dt;
+              if (b.x < -b.r - 10) b.x = vw + b.r + 10;
+              if (b.x > vw + b.r + 10) b.x = -b.r - 10;
+              if (b.y < -b.r - 10) b.y = vh + b.r + 10;
+            }
+            ctx.fillStyle = b.tint;
+            ctx.strokeStyle = b.rim;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          for (var sIdx = 0; sIdx < sparks.length; sIdx++) {
+            var s = sparks[sIdx];
+            if (!reduceMotion) {
+              s.x += (s.vx + Math.sin(clock * 1.1 + s.phase) * 16) * dt;
+              s.y += s.vy * dt;
+              if (s.x < -32) s.x = vw + 32;
+              if (s.x > vw + 32) s.x = -32;
+              if (s.y < -32) {
+                s.y = vh + 32;
+                s.x = Math.random() * vw;
+              }
+            }
+            var pulse = 0.65 + 0.35 * Math.sin(clock * s.freq + s.phase);
+            ctx.globalAlpha = s.alphaBase * pulse;
+            var half = s.size * 0.5;
+            ctx.drawImage(s.sprite, s.x - half, s.y - half, s.size, s.size);
+            ctx.globalAlpha = Math.min(1, s.alphaBase * pulse * 1.15);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.coreR, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(renderBg);
+      }
+      initAmbientBackdrop();
+
+      /* ================= Hybrid Local + CDN Script Loader ================= */
+      var canvas = document.getElementById('simCanvas');
+      var wrap = document.getElementById('simCanvasWrap');
+      var fallback = document.getElementById('simFallback');
+      var fallbackErr = document.getElementById('simFallbackErr');
+      var recoveryOverlay = document.getElementById('simRecoveryOverlay');
+      var reload3DBtn = document.getElementById('reload3DBtn');
+      var active3DCleanup = null;
+
+      function showSimFallback(err) {
+        if (recoveryOverlay) recoveryOverlay.style.display = 'none';
+        if (fallbackErr) {
+          fallbackErr.textContent = (err && err.message) ? String(err.message) : '';
+        }
+        if (fallback) fallback.style.display = 'flex';
+      }
+
+      function rebuild3DScene() {
+        if (typeof window.THREE === 'undefined' || typeof window.THREE.OrbitControls === 'undefined' || typeof window.createAthleteCharacter !== 'function') {
+          return;
+        }
+        try {
+          if (active3DCleanup) {
+            active3DCleanup();
+            active3DCleanup = null;
+          }
+          if (canvas && canvas.parentNode) {
+            var freshCanvas = canvas.cloneNode(false);
+            canvas.parentNode.replaceChild(freshCanvas, canvas);
+            canvas = freshCanvas;
+          }
+          if (recoveryOverlay) recoveryOverlay.style.display = 'none';
+          if (fallbackErr) fallbackErr.textContent = '';
+          if (fallback) fallback.style.display = 'none';
+          init3DScene();
+        } catch (err) {
+          console.error('3D scene rebuild failed:', err);
+          if (recoveryOverlay) recoveryOverlay.style.display = 'flex';
+        }
+      }
+
+      if (reload3DBtn) {
+        reload3DBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+        reload3DBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          rebuild3DScene();
+        });
+      }
+
+      function loadScriptSequential(urls, isReady, onSuccess, onFailure) {
+        var index = 0;
+        function tryNext() {
+          if (isReady()) {
+            onSuccess();
+            return;
+          }
+          if (index >= urls.length) {
+            onFailure();
+            return;
+          }
+          var src = urls[index++];
+          var isRemote = /^https?:\/\//i.test(src);
+          var script = document.createElement('script');
+          script.src = src;
+          script.async = false;
+          var settled = false;
+          var timer = isRemote ? setTimeout(function () {
+            if (settled) return;
+            settled = true;
+            script.remove();
+            tryNext();
+          }, 7000) : null;
+
+          script.onload = function () {
+            if (settled) return;
+            settled = true;
+            if (timer) clearTimeout(timer);
+            if (isReady()) {
+              onSuccess();
+            } else {
+              script.remove();
+              tryNext();
+            }
+          };
+          script.onerror = function () {
+            if (settled) return;
+            settled = true;
+            if (timer) clearTimeout(timer);
+            script.remove();
+            tryNext();
+          };
+          document.head.appendChild(script);
+        }
+        tryNext();
+      }
+
+      function bootThreeSimulator() {
+        var threeUrls = [
+          '../../vendor/three.min.js',
+          'https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js',
+          'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.147.0/three.min.js',
+          'https://unpkg.com/three@0.147.0/three.min.js'
+        ];
+        var orbitUrls = [
+          '../../vendor/OrbitControls.js',
+          'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js',
+          'https://fastly.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js',
+          'https://unpkg.com/three@0.147.0/examples/js/controls/OrbitControls.js'
+        ];
+        var rigUrls = [
+          '../../athlete-template/athlete-rig.js'
+        ];
+
+        loadScriptSequential(
+          threeUrls,
+          function () { return typeof window.THREE !== 'undefined'; },
+          function () {
+            loadScriptSequential(
+              orbitUrls,
+              function () { return typeof window.THREE !== 'undefined' && typeof window.THREE.OrbitControls !== 'undefined'; },
+              function () {
+                loadScriptSequential(
+                  rigUrls,
+                  function () { return typeof window.createAthleteCharacter === 'function'; },
+                  function () {
+                    try {
+                      init3DScene();
+                    } catch (err) {
+                      console.error('3D ergonomics simulator failed:', err);
+                      showSimFallback(err);
+                    }
+                  },
+                  function () { showSimFallback(new Error('Failed to load ../../athlete-template/athlete-rig.js')); }
+                );
+              },
+              function () { showSimFallback(new Error('Failed to load OrbitControls.js')); }
+            );
+          },
+          function () { showSimFallback(new Error('Failed to load three.min.js')); }
+        );
+      }
+
+      function init3DScene() {
+        var isContextLost = false;
+        var isDisposed = false;
+        var rafId = 0;
+        var localTextures = [];
+        if (fallbackErr) fallbackErr.textContent = '';
+        if (fallback) fallback.style.display = 'none';
+        if (recoveryOverlay) recoveryOverlay.style.display = 'none';
+
+        function prepCanvasTex(tex, isColor, repeatVal) {
+          if (isColor) tex.encoding = THREE.sRGBEncoding;
+          tex.generateMipmaps = false;
+          tex.minFilter = THREE.LinearFilter;
+          if (repeatVal) {
+            tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(repeatVal, repeatVal);
+          }
+          localTextures.push(tex);
+          return tex;
+        }
+
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'default' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 0.94;
+
+        var scene = new THREE.Scene();
+        scene.background = new THREE.Color('#DDE9F6');
+        scene.fog = new THREE.Fog('#E6EFF8', 13, 26);
+
+        var initW = Math.max(wrap.clientWidth || 640, 1);
+        var initH = Math.max(wrap.clientHeight || 420, 1);
+        var camera = new THREE.PerspectiveCamera(40, initW / initH, 0.08, 30);
+        var controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.08;
+        controls.enablePan = false;
+        controls.minDistance = 0.72;
+        controls.maxDistance = 2.75; // Strictly inside 6.6m x 6.6m classroom walls
+        controls.minPolarAngle = 0.25;
+        controls.maxPolarAngle = Math.PI / 2 - 0.04;
+
+        var activeCamPreset = 'side';
+        var camTransition = false;
+        var camGoalPos = new THREE.Vector3(2.10, 0.92, 0.16);
+        var camGoalTarget = new THREE.Vector3(0, 0.65, 0.06);
+
+        function computeCameraGoal(presetKey) {
+          var isSit = (activeMove === 'sit');
+          var baseTargetY = isSit ? 0.60 : 0.78;
+          if (presetKey === 'side') {
+            camGoalPos.set(2.12, isSit ? 0.86 : 1.02, 0.14);
+            camGoalTarget.set(0, baseTargetY, 0.08);
+          } else if (presetKey === 'threeQuarter') {
+            camGoalPos.set(1.56, isSit ? 1.04 : 1.18, 1.66);
+            camGoalTarget.set(0, baseTargetY, 0.08);
+          } else if (presetKey === 'front') {
+            camGoalPos.set(0.0, isSit ? 0.96 : 1.04, 2.28);
+            camGoalTarget.set(0, baseTargetY, 0.02);
+          } else if (presetKey === 'neckBack') {
+            camGoalPos.set(1.12, isSit ? 0.86 : 1.06, 0.34);
+            camGoalTarget.set(0, isSit ? 0.70 : 0.92, -0.02);
+          }
+        }
+
+        computeCameraGoal('side');
+        camera.position.copy(camGoalPos);
+        controls.target.copy(camGoalTarget);
+        controls.update();
+
+        controls.addEventListener('start', function () {
+          camTransition = false;
+        });
+
+        var camPresetBtns = [];
+        document.querySelectorAll('#cameraPresets .btn').forEach(function (btn) {
+          function onCamBtnClick() {
+            document.querySelectorAll('#cameraPresets .btn').forEach(function (b) { b.classList.remove('active-chip'); });
+            btn.classList.add('active-chip');
+            activeCamPreset = btn.getAttribute('data-cam') || 'side';
+            computeCameraGoal(activeCamPreset);
+            camTransition = true;
+          }
+          btn.addEventListener('click', onCamBtnClick);
+          camPresetBtns.push({ btn: btn, fn: onCamBtnClick });
+        });
+
+        /* Studio & Classroom Lighting (Balanced, Non-Glare, High Character Contrast) */
+        var hemiLight = new THREE.HemisphereLight('#E4EFFA', '#8C6A46', 0.58);
+        scene.add(hemiLight);
+
+        var sunLight = new THREE.DirectionalLight('#FFF2DA', 0.90);
+        sunLight.position.set(2.3, 4.1, 1.9);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.set(1024, 1024);
+        sunLight.shadow.camera.near = 0.8;
+        sunLight.shadow.camera.far = 10;
+        sunLight.shadow.camera.left = -2.1;
+        sunLight.shadow.camera.right = 2.1;
+        sunLight.shadow.camera.top = 2.3;
+        sunLight.shadow.camera.bottom = -1.5;
+        sunLight.shadow.bias = -0.0004;
+        sunLight.shadow.normalBias = 0.018;
+        scene.add(sunLight);
+
+        var fillLight = new THREE.DirectionalLight('#CFE2F8', 0.22);
+        fillLight.position.set(-2.5, 2.3, 1.7);
+        scene.add(fillLight);
+
+        /* Warm Matte Oak Parquet Floor (roughness ~0.82 for zero harsh glare) */
+        function buildParquetFloor() {
+          var tc = document.createElement('canvas');
+          var rc = document.createElement('canvas');
+          tc.width = rc.width = 512;
+          tc.height = rc.height = 512;
+          var ctx = tc.getContext('2d');
+          var rctx = rc.getContext('2d');
+
+          var shades = ['#9C6B3D', '#A77647', '#8F5E32', '#AE7D4E'];
+          var rShades = ['#CCCCCC', '#DCDCDC', '#C2C2C2', '#E2E2E2'];
+          for (var row = 0; row < 16; row++) {
+            var y = row * 32;
+            var offset = (row % 2) * 64;
+            for (var col = -1; col < 5; col++) {
+              var x = col * 128 + offset;
+              var idx = (row * 3 + col + 4) & 3;
+              ctx.fillStyle = shades[idx];
+              ctx.fillRect(x, y, 128, 32);
+              ctx.fillStyle = 'rgba(58, 30, 8, 0.12)';
+              for (var g = 0; g < 4; g++) {
+                ctx.fillRect(x + 6, y + 5 + g * 6.5, 114, 1.4);
+              }
+              ctx.strokeStyle = 'rgba(48, 24, 6, 0.42)';
+              ctx.lineWidth = 2;
+              ctx.strokeRect(x + 1, y + 1, 126, 30);
+
+              rctx.fillStyle = rShades[idx];
+              rctx.fillRect(x, y, 128, 32);
+              rctx.strokeStyle = '#FFFFFF';
+              rctx.lineWidth = 2;
+              rctx.strokeRect(x + 1, y + 1, 126, 30);
+            }
+          }
+          var map = prepCanvasTex(new THREE.CanvasTexture(tc), true, 4);
+          var rMap = prepCanvasTex(new THREE.CanvasTexture(rc), false, 4);
+
+          var mat = new THREE.MeshStandardMaterial({
+            map: map,
+            roughnessMap: rMap,
+            roughness: 0.82,
+            metalness: 0.02
+          });
+          var floor = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 6.8), mat);
+          floor.rotation.x = -Math.PI / 2;
+          floor.receiveShadow = true;
+          scene.add(floor);
+        }
+        buildParquetFloor();
+
+        /* 4 Single-Mesh Two-Tone Classroom Walls (CanvasTexture saves extra meshes!) */
+        function buildClassroomWallTex() {
+          var wc = document.createElement('canvas');
+          wc.width = 512; wc.height = 512;
+          var ctx = wc.getContext('2d');
+
+          // Upper warm cream-ivory (0..388px -> y = 1.1..4.6m)
+          var upperGrad = ctx.createLinearGradient(0, 0, 0, 388);
+          upperGrad.addColorStop(0.0, '#EFE9DC');
+          upperGrad.addColorStop(1.0, '#F7F3EA');
+          ctx.fillStyle = upperGrad;
+          ctx.fillRect(0, 0, 512, 388);
+
+          // Wooden divider chair-rail
+          ctx.fillStyle = '#8F5E34';
+          ctx.fillRect(0, 386, 512, 10);
+          ctx.fillStyle = '#B28050';
+          ctx.fillRect(0, 386, 512, 3);
+
+          // Lower calm muted sage-teal wainscot
+          ctx.fillStyle = '#9FBDC2';
+          ctx.fillRect(0, 396, 512, 102);
+          ctx.strokeStyle = 'rgba(56, 86, 94, 0.14)';
+          ctx.lineWidth = 2;
+          for (var sx = 64; sx < 512; sx += 64) {
+            ctx.beginPath();
+            ctx.moveTo(sx, 400);
+            ctx.lineTo(sx, 496);
+            ctx.stroke();
+          }
+
+          // Bottom dark baseboard
+          ctx.fillStyle = '#3B4A5C';
+          ctx.fillRect(0, 498, 512, 14);
+
+          return prepCanvasTex(new THREE.CanvasTexture(wc), true, 0);
+        }
+        var wallTex = buildClassroomWallTex();
+        var classroomWallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.88 });
+
+        [
+          { x:  0,   z: -3.3, ry: 0 },
+          { x:  0,   z:  3.3, ry: Math.PI },
+          { x: -3.3, z:  0,   ry: Math.PI / 2 },
+          { x:  3.3, z:  0,   ry: -Math.PI / 2 }
+        ].forEach(function (cfg) {
+          var wMesh = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 4.6), classroomWallMat);
+          wMesh.position.set(cfg.x, 2.3, cfg.z);
+          wMesh.rotation.y = cfg.ry;
+          wMesh.receiveShadow = true;
+          scene.add(wMesh);
+        });
+
+        /* Side Daylight Window (Sky + Soft Clouds) & Educational Wall Poster */
+        function buildSkyWindowTex() {
+          var wc = document.createElement('canvas');
+          wc.width = 256; wc.height = 160;
+          var ctx = wc.getContext('2d');
+          var grad = ctx.createLinearGradient(0, 0, 0, 160);
+          grad.addColorStop(0.0, '#72B9F6');
+          grad.addColorStop(0.65, '#BDE3FD');
+          grad.addColorStop(1.0, '#FBEEC9');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 256, 160);
+
+          // Soft clouds
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+          [
+            [62, 54, 24], [84, 48, 28], [108, 56, 20],
+            [176, 40, 20], [198, 36, 25], [218, 43, 18]
+          ].forEach(function (c) {
+            ctx.beginPath();
+            ctx.arc(c[0], c[1], c[2], 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          return prepCanvasTex(new THREE.CanvasTexture(wc), true, 0);
+        }
+        var winGlassMat = new THREE.MeshBasicMaterial({ map: buildSkyWindowTex() });
+        var winFrameMat = new THREE.MeshStandardMaterial({ color: '#E8E2D6', roughness: 0.55 });
+
+        var sideWin = new THREE.Group();
+        sideWin.position.set(-3.27, 2.05, -0.75);
+        sideWin.rotation.y = Math.PI / 2;
+        var winFrame = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.15, 0.04), winFrameMat);
+        var winGlass = new THREE.Mesh(new THREE.PlaneGeometry(2.06, 1.02), winGlassMat);
+        winGlass.position.z = 0.022;
+        var winMullion = new THREE.Mesh(new THREE.BoxGeometry(0.035, 1.03, 0.05), winFrameMat);
+        sideWin.add(winFrame, winGlass, winMullion);
+        scene.add(sideWin);
+
+        // Clean single-mesh educational wall poster on side wall (-X)
+        function buildPosterTex() {
+          var pc = document.createElement('canvas');
+          pc.width = 256; pc.height = 320;
+          var ctx = pc.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, 256, 320);
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 10;
+          ctx.strokeRect(5, 5, 246, 310);
+
+          // Top header bar
+          ctx.fillStyle = '#1D6FE8';
+          ctx.fillRect(20, 22, 216, 36);
+          ctx.fillStyle = '#EAF3FF';
+          ctx.fillRect(36, 35, 120, 10);
+
+          // Simple upright posture diagram
+          ctx.strokeStyle = '#16B364';
+          ctx.setLineDash([6, 5]);
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(128, 82);
+          ctx.lineTo(128, 272);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = '#0F294A';
+          ctx.beginPath(); ctx.arc(128, 105, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#1D6FE8';
+          ctx.fillRect(110, 128, 36, 62);
+          ctx.fillStyle = '#059669';
+          ctx.fillRect(114, 194, 11, 66);
+          ctx.fillRect(131, 194, 11, 66);
+
+          // Checkmark circle
+          ctx.fillStyle = '#16B364';
+          ctx.beginPath(); ctx.arc(198, 266, 20, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(189, 266); ctx.lineTo(196, 273); ctx.lineTo(208, 259);
+          ctx.stroke();
+
+          return prepCanvasTex(new THREE.CanvasTexture(pc), true, 0);
+        }
+        var wallPoster = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.92, 1.18),
+          new THREE.MeshStandardMaterial({ map: buildPosterTex(), roughness: 0.75 })
+        );
+        wallPoster.position.set(-3.27, 1.82, 1.45);
+        wallPoster.rotation.y = Math.PI / 2;
+        scene.add(wallPoster);
+
+        /* Front Wall Teaching Board Facing Student (+Z) with Aluminum Frame & Schematic */
+        function buildBoardTex() {
+          var bc = document.createElement('canvas');
+          bc.width = 512; bc.height = 256;
+          var ctx = bc.getContext('2d');
+          ctx.fillStyle = '#1D4D3B';
+          ctx.fillRect(0, 0, 512, 256);
+
+          // Subtle chalk lines & 90-90 sitting posture schematic
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(18, 18, 476, 220);
+
+          // Left schematic: 90 deg sitting figure
+          ctx.strokeStyle = '#E2F1E8';
+          ctx.lineWidth = 5;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath(); ctx.arc(150, 72, 16, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(150, 92); ctx.lineTo(150, 152); ctx.lineTo(205, 152); ctx.lineTo(205, 205);
+          ctx.stroke();
+          // 90 deg angle arcs in chalk yellow
+          ctx.strokeStyle = '#FDE047';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(150, 134, 18, 18);
+          ctx.strokeRect(187, 152, 18, 18);
+
+          // Right schematic: vertical spine alignment line
+          ctx.strokeStyle = '#86EFAC';
+          ctx.setLineDash([7, 6]);
+          ctx.beginPath(); ctx.moveTo(355, 52); ctx.lineTo(355, 208); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = '#E2F1E8';
+          ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.arc(355, 72, 16, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(355, 92); ctx.lineTo(355, 204); ctx.stroke();
+
+          return prepCanvasTex(new THREE.CanvasTexture(bc), true, 0);
+        }
+        var boardAlumMat = new THREE.MeshStandardMaterial({ color: '#CBD5E1', roughness: 0.38, metalness: 0.55 });
+        var boardGroup = new THREE.Group();
+        boardGroup.position.set(0, 1.65, 3.27);
+        boardGroup.rotation.y = Math.PI;
+        var boardFrame = new THREE.Mesh(new THREE.BoxGeometry(2.38, 1.18, 0.04), boardAlumMat);
+        var boardSurface = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.24, 1.04),
+          new THREE.MeshStandardMaterial({ map: buildBoardTex(), roughness: 0.78 })
+        );
+        boardSurface.position.z = 0.022;
+        var boardTray = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.04, 0.09), boardAlumMat);
+        boardTray.position.set(0, -0.59, 0.045);
+        boardGroup.add(boardFrame, boardSurface, boardTray);
+        scene.add(boardGroup);
+
+        /* ================= Athlete Character from athlete-rig.js ================= */
+        var athlete = window.createAthleteCharacter(THREE, {
+          scene: scene,
+          showJoints: showJoints,
+          castShadow: true
+        });
+        scene.add(athlete.root);
+
+        /* ================= Ergonomic Classroom Props ================= */
+        function buildLightWoodTex() {
+          var lc = document.createElement('canvas');
+          lc.width = 256; lc.height = 256;
+          var ctx = lc.getContext('2d');
+          ctx.fillStyle = '#E6C698';
+          ctx.fillRect(0, 0, 256, 256);
+          ctx.fillStyle = 'rgba(160, 110, 56, 0.08)';
+          for (var y = 0; y < 256; y += 8) {
+            ctx.fillRect(0, y, 256, 2);
+          }
+          return prepCanvasTex(new THREE.CanvasTexture(lc), true, 0);
+        }
+        var woodDeskMat = new THREE.MeshStandardMaterial({ map: buildLightWoodTex(), roughness: 0.62 });
+        var metalFrameMat = new THREE.MeshStandardMaterial({ color: '#3B4A5E', roughness: 0.65, metalness: 0.25 });
+        var chairPadMat = new THREE.MeshStandardMaterial({ color: '#D6CFC4', roughness: 0.68 });
+
+        // 1. Ergonomic Chair (seat height & leg height scalable for Error 2!)
+        var chairGroup = new THREE.Group();
+        scene.add(chairGroup);
+
+        var seatMesh = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.036, 0.35), chairPadMat);
+        seatMesh.castShadow = true;
+        seatMesh.receiveShadow = true;
+
+        var backrestGroup = new THREE.Group();
+        var backrestPost = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.34, 0.024), metalFrameMat);
+        backrestPost.position.set(0, 0.17, 0);
+        backrestPost.castShadow = true;
+        var backrestPad = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.24, 0.034), chairPadMat);
+        backrestPad.position.set(0, 0.22, 0.015);
+        backrestPad.castShadow = true;
+        backrestGroup.add(backrestPost, backrestPad);
+        backrestGroup.rotation.x = -0.11; // ~6.3 degree ergonomic tilt
+
+        var legGeo = new THREE.CylinderGeometry(0.014, 0.014, 1.0, 10);
+        var chairLegs = [];
+        [[-0.14, -0.14], [0.14, -0.14], [-0.14, 0.14], [0.14, 0.14]].forEach(function (pos) {
+          var lMesh = new THREE.Mesh(legGeo, metalFrameMat);
+          lMesh.castShadow = true;
+          chairLegs.push({ mesh: lMesh, x: pos[0], z: pos[1] });
+          chairGroup.add(lMesh);
+        });
+        chairGroup.add(seatMesh, backrestGroup);
+
+        // 2. Ergonomic Desk + Slanted Book Stand
+        var deskGroup = new THREE.Group();
+        scene.add(deskGroup);
+
+        var deskTop = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.030, 0.48), woodDeskMat);
+        deskTop.castShadow = true;
+        deskTop.receiveShadow = true;
+
+        var deskLegs = [];
+        [[-0.33, -0.19], [0.33, -0.19], [-0.33, 0.19], [0.33, 0.19]].forEach(function (pos) {
+          var dLeg = new THREE.Mesh(legGeo, metalFrameMat);
+          dLeg.castShadow = true;
+          deskLegs.push({ mesh: dLeg, x: pos[0], z: pos[1] });
+          deskGroup.add(dLeg);
+        });
+
+        var bookGroup = new THREE.Group();
+        var bookStand = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.012, 0.20), metalFrameMat);
+        var bookCover = new THREE.Mesh(
+          new THREE.BoxGeometry(0.24, 0.014, 0.18),
+          new THREE.MeshStandardMaterial({ color: '#0EA5E9', roughness: 0.5 })
+        );
+        bookCover.position.y = 0.012;
+        var bookPages = new THREE.Mesh(
+          new THREE.BoxGeometry(0.22, 0.010, 0.165),
+          new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.85 })
+        );
+        bookPages.position.y = 0.020;
+        bookGroup.add(bookStand, bookCover, bookPages);
+        bookGroup.rotation.x = -0.30; // gentle reading slope
+        deskGroup.add(deskTop, bookGroup);
+
+        function configureDeskAndChair(seatTopY, deskTopY) {
+          // Position chair centered under pelvis (pelvis.z = -0.10)
+          var seatCenterZ = -0.04;
+          seatMesh.position.set(0, seatTopY - 0.018, seatCenterZ);
+          backrestGroup.position.set(0, seatTopY - 0.02, seatCenterZ - 0.175);
+
+          var chairLegH = Math.max(0.1, seatTopY - 0.036);
+          chairLegs.forEach(function (item) {
+            item.mesh.scale.set(1, chairLegH, 1);
+            item.mesh.position.set(item.x, chairLegH * 0.5, seatCenterZ + item.z);
+          });
+
+          // Desk positioned comfortably in front of student
+          var deskCenterZ = 0.34;
+          deskTop.position.set(0, deskTopY - 0.015, deskCenterZ);
+          bookGroup.position.set(0, deskTopY + 0.036, deskCenterZ - 0.01);
+
+          var deskLegH = Math.max(0.1, deskTopY - 0.030);
+          deskLegs.forEach(function (item) {
+            item.mesh.scale.set(1, deskLegH, 1);
+            item.mesh.position.set(item.x, deskLegH * 0.5, deskCenterZ + item.z);
+          });
+        }
+
+        // 3. Stylized School Backpack with Curved 3D Straps (Attached cleanly to athlete.torso)
+        var backpackGroup = new THREE.Group();
+        athlete.torso.add(backpackGroup);
+
+        var backpackBodyGroup = new THREE.Group();
+        backpackGroup.add(backpackBodyGroup);
+
+        function buildBackpackTex() {
+          var bc = document.createElement('canvas');
+          bc.width = 256; bc.height = 256;
+          var ctx = bc.getContext('2d');
+          var bg = ctx.createLinearGradient(0, 0, 0, 256);
+          bg.addColorStop(0.0, '#133C55');
+          bg.addColorStop(1.0, '#1B5E78');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, 256, 256);
+
+          // Woven canvas texture & stitched seams
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+          for (var y = 0; y < 256; y += 6) {
+            ctx.fillRect(0, y, 256, 2);
+          }
+          ctx.strokeStyle = 'rgba(203, 213, 225, 0.28)';
+          ctx.setLineDash([6, 4]);
+          ctx.lineWidth = 2;
+          ctx.strokeRect(14, 14, 228, 228);
+          ctx.setLineDash([]);
+
+          // Silver zipper seam
+          ctx.fillStyle = '#CBD5E1';
+          ctx.fillRect(24, 62, 208, 6);
+
+          return prepCanvasTex(new THREE.CanvasTexture(bc), true, 3.0);
+        }
+
+        var packMainMat = new THREE.MeshStandardMaterial({ map: buildBackpackTex(), roughness: 0.68 });
+        var packPocketMat = new THREE.MeshStandardMaterial({ color: '#0F4C63', roughness: 0.62 });
+        var packReflectMat = new THREE.MeshStandardMaterial({ color: '#E2E8F0', roughness: 0.30, metalness: 0.15 });
+        var strapMat = new THREE.MeshStandardMaterial({ color: '#1E293B', roughness: 0.72 });
+        var buckleMat = new THREE.MeshStandardMaterial({ color: '#F59E0B', roughness: 0.42 });
+
+        // Main rounded-top backpack body (ExtrudeGeometry)
+        var packShape = new THREE.Shape();
+        packShape.moveTo(-0.088, 0.045);
+        packShape.lineTo(0.088, 0.045);
+        packShape.quadraticCurveTo(0.110, 0.045, 0.110, 0.072);
+        packShape.lineTo(0.106, 0.235);
+        packShape.quadraticCurveTo(0.102, 0.305, 0.0, 0.308);
+        packShape.quadraticCurveTo(-0.102, 0.305, -0.106, 0.235);
+        packShape.lineTo(-0.110, 0.072);
+        packShape.quadraticCurveTo(-0.110, 0.045, -0.088, 0.045);
+
+        var packBodyGeo = new THREE.ExtrudeGeometry(packShape, {
+          depth: 0.084,
+          bevelEnabled: true,
+          bevelThickness: 0.012,
+          bevelSize: 0.010,
+          bevelSegments: 3,
+          curveSegments: 14
+        });
+        var packBody = new THREE.Mesh(packBodyGeo, packMainMat);
+        packBody.position.set(0, 0, -0.205);
+        packBody.castShadow = true;
+
+        // Rounded outer front pocket
+        var pocketShape = new THREE.Shape();
+        pocketShape.moveTo(-0.068, 0.062);
+        pocketShape.lineTo(0.068, 0.062);
+        pocketShape.quadraticCurveTo(0.082, 0.062, 0.082, 0.078);
+        pocketShape.lineTo(0.080, 0.168);
+        pocketShape.quadraticCurveTo(0.078, 0.186, 0.0, 0.188);
+        pocketShape.quadraticCurveTo(-0.078, 0.186, -0.080, 0.168);
+        pocketShape.lineTo(-0.082, 0.078);
+        pocketShape.quadraticCurveTo(-0.082, 0.062, -0.068, 0.062);
+
+        var packPocketGeo = new THREE.ExtrudeGeometry(pocketShape, {
+          depth: 0.024,
+          bevelEnabled: true,
+          bevelThickness: 0.008,
+          bevelSize: 0.007,
+          bevelSegments: 2,
+          curveSegments: 10
+        });
+        var packPocket = new THREE.Mesh(packPocketGeo, packPocketMat);
+        packPocket.position.set(0, 0, -0.238);
+        packPocket.castShadow = true;
+
+        // Reflective strip & top carry handle
+        var packStrip = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.016, 0.008), packReflectMat);
+        packStrip.position.set(0, 0.142, -0.248);
+
+        var handleCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.042, 0.305, -0.155),
+          new THREE.Vector3(-0.025, 0.348, -0.155),
+          new THREE.Vector3( 0.025, 0.348, -0.155),
+          new THREE.Vector3( 0.042, 0.305, -0.155)
+        ]);
+        var packHandle = new THREE.Mesh(new THREE.TubeGeometry(handleCurve, 12, 0.007, 6, false), strapMat);
+
+        // Curved 3D shoulder straps wrapping over shoulders & front chest (TubeGeometry on CatmullRomCurve3)
+        function makeShoulderStrap(side) {
+          var curve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(side * 0.068, 0.292, -0.118), // Top pack exit
+            new THREE.Vector3(side * 0.088, 0.348, -0.082), // Over back of shoulder blade
+            new THREE.Vector3(side * 0.092, 0.368, -0.018), // Top shoulder peak
+            new THREE.Vector3(side * 0.096, 0.352,  0.064), // Top-front shoulder
+            new THREE.Vector3(side * 0.096, 0.235,  0.120), // Down front chest
+            new THREE.Vector3(side * 0.135, 0.130,  0.048), // Under ribcage inside arm gap
+            new THREE.Vector3(side * 0.131, 0.084, -0.045), // Back around lower waist
+            new THREE.Vector3(side * 0.106, 0.062, -0.115)  // Bottom pack anchor
+          ]);
+          var geo = new THREE.TubeGeometry(curve, 28, 0.011, 7, false);
+          var mesh = new THREE.Mesh(geo, strapMat);
+          mesh.castShadow = true;
+          return mesh;
+        }
+        var strapL_ok = makeShoulderStrap(-1);
+        var strapR_ok = makeShoulderStrap(1);
+
+        // Curved front chest strap + small buckle
+        var chestCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.096, 0.235, 0.120),
+          new THREE.Vector3(-0.048, 0.235, 0.130),
+          new THREE.Vector3( 0.000, 0.235, 0.132),
+          new THREE.Vector3( 0.048, 0.235, 0.130),
+          new THREE.Vector3( 0.096, 0.235, 0.120)
+        ]);
+        var chestStrap = new THREE.Mesh(new THREE.TubeGeometry(chestCurve, 14, 0.008, 6, false), strapMat);
+
+        // Curved waist belt hugging lower torso
+        var waistCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.105, 0.052, -0.105),
+          new THREE.Vector3(-0.128, 0.048,  0.000),
+          new THREE.Vector3(-0.080, 0.048,  0.094),
+          new THREE.Vector3( 0.000, 0.048,  0.104),
+          new THREE.Vector3( 0.080, 0.048,  0.094),
+          new THREE.Vector3( 0.128, 0.048,  0.000),
+          new THREE.Vector3( 0.105, 0.052, -0.105)
+        ]);
+        var waistBelt = new THREE.Mesh(new THREE.TubeGeometry(waistCurve, 22, 0.010, 6, false), buckleMat);
+
+        // Error 3 straps: stretched loose right strap on right shoulder + free dropped left strap
+        var strapR_badCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3( 0.060, 0.185, -0.125), // Lowered pack top-right anchor
+          new THREE.Vector3( 0.088, 0.335, -0.088), // Back of right shoulder blade
+          new THREE.Vector3( 0.092, 0.368, -0.020), // Over top of right shoulder
+          new THREE.Vector3( 0.098, 0.352,  0.068), // Front right shoulder
+          new THREE.Vector3( 0.098, 0.220,  0.122), // Down front chest
+          new THREE.Vector3( 0.136, 0.122,  0.048), // Under armpit inside arm gap
+          new THREE.Vector3( 0.132, 0.068, -0.048), // Around lower ribcage outside waist
+          new THREE.Vector3( 0.118, -0.002, -0.126) // Lowered pack bottom-right anchor
+        ]);
+        var strapR_bad = new THREE.Mesh(new THREE.TubeGeometry(strapR_badCurve, 28, 0.011, 7, false), strapMat);
+        strapR_bad.castShadow = true;
+
+        var strapL_badCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.075, 0.290, -0.115), // Slipped off shoulder
+          new THREE.Vector3(-0.145, 0.220, -0.150),
+          new THREE.Vector3(-0.165, 0.120, -0.165),
+          new THREE.Vector3(-0.115, 0.055, -0.125)
+        ]);
+        var strapL_bad = new THREE.Mesh(new THREE.TubeGeometry(strapL_badCurve, 16, 0.011, 7, false), strapMat);
+        strapL_bad.castShadow = true;
+
+        backpackBodyGroup.add(packBody, packPocket, packStrip, packHandle, strapL_bad);
+        backpackGroup.add(strapL_ok, strapR_ok, chestStrap, waistBelt, strapR_bad);
+        backpackGroup.visible = false;
+
+        // 4. Lifting Book Crate (0.22m wide x 0.28m tall x 0.20m deep)
+        var boxGroup = new THREE.Group();
+        scene.add(boxGroup);
+        var crateMat = new THREE.MeshStandardMaterial({ color: '#D97706', roughness: 0.68 });
+        var tapeMat = new THREE.MeshStandardMaterial({ color: '#FDE68A', roughness: 0.45 });
+        var crateMesh = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.28, 0.20), crateMat);
+        crateMesh.castShadow = true;
+        crateMesh.receiveShadow = true;
+        var crateTape = new THREE.Mesh(new THREE.BoxGeometry(0.222, 0.025, 0.05), tapeMat);
+        crateTape.position.y = 0.132;
+        boxGroup.add(crateMesh, crateTape);
+        boxGroup.visible = false;
+
+        // 5. Posture Alignment Plumb Line & Warning Glow (Zero Allocation in animate)
+        var guideGeo = new THREE.BufferGeometry();
+        var guidePositions = new Float32Array(4 * 3); // 4 points: ear -> shoulder -> hip -> ankle
+        guideGeo.setAttribute('position', new THREE.BufferAttribute(guidePositions, 3));
+        var guideMat = new THREE.LineBasicMaterial({ color: '#16B364', linewidth: 2 });
+        var guideLine = new THREE.Line(guideGeo, guideMat);
+        scene.add(guideLine);
+
+        var guideDots = [];
+        var dotGeo = new THREE.SphereGeometry(0.016, 10, 10);
+        var dotMat = new THREE.MeshBasicMaterial({ color: '#16B364' });
+        for (var dIdx = 0; dIdx < 4; dIdx++) {
+          var dm = new THREE.Mesh(dotGeo, dotMat);
+          guideDots.push(dm);
+          scene.add(dm);
+        }
+
+        // Red Lower Back Warning Halo for Error 4
+        var backWarnMat = new THREE.MeshBasicMaterial({
+          color: '#EF4444',
+          transparent: true,
+          opacity: 0.45,
+          depthWrite: false
+        });
+        var backWarnHalo = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 12), backWarnMat);
+        backWarnHalo.position.set(0, 0.04, -0.075);
+        backWarnHalo.visible = false;
+        athlete.torso.add(backWarnHalo);
+
+        /* ================= Kinematics & Pose Engine ================= */
+        var animClock = 0;
+        var liftCycle = 0;
+        var liftShakeFired = false;
+        var camShakeLife = 0;
+        var shakeOffset = new THREE.Vector3();
+        var tmpV1 = new THREE.Vector3();
+        var tmpV2 = new THREE.Vector3();
+        var tmpV3 = new THREE.Vector3();
+        var tmpV4 = new THREE.Vector3();
+        var lastAppliedExpr = '';
+        var lastChairMode = '';
+
+        function safeNum(v, defVal) {
+          return Number.isFinite(v) ? v : defVal;
+        }
+
+        function smooth01(t) {
+          var c = Math.max(0, Math.min(1, safeNum(t, 0)));
+          return c * c * (3 - 2 * c);
+        }
+
+        onJointToggleChanged = function (visible) {
+          if (athlete && athlete.setJointHighlights) {
+            athlete.setJointHighlights(Boolean(visible));
+          }
+        };
+
+        onStateChanged = function () {
+          computeCameraGoal(activeCamPreset);
+          camTransition = true;
+        };
+
+        function updateAlignmentGuide() {
+          var visible = showGuideLine;
+          guideLine.visible = visible;
+          for (var i = 0; i < guideDots.length; i++) {
+            guideDots[i].visible = visible;
+          }
+          if (!visible) return;
+
+          athlete.root.updateMatrixWorld(true);
+          // 1. Ear level (head origin)
+          tmpV1.set(0.10, 0, -0.005);
+          athlete.head.localToWorld(tmpV1);
+          // 2. Shoulder
+          athlete.joints.rightShoulder.getWorldPosition(tmpV2);
+          // 3. Hip
+          athlete.joints.rightHip.getWorldPosition(tmpV3);
+          // 4. Ankle
+          athlete.joints.rightAnkle.getWorldPosition(tmpV4);
+
+          // Align X to right lateral plane for crisp side visibility
+          var latX = Math.max(tmpV2.x, 0.165);
+          tmpV1.x = latX;
+          tmpV2.x = latX;
+          tmpV3.x = latX;
+          tmpV4.x = latX;
+
+          var posAttr = guideGeo.attributes.position;
+          posAttr.setXYZ(0, tmpV1.x, tmpV1.y, tmpV1.z);
+          posAttr.setXYZ(1, tmpV2.x, tmpV2.y, tmpV2.z);
+          posAttr.setXYZ(2, tmpV3.x, tmpV3.y, tmpV3.z);
+          posAttr.setXYZ(3, tmpV4.x, tmpV4.y, tmpV4.z);
+          posAttr.needsUpdate = true;
+
+          guideDots[0].position.copy(tmpV1);
+          guideDots[1].position.copy(tmpV2);
+          guideDots[2].position.copy(tmpV3);
+          guideDots[3].position.copy(tmpV4);
+
+          var hex = (activeMode !== 'correct') ? 0xEF4444 : 0x16B364;
+          guideMat.color.setHex(hex);
+          dotMat.color.setHex(hex);
+        }
+
+        function applyErgonomicPose(dt) {
+          var j = athlete.joints;
+          var isErr = (activeMode !== 'correct');
+          var nextExpr = isErr ? 'error' : 'happy';
+          if (nextExpr !== lastAppliedExpr) {
+            athlete.setExpression(nextExpr);
+            lastAppliedExpr = nextExpr;
+          }
+          backWarnHalo.visible = false;
+
+          // Reset root & prop visibility
+          j.root.position.set(0, 0, 0);
+          j.root.rotation.set(0, 0, 0);
+          j.pelvis.rotation.set(0, 0, 0);
+          j.torso.position.set(0, 0.052, 0);
+          j.torso.rotation.set(0, 0, 0);
+          j.neck.rotation.set(0, 0, 0);
+          j.head.rotation.set(0, 0, 0);
+          j.leftWrist.rotation.set(0, 0, 0);
+          j.rightWrist.rotation.set(0, 0, 0);
+
+          chairGroup.visible = (activeMove === 'sit');
+          deskGroup.visible = (activeMove === 'sit');
+          backpackGroup.visible = (activeMove === 'backpack');
+          boxGroup.visible = (activeMove === 'lift');
+
+          if (activeMove === 'sit') {
+            var isTallChair = (activeMode === 'err2');
+            var isSlouch = (activeMode === 'err1');
+            var chairModeKey = isTallChair ? 'err2' : 'ok';
+            if (chairModeKey !== lastChairMode) {
+              var seatTopY = isTallChair ? 0.505 : 0.332;
+              var deskTopY = isTallChair ? 0.725 : 0.525;
+              configureDeskAndChair(seatTopY, deskTopY);
+              lastChairMode = chairModeKey;
+            }
+
+            var pelvisY = isTallChair ? 0.598 : 0.425;
+            j.pelvis.position.set(0, pelvisY, -0.06);
+
+            // Legs: 90-90 in correct mode; dangling in tall chair mode
+            j.leftHip.rotation.set(-Math.PI / 2, 0, -0.05);
+            j.rightHip.rotation.set(-Math.PI / 2, 0,  0.05);
+            var kneeAng = isTallChair ? 1.24 : Math.PI / 2;
+            var ankleAng = isTallChair ? 0.28 : 0;
+            j.leftKnee.rotation.set(kneeAng, 0, 0);
+            j.rightKnee.rotation.set(kneeAng, 0, 0);
+            j.leftAnkle.rotation.set(ankleAng, 0, 0);
+            j.rightAnkle.rotation.set(ankleAng, 0, 0);
+
+            if (isSlouch) {
+              // Error 1: hunched upper back & forward neck
+              j.torso.rotation.set(0.32, 0, 0);
+              j.neck.rotation.set(0.46, 0, 0);
+              j.leftShoulder.rotation.set(-0.34, 0, 0.05);
+              j.rightShoulder.rotation.set(-0.34, 0, -0.05);
+              j.leftElbow.rotation.set(-1.35, 0, 0);
+              j.rightElbow.rotation.set(-1.35, 0, 0);
+            } else if (isTallChair) {
+              // Error 2: high desk forces raised shoulders/arms
+              j.torso.rotation.set(0.06, 0, 0);
+              j.neck.rotation.set(0.10, 0, 0);
+              j.leftShoulder.rotation.set(-0.66, 0, -0.22);
+              j.rightShoulder.rotation.set(-0.66, 0, 0.22);
+              j.leftElbow.rotation.set(-1.12, 0, 0);
+              j.rightElbow.rotation.set(-1.12, 0, 0);
+            } else {
+              // Correct sitting: gentle 5 deg backrest support, 90 deg elbows on desk
+              j.torso.rotation.set(-0.06, 0, 0);
+              j.neck.rotation.set(0.07, 0, 0);
+              j.leftShoulder.rotation.set(-0.10, 0, -0.07);
+              j.rightShoulder.rotation.set(-0.10, 0, 0.07);
+              j.leftElbow.rotation.set(-1.42, 0, 0);
+              j.rightElbow.rotation.set(-1.42, 0, 0);
+            }
+          } else if (activeMove === 'stand') {
+            var isSlouchStand = (activeMode === 'err1');
+            j.pelvis.position.set(0, 0.744, 0);
+            j.leftHip.rotation.set(0, 0, -0.045);
+            j.rightHip.rotation.set(0, 0, 0.045);
+            j.leftKnee.rotation.set(0.02, 0, 0);
+            j.rightKnee.rotation.set(0.02, 0, 0);
+            j.leftAnkle.rotation.set(-0.02, 0, 0);
+            j.rightAnkle.rotation.set(-0.02, 0, 0);
+
+            if (isSlouchStand) {
+              j.torso.rotation.set(0.28, 0, 0);
+              j.neck.rotation.set(0.42, 0, 0);
+              j.leftShoulder.rotation.set(-0.24, 0, 0.04);
+              j.rightShoulder.rotation.set(-0.24, 0, -0.04);
+              j.leftElbow.rotation.set(-0.26, 0, 0);
+              j.rightElbow.rotation.set(-0.26, 0, 0);
+            } else {
+              j.torso.rotation.set(0.01, 0, 0);
+              j.neck.rotation.set(0.0, 0, 0);
+              j.leftShoulder.rotation.set(0.05, 0, -0.09);
+              j.rightShoulder.rotation.set(0.05, 0, 0.09);
+              j.leftElbow.rotation.set(-0.14, 0, 0);
+              j.rightElbow.rotation.set(-0.14, 0, 0);
+            }
+          } else if (activeMove === 'backpack') {
+            var isBadPack = (activeMode === 'err3');
+            var walk = Math.sin(animClock * 4.2);
+            var walkAbs = Math.abs(walk);
+
+            // Natural walking cycle in place
+            var swing = isBadPack ? 0.16 : 0.24;
+            var lHipX = walk * swing;
+            var rHipX = -walk * swing;
+            var lKneeX = Math.max(0.02, -walk * 0.34 + 0.12);
+            var rKneeX = Math.max(0.02,  walk * 0.34 + 0.12);
+
+            j.pelvis.position.set(0, 0.738 + walkAbs * 0.008, 0);
+            j.leftHip.rotation.set(lHipX, 0, -0.035);
+            j.rightHip.rotation.set(rHipX, 0, 0.035);
+            j.leftKnee.rotation.set(lKneeX, 0, 0);
+            j.rightKnee.rotation.set(rKneeX, 0, 0);
+            j.leftAnkle.rotation.set(-(lHipX + lKneeX) * 0.65, 0, 0);
+            j.rightAnkle.rotation.set(-(rHipX + rKneeX) * 0.65, 0, 0);
+
+            if (isBadPack) {
+              // Error 3: One-strap sagging 12cm lower behind hips + right shoulder strap stretched + left strap dropped free
+              strapL_ok.visible = false;
+              strapR_ok.visible = false;
+              chestStrap.visible = false;
+              waistBelt.visible = false;
+              strapR_bad.visible = true;
+              strapL_bad.visible = true;
+
+              backpackBodyGroup.position.set(0.035, -0.12, -0.022);
+              backpackBodyGroup.rotation.set(0.20, -0.08, 0.22);
+
+              j.pelvis.rotation.set(0, 0, -0.05);
+              j.torso.rotation.set(0.22, 0, 0.12);
+              j.neck.rotation.set(0.15, 0, -0.08);
+              j.leftShoulder.rotation.set(-walk * 0.14 + 0.06, 0, -0.09);
+              j.rightShoulder.rotation.set(walk * 0.18 + 0.04, 0, 0.155);
+              j.leftElbow.rotation.set(-0.22, 0, 0);
+              j.rightElbow.rotation.set(-0.24, 0, 0);
+            } else {
+              // Correct: snugly resting 2.5-5cm below shoulders to lumbar curve with both straps + chest & waist belts
+              strapL_ok.visible = true;
+              strapR_ok.visible = true;
+              chestStrap.visible = true;
+              waistBelt.visible = true;
+              strapR_bad.visible = false;
+              strapL_bad.visible = false;
+
+              backpackBodyGroup.position.set(0, 0, 0);
+              backpackBodyGroup.rotation.set(0, 0, 0);
+
+              j.torso.rotation.set(0.03, 0, 0);
+              j.neck.rotation.set(0.0, 0, 0);
+              j.leftShoulder.rotation.set(-walk * 0.22 + 0.05, 0, -0.14);
+              j.rightShoulder.rotation.set(walk * 0.22 + 0.05, 0, 0.14);
+              j.leftElbow.rotation.set(-0.25, 0, 0);
+              j.rightElbow.rotation.set(-0.25, 0, 0);
+            }
+          } else if (activeMove === 'lift') {
+            var isBadLift = (activeMode === 'err4');
+            // Seamless 4-phase loop (u in [0, 1)):
+            // 0.00..0.25: reach down | 0.25..0.55: lift up | 0.55..0.80: lower box back | 0.80..1.00: release & stand up
+            var u = liftCycle - Math.floor(liftCycle);
+            if (!Number.isFinite(u) || u < 0) u = 0;
+
+            var downWeight = 0;
+            var carryWeight = 0;
+            if (u < 0.25) {
+              downWeight = smooth01(u / 0.25);
+              carryWeight = 0;
+              liftShakeFired = false;
+            } else if (u < 0.55) {
+              downWeight = 1 - smooth01((u - 0.25) / 0.30);
+              carryWeight = 1 - downWeight;
+            } else if (u < 0.80) {
+              downWeight = smooth01((u - 0.55) / 0.25);
+              carryWeight = 1 - downWeight;
+            } else {
+              downWeight = 1 - smooth01((u - 0.80) / 0.20);
+              carryWeight = 0;
+            }
+
+            var ease = downWeight;
+            var hold = carryWeight;
+
+            if (isBadLift) {
+              // Error 4: Locked straight legs, deep spine flexion reaching crate sides, box carried far from torso
+              var alphaErr = 0.26 * ease;
+              var kneeErr = 0.20 * ease;
+              var betaErr = kneeErr - alphaErr;
+              var pyErr = 0.04 + 0.32 * Math.cos(alphaErr) + 0.315 * Math.cos(betaErr) + 0.070;
+              var dzErr = 0.32 * Math.sin(alphaErr) - 0.315 * Math.sin(betaErr);
+
+              j.pelvis.position.set(0, pyErr, -dzErr * 0.45);
+              j.leftHip.rotation.set(-alphaErr, 0, -0.06);
+              j.rightHip.rotation.set(-alphaErr, 0,  0.06);
+              j.leftKnee.rotation.set(kneeErr, 0, 0);
+              j.rightKnee.rotation.set(kneeErr, 0, 0);
+              j.leftAnkle.rotation.set(-betaErr, 0, 0);
+              j.rightAnkle.rotation.set(-betaErr, 0, 0);
+
+              j.torso.rotation.set(0.06 + 1.84 * ease + 0.16 * hold, 0, 0);
+              j.neck.rotation.set(-0.36 * ease, 0, 0);
+              j.leftShoulder.rotation.set(-2.01 * ease - 0.64 * hold, 0, 0.14 * ease + 0.14 * hold);
+              j.rightShoulder.rotation.set(-2.01 * ease - 0.64 * hold, 0, -0.14 * ease - 0.14 * hold);
+              j.leftElbow.rotation.set(-0.04 * ease - 0.24 * hold, 0, 0);
+              j.rightElbow.rotation.set(-0.04 * ease - 0.24 * hold, 0, 0);
+
+              var strain = Math.max(ease, hold * 0.85);
+              backWarnHalo.visible = true;
+              backWarnMat.opacity = 0.18 + 0.48 * strain;
+              var sPulse = 1.0 + 0.22 * strain;
+              backWarnHalo.scale.set(sPulse, sPulse, sPulse);
+              if (u >= 0.30 && u < 0.45 && !liftShakeFired && simPlaying) {
+                camShakeLife = 0.55;
+                liftShakeFired = true;
+              }
+            } else {
+              // Correct: Deep wide knee squat, natural spine, hands clasping crate sides, held close to waist
+              var alphaOk = 1.48 * ease;
+              var kneeOk = 2.48 * ease;
+              var betaOk = kneeOk - alphaOk;
+              var pyOk = 0.04 + 0.32 * Math.cos(alphaOk) + 0.315 * Math.cos(betaOk) + 0.070;
+              var dzOk = 0.32 * Math.sin(alphaOk) - 0.315 * Math.sin(betaOk);
+
+              j.pelvis.position.set(0, pyOk, -dzOk);
+              j.leftHip.rotation.set(-alphaOk, 0, -0.07 - 0.11 * ease);
+              j.rightHip.rotation.set(-alphaOk, 0,  0.07 + 0.11 * ease);
+              j.leftKnee.rotation.set(kneeOk, 0, 0);
+              j.rightKnee.rotation.set(kneeOk, 0, 0);
+              j.leftAnkle.rotation.set(-betaOk, 0, 0);
+              j.rightAnkle.rotation.set(-betaOk, 0, 0);
+
+              j.torso.rotation.set(0.68 * ease + 0.03 * hold, 0, 0);
+              j.neck.rotation.set(-0.24 * ease, 0, 0);
+              j.leftShoulder.rotation.set(-1.14 * ease - 0.24 * hold, 0, 0.125 * ease + 0.165 * hold);
+              j.rightShoulder.rotation.set(-1.14 * ease - 0.24 * hold, 0, -0.125 * ease - 0.165 * hold);
+              j.leftElbow.rotation.set(-0.06 * ease - 0.92 * hold, 0, 0);
+              j.rightElbow.rotation.set(-0.06 * ease - 0.92 * hold, 0, 0);
+            }
+
+            // Locked hand-to-crate synchronization: resting on floor during reach/release,
+            // tightly attached to both hands with zero lag throughout lift and lowering (0.25 <= u < 0.80)
+            var isHoldingCrate = (u >= 0.25 && u < 0.80);
+            var floorHalfH = 0.14;
+            var floorRestZ = isBadLift ? 0.3065 : 0.353;
+            var gripOffsetY = isBadLift ? 0.1169 : 0.0703;
+
+            athlete.root.updateMatrixWorld(true);
+            athlete.leftHandSocket.getWorldPosition(tmpV1);
+            athlete.rightHandSocket.getWorldPosition(tmpV2);
+            var handMidY = safeNum((tmpV1.y + tmpV2.y) * 0.5, floorHalfH + gripOffsetY);
+            var handMidZ = safeNum((tmpV1.z + tmpV2.z) * 0.5, floorRestZ);
+
+            var finalBoxY = floorHalfH;
+            var finalBoxZ = floorRestZ;
+            if (isHoldingCrate) {
+              finalBoxY = Math.max(floorHalfH, handMidY - gripOffsetY);
+              finalBoxZ = handMidZ;
+            }
+
+            boxGroup.position.set(0, finalBoxY, finalBoxZ);
+            boxGroup.rotation.set(isHoldingCrate ? ((isBadLift ? 0.10 : 0.03) * hold) : 0, 0, 0);
+          }
+
+          var breath = Math.sin(animClock * 2.1);
+          j.torso.scale.set(1 + breath * 0.012, 1 + breath * 0.008, 1 + breath * 0.014);
+
+          athlete.update(safeNum(dt, 0.016), {
+            breathing: false,
+            resetBreathing: false,
+            blinking: true,
+            floorY: 0
+          });
+          updateAlignmentGuide();
+        }
+
+        /* ================= Animation Loop & Responsive Resize ================= */
+        var lastTime = performance.now();
+        function animate(now) {
+          if (isDisposed || isContextLost) {
+            rafId = 0;
+            return;
+          }
+          rafId = requestAnimationFrame(animate);
+          if (!isSimulatorVisible || document.hidden) {
+            lastTime = safeNum(now, performance.now());
+            return;
+          }
+
+          var currTime = safeNum(now, performance.now());
+          var dt = Math.min(Math.max((currTime - lastTime) / 1000, 0), 0.05);
+          lastTime = currTime;
+
+          var didShake = false;
+          try {
+            if (simPlaying) {
+              animClock += dt * simSpeed;
+              if (!Number.isFinite(animClock)) animClock = 0;
+              liftCycle = (liftCycle + dt * simSpeed / 4.0) % 1;
+              if (!Number.isFinite(liftCycle) || liftCycle < 0) liftCycle = 0;
+            }
+
+            applyErgonomicPose(dt);
+
+            if (camTransition) {
+              var camAlpha = 1 - Math.exp(-dt * 6.5);
+              camera.position.lerp(camGoalPos, camAlpha);
+              controls.target.lerp(camGoalTarget, camAlpha);
+              if (camera.position.distanceTo(camGoalPos) < 0.008 && controls.target.distanceTo(camGoalTarget) < 0.008) {
+                camera.position.copy(camGoalPos);
+                controls.target.copy(camGoalTarget);
+                camTransition = false;
+              }
+            }
+            controls.update();
+
+            if (!Number.isFinite(camera.position.x) || !Number.isFinite(camera.position.y) || !Number.isFinite(camera.position.z)) {
+              computeCameraGoal(activeCamPreset);
+              camera.position.copy(camGoalPos);
+              controls.target.copy(camGoalTarget);
+              controls.update();
+            }
+
+            if (camShakeLife > 0) {
+              camShakeLife = Math.max(0, camShakeLife - dt * 4.8);
+              var amp = 0.007 * camShakeLife * camShakeLife;
+              shakeOffset.set(
+                Math.sin(currTime * 0.08) * amp,
+                Math.cos(currTime * 0.11) * amp * 1.15,
+                0
+              );
+              camera.position.add(shakeOffset);
+              didShake = true;
+            }
+
+            renderer.render(scene, camera);
+          } catch (frameErr) {
+            console.warn('3D frame skipped safely:', frameErr);
+          } finally {
+            if (didShake) {
+              camera.position.sub(shakeOffset);
+            }
+          }
+        }
+
+        var lastResizeW = 0;
+        var lastResizeH = 0;
+        var resizeTimerId = 0;
+
+        resizeSimulator = function (forceResize) {
+          if (isDisposed || isContextLost) return;
+          var rawW = wrap.clientWidth;
+          var rawH = wrap.clientHeight;
+          if (rawW > 0 && rawH > 0) {
+            if (!forceResize && Math.abs(rawW - lastResizeW) < 3 && Math.abs(rawH - lastResizeH) < 3) {
+              return;
+            }
+            lastResizeW = rawW;
+            lastResizeH = rawH;
+            var w = Math.min(rawW, 1600);
+            var h = Math.min(rawH, 1000);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+            camera.aspect = rawW / rawH;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h, false);
+          }
+        };
+
+        function scheduleResize() {
+          if (isDisposed || isContextLost || !isSimulatorVisible) return;
+          if (resizeTimerId) clearTimeout(resizeTimerId);
+          resizeTimerId = setTimeout(function () {
+            resizeTimerId = 0;
+            if (!isDisposed && !isContextLost && isSimulatorVisible) {
+              resizeSimulator(false);
+            }
+          }, 150);
+        }
+
+        function handleWindowResize() {
+          scheduleResize();
+        }
+        window.addEventListener('resize', handleWindowResize);
+
+        var wrapObserver = null;
+        if (typeof ResizeObserver !== 'undefined') {
+          wrapObserver = new ResizeObserver(function () {
+            scheduleResize();
+          });
+          wrapObserver.observe(wrap);
+        }
+
+        function handleContextLost(e) {
+          e.preventDefault();
+          isContextLost = true;
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          if (fallback) fallback.style.display = 'none';
+          if (recoveryOverlay) recoveryOverlay.style.display = 'flex';
+        }
+
+        function handleContextRestored() {
+          isContextLost = false;
+          if (fallbackErr) fallbackErr.textContent = '';
+          if (fallback) fallback.style.display = 'none';
+          if (recoveryOverlay) recoveryOverlay.style.display = 'none';
+
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+          renderer.outputEncoding = THREE.sRGBEncoding;
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 0.94;
+
+          resizeSimulator(true);
+          applyErgonomicPose(0.016);
+          renderer.render(scene, camera);
+          lastTime = performance.now();
+          if (!rafId && !isDisposed) {
+            rafId = requestAnimationFrame(animate);
+          }
+        }
+
+        canvas.addEventListener('webglcontextlost', handleContextLost, false);
+        canvas.addEventListener('webglcontextrestored', handleContextRestored, false);
+
+        active3DCleanup = function () {
+          isDisposed = true;
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          if (resizeTimerId) {
+            clearTimeout(resizeTimerId);
+            resizeTimerId = 0;
+          }
+          camPresetBtns.forEach(function (item) {
+            item.btn.removeEventListener('click', item.fn);
+          });
+          window.removeEventListener('resize', handleWindowResize);
+          if (wrapObserver) wrapObserver.disconnect();
+          canvas.removeEventListener('webglcontextlost', handleContextLost, false);
+          canvas.removeEventListener('webglcontextrestored', handleContextRestored, false);
+          localTextures.forEach(function (tex) {
+            if (tex && typeof tex.dispose === 'function') tex.dispose();
+          });
+          if (controls && controls.dispose) controls.dispose();
+          if (athlete && athlete.dispose) athlete.dispose();
+          if (renderer && renderer.dispose) renderer.dispose();
+        };
+
+        applyErgonomicPose(0.016);
+        resizeSimulator(true);
+        if (fallbackErr) fallbackErr.textContent = '';
+        if (fallback) fallback.style.display = 'none';
+        if (recoveryOverlay) recoveryOverlay.style.display = 'none';
+        rafId = requestAnimationFrame(animate);
+      }
+
+      bootThreeSimulator();
+    })();
+  </script>
+  <script src="../../school-config.js"></script>
+</body>
+</html>

@@ -1,0 +1,2971 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>آکادمی سه‌بعدی بازی‌های بومی-محلی و گروهی | دبستان پسرانه شهید حاجت‌مند</title>
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Regular.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Medium.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2') format('woff2');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-SemiBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-SemiBold.woff2') format('woff2');
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Bold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+      font-weight: 800; font-style: normal; font-display: swap;
+    }
+
+    :root {
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-edge: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(255, 255, 255, 0.36);
+      --primary: #0D9488;
+      --primary-dark: #0F766E;
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --brick: #C2410C;
+      --success: #16B364;
+      --success-dark: #0E8549;
+      --danger: #EF4444;
+      --danger-dark: #B91C1C;
+      --ink: #13222E;
+      --muted: #425466;
+      --radius-lg: 22px;
+      --shadow-card: 0 14px 36px rgba(15, 118, 110, 0.08), 0 3px 10px rgba(217, 119, 6, 0.07);
+      --font-stack: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-stack);
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 45%, #CCFBF1 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.72;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #bgAmbientCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; display: block;
+    }
+
+    .tabs-shell, .main-content, .site-footer { position: relative; z-index: 1; }
+    .nums { font-variant-numeric: tabular-nums; }
+    .app-container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(240, 253, 250, 0.72) 100%);
+      border-bottom: 1.5px solid var(--glass-border);
+      box-shadow: 0 10px 28px rgba(15, 118, 110, 0.07);
+      padding: 12px 0;
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px) saturate(165%); -webkit-backdrop-filter: blur(12px) saturate(165%);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(145deg, #14B8A6 0%, #0D9488 55%, #D97706 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.78); border-bottom: 3px solid var(--primary-dark);
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.28);
+    }
+    .brand-title { font-size: clamp(0.96rem, 2vw, 1.24rem); font-weight: 800; color: var(--ink); line-height: 1.35; }
+    .brand-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 3px; }
+    .meta-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255, 255, 255, 0.78); border: 1.5px solid rgba(255, 255, 255, 0.94);
+      color: var(--muted); font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+    }
+
+    /* Main 3-Tab Bar */
+    .tabs-shell { margin: 14px auto 0; width: 100%; max-width: 1320px; padding: 0 16px; }
+    .tabs-bar {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.50) 100%);
+      backdrop-filter: blur(12px) saturate(165%); -webkit-backdrop-filter: blur(12px) saturate(165%);
+      padding: 6px; border-radius: 19px; border: 1.5px solid var(--glass-border);
+      box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+    .tab-btn {
+      font-family: var(--font-stack); appearance: none; border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.90rem; padding: 10px; min-height: 46px;
+      border-radius: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.72); color: var(--ink); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--primary-dark), 0 10px 20px rgba(13, 148, 136, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Sub-Tabs */
+    .subtabs-bar {
+      display: inline-flex; flex-wrap: wrap; gap: 6px;
+      background: rgba(255, 255, 255, 0.66); padding: 5px; border-radius: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.90); margin-bottom: 16px;
+    }
+    .subtab-btn {
+      font-family: var(--font-stack); border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.82rem; padding: 7px 14px; border-radius: 11px; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .subtab-btn.active {
+      background: linear-gradient(135deg, #0D9488 0%, #D97706 100%); color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--primary-dark);
+    }
+    .subtab-panel { display: none; }
+    .subtab-panel.active { display: block; animation: tabFadeIn 0.2s ease; }
+
+    /* Content Shell */
+    .main-content { flex: 1; padding: 18px 0 38px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: tabFadeIn 0.22s ease; }
+    @keyframes tabFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-block { margin-bottom: 24px; }
+    .card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 252, 244, 0.52) 100%);
+      backdrop-filter: blur(12px) saturate(165%); -webkit-backdrop-filter: blur(12px) saturate(165%);
+      border: 1.5px solid var(--glass-border); border-radius: var(--radius-lg); padding: 18px;
+      box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+    .sub-card {
+      background: rgba(255, 255, 255, 0.82); border: 1.5px solid rgba(255, 255, 255, 0.94);
+      border-radius: 16px; padding: 14px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-stack); border: 1px solid transparent; border-radius: 12px; padding: 7px 12px; min-height: 38px;
+      font-size: 0.81rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.80); color: var(--ink); border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 3px 0 rgba(153, 246, 228, 0.72), 0 4px 10px rgba(15, 37, 71, 0.04);
+    }
+    .btn-soft:hover:not(.active-chip):not(.active-success):not(.active-error) { background: rgba(255, 255, 255, 0.98); }
+    .btn-soft.active-chip {
+      background: linear-gradient(145deg, rgba(204, 251, 241, 0.98), rgba(153, 246, 228, 0.88));
+      border-color: rgba(13, 148, 136, 0.78); color: var(--primary-dark);
+      box-shadow: 0 3px 0 rgba(45, 212, 191, 0.82);
+    }
+    .btn-soft.active-success {
+      background: linear-gradient(145deg, rgba(220, 250, 234, 0.95), rgba(196, 245, 220, 0.84));
+      border-color: rgba(22, 179, 100, 0.78); color: var(--success-dark);
+      box-shadow: 0 3px 0 rgba(130, 222, 175, 0.85);
+    }
+    .btn-soft.active-error {
+      background: linear-gradient(145deg, rgba(254, 230, 230, 0.95), rgba(254, 212, 212, 0.84));
+      border-color: rgba(239, 68, 68, 0.78); color: var(--danger-dark);
+      box-shadow: 0 3px 0 rgba(244, 165, 165, 0.88);
+    }
+
+    /* 3D Simulator Workspace */
+    .sim-workspace { display: grid; grid-template-columns: minmax(0, 1.44fr) minmax(355px, 1fr); gap: 18px; align-items: start; }
+    .sim-stage-card { padding: 13px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 88px; }
+    .sim-canvas-wrap {
+      position: relative; width: 100%; height: clamp(430px, 60vh, 560px);
+      border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #BAE6FD 0%, #FEF3C7 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.12);
+      touch-action: none;
+    }
+    #simCanvas { width: 100%; height: 100%; display: block; }
+
+    .sim-overlay-top {
+      position: absolute; top: 10px; right: 10px; left: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; pointer-events: none; flex-wrap: wrap; z-index: 5;
+    }
+    .sim-overlay-bottom {
+      position: absolute; bottom: 12px; right: 12px; left: 62px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; pointer-events: none; z-index: 5;
+    }
+    .hud-pill {
+      pointer-events: auto; background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 999px; padding: 4px 11px;
+      font-size: 0.73rem; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 3px 10px rgba(15, 37, 71, 0.10); white-space: nowrap; max-width: 100%;
+    }
+    .hud-pill.is-phase { background: rgba(15, 23, 42, 0.85); color: #F8FAFC; border-color: rgba(255, 255, 255, 0.24); white-space: normal; line-height: 1.4; }
+    .hud-pill.is-error-pill { background: rgba(239, 68, 68, 0.93); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.45); }
+    .hud-pill.is-warm-pill { background: rgba(254, 243, 199, 0.96); color: #92400E; border-color: rgba(245, 158, 11, 0.65); }
+    .sim-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+
+    .sim-play-fab {
+      position: absolute; bottom: 12px; left: 12px; z-index: 6; width: 40px; height: 40px; border-radius: 50%;
+      appearance: none; border: 1.5px solid rgba(255, 255, 255, 0.94);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(204, 251, 241, 0.90));
+      color: var(--primary-dark); display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.18); transition: transform 0.14s ease;
+    }
+    .sim-play-fab:hover { transform: scale(1.05); }
+    .sim-play-fab.is-paused { background: linear-gradient(135deg, #0D9488 0%, #D97706 100%); color: #FFFFFF; }
+
+    .sim-fallback {
+      position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; background: rgba(240, 253, 250, 0.96); z-index: 10; gap: 8px;
+    }
+
+    /* Stage Utility & Camera Strip */
+    .cam-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .cam-strip .btn { min-height: 35px; padding: 5px 8px; font-size: 0.77rem; }
+    .util-strip { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: space-between; padding-top: 2px; }
+    .seg-group {
+      display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.65); border: 1px solid rgba(255, 255, 255, 0.90);
+      padding: 3px; border-radius: 13px;
+    }
+    .seg-btn {
+      font-family: var(--font-stack); appearance: none; border: none; background: transparent;
+      color: var(--muted); font-size: 0.75rem; font-weight: 700; padding: 5px 10px; min-height: 29px;
+      border-radius: 9px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; white-space: nowrap;
+    }
+    .seg-btn:hover:not(.active-chip) { background: rgba(255, 255, 255, 0.68); color: var(--ink); }
+    .seg-btn.active-chip { background: #FFFFFF; color: var(--primary-dark); box-shadow: 0 2px 6px rgba(15, 118, 110, 0.14); }
+
+    /* Control Panel */
+    .control-stack { display: flex; flex-direction: column; gap: 14px; }
+    .control-label {
+      font-size: 0.78rem; font-weight: 800; color: var(--muted); margin-bottom: 7px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .skill-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .skill-btn { align-items: center; justify-content: center; padding: 8px 10px; min-height: 43px; text-align: center; font-size: 0.79rem; }
+
+    .mode-switch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .extra-action-box {
+      margin-top: 9px; padding: 9px 11px; border-radius: 13px;
+      background: rgba(204, 251, 241, 0.72); border: 1.5px solid rgba(13, 148, 136, 0.30);
+      display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .extra-action-box.is-visible { display: flex; }
+
+    .lesson-bar {
+      background: linear-gradient(145deg, rgba(240, 253, 250, 0.90), rgba(255, 251, 235, 0.84));
+      border: 1.5px solid rgba(13, 148, 136, 0.38);
+      border-radius: 16px; padding: 13px 15px; transition: all 0.2s ease;
+    }
+    .lesson-bar.is-error {
+      background: linear-gradient(145deg, rgba(254, 226, 226, 0.90), rgba(255, 241, 242, 0.80));
+      border-color: rgba(239, 68, 68, 0.48);
+    }
+    .lesson-title { font-size: 0.92rem; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .lesson-desc { font-size: 0.81rem; color: #1E293B; line-height: 1.65; }
+    .kid-cue-box {
+      margin-top: 9px; padding: 8px 11px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.88); border: 1px dashed rgba(13, 148, 136, 0.48);
+      font-size: 0.78rem; font-weight: 700; color: var(--primary-dark);
+    }
+    .meta-spec-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .spec-tag {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(254, 243, 199, 0.88); color: #92400E; border: 1px solid rgba(217, 119, 6, 0.28);
+    }
+
+    .points-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .points-list li {
+      font-size: 0.80rem; padding: 7px 10px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.80); border: 1px solid rgba(255, 255, 255, 0.94);
+      display: flex; align-items: flex-start; gap: 8px; line-height: 1.55;
+    }
+    .dot-ok { width: 8px; height: 8px; border-radius: 50%; background: var(--success); margin-top: 7px; flex-shrink: 0; }
+    .dot-err { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); margin-top: 7px; flex-shrink: 0; }
+
+    /* Parent Selector Controls */
+    .calc-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .calc-group-title { font-size: 0.79rem; font-weight: 800; color: var(--muted); margin-bottom: 6px; display: block; }
+    .calc-btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Tables & Badges */
+    .table-wrap { overflow-x: auto; border-radius: 15px; border: 1.5px solid rgba(255, 255, 255, 0.92); background: rgba(255, 255, 255, 0.80); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 0.81rem; }
+    th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid rgba(15, 37, 71, 0.08); vertical-align: top; }
+    th { background: rgba(13, 148, 136, 0.13); font-weight: 800; color: var(--ink); }
+    tr:last-child td { border-bottom: none; }
+
+    .myth-badge {
+      display: inline-block; font-size: 0.71rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.14); color: var(--danger-dark); margin-bottom: 5px;
+    }
+    .truth-badge {
+      display: inline-block; font-size: 0.71rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: rgba(22, 179, 100, 0.16); color: var(--success-dark); margin: 8px 0 5px;
+    }
+    .num-chip {
+      width: 26px; height: 26px; border-radius: 8px; display: inline-grid; place-items: center;
+      background: linear-gradient(135deg, #0D9488, #D97706); color: #FFFFFF; font-weight: 800; font-size: 0.80rem; flex-shrink: 0;
+    }
+    .warn-card {
+      background: linear-gradient(145deg, rgba(254, 242, 242, 0.90), rgba(255, 247, 237, 0.84));
+      border: 1.5px solid rgba(239, 68, 68, 0.36); border-radius: 18px; padding: 16px;
+    }
+
+    /* CSS RTL Comparison Charts & Ladder */
+    .court-diagram-box {
+      background: rgba(255, 255, 255, 0.82); border: 1.5px solid rgba(255, 255, 255, 0.94);
+      border-radius: 16px; padding: 14px; margin-bottom: 14px;
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: center;
+    }
+    .game-ladder-card {
+      background: linear-gradient(145deg, #F0FDFA, #FFFBEB); border: 2px solid #99F6E4;
+      border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .game-ladder-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .game-step-pill {
+      border-radius: 12px; padding: 10px 8px; text-align: center; font-size: 0.76rem; font-weight: 800; line-height: 1.45;
+      border: 1.5px dashed rgba(13, 148, 136, 0.30); background: #FFFFFF; color: var(--ink);
+    }
+
+    .react-chart {
+      background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 14px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .react-chart-title { font-size: 0.84rem; font-weight: 800; color: var(--ink); text-align: center; margin-bottom: 2px; }
+    .react-item { display: flex; flex-direction: column; gap: 5px; }
+    .react-item-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.78rem; font-weight: 800; line-height: 1.45; color: var(--ink);
+    }
+    .react-val { white-space: nowrap; font-size: 0.76rem; font-weight: 800; }
+    .react-track {
+      width: 100%; height: 13px; border-radius: 999px; background: #E2E8F0;
+      overflow: hidden; direction: rtl; display: flex; justify-content: flex-start;
+    }
+    .react-fill { height: 100%; border-radius: 999px; }
+    .disclaimer-note {
+      margin-top: 12px; font-size: 0.79rem; color: var(--muted);
+      background: rgba(255, 255, 255, 0.80); padding: 10px 13px; border-radius: 11px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: rgba(255, 255, 255, 0.64); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--glass-border); padding: 13px 0; font-size: 0.81rem; color: var(--muted);
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-weight: 700; }
+
+    @media (max-width: 1040px) {
+      .sim-workspace, .court-diagram-box { grid-template-columns: 1fr; }
+      .sim-stage-card { position: static; }
+      .grid-3, .grid-4, .calc-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 > :last-child:nth-child(odd) { grid-column: span 2; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .grid-4, .tabs-bar, .calc-controls, .skill-pills, .game-ladder-steps { grid-template-columns: 1fr; }
+      .cam-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 > :last-child:nth-child(odd) { grid-column: auto; }
+      .sim-canvas-wrap { height: 390px; }
+      .hud-pill { white-space: normal; font-size: 0.70rem; padding: 4px 10px; line-height: 1.4; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../shared/academy-theme.css">
+  <script src="../../shared/academy-theme.js"></script>
+</head>
+<body>
+  <canvas id="bgAmbientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="app-container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="5" width="16" height="14" rx="2"/>
+            <path d="M12 5v14M4 12h16"/>
+            <circle cx="8" cy="8.5" r="1.2" fill="#FFFFFF"/>
+            <circle cx="16" cy="15.5" r="1.2" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">بازی‌های بومی-محلی و گروهی — <span data-school-name>دبستان پسرانه شهید حاجت‌مند</span></h1>
+          <div class="brand-meta">
+            <span class="meta-pill">مدیریت: <span data-principal-name>جناب آقای رحمانی</span></span>
+            <span class="meta-pill">دبیر تربیت بدنی: <span data-teacher-name>آقای شریفی‌زاده</span></span>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn-soft" href="../../index.html" style="text-decoration:none;white-space:nowrap;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+        <span>بازگشت به پرتال اصلی</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main 3 Tabs -->
+  <nav class="tabs-shell" aria-label="بخش‌های آموزشی ماژول یازدهم">
+    <div class="tabs-bar" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-sim">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M12 5v14M4 12h16"/></svg>
+        <span>شبیه‌ساز سه‌بعدی بازی‌ها</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-science">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+        <span>قوانین، ابعاد و رشد حرکتی</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-parents">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>راهنمای والدین، ایمنی و کمک‌های اولیه</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="app-container">
+
+      <!-- ==================== TAB 1: 3D SCHOOLYARD GAMES SIMULATOR ==================== -->
+      <section id="tab-sim" class="tab-panel active" role="tabpanel">
+        <div class="section-block">
+          <div class="sim-workspace">
+            <!-- Sticky 3D Viewport -->
+            <div class="card sim-stage-card">
+              <div class="sim-canvas-wrap" id="simCanvasWrap">
+                <canvas id="simCanvas"></canvas>
+
+                <div class="sim-overlay-top">
+                  <div class="hud-pill" id="simStatusPill">
+                    <span class="sim-status-dot" id="simStatusDot"></span>
+                    <span id="simPatternBadge">۱. وسطی تک‌توپه — روش درست</span>
+                  </div>
+                  <div class="hud-pill nums" id="simMetricBadge">پرتاب آرام پایین بدن (زیر زانو) ✓</div>
+                </div>
+
+                <div class="sim-overlay-bottom">
+                  <div class="hud-pill is-phase nums" id="simPhaseBadge">بازیکن وسط داخل محدوده می‌ماند و با چابکی جاخالی می‌دهد</div>
+                </div>
+
+                <button type="button" class="sim-play-fab" id="playPauseBtn" aria-label="توقف یا پخش" title="توقف یا ادامه (کلید فاصله)">
+                  <svg id="playPauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/>
+                  </svg>
+                </button>
+
+                <div class="sim-fallback" id="simFallback">
+                  <h3 style="font-size:1rem;font-weight:800;">بارگذاری نمای سه‌بعدی انجام نشد</h3>
+                  <p style="font-size:0.84rem;color:var(--muted);">مرورگر امکان نمایش سه‌بعدی ندارد یا فایل‌های گرافیکی در دسترس نیستند؛ مطالعه سربرگ‌های آموزشی همچنان فعال است.</p>
+                </div>
+              </div>
+
+              <div class="cam-strip" id="camBar">
+                <button type="button" class="btn btn-soft active-chip" data-cam="free">نمای آزاد حیاط</button>
+                <button type="button" class="btn btn-soft" data-cam="top">نقشه زمین از بالا</button>
+                <button type="button" class="btn btn-soft" data-cam="close">نمای نزدیک حرکت</button>
+                <button type="button" class="btn btn-soft" data-cam="side">نمای جانبی ایمنی</button>
+              </div>
+
+              <div class="util-strip">
+                <div class="seg-group" id="speedBar">
+                  <button type="button" class="seg-btn" data-speed="0.5">آهسته ۰٫۵×</button>
+                  <button type="button" class="seg-btn active-chip" data-speed="1">عادی ۱×</button>
+                  <button type="button" class="seg-btn" data-speed="1.35">تند ۱٫۳۵×</button>
+                </div>
+                <div class="seg-group">
+                  <button type="button" class="seg-btn active-chip" id="toggleGuidesBtn">خطوط راهنما</button>
+                  <button type="button" class="seg-btn" id="toggleJointsBtn">مفاصل</button>
+                </div>
+              </div>
+              <p style="font-size:0.74rem;color:var(--muted);text-align:center;">چرخاندن با کلیک چپ · جابه‌جایی آزاد در حیاط با کلیک وسط اسکرول (یا کلیک راست) · بزرگ‌نمایی با غلتک</p>
+            </div>
+
+            <!-- Coaching Control Stack (6 Pills + Submode Toggles = All 8 Games!) -->
+            <div class="card control-stack">
+              <div>
+                <div class="control-label">
+                  <span>انتخاب بازی بومی-محلی و گروهی</span>
+                  <span>همه پایه‌ها (پوشش کامل ۸ بازی)</span>
+                </div>
+                <div class="skill-pills" id="skillList">
+                  <button type="button" class="btn btn-soft skill-btn active-chip" data-skill="vasati">۱. وسطی</button>
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="haftsang">۲. هفت‌سنگ</button>
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="tug">۳. طناب‌کشی</button>
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="hopscotch">۴. لی‌لی با کیسه شن</button>
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="chase">۵. گرگ و گله و دُم‌کشی</button>
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="onehoop">۶. تک‌حلقه (۳ پاس)</button>
+                </div>
+
+                <!-- Submode Toggle Boxes -->
+                <div class="extra-action-box is-visible" id="vasatiSubBox">
+                  <span style="font-size:0.78rem;font-weight:800;color:var(--ink);">نوع بازی وسطی:</span>
+                  <div class="seg-group" id="vasatiToolGroup">
+                    <button type="button" class="seg-btn active-chip" data-vasati-tool="single">تک‌توپه</button>
+                    <button type="button" class="seg-btn" data-vasati-tool="double">دو توپه (۱۸×۹ متر)</button>
+                  </div>
+                </div>
+
+                <div class="extra-action-box" id="haftSubBox">
+                  <span style="font-size:0.78rem;font-weight:800;color:var(--ink);">مرحله بازی هفت‌سنگ:</span>
+                  <div class="seg-group" id="haftToolGroup">
+                    <button type="button" class="seg-btn active-chip" data-haft-tool="throw">پرتاب آغازین (۷ متر)</button>
+                    <button type="button" class="seg-btn" data-haft-tool="rebuild">بازچینی و جاخالی</button>
+                  </div>
+                </div>
+
+                <div class="extra-action-box" id="tugSubBox">
+                  <span style="font-size:0.78rem;font-weight:800;color:var(--ink);">مقیاس نمایش طناب‌کشی:</span>
+                  <div class="seg-group" id="tugToolGroup">
+                    <button type="button" class="seg-btn active-chip" data-tug-tool="school">خط ۳ متری مدرسه</button>
+                    <button type="button" class="seg-btn" data-tug-tool="ribbon">نمایش ۵ نوار طناب</button>
+                  </div>
+                </div>
+
+                <div class="extra-action-box" id="chaseSubBox">
+                  <span style="font-size:0.78rem;font-weight:800;color:var(--ink);">نوع بازی تعقیبی:</span>
+                  <div class="seg-group" id="chaseToolGroup">
+                    <button type="button" class="seg-btn active-chip" data-chase-tool="wolf">گرگ و گله</button>
+                    <button type="button" class="seg-btn" data-chase-tool="domkeshi">دُم‌کشی (دایره)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="control-label"><span>مقایسه مستقیم روش درست و ایمن با اشتباه رایج</span></div>
+                <div class="mode-switch-row" id="modeSwitch">
+                  <button type="button" class="btn btn-soft active-success" data-mode="correct">نمایش روش درست</button>
+                  <button type="button" class="btn btn-soft" data-mode="error">نمایش اشتباه رایج</button>
+                </div>
+              </div>
+
+              <div class="lesson-bar" id="lessonBar">
+                <div class="lesson-title" id="activeLessonTitle">وسطی تک‌توپه — روش درست و ایمن</div>
+                <p class="lesson-desc" id="activeLessonDesc"></p>
+                <div class="meta-spec-row nums" id="activeSpecRow"></div>
+                <div class="kid-cue-box" id="activeKidCue"></div>
+              </div>
+
+              <div>
+                <div class="control-label"><span id="pointsHeading">۴ نکته طلایی اجرای درست</span></div>
+                <ul class="points-list" id="activePointsList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: RULES, DIMENSIONS & MOTOR/SOCIAL GROWTH ==================== -->
+      <section id="tab-science" class="tab-panel" role="tabpanel">
+        <div class="section-block card">
+          <div class="subtabs-bar" data-subtab-group="sci-sec">
+            <button type="button" class="subtab-btn active" data-subtab="sc-map">مقایسه ابعاد و قوانین</button>
+            <button type="button" class="subtab-btn" data-subtab="sc-charts">توجه، فضا و نمودارها</button>
+            <button type="button" class="subtab-btn" data-subtab="sc-values">همکاری و بازی منصفانه</button>
+            <button type="button" class="subtab-btn" data-subtab="sc-myths">باورهای غلط و واقعیت</button>
+          </div>
+
+          <!-- Subtab 2.1 -->
+          <div id="sc-map" class="subtab-panel active" data-subtab-group="sci-sec">
+            <div class="court-diagram-box">
+              <div>
+                <h3 style="font-size:0.98rem;font-weight:800;margin-bottom:6px;">از بازی‌های ساده تک‌کاناله تا همکاری گروهی پیشرفته</h3>
+                <p class="nums" style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">بازی‌های بومی-محلی مدرسه طوری چیده شده‌اند که ذهن و بدن کودک گام‌به‌گام از فرار از یک توپ یا یک تعقیب‌کننده ساده به تقسیم توجه دوطرفه، هماهنگی تیمی و آمادگی برای ورزش‌های توپی گروهی برسد.</p>
+                <ul class="points-list">
+                  <li><span class="num-chip">۱</span><span><strong>قابلیت تطبیق با فضا:</strong> ابعاد زمین و تعداد نفرات بسته به اندازه حیاط مدرسه یا خانه و سن بچه‌ها انعطاف‌پذیر است.</span></li>
+                  <li><span class="num-chip">۲</span><span><strong>وسایل ساده و ایمن:</strong> توپ سبک ابری یا بادی، کیسه شن و مکعب‌های چوبی صیقلی جایگزین ابزارهای سخت و خطرناک می‌شوند.</span></li>
+                  <li><span class="num-chip">۳</span><span><strong>شفافیت در روایت‌های بومی:</strong> شیوه اجرای لی‌لی و گرگ و گله در شهرها و مدارس مختلف اندکی تفاوت دارد و در این ماژول ایمن‌ترین الگوی رایج حیاط مدارس نمایش داده می‌شود.</span></li>
+                </ul>
+              </div>
+              <div class="game-ladder-card">
+                <div style="font-size:0.83rem;font-weight:800;color:var(--ink);text-align:center;">پله‌های رشدی بازی‌های بومی و گروهی</div>
+                <div class="game-ladder-steps">
+                  <div class="game-step-pill" style="border-color:#5EEAD4;background:#CCFBF1;">پله اول<br><span style="font-size:0.71rem;font-weight:600;">لی‌لی، گرگ و گله و وسطی تک‌توپه<br>تعادل و واکنش ساده</span></div>
+                  <div class="game-step-pill" style="border-color:#FCD34D;background:#FEF3C7;">پله دوم<br><span style="font-size:0.71rem;font-weight:600;">وسطی دو توپه، دُم‌کشی و طناب‌کشی<br>توجه هم‌زمان و هماهنگی</span></div>
+                  <div class="game-step-pill" style="border-color:#FDBA74;background:#FFEDD5;">پله سوم<br><span style="font-size:0.71rem;font-weight:600;">هفت‌سنگ و تک‌حلقه<br>تقسیم نقش و ۳ پاس تیمی</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap nums">
+              <table>
+                <thead>
+                  <tr><th>نام بازی</th><th>ابعاد مرجع زمین</th><th>تعداد نفرات</th><th>وسیله ایمن پیشنهادی</th><th>مهم‌ترین هدف حرکتی</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>وسطی تک‌توپه</strong></td><td>محدوده مرکزی + فضای آزاد اطراف</td><td>۳ یا ۶ نفر به بالا (+۱ بازیکن آزاد در تعداد فرد)</td><td>توپ بادی یا فومی سبک</td><td>سرعت عمل، جاخالی و دریافت توپ در هوا</td></tr>
+                  <tr><td><strong>وسطی دو توپه</strong></td><td>مستطیل ۱۸ × ۹ متر (۳ بخش مساوی)</td><td>۳ گروه مساوی (وسط و دو طرف)</td><td>۲ توپ فومی نرم هم‌اندازه</td><td>تقسیم توجه و جاخالی هم‌زمان از دو سمت</td></tr>
+                  <tr><td><strong>هفت‌سنگ</strong></td><td>فاصله پرتاب ۷ متر، قوس شروع ۱٫۵ متر، خطوط ۵ سانتی</td><td>۲ تیم مساوی (۴ تا ۸ نفره)</td><td>۷ مکعب چوبی ۷×۷×۳ سانتی + توپ سبک</td><td>نشانه‌گیری دقیق، چابکی و دید محیطی</td></tr>
+                  <tr><td><strong>طناب‌کشی</strong></td><td>مدرسه: ۲ خط موازی ۳ متری · رسمی: پیست ۳۰×۳ متر</td><td>۲ گروه هم‌وزن و مساوی (تا ۸ نفر)</td><td>طناب کنفی بی‌گره (محیط ۱۰–۱۲ سانت) + ۵ نوار رنگی</td><td>قدرت بازو و کشش هم‌زمان تیمی با تکیه بر پاها</td></tr>
+                  <tr><td><strong>لی‌لی با کیسه شن</strong></td><td>جدول متوالی و ایمن شماره‌دار حیاط</td><td>۱ به بالا (نوبتی)</td><td>کیسه شن نرم پارچه‌ای (به‌جای سنگ)</td><td>تعادل تک‌پا و فرود نرم روی سینه پا</td></tr>
+                  <tr><td><strong>گرگ و گله</strong></td><td>خط آغل امن + فضای آزاد تعقیب</td><td>بیش از ۵ نفر (۱ گرگ + گله)</td><td>بدون وسیله (فقط فضای هموار)</td><td>چابکی، تغییر جهت سریع و واکنش به صدا</td></tr>
+                  <tr><td><strong>دُم‌کشی</strong></td><td>دایره بزرگ علامت‌گذاری‌شده روی زمین</td><td>بیش از ۶ نفر</td><td>نوار پارچه‌ای آزاد پشت کمر (بدون گره)</td><td>چرخش سریع، محافظت از فضا و آمادگی چابکی دست</td></tr>
+                  <tr><td><strong>تک‌حلقه</strong></td><td>نیم‌زمین مقابل یک حلقه بسکتبال</td><td>گروه‌های ۴ یا ۵ نفره با کاور دو رنگ</td><td>توپ مینی‌بسکتبال سبک</td><td>پاس دقیق، دریافت، کنترل توقف و شوت گروهی</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Subtab 2.2: Uniform 100% RTL CSS Charts -->
+          <div id="sc-charts" class="subtab-panel" data-subtab-group="sci-sec">
+            <div class="sub-card" style="margin-bottom:14px;">
+              <h3 style="font-size:0.94rem;font-weight:800;margin-bottom:8px;">چرا بازی‌های گروهی هوش حرکتی کودک را چند برابر می‌کنند؟</h3>
+              <ul class="points-list nums">
+                <li><span class="dot-ok"></span><span><strong>از واکنش ساده به توجه هم‌زمان:</strong> وقتی در وسطی دو توپه، توپ دوم از سمت مخالف اضافه می‌شود، کودک یاد می‌گیرد هم‌زمان دو طرف را ببیند و سریع تصمیم بگیرد.</span></li>
+                <li><span class="dot-ok"></span><span><strong>تبدیل مهارت انفرادی به بازی واقعی:</strong> در تک‌حلقه و دُم‌کشی، پاس، دریافت و تغییر جهت دیگر حرکت خشک تمرینی نیستند؛ بلکه در لحظه و کنار هم‌تیمی‌ها معنا پیدا می‌کنند.</span></li>
+              </ul>
+            </div>
+            <div class="grid-2">
+              <div class="react-chart nums">
+                <div class="react-chart-title">نمودار ۱: مقایسه نیاز به توجه هم‌زمان و هماهنگی گروهی</div>
+                <div class="react-item">
+                  <div class="react-item-head">
+                    <span>لی‌لی با کیسه شن (تمرکز فردی و نوبتی)</span>
+                    <span class="react-val" style="color:var(--primary-dark);">سطح ۱ (پایه)</span>
+                  </div>
+                  <div class="react-track"><div class="react-fill" style="width:32%;background:linear-gradient(90deg,#14B8A6,#0D9488);"></div></div>
+                </div>
+                <div class="react-item">
+                  <div class="react-item-head">
+                    <span>وسطی تک‌توپه و گرگ و گله (یک منبع تعقیب)</span>
+                    <span class="react-val" style="color:#0F766E;">سطح ۲ (چابکی)</span>
+                  </div>
+                  <div class="react-track"><div class="react-fill" style="width:52%;background:linear-gradient(90deg,#2DD4BF,#0D9488);"></div></div>
+                </div>
+                <div class="react-item">
+                  <div class="react-item-head">
+                    <span>طناب‌کشی و دُم‌کشی (هماهنگی بدنی هم‌زمان)</span>
+                    <span class="react-val" style="color:#92400E;">سطح ۳ (هم‌افزایی)</span>
+                  </div>
+                  <div class="react-track"><div class="react-fill" style="width:74%;background:linear-gradient(90deg,#F59E0B,#D97706);"></div></div>
+                </div>
+                <div class="react-item">
+                  <div class="react-item-head">
+                    <span>وسطی دو توپه، هفت‌سنگ و تک‌حلقه (تقسیم نقش و ۳ پاس)</span>
+                    <span class="react-val" style="color:var(--brick);">سطح ۴ (پیشرفته ✓)</span>
+                  </div>
+                  <div class="react-track"><div class="react-fill" style="width:94%;background:linear-gradient(90deg,#EA580C,#C2410C);"></div></div>
+                </div>
+                <p style="font-size:0.75rem;color:var(--muted);line-height:1.55;">پیشرفت پله‌ای باعث می‌شود کودک بدون سردرگمی، هم بازی را یاد بگیرد و هم اعتمادبه‌نفس بگیرد.</p>
+              </div>
+
+              <div class="react-chart nums">
+                <div class="react-chart-title">نمودار ۲: مقایسه حداقل فضای ایمن پیشنهادی برای اجرا</div>
+                <div class="react-item">
+                  <div class="react-item-head">
+                    <span>لی‌لی خانگی (راه‌روی کوتاه یا اتاق خلوت)</span>
+                    <span class="react-val" style="color:var(--success-dark);">فضای کوچک (~۳ متر)</span>
+                  </div>
+                  <div class="react-track"><div class="react-fill" style="width:26%;background:linear-gradient(90deg,#34D399,#059669);"></div></div>
+                </div>
+                <div class="react-item">
+                  <div class="react-item-head">
+                    <span>دُم‌کشی یا طناب‌کشی ساده مدرسه‌ای</span>
+                    <span class="react-val" style="color:#0F766E;">فضای متوسط (~۶ متر)</span>
+                  </div>
+                  <div class="react-track"><div class="react-fill" style="width:48%;background:linear-gradient(90deg,#14B8A6,#0D9488);"></div></div>
+                </div>
+                <div class="react-item">
+                  <div class="react-item-head">
+                    <span>هفت‌سنگ ایمن (قوس پرتاب ۷ متری + حاشیه)</span>
+                    <span class="react-val" style="color:#92400E;">فضای باز (~۱۲–۱۵ متر)</span>
+                  </div>
+                  <div class="react-track"><div class="react-fill" style="width:76%;background:linear-gradient(90deg,#F59E0B,#D97706);"></div></div>
+                </div>
+                <div class="react-item">
+                  <div class="react-item-head">
+                    <span>وسطی دو توپه کامل (زمین استاندارد مدرسه)</span>
+                    <span class="react-val" style="color:var(--brick);">۱۸ × ۹ متر</span>
+                  </div>
+                  <div class="react-track"><div class="react-fill" style="width:94%;background:linear-gradient(90deg,#EA580C,#C2410C);"></div></div>
+                </div>
+                <p style="font-size:0.75rem;color:var(--muted);line-height:1.55;">در خانه می‌توان ابعاد هر بازی را کوچک‌تر کرد و تنها از توپ ابری، کیسه شن یا شال نرم استفاده نمود.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab 2.3 -->
+          <div id="sc-values" class="subtab-panel" data-subtab-group="sci-sec">
+            <div class="sub-card" style="margin-bottom:14px;">
+              <h3 style="font-size:0.95rem;font-weight:800;margin-bottom:6px;">قوانین این بازی‌ها خودشان معلم اخلاق و کار تیمی هستند!</h3>
+              <p style="font-size:0.82rem;color:var(--muted);">در بازی‌های بومی-محلی و گروهی ایران، همکاری فقط یک شعار نیست؛ بلکه داخل خود قانون بازی طراحی شده تا کودک در عمل تمرین کند:</p>
+            </div>
+            <div class="grid-4">
+              <div class="sub-card"><span class="num-chip" style="margin-bottom:6px;">۱</span><strong style="display:block;font-size:0.85rem;margin-bottom:4px;">همکاری اجباری (۳ پاس)</strong><p style="font-size:0.78rem;color:var(--muted);">در تک‌حلقه بدون حداقل ۳ پاس کسی حق شوت ندارد؛ این قانون تک‌روی را به همیاری و اعتمادبه‌نفس گروهی تبدیل می‌کند.</p></div>
+              <div class="sub-card"><span class="num-chip" style="margin-bottom:6px;">۲</span><strong style="display:block;font-size:0.85rem;margin-bottom:4px;">ساختن بعد از فروریختن</strong><p style="font-size:0.78rem;color:var(--muted);">در هفت‌سنگ بچه‌ها یاد می‌گیرند پس از به‌هم‌ریختن برج، با آرامش، تقسیم نقش و پوشش هم‌تیمی دوباره آن را بسازند.</p></div>
+              <div class="sub-card"><span class="num-chip" style="margin-bottom:6px;">۳</span><strong style="display:block;font-size:0.85rem;margin-bottom:4px;">عدالت و منع گره</strong><p style="font-size:0.78rem;color:var(--muted);">هم‌وزنی گروه‌ها در طناب‌کشی و ممنوعیت گره‌زدن طناب یا دُم، پایه پذیرش منصفانه برد و باخت است.</p></div>
+              <div class="sub-card"><span class="num-chip" style="margin-bottom:6px;">۴</span><strong style="display:block;font-size:0.85rem;margin-bottom:4px;">احترام، نوبت و کنترل هیجان</strong><p style="font-size:0.78rem;color:var(--muted);">در گرگ و گله، وسطی و لی‌لی، رعایت نوبت، گوش‌دادن به سوت و مراقبت از صورت همکلاسی مهم‌تر از بردن است.</p></div>
+            </div>
+          </div>
+
+          <!-- Subtab 2.4 -->
+          <div id="sc-myths" class="subtab-panel" data-subtab-group="sci-sec">
+            <div class="sub-card" style="margin-bottom:14px;">
+              <h3 style="font-size:0.93rem;font-weight:800;margin-bottom:6px;">جملات ساده و اثرگذار برای بازی شادتر بچه‌ها</h3>
+              <p style="font-size:0.81rem;color:var(--muted);">استفاده از عبارت‌های روشن و تشویقی، اضطراب بازی را کم می‌کند و همکاری و ایمنی را چند برابر بالا می‌برد:</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+                <span class="meta-pill">«اول ببین هم‌تیمی‌ات آماده است، بعد پاس بده!»</span>
+                <span class="meta-pill">«نشانه را پایین پاها بگیر تا همه با خیال راحت بازی کنند!»</span>
+                <span class="meta-pill">«پاها جلوتر از زانو، یک–دو–سه هم‌زمان بکشیم!»</span>
+                <span class="meta-pill">«سنگ و طناب را آزاد نگه دار؛ بازی منصفانه قشنگ‌تر است!»</span>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="sub-card">
+                <span class="myth-badge">باور غلط ۱</span>
+                <p style="font-size:0.84rem;font-weight:800;">«برای اصالت هفت‌سنگ و لی‌لی حتماً باید از سنگ واقعی استفاده کرد.»</p>
+                <span class="truth-badge">واقعیت علمی و ایمنی</span>
+                <p style="font-size:0.80rem;color:var(--muted);">سنگ‌های تیز و ناهموار خطر بریدگی، پرتاب ناخواسته و پیچ‌خوردن مچ پا دارند؛ استفاده از ۷ مکعب چوبی صاف و کیسه شن نرم هم ایمن‌تر است و هم همان لذت بازی را دارد.</p>
+              </div>
+              <div class="sub-card">
+                <span class="myth-badge">باور غلط ۲</span>
+                <p style="font-size:0.84rem;font-weight:800;">«در وسطی اگر توپ سنگین باشد و به سینه بزنیم بازی هیجان‌انگیزتر است.»</p>
+                <span class="truth-badge">واقعیت علمی و ایمنی</span>
+                <p style="font-size:0.80rem;color:var(--muted);">ضربه به صورت، چشم و بالاتنه باعث ترس کودک از ورزش می‌شود؛ در بازی ایمن مدارس فقط توپ سبک و نرم و هدف‌گیری پایین بدن (زیر زانو) مجاز است.</p>
+              </div>
+              <div class="sub-card">
+                <span class="myth-badge">باور غلط ۳</span>
+                <p style="font-size:0.84rem;font-weight:800;">«پیچاندن طناب دور مچ دست یا کمر باعث می‌شود محکم‌تر بکشیم.»</p>
+                <span class="truth-badge">واقعیت علمی و ایمنی</span>
+                <p style="font-size:0.80rem;color:var(--muted);">اگر کودک هنگام کشش تعادلش را از دست بدهد، طناب پیچیده رها نمی‌شود و فشار شدیدی به مچ دست، شانه و کمر وارد می‌کند؛ طناب همیشه باید آزاد در کف دست باشد.</p>
+              </div>
+              <div class="sub-card">
+                <span class="myth-badge">باور غلط ۴</span>
+                <p style="font-size:0.84rem;font-weight:800;">«در بازی گروهی فقط امتیاز و بردن مهم است.»</p>
+                <span class="truth-badge">واقعیت علمی و ایمنی</span>
+                <p style="font-size:0.80rem;color:var(--muted);">هدف اصلی بازی‌های بومی-محلی تقویت مهارت حرکتی، شادی، هم‌دلی و یادگیری پذیرش باخت در محیط امن است؛ تغییر منصفانه نقش‌ها همه بچه‌ها را در بازی شریک می‌کند.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PARENTS SMART SELECTOR, SAFETY & FIRST AID ==================== -->
+      <section id="tab-parents" class="tab-panel" role="tabpanel">
+        <!-- Smart Game & Safe Equipment Selector -->
+        <div class="section-block card">
+          <h2 style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">پیشنهادگر هوشمند بازی، جایگزین ایمن وسایل و ایمنی محیط</h2>
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:14px;">محیط بازی، تعداد کودکان و گروه سنی را انتخاب کنید تا بهترین بازی‌های مناسب و وسایل ایمن پیشنهادی نمایش داده شود:</p>
+
+          <div class="calc-controls">
+            <div>
+              <span class="calc-group-title">۱. محیط اجرای بازی</span>
+              <div class="calc-btn-row" id="placeGroup">
+                <button type="button" class="btn btn-soft active-chip" data-place="home">خانه و آپارتمان</button>
+                <button type="button" class="btn btn-soft" data-place="park">پارک و فضای باز</button>
+                <button type="button" class="btn btn-soft" data-place="school">حیاط یا سالن مدرسه</button>
+              </div>
+            </div>
+            <div>
+              <span class="calc-group-title">۲. تعداد کودکان</span>
+              <div class="calc-btn-row" id="countGroup">
+                <button type="button" class="btn btn-soft" data-count="small">۱ تا ۲ نفر</button>
+                <button type="button" class="btn btn-soft active-chip" data-count="mid">۳ تا ۶ نفر</button>
+                <button type="button" class="btn btn-soft" data-count="large">۷ تا ۱۶ نفر</button>
+              </div>
+            </div>
+            <div>
+              <span class="calc-group-title">۳. گروه سنی کودک</span>
+              <div class="calc-btn-row" id="ageGroup">
+                <button type="button" class="btn btn-soft active-chip" data-age="7_9">۷ تا ۹ سال</button>
+                <button type="button" class="btn btn-soft" data-age="10_12">۱۰ تا ۱۲ سال</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3" id="gameCalcResult"></div>
+        </div>
+
+        <!-- 4 Safety Axes & 6 Home Prep Checklist -->
+        <div class="section-block grid-2">
+          <div class="card">
+            <h3 style="font-size:0.98rem;font-weight:800;margin-bottom:8px;">۴ محور طلایی ایمنی (تفاوت اجرای مدرسه و منزل)</h3>
+            <div class="table-wrap nums">
+              <table style="min-width:440px;">
+                <thead><tr><th>محور ایمنی</th><th>اقدام در مدرسه</th><th>اقدام در خانه و پارک</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>پرتاب توپ در وسطی</strong></td><td>توپ فومی یا بادی سبک؛ بی‌امتیاز کردن پرتاب‌های بالای کمر و تاکید بر پایین پا (زیر زانو)</td><td>توپ ابری یا بادی خیلی نرم در فضای خالی از شکستنی؛ مراقبت کامل از صورت</td></tr>
+                  <tr><td><strong>ایمنی طناب و دُم</strong></td><td>طناب کنفی بدون گره (محیط ۱۰–۱۲ سانت)، گروه‌های هم‌وزن و منع پیچاندن دور مچ و کمر</td><td>شال یا طناب نرم بدون گره و بدون پیچاندن دور مچ یا کمر؛ پهن‌کردن فرش زیر پا</td></tr>
+                  <tr><td><strong>سنگ‌های هفت‌سنگ و لی‌لی</strong></td><td>۷ مکعب چوبی صاف (۷×۷×۳ سانت) + کیسه شن در لی‌لی + حفظ خط پرتاب ۷ متر</td><td>مکعب نرم یا چوبی صیقلی و توپ سبک تنیس یا پارچه‌ای با فاصله ایمن</td></tr>
+                  <tr><td><strong>پاس و برخورد بدنی</strong></td><td>ممنوعیت گرفتن بازیکن، هول‌دادن و مالیدن توپ به بدن؛ اطمینان از آمادگی گیرنده پیش از پاس</td><td>نظارت مداوم بزرگ‌تر و آموزش فرود آرام با زانوی خم روی کف‌پوش ضدلغزش</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:0.98rem;font-weight:800;margin-bottom:8px;">۶ اصل ایمن‌سازی فضای بازی پیش از شروع</h3>
+            <p style="font-size:0.80rem;color:var(--muted);margin-bottom:8px;">تنها ۲ دقیقه آماده‌سازی محیط، بخش بزرگی از زمین‌خوردن‌ها و آسیب‌های ساده را از بین می‌برد:</p>
+            <ul class="points-list nums">
+              <li><span class="num-chip">۱</span><span><strong>جمع‌آوری اشیای شکستنی:</strong> گلدان، قاب عکس و وسایل شیشه‌ای را از محدوده بازی دور کنید.</span></li>
+              <li><span class="num-chip">۲</span><span><strong>پوشاندن گوشه‌های تیز و سیم‌ها:</strong> لبه میزها را بپوشانید و سیم‌های برق روی زمین را جمع کنید.</span></li>
+              <li><span class="num-chip">۳</span><span><strong>کف ضدلغزش و هموار:</strong> در خانه فرش یا موکت ثابت پهن کنید تا کودک حین چرخش یا کشش سر نخورد.</span></li>
+              <li><span class="num-chip">۴</span><span><strong>اطمینان از استحکام وسایل بزرگ:</strong> کمدها و قفسه‌های نزدیک زمین بازی باید محکم و بی‌حرکت باشند.</span></li>
+              <li><span class="num-chip">۵</span><span><strong>پوشاک و کفش ورزشی مناسب:</strong> بند کفش بسته باشد و از جوراب سُر یا دمپایی برای دویدن استفاده نشود.</span></li>
+              <li><span class="num-chip">۶</span><span><strong>زمان مناسب و استراحت کوتاه:</strong> بازی را پیش از خستگی شدید کودک متوقف کنید و آب آشامیدنی در دسترس باشد.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 6-Step First Aid Protocol -->
+        <div class="section-block card">
+          <div class="warn-card">
+            <h3 style="font-size:0.98rem;font-weight:800;color:var(--danger-dark);margin-bottom:8px;">۶ مرحله واکنش صحیح هنگام زمین خوردن همکلاسی یا کودک</h3>
+            <p style="font-size:0.81rem;color:var(--ink);margin-bottom:10px;">شانه، آرنج، مچ دست و پا، انگشتان، زانو و کمر حساس‌ترین بخش‌ها در زمین‌خوردن‌های ورزشی هستند؛ در صورت افتادن، آرامش را حفظ کنید و این ۶ گام را انجام دهید:</p>
+            <div class="grid-3 nums">
+              <div class="sub-card"><span class="num-chip" style="margin-bottom:5px;">۱</span><strong style="display:block;font-size:0.83rem;">توقف فوری بازی</strong><p style="font-size:0.78rem;color:var(--muted);">سوت توقف را فوراً بزنید تا هیچ بازیکنی ناخواسته با فرد افتاده برخورد نکند.</p></div>
+              <div class="sub-card"><span class="num-chip" style="margin-bottom:5px;">۲</span><strong style="display:block;font-size:0.83rem;">حفظ فضا و خبر دادن</strong><p style="font-size:0.78rem;color:var(--muted);">همکلاسی‌ها دور او جمع نشوند و سریع معلم ورزش یا والد ناظر را باخبر کنند.</p></div>
+              <div class="sub-card"><span class="num-chip" style="margin-bottom:5px;">۳</span><strong style="display:block;font-size:0.83rem;">ممنوعیت کشیدن شتاب‌زده</strong><p style="font-size:0.78rem;color:var(--muted);">بچه‌ها هرگز نباید دست یا بدن همکلاسی افتاده را با عجله بکشند یا بلند کنند.</p></div>
+              <div class="sub-card"><span class="num-chip" style="margin-bottom:5px;">۴</span><strong style="display:block;font-size:0.83rem;">ارزیابی با کمک‌های اولیه</strong><p style="font-size:0.78rem;color:var(--muted);">معلم با دستکش بهداشتی و جعبه کمک‌های اولیه وضعیت هوشیاری، محل درد یا خراش را بررسی می‌کند.</p></div>
+              <div class="sub-card"><span class="num-chip" style="margin-bottom:5px;">۵</span><strong style="display:block;font-size:0.83rem;">همراهی ایمن در آسیب خفیف</strong><p style="font-size:0.78rem;color:var(--muted);">فقط در آسیب سبک و بعد از اطمینان بزرگ‌تر، از سمت آسیب‌دیده بازو را روی شانه حامی گذاشته و کمر را نگه دارید.</p></div>
+              <div class="sub-card"><span class="num-chip" style="margin-bottom:5px;">۶</span><strong style="display:block;font-size:0.83rem;">بررسی زمین و فرود نرم</strong><p style="font-size:0.78rem;color:var(--muted);">پیش از ادامه بازی عامل لغزش را برطرف کنید و فرود با زانوی خم را دوباره یادآوری نمایید.</p></div>
+            </div>
+            <div class="disclaimer-note">مطالب این بخش آموزشی و پیشگیرانه است. در صورت درد شدید، تورم پایدار، سرگیجه، لنگش یا درد گردن و کمر حتماً بازی را متوقف کنید و به پزشک یا اورژانس مراجعه نمایید.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="app-container footer-inner">
+      <span>آکادمی سه‌بعدی بازی‌های بومی-محلی و گروهی — <span data-school-name>دبستان پسرانه شهید حاجت‌مند</span></span>
+      <span>طراحی‌شده با محوریت ایمنی، همکاری گروهی و زبان ساده ویژه کودکان و والدین</span>
+    </div>
+  </footer>
+
+  <script src="../../school-config.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= Main Tabs & Subtabs ================= */
+      var isSimTabActive = true;
+      var onSimVisibilityChange = function () {};
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-selected', String(b === btn));
+          });
+          document.querySelectorAll('.tab-panel').forEach(function (p) {
+            p.classList.toggle('active', p.id === targetId);
+          });
+          isSimTabActive = (targetId === 'tab-sim');
+          onSimVisibilityChange();
+        });
+      });
+
+      document.querySelectorAll('[data-subtab-group]').forEach(function (bar) {
+        if (!bar.classList.contains('subtabs-bar')) return;
+        var group = bar.dataset.subtabGroup;
+        bar.querySelectorAll('.subtab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.dataset.subtab;
+            bar.querySelectorAll('.subtab-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            document.querySelectorAll('.subtab-panel[data-subtab-group="' + group + '"]').forEach(function (p) {
+              p.classList.toggle('active', p.id === id);
+            });
+          });
+        });
+      });
+
+      /* ================= Tab 3 Smart Game & Safe Equipment Selector ================= */
+      var selPlace = 'home', selCount = 'mid', selAge = '7_9';
+      function updateGameCalc() {
+        var grid = document.getElementById('gameCalcResult');
+        if (!grid) return;
+
+        var recGames = '', safeTools = '', spaceTip = '';
+        if (selPlace === 'home') {
+          if (selCount === 'small') {
+            recGames = 'لی‌لی خانگی، پاس آرام هدف‌دار با دست';
+            safeTools = 'چسب کاغذی روی فرش، کیسه شن نرم (یا جوراب گلوله‌شده) و توپ ابری سبک';
+            spaceTip = 'یک راهروی ۳ متری بدون میز و شکستنی کافی است؛ زمان بازی ۱۵ دقیقه همراه با استراحت.';
+          } else {
+            recGames = 'وسطی آرام (تک‌توپه کوچک)، دُم‌کشی نشسته یا خیلی آرام، طناب‌کشی ملایم با شال';
+            safeTools = 'توپ ابری یا بادکنک، شال پارچه‌ای بلند و نرم بدون هیچ گره';
+            spaceTip = 'لبه میزها پوشیده باشد، فرش ثابت پهن شود و فقط ضربه زیر زانو امتیاز داشته باشد.';
+          }
+        } else if (selPlace === 'park') {
+          if (selCount === 'small') {
+            recGames = 'لی‌لی با کیسه شن و پرتاب هدف‌گیری به مکعب چوبی';
+            safeTools = 'کیسه شن پارچه‌ای، توپ سبک تنیس یا پلاستیکی نرم، ۷ مکعب چوبی صاف';
+            spaceTip = 'چمن هموار یا کف‌پوش پارک را انتخاب کنید و از بازی نزدیک خیابان و درختان سنگی پرهیز نمایید.';
+          } else if (selCount === 'mid') {
+            recGames = 'وسطی تک‌توپه، گرگ و گله، هفت‌سنگ سبک یا دُم‌کشی';
+            safeTools = 'توپ فومی سبک، نوار پارچه‌ای آزاد پشت کمر و ۷ مکعب چوبی بدون لبه تیز';
+            spaceTip = 'حداقل فاصله ۵ تا ۷ متری را برای پرتاب نگه دارید و آب آشامیدنی همراه داشته باشید.';
+          } else {
+            recGames = 'وسطی دو توپه، هفت‌سنگ گروهی، دُم‌کشی و گرگ و گله پرنشاط';
+            safeTools = '۲ توپ نرم هم‌اندازه، نوارهای پارچه‌ای رنگی، مخروط‌های نرم مرزبندی و مکعب چوبی';
+            spaceTip = 'گروه‌ها را از نظر سن و توان مساوی تقسیم کنید و بعد از هر ۲۰ دقیقه ۵ دقیقه استراحت دهید.';
+          }
+        } else {
+          if (selCount === 'small') {
+            recGames = 'لی‌لی خطی، پرتاب دقتی هفت‌سنگ و تمرین پاس تک‌حلقه';
+            safeTools = 'کیسه شن، توپ مینی‌بسکتبال سبک و مکعب چوبی ۷×۷×۳ سانتی‌متری';
+            spaceTip = 'پیش از تمرین کف‌پوش سالن یا آسفالت حیاط را از نظر نبود سنگ‌ریزه و خیسی بررسی کنید.';
+          } else if (selCount === 'mid') {
+            recGames = 'تک‌حلقه (قانون ۳ پاس)، وسطی، گرگ و گله و هفت‌سنگ';
+            safeTools = 'کاور دو رنگ، توپ نرم فومی، ۷ مکعب چوبی صیقلی و سوت داور';
+            spaceTip = 'نوبت‌ها را به‌صورت عادلانه بچرخانید تا همه دانش‌آموزان به یک اندازه بازی کنند.';
+          } else {
+            recGames = 'وسطی دو توپه (۱۸×۹ متر)، طناب‌کشی هم‌وزن، هفت‌سنگ، دُم‌کشی و تک‌حلقه';
+            safeTools = 'طناب کنفی بدون گره با ۵ نوار رنگی، ۲ توپ فومی، مکعب چوبی و جعبه کمک‌های اولیه';
+            spaceTip = 'برای رعایت ایمنی در کلاس شلوغ، از تیم‌های ۴ تا ۸ نفره و چرخش سریع نوبت استفاده کنید.';
+          }
+        }
+
+        if (selAge === '7_9') {
+          spaceTip += ' برای سن ۷ تا ۹ سال، مرز اصابت وسطی را محدودتر (فقط زیر زانو) نگه دارید.';
+        } else {
+          spaceTip += ' برای سن ۱۰ تا ۱۲ سال، قوانین همکاری مثل ۳ پاس تک‌حلقه و تقسیم نقش هفت‌سنگ بسیار عالی است.';
+        }
+
+        var cards = [
+          { tag: 'بازی‌های پیشنهادی مناسب شما', val: recGames, desc: 'انتخاب‌شده بر اساس محیط، تعداد بچه‌ها و سن کودک.' },
+          { tag: 'وسایل ایمن جایگزین', val: safeTools, desc: 'بدون سنگ تیز، بدون توپ سفت و بدون گره‌زدن طناب یا پارچه.' },
+          { tag: 'تنظیم فضا و ایمنی', val: selAge === '7_9' ? 'قواعد ساده و هدف‌گیری زیر زانو' : 'تمرین تقسیم توجه و همکاری گروهی', desc: spaceTip }
+        ];
+        grid.innerHTML = cards.map(function (c) {
+          return '<div class="sub-card">' +
+            '<span style="font-size:0.74rem;font-weight:800;color:var(--primary-dark);">' + c.tag + '</span>' +
+            '<div class="nums" style="font-size:0.90rem;font-weight:800;margin:4px 0 6px;">' + c.val + '</div>' +
+            '<p class="nums" style="font-size:0.78rem;color:var(--muted);line-height:1.6;">' + c.desc + '</p>' +
+          '</div>';
+        }).join('');
+      }
+
+      document.querySelectorAll('#placeGroup .btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          selPlace = b.dataset.place;
+          document.querySelectorAll('#placeGroup .btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          updateGameCalc();
+        });
+      });
+      document.querySelectorAll('#countGroup .btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          selCount = b.dataset.count;
+          document.querySelectorAll('#countGroup .btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          updateGameCalc();
+        });
+      });
+      document.querySelectorAll('#ageGroup .btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          selAge = b.dataset.age;
+          document.querySelectorAll('#ageGroup .btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          updateGameCalc();
+        });
+      });
+      updateGameCalc();
+
+      /* ================= Lesson Content Data (All 8 Games in Pure Kid/Parent Persian!) ================= */
+      var GAME_DATA = {
+        vasati_single: {
+          badge: '۱. وسطی تک‌توپه',
+          specs: ['دو گروه مساوی (+۱ بازیکن آزاد در تعداد فرد)', 'یک توپ بادی یا فومی سبک', 'محدوده مرکزی مشخص'],
+          correctTitle: 'پرتاب آرام پایین بدن، جاخالی چابک و گرفتن توپ در هوا (روش درست)',
+          correctDesc: 'گروه وسط داخل محدوده می‌ماند و گروه بیرونی با توپ سبک و نرم به سمت پایین بدن (زیر زانو) پرتاب می‌کند. گرفتن توپ در هوا پیش از خوردن به زمین امتیاز «گل» دارد و آخرین بازیکن با ماندن در برابر ۱۰ پرتاب می‌تواند یارانش را برگرداند.',
+          errorTitle: 'پرتاب به بالاتنه و صورت یا خروج از خط محدوده (اشتباه رایج)',
+          errorDesc: 'پرتاب محکم به سمت سینه و صورت برای همکلاسی خطرناک است و بیرون رفتن پای بازیکن وسط از خط زمین نیز خطای فنی محسوب می‌شود.',
+          kidCueOk: 'رمز طلایی: «آرام به سمت پاها پرتاب کن، روی سینه پا آماده باش و حواست به خط زمین باشد!»',
+          kidCueErr: 'هشدار ایمنی: هرگز به سمت صورت یا سینه دوستانت پرتاب نکن و از خط وسط بیرون نرو!',
+          criteria: [
+            'استفاده از توپ بادی یا فومی سبک و بی‌خطر در محیط هموار',
+            'نشانه گرفتن کنترل‌شده به پایین بدن (ترجیحاً زیر زانو)',
+            'ماندن کامل هر دو پا درون محدوده مرکزی حین جاخالی دادن',
+            'گرفتن توپ در هوا با دو دست آماده برای کسب امتیاز «گل»'
+          ],
+          errors: [
+            'پرتاب پرقدرت به سمت سر، چشم، صورت یا بالای کمر',
+            'خارج شدن پای بازیکن وسط از خط مرزی زمین هنگام جاخالی',
+            'استفاده از توپ سفت و سنگین به‌جای توپ نرم و سبک',
+            'رعایت نکردن نوبت و پرتاب بدون دیدن آمادگی همکلاسی'
+          ]
+        },
+        vasati_double: {
+          badge: '۱. وسطی دو توپه',
+          specs: ['زمین ۱۸ × ۹ متر (سه‌بخش)', '۳ گروه مساوی', '۲ توپ فومی نرم'],
+          correctTitle: 'تقسیم توجه هم‌زمان به دو سمت زمین در محوطه سه‌بخشی (روش درست)',
+          correctDesc: 'زمین به سه بخش مساوی تقسیم می‌شود؛ یک گروه در وسط و دو گروه در دو جناح با دو توپ جداگانه مستقر می‌شوند. پرتاب‌ها از دو طرف پایین و کنترل‌شده است تا گروه وسط با پایش دوطرفه و جاخالی چابک درون بخش خود بماند.',
+          errorTitle: 'پرتاب به بالاتنه یا عبور از خط بخش تعیین‌شده (اشتباه رایج)',
+          errorDesc: 'پرتاب به بالای کمر و سر باعث آسیب می‌شود و بیرون آمدن بازیکنان از محوطه تعیین‌شده خود جریان منصفانه بازی را به هم می‌زند.',
+          kidCueOk: 'رمز طلایی: «سرت را آرام بچرخان تا هر دو توپ را ببینی و داخل خانه خودت بمان!»',
+          kidCueErr: 'هشدار: عبور از خط بخش و پرتاب توپ به بالای بدن خطای فنی و ایمنی است!',
+          criteria: [
+            'رسم مستطیل سه‌بخشی (در مقیاس استاندارد ۱۸ × ۹ متر)',
+            'پایش هم‌زمان دو جناح و جابه‌جایی چابک داخل بخش میانی',
+            'پرتاب کنترل‌شده دو توپ نرم تنها به سمت پایین بدن',
+            'جابه‌جایی گروه برنده به بخش وسط در پایان زمان بازی'
+          ],
+          errors: [
+            'تمرکز روی یک توپ و غافل ماندن کامل از توپ دوم',
+            'پرتاب توپ به سمت صورت یا سینه بازیکنان وسط',
+            'گذاشتن پا بیرون از مرز محوطه تعیین‌شده هر گروه',
+            'استفاده از دو توپ سفت یا ناهماهنگ'
+          ]
+        },
+        haftsang_throw: {
+          badge: '۲. هفت‌سنگ (پرتاب ۷ متری)',
+          specs: ['فاصله پرتاب ۷ متر · قوس شروع ۱٫۵ متر', '۷ مکعب چوبی ۷×۷×۳ سانتی‌متری', 'توپ سبک'],
+          correctTitle: 'پرتاب دقیق از پشت خط ۷ متر روی ۷ مکعب چوبی ایمن (روش درست)',
+          correctDesc: 'به‌جای سنگ‌های تیز، ۷ مکعب چوبی صاف و سیاه‌وسفید در مرکز دایره چیده می‌شود. مهاجم پای خود را پشت خط پرتاب ۷ متری نگه می‌دارد و مدافع نیز پشت قوس دفاعی منتظر می‌ماند تا با فرو ریختن برج بازی آغاز شود.',
+          errorTitle: 'عبور پای پرتاب‌کننده از خط ۷ متر و نزدیک‌شدن مدافع (اشتباه رایج)',
+          errorDesc: 'لمس یا رد کردن خط پرتاب باعث از دست رفتن نوبت می‌شود و عبور مدافع از قوس دفاع هنگام پرتاب آغازین خطر برخورد توپ پرشتاب را بالا می‌برد.',
+          kidCueOk: 'رمز طلایی: «نوک کفشت پشت خط بماند؛ چشم روی مکعب وسط و پرتاب روان!»',
+          kidCueErr: 'خطای خط: پای جلو روی خط پرتاب نرود و مدافع پیش از ضربه داخل قوس نیاید!',
+          criteria: [
+            'استفاده از ۷ مکعب چوبی هم‌اندازه و صاف به‌جای سنگ تیز',
+            'توقف کامل پای جلوی پرتاب‌کننده پشت خط ۷ متری',
+            'ایستادن مدافعان پشت نیم‌دایره دفاع در زمان پرتاب آغازین',
+            'فرو ریختن تمیز برج پیش از دویدن برای بازچینی'
+          ],
+          errors: [
+            'گذاشتن پا روی خط پرتاب یا عبور از آن حین رهاکردن توپ',
+            'عبور کامل پای مدافع از قوس دفاع هنگام پرتاب آغازین',
+            'استفاده از سنگ‌های ناهموار و تیز با خطر آسیب',
+            'نگه‌داشتن توپ بدون پرتاب بیش از حد مجاز'
+          ]
+        },
+        haftsang_rebuild: {
+          badge: '۲. هفت‌سنگ (چیدن و جاخالی)',
+          specs: ['حداکثر ۲ مهاجم کنار برج', 'ممنوعیت گرفتن یا مالیدن توپ', 'همکاری و پوشش هم‌تیمی'],
+          correctTitle: 'بازچینی منظم توسط حداکثر ۲ مهاجم همراه با پوشش هم‌تیمی (روش درست)',
+          correctDesc: 'پس از ریختن مکعب‌ها، حداکثر ۲ مهاجم برای چیدن منظم وارد دایره کوچک می‌شوند و هم‌تیمی آن‌ها با جاخالی و هوشیاری حواسش به توپ است. مدافع فقط از فاصله ایمن با پرتاب پایین و پاسکاری سعی در زدن مهاجمان دارد.',
+          errorTitle: 'چسبیدن مدافع به مهاجم و مالیدن توپ به بدن (اشتباه رایج)',
+          errorDesc: 'گرفتن لباس بازیکن، بستن راه حرکت او و مالیدن مستقیم توپ به بدن مهاجم به‌جای پرتاب، هم خطای جدی بازی است و هم خطر برخورد و زمین‌خوردن دارد.',
+          kidCueOk: 'رمز طلایی: «یک نفر می‌چیند، هم‌تیمی‌اش مراقب توپ است؛ با هم کار کنید!»',
+          kidCueErr: 'خطای جدی: هرگز بازیکن را با دست نگیر و توپ را مستقیم به بدنش نمال!',
+          criteria: [
+            'ورود هم‌زمان حداکثر ۲ مهاجم به دایره چیدمان مکعب‌ها',
+            'چیدن مکعب‌ها به ترتیب و پایداری برج پس از برداشتن دست',
+            'پاسکاری و پرتاب کنترل‌شده مدافع بدون نزدیک‌شدن بیش‌ازحد',
+            'ماندن همه بازیکنان درون مرزهای مشخص‌شده زمین'
+          ],
+          errors: [
+            'چسبیدن مستقیم توپ به بدن مهاجم یا گرفتن دست و لباس او',
+            'تجمع بیش از ۲ مهاجم در دایره کوچک و برخورد به هم',
+            'خروج مهاجم از زمین بازی برای فرار از توپ',
+            'نگه‌داشتن طولانی توپ توسط مدافع به‌جای پاس و حرکت'
+          ]
+        },
+        tug_school: {
+          badge: '۳. طناب‌کشی (مقیاس مدرسه)',
+          specs: ['۲ خط موازی به فاصله ۳ متر', 'طناب کنفی بدون گره', 'دو گروه مساوی و هم‌وزن'],
+          correctTitle: 'کشش هم‌زمان تیمی با پاهای جلوتر از زانو و دست آزاد (روش درست)',
+          correctDesc: 'دو تیم هم‌وزن پشت دو خط موازی ۳ متری می‌ایستند، طناب بدون گره را آزاد در دست می‌گیرند و پاها را جلوتر از زانو روی زمین قفل می‌کنند. با سوت شروع، تیمی که علامت قرمز وسط را از خط خود عبور دهد برنده است.',
+          errorTitle: 'پیچاندن طناب دور مچ یا کمر و جلو افتادن زانوها (خطای پرخطر)',
+          errorDesc: 'پیچاندن طناب دور مچ دست یا کمر در صورت زمین‌خوردن اجازه رهاکردن فوری را نمی‌دهد و فشار کششی شدیدی به مچ و کمر وارد می‌کند.',
+          kidCueOk: 'رمز طلایی: «طناب فقط داخل کف دست؛ پاها جلو، پشت صاف و با هم بکشید!»',
+          kidCueErr: 'خطر جدی: هرگز طناب را دور مچ دست یا کمرت نپیچان و گره نزن!',
+          criteria: [
+            'هم‌وزن و مساوی بودن دو گروه در دو سوی خط ۳ متری',
+            'استفاده از طناب کنفی بدون گره و بدون مانع حرکت',
+            'قرار گرفتن پاها جلوتر از زانو و هماهنگی کل تیم با سوت',
+            'نگه‌داشتن آزاد طناب تنها با کف دست و انگشتان'
+          ],
+          errors: [
+            'پیچاندن یا گره‌زدن طناب دور مچ دست، بازو یا کمر',
+            'گرفتن طناب جلوتر از علامت رنگی مجاز',
+            'خم شدن جلوتر از زانوها و از دست دادن تعادل پاها',
+            'ادامه کشیدن پس از سوت توقف یا زمین‌خوردن حریف'
+          ]
+        },
+        tug_ribbon: {
+          badge: '۳. طناب‌کشی (نمای ۵ نوار)',
+          specs: ['نوار قرمز وسط · زرد ۴ متر · مشکی ۵ متر', 'طناب ضخیم ۱۰ تا ۱۲ سانتی‌متری محیط', 'مسابقه ۲ کشش از ۳'],
+          correctTitle: 'شناخت دقیق ۵ نوار رنگی طناب در رقابت استاندارد (روش درست)',
+          correctDesc: 'روی طناب مسابقاتی ۵ نوار رنگی بسته می‌شود: یک نوار قرمز در مرکز برای تعیین برنده، دو نوار زرد در فاصله ۴ متری از مرکز و دو نوار مشکی در فاصله ۵ متری برای تعیین محل مجاز ایستادن نخستین بازیکن هر تیم.',
+          errorTitle: 'گرفتن طناب جلوتر از نوار مجاز و بی‌توجهی به سوت (اشتباه رایج)',
+          errorDesc: 'در کشش‌های استاندارد، بازیکن اول نباید جلوتر از علامت رنگی تعیین‌شده را بگیرد؛ همچنین رعایت نکردن تعادل پاها و گره‌زدن طناب خطای فنی است.',
+          kidCueOk: 'رمز طلایی: «دست اول پشت نوار مشکی، چشم به حرکت نوار قرمز وسط!»',
+          kidCueErr: 'خطای فنی: جلوتر گرفتن از نوار مجاز و پیچیدن طناب دور بدن ممنوع است!',
+          criteria: [
+            'نصب دقیق نوار قرمز مرکزی، دو نوار زرد و دو نوار مشکی',
+            'استقرار نخستین بازیکن هر تیم پشت علامت مجاز طناب',
+            'نگه‌داشتن کشش منظم تا عبور کامل نوار قرمز از خط',
+            'استراحت کوتاه و منصفانه میان کشش‌های پی‌درپی'
+          ],
+          errors: [
+            'گرفتن طناب از بخش ممنوع جلوتر از نوار بیرونی',
+            'گره زدن در طول طناب برای سر نخوردن دست',
+            'هم‌وزن نبودن دو تیم شرکت‌کننده در مسابقه',
+            'کشیدن ناگهانی پیش از سوت شروع داور'
+          ]
+        },
+        hopscotch: {
+          badge: '۴. لی‌لی با کیسه شن',
+          specs: ['جدول ایمن شماره‌دار حیاط', 'کیسه شن نرم به‌جای سنگ', 'الگوی رایج مدارس'],
+          correctTitle: 'پرتاب آرام کیسه شن، جهش تک‌پا و فرود نرم زانو (روش درست)',
+          correctDesc: 'در این بازی که شیوه خط‌کشی آن در مدارس مختلف کمی تفاوت دارد، به‌جای سنگ سخت از یک کیسه شن کوچک و نرم استفاده می‌کنیم. کودک با حفظ تعادل روی یک پا می‌پرد و در فرود، سینه پا و زانوی نرم را برای جذب ضربه به کار می‌برد.',
+          errorTitle: 'فرود خشک روی پاشنه و پا گذاشتن روی خطوط جدول (اشتباه رایج)',
+          errorDesc: 'فرود سفت با زانوی قفل‌شده و پاشنه، ضربه زیادی به مچ پا و زانو می‌زند و رفتن کف پا روی خطوط جدول نیز خطای بازی است.',
+          kidCueOk: 'رمز طلایی: «مثل پرنده بی‌صدا روی پنجه فرود بیا و زانویت را نرم خم کن!»',
+          kidCueErr: 'خطا: روی خط‌ها پا نگذار و با زانوی سفت و پاشنه زمین را نکوب!',
+          criteria: [
+            'استفاده از کیسه شن نرم پارچه‌ای به‌جای سنگ تیز و سخت',
+            'انداختن آرام کیسه درون خانه بدون پرش خارج از خط',
+            'حفظ تعادل روی یک پا با نگاه جلو و دست‌های آزاد در طرفین',
+            'فرود نرم روی سینه پا با زانوی کمی خم در تمام خانه‌ها'
+          ],
+          errors: [
+            'گذاشتن پا یا کیسه شن روی خطوط مرزی جدول',
+            'فرود محکم و خشک روی پاشنه با زانوی صاف و قفل',
+            'استفاده از سنگ سنگین که ممکن است زیر پا بچرخد',
+            'رعایت نکردن نوبت همکلاسی‌ها در بازی گروهی'
+          ]
+        },
+        chase_wolf: {
+          badge: '۵. گرگ و گله',
+          specs: ['۱ گرگ + گله (بیش از ۵ نفر)', 'خط آغل امن + محوطه آزاد', 'الگوی ایمن رایج مدارس'],
+          correctTitle: 'دویدن چابک و تغییر جهت بدون برخورد بدنی (روش درست)',
+          correctDesc: 'پس از گفت‌وگوی آهنگین معروف («گرگم و گله می‌برم...»)، بازیکنان گله با سرعت و چرخش نرم در فضای آزاد حرکت می‌کنند تا به خط آغل امن برسند و گرگ تنها با لمس آرام و بدون برخورد آن‌ها را تعقیب می‌کند.',
+          errorTitle: 'هول دادن، گرفتن لباس و برخورد خشن داخل آغل (اشتباه رایج)',
+          errorDesc: 'در این بازی هیچ‌گونه هول دادن، کشیدن دست یا لباس و برخورد تن‌به‌تن مجاز نیست و حفظ فاصله امن هنگام تغییر جهت از زمین‌خوردن جلوگیری می‌کند.',
+          kidCueOk: 'رمز طلایی: «چابک بپر و جهت عوض کن، اما بدون هول دادن دوستانت!»',
+          kidCueErr: 'خطا: گرفتن لباس، سدکردن راه یا هول دادن همکلاسی ممنوع است!',
+          criteria: [
+            'تعیین روشن خط آغل امن و محدوده هموار بازی',
+            'آغاز منظم بازی با گفت‌وگوی گروهی و گوش دادن به فرمان',
+            'دویدن روی سینه پا با تغییر جهت سریع و فاصله امن',
+            'تماس خیلی آرام و محترمانه به‌جای گرفتن یا هول‌دادن'
+          ],
+          errors: [
+            'هل دادن یا گرفتن لباس همکلاسی هنگام تعقیب',
+            'دویدن داخل فضاهای تنگ، لیز یا نزدیک ستون‌ها',
+            'نادیده گرفتن خط آغل امن و ادامه تعقیب در آن',
+            'رعایت نکردن نوبت برای تعویض نقش گرگ'
+          ]
+        },
+        chase_domkeshi: {
+          badge: '۵. دُم‌کشی (دایره)',
+          specs: ['دایره بزرگ علامت‌گذاری‌شده', 'نوار پارچه‌ای آزاد پشت کمر', 'تقویت چابکی و فریب حرکتی'],
+          correctTitle: 'چرخش سریع درون دایره و گرفتن تمیز نوار آزاد دُم (روش درست)',
+          correctDesc: 'هر بازیکن نوار پارچه‌ای سبکی را آزادانه (بدون گره) پشت کمر خود قرار می‌دهد و همه درون دایره بزرگ با چرخش و فریب حرکتی تلاش می‌کنند نوار دیگران را بکشند. این مهارت پایه چابکی دریبل و پاس هندبال هم هست.',
+          errorTitle: 'گره‌زدن پارچه به کمر و خروج از دایره (خطای ایمنی)',
+          errorDesc: 'گره‌زدن نوار پارچه دور کمر اکیداً ممنوع است؛ چون هنگام کشیده شدن، به‌جای آزادشدن نوار باعث کشیدگی ناگهانی کمر و زمین‌خوردن بازیکن می‌شود.',
+          kidCueOk: 'رمز طلایی: «نوار را خیلی آزاد پشت کمرت بگذار؛ فقط دُم را بگیر، نه لباس را!»',
+          kidCueErr: 'خطرناک: گره‌زدن نوار پارچه دور کمر ممنوع است و آسیب کمر دارد!',
+          criteria: [
+            'قراردادن آزاد نوار پارچه‌ای پشت کمر بدون هیچ‌گونه گره',
+            'ماندن کامل بازیکنان درون دایره بزرگ علامت‌گذاری‌شده',
+            'استفاده از چرخش و گام کوتاه برای محافظت از دُم خود',
+            'کشیدن فقط انتهای آزاد پارچه بدون برخورد با بدن حریف'
+          ],
+          errors: [
+            'گره‌زدن محکم پارچه به کمربند یا لباس (ممنوع!)',
+            'بیرون دویدن از دایره بازی برای فرار از کشیده‌شدن دُم',
+            'گرفتن کمر یا لباس بازیکن مقابل به‌جای نوار دُم',
+            'پذیرفتن نکردن قانون خروج بعد از کشیده‌شدن دُم'
+          ]
+        },
+        onehoop: {
+          badge: '۶. تک‌حلقه (قانون ۳ پاس)',
+          specs: ['یک حلقه مینی‌بسکتبال', 'تیم‌های ۴ یا ۵ نفره با کاور دو رنگ', 'حداقل ۳ پاس پیش از شوت'],
+          correctTitle: 'ثبات پا حین مالکیت، گردش حداقل ۳ پاس و شوت تیمی (روش درست)',
+          correctDesc: 'دو تیم با کاورهای متمایز روبه‌روی یک حلقه بازی می‌کنند. بازیکن هنگام داشتن توپ حق راه‌رفتن یا دویدن ندارد و تیم باید حتماً حداقل ۳ پاس پی‌درپی بدهد تا اجازه شوت پیدا کند. اگر شوت گل نشود، دوباره ۳ پاس تازه لازم است.',
+          errorTitle: 'راه‌رفتن با توپ در دست و شوت پیش از ۳ پاس (اشتباه رایج)',
+          errorDesc: 'حرکت‌کردن با توپ در دست، شوت‌زدن پیش از پاس سوم، یا پاس دادن بدون اطمینان از آمادگی هم‌تیمی خطاست و توپ را در بالای زمین به تیم مقابل می‌سپارد.',
+          kidCueOk: 'رمز طلایی: «پاهایت میخکوب! پاس اول، دوم، سوم… حالا نوبت شوت تیمی!»',
+          kidCueErr: 'خطای بازی: با توپ راه نرو و پیش از پاس سوم به حلقه شوت نزن!',
+          criteria: [
+            'توقف کامل هر دو پا در لحظه در اختیار داشتن توپ',
+            'اجرای حداقل ۳ پاس دقیق بین هم‌تیمی‌ها پیش از هر شوت',
+            'اطمینان از آماده بودن هم‌تیمی پیش از ارسال پاس',
+            'شروع دوباره از بالای زمین روبه‌روی حلقه پس از خطا'
+          ],
+          errors: [
+            'راه‌رفتن یا دویدن با توپ در دست (خطای فنی)',
+            'شوت زدن تک‌روانه پیش از تکمیل حداقل ۳ پاس',
+            'پاس دادن ناگهانی وقتی هم‌تیمی به توپ نگاه نمی‌کند',
+            'بی‌توجهی به خروج توپ از خطوط کنار زمین'
+          ]
+        }
+      };
+
+      var activeSkill = 'vasati', activeMode = 'correct';
+      var vasatiTool = 'single', haftTool = 'throw', tugTool = 'school', chaseTool = 'wolf';
+      var simPlaying = true, simSpeed = 1, showGuides = true, showJoints = false;
+      var updateScenePropsHook = function () {};
+
+      function getCurrentDataKey() {
+        if (activeSkill === 'vasati') return vasatiTool === 'double' ? 'vasati_double' : 'vasati_single';
+        if (activeSkill === 'haftsang') return haftTool === 'rebuild' ? 'haftsang_rebuild' : 'haftsang_throw';
+        if (activeSkill === 'tug') return tugTool === 'ribbon' ? 'tug_ribbon' : 'tug_school';
+        if (activeSkill === 'chase') return chaseTool === 'domkeshi' ? 'chase_domkeshi' : 'chase_wolf';
+        return activeSkill;
+      }
+
+      function syncSkillUI() {
+        var key = getCurrentDataKey();
+        var data = GAME_DATA[key];
+        var isErr = (activeMode === 'error');
+
+        document.getElementById('vasatiSubBox').classList.toggle('is-visible', activeSkill === 'vasati');
+        document.getElementById('haftSubBox').classList.toggle('is-visible', activeSkill === 'haftsang');
+        document.getElementById('tugSubBox').classList.toggle('is-visible', activeSkill === 'tug');
+        document.getElementById('chaseSubBox').classList.toggle('is-visible', activeSkill === 'chase');
+
+        document.getElementById('simPatternBadge').textContent = data.badge + (isErr ? ' — اشتباه رایج' : ' — روش درست');
+        document.getElementById('simStatusDot').style.background = isErr ? '#EF4444' : '#16B364';
+        document.getElementById('lessonBar').classList.toggle('is-error', isErr);
+        document.getElementById('activeLessonTitle').textContent = isErr ? data.errorTitle : data.correctTitle;
+        document.getElementById('activeLessonDesc').textContent = isErr ? data.errorDesc : data.correctDesc;
+        document.getElementById('activeKidCue').textContent = isErr ? data.kidCueErr : data.kidCueOk;
+        document.getElementById('pointsHeading').textContent = isErr ? '۴ خطای رایج و راه اصلاح' : '۴ نکته طلایی اجرای درست';
+
+        document.getElementById('activeSpecRow').innerHTML = data.specs.map(function (sp) {
+          return '<span class="spec-tag">' + sp + '</span>';
+        }).join('');
+
+        var list = isErr ? data.errors : data.criteria;
+        document.getElementById('activePointsList').innerHTML = list.map(function (item) {
+          return '<li><span class="' + (isErr ? 'dot-err' : 'dot-ok') + '"></span><span>' + item + '</span></li>';
+        }).join('');
+
+        document.querySelectorAll('#skillList .skill-btn').forEach(function (b) {
+          b.classList.toggle('active-chip', b.dataset.skill === activeSkill);
+        });
+        document.querySelectorAll('#modeSwitch .btn').forEach(function (b) {
+          b.classList.remove('active-success', 'active-error');
+          if (b.dataset.mode === activeMode) b.classList.add(isErr ? 'active-error' : 'active-success');
+        });
+        updateScenePropsHook();
+      }
+
+      document.querySelectorAll('#skillList .skill-btn').forEach(function (b) {
+        b.addEventListener('click', function () { activeSkill = b.dataset.skill; syncSkillUI(); });
+      });
+      document.querySelectorAll('#modeSwitch .btn').forEach(function (b) {
+        b.addEventListener('click', function () { activeMode = b.dataset.mode; syncSkillUI(); });
+      });
+      document.querySelectorAll('#vasatiToolGroup .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          vasatiTool = b.dataset.vasatiTool;
+          document.querySelectorAll('#vasatiToolGroup .seg-btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          syncSkillUI();
+        });
+      });
+      document.querySelectorAll('#haftToolGroup .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          haftTool = b.dataset.haftTool;
+          document.querySelectorAll('#haftToolGroup .seg-btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          syncSkillUI();
+        });
+      });
+      document.querySelectorAll('#tugToolGroup .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          tugTool = b.dataset.tugTool;
+          document.querySelectorAll('#tugToolGroup .seg-btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          syncSkillUI();
+        });
+      });
+      document.querySelectorAll('#chaseToolGroup .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          chaseTool = b.dataset.chaseTool;
+          document.querySelectorAll('#chaseToolGroup .seg-btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          syncSkillUI();
+        });
+      });
+
+      document.querySelectorAll('#speedBar .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          simSpeed = parseFloat(b.dataset.speed) || 1;
+          document.querySelectorAll('#speedBar .seg-btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+        });
+      });
+
+      var playBtn = document.getElementById('playPauseBtn');
+      var playIcon = document.getElementById('playPauseIcon');
+      function togglePlayPause() {
+        simPlaying = !simPlaying;
+        playBtn.classList.toggle('is-paused', !simPlaying);
+        playIcon.innerHTML = simPlaying
+          ? '<rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/>'
+          : '<polygon points="8,4.5 20,12 8,19.5"/>';
+        var dot = document.getElementById('simStatusDot');
+        if (dot && activeMode !== 'error') dot.style.background = simPlaying ? '#16B364' : '#0D9488';
+      }
+      playBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+      playBtn.addEventListener('click', function (e) { e.stopPropagation(); togglePlayPause(); });
+      window.addEventListener('keydown', function (e) {
+        if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'BUTTON') {
+          e.preventDefault(); togglePlayPause();
+        }
+      });
+
+      /* ================= Ambient Background Canvas ================= */
+      (function initAmbientBg() {
+        var bgCanvas = document.getElementById('bgAmbientCanvas');
+        if (!bgCanvas) return;
+        var ctx = bgCanvas.getContext('2d');
+        if (!ctx) return;
+        function makeGlow(size, c0, c1) {
+          var off = document.createElement('canvas'); off.width = size; off.height = size;
+          var octx = off.getContext('2d');
+          var g = octx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+          g.addColorStop(0, c0); g.addColorStop(0.5, c1); g.addColorStop(1, 'rgba(255,255,255,0)');
+          octx.fillStyle = g; octx.fillRect(0, 0, size, size);
+          return off;
+        }
+        var sprites = [
+          makeGlow(160, 'rgba(20,184,166,0.30)', 'rgba(20,184,166,0.07)'),
+          makeGlow(160, 'rgba(217,119,6,0.22)', 'rgba(217,119,6,0.06)'),
+          makeGlow(160, 'rgba(234,88,12,0.18)', 'rgba(234,88,12,0.05)')
+        ];
+        var vw = window.innerWidth, vh = window.innerHeight;
+        function resizeBg() { vw = Math.max(320, window.innerWidth); vh = Math.max(320, window.innerHeight); bgCanvas.width = vw; bgCanvas.height = vh; }
+        resizeBg(); window.addEventListener('resize', resizeBg);
+        var auras = Array.from({ length: 5 }, function (_, i) {
+          return { x: (i + 0.5) / 5 * vw, y: (i * 0.37 % 1) * vh, vx: (i % 2 ? 1 : -1) * 16, vy: (i % 3 ? -1 : 1) * 12, r: 230, sp: sprites[i % sprites.length] };
+        });
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var lastT = performance.now(), renderedOnce = false;
+        function loop(now) {
+          if (!reduceMotion) requestAnimationFrame(loop);
+          if (document.hidden && renderedOnce) { lastT = now; return; }
+          if (renderedOnce && now - lastT < 40) return;
+          var dt = renderedOnce ? Math.min((now - lastT) / 1000, 0.08) : 0.016;
+          lastT = now; renderedOnce = true;
+          ctx.clearRect(0, 0, vw, vh);
+          for (var i = 0; i < auras.length; i++) {
+            var a = auras[i];
+            if (!reduceMotion) {
+              a.x += a.vx * dt; a.y += a.vy * dt;
+              if (a.x < -a.r) a.x = vw + a.r; else if (a.x > vw + a.r) a.x = -a.r;
+              if (a.y < -a.r) a.y = vh + a.r; else if (a.y > vh + a.r) a.y = -a.r;
+            }
+            ctx.drawImage(a.sp, a.x - a.r, a.y - a.r, a.r * 2, a.r * 2);
+          }
+        }
+        requestAnimationFrame(loop);
+      })();
+
+      /* ================= Hybrid Asset Loader ================= */
+      var canvas = document.getElementById('simCanvas');
+      var wrap = document.getElementById('simCanvasWrap');
+      var fallback = document.getElementById('simFallback');
+      function showSimFallback() { if (fallback) fallback.style.display = 'flex'; }
+
+      function loadScriptSequential(urls, isReady, onSuccess, onFailure) {
+        var idx = 0;
+        function tryNext() {
+          if (isReady()) { onSuccess(); return; }
+          if (idx >= urls.length) { onFailure(); return; }
+          var url = urls[idx++], s = document.createElement('script'), done = false;
+          var timer = url.indexOf('http') === 0 ? setTimeout(function () { if (!done) { done = true; s.remove(); tryNext(); } }, 6000) : null;
+          s.src = url; s.async = false;
+          s.onload = function () { if (!done) { done = true; if (timer) clearTimeout(timer); if (isReady()) onSuccess(); else { s.remove(); tryNext(); } } };
+          s.onerror = function () { if (!done) { done = true; if (timer) clearTimeout(timer); s.remove(); tryNext(); } };
+          document.head.appendChild(s);
+        }
+        tryNext();
+      }
+
+      function bootSimulator() {
+        loadScriptSequential(
+          ['../../vendor/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js'],
+          function () { return typeof window.THREE !== 'undefined'; },
+          function () {
+            loadScriptSequential(
+              ['../../vendor/OrbitControls.js', 'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js'],
+              function () { return typeof window.THREE !== 'undefined' && typeof window.THREE.OrbitControls !== 'undefined'; },
+              function () {
+                loadScriptSequential(
+                  ['../../athlete-template/athlete-rig.js'],
+                  function () { return typeof window.createAthleteCharacter === 'function'; },
+                  function () { try { init3DScene(); } catch (err) { console.error(err); showSimFallback(); } },
+                  showSimFallback
+                );
+              },
+              showSimFallback
+            );
+          },
+          showSimFallback
+        );
+      }
+
+      /* ================= 3D Iranian Schoolyard & All 8 Traditional/Group Games ================= */
+      function init3DScene() {
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 0.94;
+
+        var contextLost = false, rafId = 0;
+        canvas.addEventListener('webglcontextlost', function (ev) {
+          ev.preventDefault(); contextLost = true;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        }, false);
+        canvas.addEventListener('webglcontextrestored', function () {
+          contextLost = false;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+          syncSimLoopState();
+        }, false);
+
+        var _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _vTmp = new THREE.Vector3();
+        var _pRel = new THREE.Vector3(), _pCat = new THREE.Vector3();
+
+        var scene = new THREE.Scene();
+        scene.background = new THREE.Color('#BAE6FD');
+        scene.fog = new THREE.Fog('#DCEAFE', 24, 58);
+
+        var camera = new THREE.PerspectiveCamera(42, (wrap.clientWidth || 640) / (wrap.clientHeight || 440), 0.08, 80);
+        var controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true; controls.dampingFactor = 0.08;
+        controls.enablePan = true;
+        controls.screenSpacePanning = true;
+        controls.panSpeed = 1.05;
+        controls.minDistance = 1.2; controls.maxDistance = 18.0;
+        controls.minPolarAngle = 0.08; controls.maxPolarAngle = Math.PI * 0.485;
+        controls.mouseButtons = {
+          LEFT: THREE.MOUSE.ROTATE,
+          MIDDLE: THREE.MOUSE.PAN,
+          RIGHT: THREE.MOUSE.PAN
+        };
+
+        function getDefaultFreeCam() {
+          if (activeSkill === 'vasati' && vasatiTool === 'double') return { pos: [0.0, 5.2, 8.8], tgt: [0, 0.55, 0] };
+          if (activeSkill === 'haftsang') return { pos: [5.4, 3.0, 5.0], tgt: [0, 0.55, 0.8] };
+          if (activeSkill === 'tug') return { pos: [0.0, 2.8, 6.4], tgt: [0, 0.65, 0] };
+          if (activeSkill === 'hopscotch') return { pos: [3.2, 2.5, 4.2], tgt: [0, 0.50, -0.3] };
+          if (activeSkill === 'onehoop') return { pos: [4.6, 2.9, 4.4], tgt: [0, 0.95, -1.1] };
+          return { pos: [5.2, 3.4, 5.9], tgt: [0, 0.55, 0] };
+        }
+
+        var camMode = 'free';
+        function setCamView(modeKey) {
+          camMode = modeKey || 'free';
+          var d = getDefaultFreeCam();
+          if (camMode === 'top') {
+            var topH = (activeSkill === 'vasati' && vasatiTool === 'double') ? 11.4 : (activeSkill === 'haftsang' ? 9.8 : 8.8);
+            camera.position.set(0.05, topH, 0.25);
+            controls.target.set(0, 0.0, (activeSkill === 'haftsang' ? 0.6 : (activeSkill === 'onehoop' ? -0.9 : 0)));
+          } else if (camMode === 'close') {
+            if (activeSkill === 'tug') { camera.position.set(0.0, 1.55, 3.4); controls.target.set(0, 0.72, 0); }
+            else if (activeSkill === 'hopscotch') { camera.position.set(1.9, 1.35, 1.9); controls.target.set(0, 0.45, -0.3); }
+            else if (activeSkill === 'onehoop') { camera.position.set(2.5, 1.7, 2.4); controls.target.set(0, 1.1, -1.2); }
+            else { camera.position.set(2.6, 1.55, 2.7); controls.target.set(0, 0.65, 0); }
+          } else if (camMode === 'side') {
+            var sx = (activeSkill === 'tug') ? 0.0 : 6.4;
+            var sz = (activeSkill === 'tug') ? 5.6 : 0.2;
+            camera.position.set(sx, 1.9, sz);
+            controls.target.set(0, 0.65, (activeSkill === 'onehoop' ? -1.0 : 0));
+          } else {
+            camera.position.set(d.pos[0], d.pos[1], d.pos[2]);
+            controls.target.set(d.tgt[0], d.tgt[1], d.tgt[2]);
+          }
+          controls.update();
+        }
+        setCamView('free');
+
+        document.querySelectorAll('#camBar .btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            setCamView(b.dataset.cam);
+            document.querySelectorAll('#camBar .btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          });
+        });
+
+        /* ---- Crisp Sunlit Courtyard Lighting ---- */
+        scene.add(new THREE.HemisphereLight('#FFFBEB', '#94A3B8', 0.72));
+        var sunLight = new THREE.DirectionalLight('#FFF7ED', 0.88);
+        sunLight.position.set(7.0, 12.5, 6.5);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.set(2048, 2048);
+        sunLight.shadow.camera.near = 1.0; sunLight.shadow.camera.far = 34;
+        sunLight.shadow.camera.left = -9.5; sunLight.shadow.camera.right = 9.5;
+        sunLight.shadow.camera.top = 9.5; sunLight.shadow.camera.bottom = -9.5;
+        sunLight.shadow.bias = -0.0005;
+        scene.add(sunLight);
+
+        var fillLight = new THREE.DirectionalLight('#BAE6FD', 0.34);
+        fillLight.position.set(-6.0, 5.5, -5.0);
+        scene.add(fillLight);
+
+        /* ---- Math Helpers ---- */
+        function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+        function lerp(a, b, t) { return a + (b - a) * t; }
+        function smoothstep(e0, e1, x) { var t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); }
+
+        /* ---- Sunlit Iranian Schoolyard Environment (Zero Wall Text Banners, Zero Z-Fighting!) ---- */
+        var COURT_Y = 0.0;
+        (function buildSchoolyard() {
+          function buildCourtTex() {
+            var c = document.createElement('canvas'); c.width = 512; c.height = 512;
+            var ctx = c.getContext('2d');
+            ctx.fillStyle = '#E2E8F0'; ctx.fillRect(0, 0, 512, 512);
+            for (var y = 0; y < 512; y += 32) {
+              for (var x = 0; x < 512; x += 32) {
+                var n = ((x * 7 + y * 13) % 19) / 19;
+                ctx.fillStyle = 'rgba(148,163,184,' + (0.04 + n * 0.06).toFixed(3) + ')';
+                ctx.fillRect(x, y, 32, 32);
+              }
+            }
+            ctx.strokeStyle = 'rgba(100,116,139,0.10)'; ctx.lineWidth = 2;
+            for (var g = 0; g <= 512; g += 128) {
+              ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, 512); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(0, g); ctx.lineTo(512, g); ctx.stroke();
+            }
+            var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(5, 4); t.encoding = THREE.sRGBEncoding; return t;
+          }
+          function buildTileBandTex() {
+            var c = document.createElement('canvas'); c.width = 256; c.height = 64;
+            var ctx = c.getContext('2d');
+            ctx.fillStyle = '#0D9488'; ctx.fillRect(0, 0, 256, 64);
+            ctx.fillStyle = '#FEF3C7';
+            for (var i = 0; i < 8; i++) {
+              var cx = i * 32 + 16;
+              ctx.beginPath(); ctx.moveTo(cx, 10); ctx.lineTo(cx + 12, 32); ctx.lineTo(cx, 54); ctx.lineTo(cx - 12, 32); ctx.closePath(); ctx.fill();
+              ctx.fillStyle = '#D97706';
+              ctx.beginPath(); ctx.arc(cx, 32, 4.5, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#FEF3C7';
+            }
+            var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 1); t.encoding = THREE.sRGBEncoding; return t;
+          }
+          function buildBrickTex() {
+            var c = document.createElement('canvas'); c.width = 256; c.height = 256;
+            var ctx = c.getContext('2d');
+            ctx.fillStyle = '#F5DEB3'; ctx.fillRect(0, 0, 256, 256);
+            ctx.strokeStyle = 'rgba(180,120,60,0.22)'; ctx.lineWidth = 2;
+            for (var r = 0; r < 16; r++) {
+              var y = r * 16;
+              ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke();
+              var off = (r % 2 === 0) ? 0 : 16;
+              for (var x = off; x < 256; x += 32) {
+                ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 16); ctx.stroke();
+              }
+            }
+            var t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 2); t.encoding = THREE.sRGBEncoding; return t;
+          }
+
+          // Surrounding terracotta-warm lawn/courtyard border (y = -0.025 -> zero coplanar overlap with play court!)
+          var outerGround = new THREE.Mesh(
+            new THREE.PlaneGeometry(52, 52),
+            new THREE.MeshStandardMaterial({ color: '#86EFAC', roughness: 0.92 })
+          );
+          outerGround.rotation.x = -Math.PI / 2; outerGround.position.y = -0.025; outerGround.receiveShadow = true;
+          scene.add(outerGround);
+
+          // Main safe rubberized asphalt play court (top strictly y = 0.000!)
+          var courtSlab = new THREE.Mesh(
+            new THREE.BoxGeometry(12.2, 0.025, 9.6),
+            new THREE.MeshStandardMaterial({ map: buildCourtTex(), roughness: 0.80 })
+          );
+          courtSlab.position.set(0, -0.0125, 0); courtSlab.receiveShadow = true;
+          scene.add(courtSlab);
+
+          // Warm painted terracotta apron curb outside court perimeter (y = -0.020 -> below court top!)
+          var apron = new THREE.Mesh(
+            new THREE.BoxGeometry(13.2, 0.018, 10.6),
+            new THREE.MeshStandardMaterial({ color: '#FDBA74', roughness: 0.86 })
+          );
+          apron.position.set(0, -0.019, 0); apron.receiveShadow = true;
+          scene.add(apron);
+
+          // Traditional Cream-Brick School Facade along -Z (z = -6.8) with Turquoise Tiles, Arched Windows & Geometric Shamsa
+          var wallMat = new THREE.MeshStandardMaterial({ map: buildBrickTex(), roughness: 0.86, side: THREE.FrontSide });
+          var tileMat = new THREE.MeshStandardMaterial({ map: buildTileBandTex(), roughness: 0.48 });
+          var trimMat = new THREE.MeshStandardMaterial({ color: '#B45309', roughness: 0.65 });
+          var colMat = new THREE.MeshStandardMaterial({ color: '#E7D5B4', roughness: 0.78 });
+          var glassMat = new THREE.MeshBasicMaterial({ color: '#E0F2FE' });
+          var frameMat = new THREE.MeshStandardMaterial({ color: '#0F766E', roughness: 0.55 });
+
+          var facade = new THREE.Mesh(new THREE.BoxGeometry(16.4, 4.4, 0.35), wallMat);
+          facade.position.set(0, 2.2, -6.95); facade.receiveShadow = true; facade.castShadow = true;
+          var tileCornice = new THREE.Mesh(new THREE.BoxGeometry(16.5, 0.42, 0.40), tileMat);
+          tileCornice.position.set(0, 4.18, -6.92);
+          var basePlinth = new THREE.Mesh(new THREE.BoxGeometry(16.5, 0.55, 0.42), new THREE.MeshStandardMaterial({ color: '#0F766E', roughness: 0.68 }));
+          basePlinth.position.set(0, 0.275, -6.92);
+          scene.add(facade, tileCornice, basePlinth);
+
+          // Low perimeter garden walls on left (-8.1), right (+8.1) & front (+6.8 behind camera view)
+          [[-8.1, 0, Math.PI / 2, 14.0], [8.1, 0, -Math.PI / 2, 14.0]].forEach(function (sw) {
+            var wMesh = new THREE.Mesh(new THREE.BoxGeometry(sw[3], 1.55, 0.28), wallMat);
+            wMesh.position.set(sw[0], 0.775, sw[1]); wMesh.rotation.y = sw[2]; wMesh.receiveShadow = true;
+            var wCap = new THREE.Mesh(new THREE.BoxGeometry(sw[3] + 0.08, 0.14, 0.34), trimMat);
+            wCap.position.set(sw[0], 1.62, sw[1]); wCap.rotation.y = sw[2];
+            var wTile = new THREE.Mesh(new THREE.BoxGeometry(sw[3] - 0.1, 0.20, 0.30), tileMat);
+            wTile.position.set(sw[0], 1.32, sw[1]); wTile.rotation.y = sw[2];
+            scene.add(wMesh, wCap, wTile);
+          });
+
+          // Pilasters & Arched Bright Classroom Windows along school facade
+          [-6.4, -3.2, 0, 3.2, 6.4].forEach(function (px) {
+            var pil = new THREE.Mesh(new THREE.BoxGeometry(0.36, 4.4, 0.46), colMat);
+            pil.position.set(px, 2.2, -6.90); pil.castShadow = true;
+            scene.add(pil);
+          });
+          [-4.8, -1.6, 1.6, 4.8].forEach(function (wx) {
+            var wRect = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.45, 0.08), frameMat);
+            wRect.position.set(wx, 2.25, -6.76);
+            var wPane = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 1.26), glassMat);
+            wPane.position.set(wx, 2.25, -6.71);
+            var archTop = new THREE.Mesh(new THREE.CircleGeometry(0.775, 20, 0, Math.PI), frameMat);
+            archTop.position.set(wx, 2.97, -6.75);
+            var archGlass = new THREE.Mesh(new THREE.CircleGeometry(0.68, 20, 0, Math.PI), glassMat);
+            archGlass.position.set(wx, 2.97, -6.71);
+            var mul = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.28, 0.10), frameMat);
+            mul.position.set(wx, 2.25, -6.72);
+            scene.add(wRect, wPane, archTop, archGlass, mul);
+          });
+
+          // Geometric Turquoise Shamsa Medallion above center bay (ZERO stretched text!)
+          var shamsa = new THREE.Group();
+          shamsa.position.set(0, 3.25, -6.68);
+          var shBase = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.54, 0.05, 8), new THREE.MeshStandardMaterial({ color: '#0D9488', roughness: 0.42 }));
+          shBase.rotation.x = Math.PI / 2;
+          var shStar = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.07, 8), new THREE.MeshStandardMaterial({ color: '#F59E0B', roughness: 0.45 }));
+          shStar.rotation.x = Math.PI / 2; shStar.rotation.y = Math.PI / 8;
+          var shCore = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.09, 16), new THREE.MeshStandardMaterial({ color: '#FEF3C7', roughness: 0.5 }));
+          shCore.rotation.x = Math.PI / 2;
+          shamsa.add(shBase, shStar, shCore);
+          scene.add(shamsa);
+
+          // Two Shade Plane-Trees in Far Corners (Clear of camera & court!)
+          [[-7.0, -5.6], [7.0, -5.6]].forEach(function (tp) {
+            var tr = new THREE.Group();
+            tr.position.set(tp[0], 0, tp[1]);
+            var bed = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.18, 1.5), trimMat); bed.position.y = 0.09;
+            var soil = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.20, 1.26), new THREE.MeshStandardMaterial({ color: '#78350F', roughness: 0.95 })); soil.position.y = 0.09;
+            var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.23, 2.2, 10), new THREE.MeshStandardMaterial({ color: '#92400E', roughness: 0.88 })); trunk.position.y = 1.1; trunk.castShadow = true;
+            var foliageMat = new THREE.MeshStandardMaterial({ color: '#16A34A', roughness: 0.82 });
+            var f1 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.12, 1), foliageMat); f1.position.set(0, 2.95, 0); f1.castShadow = true;
+            var f2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.82, 1), new THREE.MeshStandardMaterial({ color: '#22C55E', roughness: 0.82 })); f2.position.set(0.55, 2.6, 0.35); f2.castShadow = true;
+            var f3 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.75, 1), foliageMat); f3.position.set(-0.55, 2.55, 0.25); f3.castShadow = true;
+            tr.add(bed, soil, trunk, f1, f2, f3); scene.add(tr);
+          });
+
+          // Cheerful Festive Schoolyard Pennant Flags strung high overhead near facade
+          var flagCols = ['#0D9488', '#F59E0B', '#EA580C', '#0284C7', '#16A34A'];
+          for (var fi = 0; fi < 16; fi++) {
+            var fu = fi / 15;
+            var fx = lerp(-6.6, 6.6, fu);
+            var fy = 4.65 - Math.sin(fu * Math.PI) * 0.42;
+            var fz = -6.05;
+            var flag = new THREE.Mesh(
+              new THREE.ConeGeometry(0.16, 0.34, 3),
+              new THREE.MeshStandardMaterial({ color: flagCols[fi % flagCols.length], roughness: 0.65 })
+            );
+            flag.rotation.z = Math.PI; flag.position.set(fx, fy - 0.17, fz);
+            scene.add(flag);
+          }
+
+          // Wooden Schoolyard Benches neatly outside court apron
+          [[-6.95, -0.5], [6.95, -0.5]].forEach(function (bp) {
+            var seat = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 2.4), new THREE.MeshStandardMaterial({ color: '#B45309', roughness: 0.72 }));
+            seat.position.set(bp[0], 0.38, bp[1]); seat.castShadow = true;
+            [-0.95, 0.95].forEach(function (dz) {
+              var leg = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.36, 0.08), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.6 }));
+              leg.position.set(bp[0], 0.18, bp[1] + dz); scene.add(leg);
+            });
+            scene.add(seat);
+          });
+        })();
+
+        /* ---- Crisp Non-Coplanar Line Helper (Zero Z-Fighting!) ---- */
+        function addLineBar(parent, w, d, x, z, yOff, hex) {
+          var m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.006, d), new THREE.MeshBasicMaterial({ color: hex }));
+          m.position.set(x, yOff, z); parent.add(m); return m;
+        }
+        function addFlatTint(parent, w, d, x, z, yOff, hex, op) {
+          var m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.004, d), new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: op }));
+          m.position.set(x, yOff, z); parent.add(m); return m;
+        }
+
+        // 1A. Vasati Single Court Overlay
+        var ovVasati1 = new THREE.Group();
+        addFlatTint(ovVasati1, 4.4, 3.2, 0, 0, 0.002, '#99F6E4', 0.42);
+        addLineBar(ovVasati1, 4.48, 0.07, 0, -1.60, 0.008, '#0F766E');
+        addLineBar(ovVasati1, 4.48, 0.07, 0,  1.60, 0.008, '#0F766E');
+        addLineBar(ovVasati1, 0.07, 3.27, -2.20, 0, 0.008, '#0F766E');
+        addLineBar(ovVasati1, 0.07, 3.27,  2.20, 0, 0.008, '#0F766E');
+        // Throw lines
+        addLineBar(ovVasati1, 4.48, 0.06, 0, -2.55, 0.008, '#EA580C');
+        addLineBar(ovVasati1, 4.48, 0.06, 0,  2.55, 0.008, '#EA580C');
+        scene.add(ovVasati1);
+
+        // 1B. Vasati Double (18x9m -> scaled cleanly 9.0x4.8 with 3 zones!)
+        var ovVasati2 = new THREE.Group();
+        addFlatTint(ovVasati2, 3.0, 4.8, -3.0, 0, 0.002, '#FED7AA', 0.48);
+        addFlatTint(ovVasati2, 3.0, 4.8,  0.0, 0, 0.002, '#99F6E4', 0.48);
+        addFlatTint(ovVasati2, 3.0, 4.8,  3.0, 0, 0.002, '#FDE68A', 0.48);
+        addLineBar(ovVasati2, 9.08, 0.07, 0, -2.40, 0.008, '#0F766E');
+        addLineBar(ovVasati2, 9.08, 0.07, 0,  2.40, 0.008, '#0F766E');
+        [-4.5, -1.5, 1.5, 4.5].forEach(function (lx) { addLineBar(ovVasati2, 0.07, 4.87, lx, 0, 0.008, '#0F766E'); });
+        scene.add(ovVasati2);
+
+        // 2. Haftsang Court Overlay + 7 Black/White Wooden Cubes (Zero coplanar stack!)
+        var ovHaftsang = new THREE.Group();
+        var haftCircle = new THREE.Mesh(new THREE.RingGeometry(0.48, 0.54, 36), new THREE.MeshBasicMaterial({ color: '#0F766E', side: THREE.DoubleSide }));
+        haftCircle.rotation.x = -Math.PI / 2; haftCircle.position.set(0, 0.007, 0);
+        var throwArc = new THREE.Mesh(new THREE.RingGeometry(0.70, 0.77, 28, 1, 0, Math.PI), new THREE.MeshBasicMaterial({ color: '#DC2626', side: THREE.DoubleSide }));
+        throwArc.rotation.x = -Math.PI / 2; throwArc.rotation.z = Math.PI; throwArc.position.set(0, 0.007, 3.35);
+        addLineBar(ovHaftsang, 6.2, 0.07, 0, 3.35, 0.008, '#DC2626');
+        var defArc = new THREE.Mesh(new THREE.RingGeometry(1.52, 1.59, 36, 1, 0, Math.PI), new THREE.MeshBasicMaterial({ color: '#D97706', side: THREE.DoubleSide }));
+        defArc.rotation.x = -Math.PI / 2; defArc.position.set(0, 0.007, -0.55);
+        ovHaftsang.add(haftCircle, throwArc, defArc);
+        scene.add(ovHaftsang);
+
+        // 7 Painted Black/White Wooden Cubes (scaled clearly 0.21 x 0.088 x 0.21)
+        var CUBE_H = 0.088;
+        var cubesGroup = new THREE.Group();
+        var cubes = [];
+        for (var ci = 0; ci < 7; ci++) {
+          var isDark = (ci % 2 === 1);
+          var cm = new THREE.Mesh(
+            new THREE.BoxGeometry(0.21, CUBE_H, 0.21),
+            new THREE.MeshStandardMaterial({ color: isDark ? '#1E293B' : '#F8FAFC', roughness: 0.55 })
+          );
+          cm.castShadow = true; cm.receiveShadow = true;
+          cm.position.set(0, ci * CUBE_H + CUBE_H * 0.5, 0);
+          cubesGroup.add(cm);
+          cubes.push(cm);
+        }
+        scene.add(cubesGroup);
+
+        // 3. Tug-of-War Overlay + Dynamic 5-Ribbon Hemp Rope
+        var ovTug = new THREE.Group();
+        addFlatTint(ovTug, 3.0, 2.8, 0, 0, 0.002, '#FEF3C7', 0.45);
+        addLineBar(ovTug, 0.07, 3.2, -1.50, 0, 0.008, '#0284C7');
+        addLineBar(ovTug, 0.07, 3.2,  1.50, 0, 0.008, '#EA580C');
+        addLineBar(ovTug, 0.06, 3.2,  0.00, 0, 0.008, '#DC2626');
+        scene.add(ovTug);
+
+        var tugRopeGroup = new THREE.Group();
+        var ropeMat = new THREE.MeshStandardMaterial({ color: '#B45309', roughness: 0.88 });
+        var ropeMain = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 7.6, 12), ropeMat);
+        ropeMain.rotation.z = Math.PI / 2; ropeMain.castShadow = true;
+        tugRopeGroup.add(ropeMain);
+        var ribbonDefs = [
+          { x: 0.0, c: '#DC2626', h: 0.09 },
+          { x: -1.15, c: '#EAB308', h: 0.07 },
+          { x:  1.15, c: '#EAB308', h: 0.07 },
+          { x: -1.58, c: '#0F172A', h: 0.07 },
+          { x:  1.58, c: '#0F172A', h: 0.07 }
+        ];
+        ribbonDefs.forEach(function (rd) {
+          var band = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, rd.h, 12), new THREE.MeshStandardMaterial({ color: rd.c, roughness: 0.5 }));
+          band.rotation.z = Math.PI / 2; band.position.x = rd.x;
+          tugRopeGroup.add(band);
+        });
+        // Red center hanging flag cloth
+        var centerRibbon = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.24, 0.015), new THREE.MeshStandardMaterial({ color: '#DC2626', roughness: 0.6 }));
+        centerRibbon.position.set(0, -0.14, 0);
+        tugRopeGroup.add(centerRibbon);
+        scene.add(tugRopeGroup);
+
+        // 4. Hopscotch Classic 10-Box Grid (Raised crisp painted tiles — zero Z-fighting!)
+        var TILE_TOP_Y = 0.009;
+        var HOP_TILES = [
+          { n: 1, x:  0.00, z:  2.00 },
+          { n: 2, x:  0.00, z:  1.38 },
+          { n: 3, x:  0.00, z:  0.76 },
+          { n: 4, x: -0.32, z:  0.14 },
+          { n: 5, x:  0.32, z:  0.14 },
+          { n: 6, x:  0.00, z: -0.48 },
+          { n: 7, x: -0.32, z: -1.10 },
+          { n: 8, x:  0.32, z: -1.10 },
+          { n: 9, x:  0.00, z: -1.72 },
+          { n: 10, x: 0.00, z: -2.34 }
+        ];
+        var ovHopscotch = new THREE.Group();
+        var tileCols = ['#CCFBF1', '#FEF3C7', '#E0F2FE', '#FFEDD5', '#DCFCE7'];
+        HOP_TILES.forEach(function (ht, idx) {
+          var tc = document.createElement('canvas'); tc.width = 128; tc.height = 128;
+          var tctx = tc.getContext('2d');
+          tctx.fillStyle = tileCols[idx % tileCols.length]; tctx.fillRect(0, 0, 128, 128);
+          tctx.strokeStyle = '#0F766E'; tctx.lineWidth = 10; tctx.strokeRect(5, 5, 118, 118);
+          tctx.fillStyle = '#0F172A'; tctx.font = 'bold 64px Tahoma, sans-serif'; tctx.textAlign = 'center'; tctx.textBaseline = 'middle';
+          var faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+          var faStr = String(ht.n).replace(/[0-9]/g, function (d) { return faDigits[+d]; });
+          tctx.fillText(faStr, 64, 68);
+          var tex = new THREE.CanvasTexture(tc); tex.encoding = THREE.sRGBEncoding;
+          var tm = new THREE.Mesh(
+            new THREE.BoxGeometry(0.58, 0.008, 0.58),
+            new THREE.MeshStandardMaterial({ map: tex, roughness: 0.72 })
+          );
+          tm.position.set(ht.x, 0.005, ht.z); tm.receiveShadow = true;
+          ovHopscotch.add(tm);
+        });
+        scene.add(ovHopscotch);
+
+        // 5A. Wolf & Flock Overlay
+        var ovWolf = new THREE.Group();
+        addFlatTint(ovWolf, 7.2, 1.8, 0, -2.55, 0.002, '#BBF7D0', 0.58);
+        addLineBar(ovWolf, 7.26, 0.08, 0, -1.65, 0.008, '#16A34A');
+        addLineBar(ovWolf, 7.26, 0.06, 0,  2.85, 0.008, '#D97706');
+        addLineBar(ovWolf, 0.06, 4.56, -3.60, 0.60, 0.008, '#D97706');
+        addLineBar(ovWolf, 0.06, 4.56,  3.60, 0.60, 0.008, '#D97706');
+        scene.add(ovWolf);
+
+        // 5B. Domkeshi Circle Overlay
+        var ovDomkeshi = new THREE.Group();
+        var domFloor = new THREE.Mesh(new THREE.CircleGeometry(2.62, 48), new THREE.MeshBasicMaterial({ color: '#CCFBF1', transparent: true, opacity: 0.40 }));
+        domFloor.rotation.x = -Math.PI / 2; domFloor.position.y = 0.002;
+        var domRing = new THREE.Mesh(new THREE.RingGeometry(2.58, 2.68, 48), new THREE.MeshBasicMaterial({ color: '#0D9488', side: THREE.DoubleSide }));
+        domRing.rotation.x = -Math.PI / 2; domRing.position.y = 0.008;
+        ovDomkeshi.add(domFloor, domRing);
+        scene.add(ovDomkeshi);
+
+        // 6. One-Hoop Half Court + Mini Basketball Hoop (Post safely behind backboard at z = -3.65!)
+        var RIM_POS = new THREE.Vector3(0, 2.08, -3.05);
+        var ovOneHoop = new THREE.Group();
+        addFlatTint(ovOneHoop, 7.0, 6.2, 0, -0.35, 0.002, '#FFEDD5', 0.42);
+        addLineBar(ovOneHoop, 7.08, 0.07, 0, -3.45, 0.008, '#0F766E');
+        addLineBar(ovOneHoop, 7.08, 0.07, 0,  2.75, 0.008, '#0F766E');
+        addLineBar(ovOneHoop, 0.07, 6.26, -3.50, -0.35, 0.008, '#0F766E');
+        addLineBar(ovOneHoop, 0.07, 6.26,  3.50, -0.35, 0.008, '#0F766E');
+        var threeArc = new THREE.Mesh(new THREE.RingGeometry(2.60, 2.67, 40, 1, 0, Math.PI), new THREE.MeshBasicMaterial({ color: '#0F766E', side: THREE.DoubleSide }));
+        threeArc.rotation.x = -Math.PI / 2; threeArc.rotation.z = Math.PI; threeArc.position.set(0, 0.008, -3.05);
+        var keyRect = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.005, 2.3), new THREE.MeshBasicMaterial({ color: '#0D9488', transparent: true, opacity: 0.25 }));
+        keyRect.position.set(0, 0.005, -2.30);
+        // Hoop stanchion safely behind court edge
+        var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.08, 2.45, 14), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.5 }));
+        pole.position.set(0, 1.225, -3.72); pole.castShadow = true;
+        var armBar = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.10, 0.52), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.5 }));
+        armBar.position.set(0, 2.38, -3.48);
+        var board = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.80, 0.05), new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.35 }));
+        board.position.set(0, 2.38, -3.24); board.castShadow = true;
+        var boardRimT = new THREE.Mesh(new THREE.BoxGeometry(1.20, 0.04, 0.06), new THREE.MeshStandardMaterial({ color: '#0D9488', roughness: 0.45 }));
+        boardRimT.position.set(0, 2.78, -3.24);
+        var boardSq = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.30, 0.02), new THREE.MeshBasicMaterial({ color: '#EA580C' }));
+        boardSq.position.set(0, 2.24, -3.205);
+        var boardSqIn = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.24, 0.025), new THREE.MeshBasicMaterial({ color: '#FFFFFF' }));
+        boardSqIn.position.set(0, 2.24, -3.202);
+        var rimTorus = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.022, 10, 28), new THREE.MeshStandardMaterial({ color: '#EA580C', roughness: 0.4 }));
+        rimTorus.rotation.x = Math.PI / 2; rimTorus.position.copy(RIM_POS);
+        var netCone = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.20, 0.13, 0.30, 14, 2, true),
+          new THREE.MeshBasicMaterial({ color: '#F8FAFC', wireframe: true, transparent: true, opacity: 0.88 })
+        );
+        netCone.position.set(0, RIM_POS.y - 0.15, RIM_POS.z);
+        ovOneHoop.add(threeArc, keyRect, pole, armBar, board, boardRimT, boardSq, boardSqIn, rimTorus, netCone);
+        scene.add(ovOneHoop);
+
+        /* ---- Balls & Sandbag Props ---- */
+        var foamBall1 = new THREE.Mesh(new THREE.SphereGeometry(0.115, 22, 18), new THREE.MeshStandardMaterial({ color: '#F59E0B', roughness: 0.65 }));
+        foamBall1.castShadow = true;
+        var foamBall2 = new THREE.Mesh(new THREE.SphereGeometry(0.115, 22, 18), new THREE.MeshStandardMaterial({ color: '#06B6D4', roughness: 0.65 }));
+        foamBall2.castShadow = true;
+        var sandbagMesh = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.044, 0.14), new THREE.MeshStandardMaterial({ color: '#D97706', roughness: 0.90 }));
+        sandbagMesh.castShadow = true;
+        scene.add(foamBall1, foamBall2, sandbagMesh);
+
+        /* ---- Visual Coaching Rings ---- */
+        var guidesGroup = new THREE.Group();
+        var warnRing1 = new THREE.Mesh(new THREE.RingGeometry(0.11, 0.17, 28), new THREE.MeshBasicMaterial({ color: '#EF4444', transparent: true, opacity: 0.92, side: THREE.DoubleSide }));
+        var warnRing2 = warnRing1.clone();
+        var okRing1 = new THREE.Mesh(new THREE.RingGeometry(0.11, 0.16, 28), new THREE.MeshBasicMaterial({ color: '#16B364', transparent: true, opacity: 0.90, side: THREE.DoubleSide }));
+        guidesGroup.add(warnRing1, warnRing2, okRing1);
+        scene.add(guidesGroup);
+
+        document.getElementById('toggleGuidesBtn').addEventListener('click', function () {
+          showGuides = !showGuides; guidesGroup.visible = showGuides; this.classList.toggle('active-chip', showGuides);
+        });
+
+        /* ---- 4 Distinct Team Athletes with Articulated 5-Finger Hands, Probes & Cloth Tails ---- */
+        function makePlayer(jCol, jSide, sCol, shoeCol, bandCol) {
+          var ch = window.createAthleteCharacter(THREE, {
+            scene: scene, showJoints: false, castShadow: true, enableContactShadows: true,
+            jerseyColor: jCol, jerseySideColor: jSide, jerseyStripeColor: '#FFFFFF', jerseyAccentColor: '#FEF08A',
+            shortsColor: sCol, shortsStripeColor: '#FFFFFF', shoeColor: shoeCol, shoeAccentColor: '#FFFFFF'
+          });
+          scene.add(ch.root);
+
+          // 5-Finger Articulated Hands
+          var skinMat = new THREE.MeshStandardMaterial({ color: '#F6C7A3', roughness: 0.56 });
+          var bandMat = new THREE.MeshStandardMaterial({ color: bandCol, roughness: 0.46 });
+          var rigs = {};
+          [{ key: 'left', w: ch.joints.leftWrist, side: -1 }, { key: 'right', w: ch.joints.rightWrist, side: 1 }].forEach(function (cfg) {
+            var rem = []; cfg.w.children.forEach(function (c) { if (c.isMesh) rem.push(c); }); rem.forEach(function (c) { cfg.w.remove(c); });
+            var wb = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.025, 0.024, 10), bandMat); wb.position.y = 0.007; wb.castShadow = true; cfg.w.add(wb);
+            var palmGroup = new THREE.Group(); palmGroup.position.set(0, -0.038, 0.004);
+            var palmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.019, 0.058, 0.054), skinMat); palmMesh.castShadow = true; palmGroup.add(palmMesh);
+            var palmProbe = new THREE.Object3D(); palmProbe.position.set(cfg.side * 0.012, -0.020, 0.014); palmGroup.add(palmProbe);
+            var fingers = [];
+            for (var fi = 0; fi < 4; fi++) {
+              var zOff = (1.5 - fi) * 0.014;
+              var fLen = (fi === 1 || fi === 2) ? 0.028 : 0.023;
+              var fBase = new THREE.Group(); fBase.position.set(0, -0.028, zOff);
+              var ph1 = new THREE.Mesh(new THREE.BoxGeometry(0.010, fLen, 0.010), skinMat); ph1.position.y = -fLen * 0.5; ph1.castShadow = true; fBase.add(ph1);
+              var fTip = new THREE.Group(); fTip.position.y = -fLen;
+              var ph2 = new THREE.Mesh(new THREE.BoxGeometry(0.0085, fLen * 0.8, 0.0085), skinMat); ph2.position.y = -fLen * 0.4; fTip.add(ph2);
+              fBase.add(fTip); palmGroup.add(fBase); fingers.push({ base: fBase, tip: fTip });
+            }
+            var tb = new THREE.Group(); tb.position.set(0, -0.006, 0.027);
+            var t1 = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.024, 0.011), skinMat); t1.position.y = -0.012;
+            tb.add(t1); palmGroup.add(tb);
+            cfg.w.add(palmGroup);
+            rigs[cfg.key] = { side: cfg.side, palmGroup: palmGroup, palmProbe: palmProbe, fingers: fingers, thumbBase: tb };
+          });
+          ch._palmRigs = rigs;
+          ch.setHandPose = function (mode) {
+            ['left', 'right'].forEach(function (k) {
+              var rig = rigs[k], s = rig.side;
+              for (var i = 0; i < 4; i++) {
+                if (mode === 'grip') {
+                  rig.fingers[i].base.rotation.set(0, 0, -s * 1.15); rig.fingers[i].tip.rotation.set(0, 0, -s * 1.05);
+                } else {
+                  rig.fingers[i].base.rotation.set(0, 0, -s * 0.14); rig.fingers[i].tip.rotation.set(0, 0, -s * 0.16);
+                }
+              }
+              rig.thumbBase.rotation.set(-0.35, 0, mode === 'grip' ? -s * 0.45 : -s * 0.14);
+            });
+          };
+          ch.setHandPose('open');
+
+          // Grounding & Anti-Clip Probes (soles + elbows + wrists + knees + torso/back + crown!)
+          var soleProbes = [], hullProbes = [];
+          [ch.joints.leftAnkle, ch.joints.rightAnkle].forEach(function (ak) {
+            [[0, -0.070, -0.043], [0, -0.070, 0.042], [-0.028, -0.070, 0.125], [0.028, -0.070, 0.125]].forEach(function (pt) {
+              var p = new THREE.Object3D(); p.position.set(pt[0], pt[1], pt[2]); ak.add(p); soleProbes.push(p); hullProbes.push(p);
+            });
+          });
+          [ch.joints.leftElbow, ch.joints.rightElbow].forEach(function (eb) {
+            [[0, 0, 0.036], [0, 0, -0.036]].forEach(function (pt) { var p = new THREE.Object3D(); p.position.set(pt[0], pt[1], pt[2]); eb.add(p); hullProbes.push(p); });
+          });
+          [ch.joints.leftWrist, ch.joints.rightWrist].forEach(function (wr) {
+            [[0, 0, 0.026], [0, 0, -0.026]].forEach(function (pt) { var p = new THREE.Object3D(); p.position.set(pt[0], pt[1], pt[2]); wr.add(p); hullProbes.push(p); });
+          });
+          [ch.joints.leftKnee, ch.joints.rightKnee].forEach(function (kn) {
+            [[0, 0, 0.048], [0, 0, -0.048]].forEach(function (pt) { var p = new THREE.Object3D(); p.position.set(pt[0], pt[1], pt[2]); kn.add(p); hullProbes.push(p); });
+          });
+          hullProbes.push(rigs.left.palmProbe, rigs.right.palmProbe);
+          var pelvisBack = new THREE.Object3D(); pelvisBack.position.set(0, -0.02, -0.095); ch.joints.pelvis.add(pelvisBack); hullProbes.push(pelvisBack);
+          ch._soleProbes = soleProbes; ch._hullProbes = hullProbes;
+          return ch;
+        }
+
+        var pBlue   = makePlayer('#0284C7', '#0369A1', '#0F172A', '#0D9488', '#0284C7');
+        var pBlue2  = makePlayer('#0D9488', '#0F766E', '#0F172A', '#F59E0B', '#0D9488');
+        var pOrange = makePlayer('#EA580C', '#C2410C', '#1E293B', '#EA580C', '#EA580C');
+        var pPurple = makePlayer('#D97706', '#B45309', '#1E293B', '#0284C7', '#D97706');
+        var allPlayers = [pBlue, pBlue2, pOrange, pPurple];
+
+        // Attach Tug-of-War Danger Rope Coils (wrist + waist on pOrange, hidden unless tug error!)
+        var coilMat = new THREE.MeshStandardMaterial({ color: '#DC2626', roughness: 0.72 });
+        var wristCoil = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.015, 10, 20), coilMat);
+        wristCoil.rotation.x = Math.PI / 2; wristCoil.position.set(0, -0.01, 0);
+        pOrange.joints.rightWrist.add(wristCoil);
+        var waistCoil = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.020, 10, 26), coilMat);
+        waistCoil.rotation.x = Math.PI / 2; waistCoil.position.set(0, 0.05, 0);
+        pOrange.joints.pelvis.add(waistCoil);
+
+        // Attach Domkeshi Cloth Tails ("دُم") cleanly to pelvis back of pBlue, pBlue2, pOrange
+        function attachTail(ch, hex) {
+          var tPivot = new THREE.Group();
+          tPivot.position.set(0, 0.02, -0.105);
+          var cloth = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.42, 0.018), new THREE.MeshStandardMaterial({ color: hex, roughness: 0.78 }));
+          cloth.position.set(0, -0.21, -0.01); cloth.castShadow = true;
+          tPivot.add(cloth);
+          var knotRing = new THREE.Mesh(new THREE.TorusGeometry(0.152, 0.018, 8, 24), new THREE.MeshStandardMaterial({ color: '#DC2626', roughness: 0.6 }));
+          knotRing.rotation.x = Math.PI / 2; knotRing.position.set(0, 0.04, 0.105); knotRing.visible = false;
+          tPivot.add(knotRing);
+          ch.joints.pelvis.add(tPivot);
+          ch._tailPivot = tPivot;
+          ch._tailKnot = knotRing;
+        }
+        attachTail(pBlue, '#0EA5E9');
+        attachTail(pBlue2, '#14B8A6');
+        attachTail(pOrange, '#F59E0B');
+
+        // Loose detached ribbon mesh used when pBlue pulls pOrange's tail free cleanly
+        var pulledTail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.42, 0.018), new THREE.MeshStandardMaterial({ color: '#F59E0B', roughness: 0.78 }));
+        pulledTail.visible = false; pulledTail.castShadow = true;
+        scene.add(pulledTail);
+
+        document.getElementById('toggleJointsBtn').addEventListener('click', function () {
+          showJoints = !showJoints;
+          allPlayers.forEach(function (pl) { pl.setJointHighlights(showJoints); });
+          this.classList.toggle('active-chip', showJoints);
+        });
+
+        /* ---- Grounding, Facing, Step-Lock & Hand Placement Helpers ---- */
+        function resetPose(ch) {
+          var J = ch.joints;
+          ch.root.rotation.set(0, 0, 0);
+          J.pelvis.rotation.set(0, 0, 0); J.torso.rotation.set(0, 0, 0);
+          J.neck.rotation.set(0, 0, 0); J.head.rotation.set(0, 0, 0);
+          ['left', 'right'].forEach(function (s) {
+            J[s + 'Shoulder'].rotation.set(0, 0, s === 'left' ? -0.10 : 0.10);
+            J[s + 'Elbow'].rotation.set(-0.15, 0, 0);
+            J[s + 'Wrist'].rotation.set(0, 0, 0);
+            J[s + 'Hip'].rotation.set(0, 0, 0);
+            J[s + 'Knee'].rotation.set(0.06, 0, 0);
+            J[s + 'Ankle'].rotation.set(0, 0, 0);
+          });
+          ch.setHandPose('open');
+        }
+        function groundFeet(ch, floorY) {
+          var targetY = (floorY === undefined) ? COURT_Y : floorY;
+          ch.root.updateMatrixWorld(true);
+          var my = Infinity;
+          for (var i = 0; i < ch._soleProbes.length; i++) {
+            ch._soleProbes[i].getWorldPosition(_vTmp);
+            if (_vTmp.y < my) my = _vTmp.y;
+          }
+          if (isFinite(my)) ch.root.position.y += (targetY - my);
+        }
+        function faceXZ(ch, tx, tz) {
+          ch.root.rotation.y = Math.atan2(tx - ch.root.position.x, tz - ch.root.position.z);
+        }
+        function getPalm(ch, side, outVec) {
+          ch.root.updateMatrixWorld(true);
+          ch._palmRigs[side].palmProbe.getWorldPosition(outVec);
+          return outVec;
+        }
+        function placeBallInPalm(ball, ch, side, rad) {
+          getPalm(ch, side, _vTmp);
+          ball.position.set(_vTmp.x, _vTmp.y + rad * 0.65, _vTmp.z);
+        }
+        function placeBallTwoHands(ball, ch, rad) {
+          getPalm(ch, 'left', _v1);
+          getPalm(ch, 'right', _v2);
+          ball.position.set((_v1.x + _v2.x) * 0.5, (_v1.y + _v2.y) * 0.5 + rad * 0.35, (_v1.z + _v2.z) * 0.5);
+        }
+
+        // Exact trigonometric stride-locked step (zero skating & zero floating!)
+        function applyLockedStep(ch, xSt, zSt, xPel, zPel, uStep, stepLen, isLeftStance, floorY, yaw, kneeLiftMax) {
+          var J = ch.joints;
+          var sinY = Math.sin(yaw), cosY = Math.cos(yaw);
+          var fwdSt = (xSt - xPel) * sinY + (zSt - zPel) * cosY;
+          var stKnee = 0.06;
+          var stHip = -Math.asin(clamp(fwdSt / 0.6345, -0.56, 0.56)) - stKnee * 0.5;
+          var stAnkle = -(stHip + stKnee);
+
+          var fwdPrev = fwdSt - stepLen, fwdNext = fwdSt + stepLen;
+          var swU = smoothstep(0.05, 0.92, uStep);
+          var swLift = Math.sin(uStep * Math.PI);
+          var swKnee = 0.06 + swLift * (kneeLiftMax || 0.55);
+          var swFwd = lerp(fwdPrev, fwdNext, swU);
+          var swHip = -Math.asin(clamp(swFwd / 0.6345, -0.56, 0.56)) - swKnee * 0.5 - swLift * 0.12;
+          var swAnkle = -(swHip + swKnee) * 0.68 + swLift * 0.10;
+
+          ch.root.position.set(xPel, 0, zPel);
+          ch.root.rotation.y = yaw;
+          J.torso.rotation.set(0.08, (isLeftStance ? -1 : 1) * swLift * 0.08, 0);
+          J.leftHip.rotation.set(isLeftStance ? stHip : swHip, 0, -0.04);
+          J.rightHip.rotation.set(isLeftStance ? swHip : stHip, 0, 0.04);
+          J.leftKnee.rotation.set(isLeftStance ? stKnee : swKnee, 0, 0);
+          J.rightKnee.rotation.set(isLeftStance ? swKnee : stKnee, 0, 0);
+          J.leftAnkle.rotation.set(isLeftStance ? stAnkle : swAnkle, 0, 0);
+          J.rightAnkle.rotation.set(isLeftStance ? swAnkle : stAnkle, 0, 0);
+          var armSw = (isLeftStance ? 1 : -1) * lerp(-0.35, 0.35, swU);
+          J.leftShoulder.rotation.set(armSw, 0, -0.14); J.rightShoulder.rotation.set(-armSw, 0, 0.14);
+          J.leftElbow.rotation.set(-0.85, 0, 0); J.rightElbow.rotation.set(-0.85, 0, 0);
+          groundFeet(ch, floorY);
+        }
+
+        function applyReadyPose(ch, t, bend) {
+          var J = ch.joints;
+          var b = bend || 0.25;
+          var br = Math.sin(t * 2.8) * 0.03;
+          J.torso.rotation.set(0.14 * b + br, 0, 0);
+          J.leftHip.rotation.set(-0.35 * b, 0, -0.08); J.rightHip.rotation.set(-0.35 * b, 0, 0.08);
+          J.leftKnee.rotation.set(0.55 * b, 0, 0); J.rightKnee.rotation.set(0.55 * b, 0, 0);
+          J.leftAnkle.rotation.set(-0.20 * b, 0, 0); J.rightAnkle.rotation.set(-0.20 * b, 0, 0);
+          J.leftShoulder.rotation.set(-0.78, 0, -0.22); J.rightShoulder.rotation.set(-0.78, 0, 0.22);
+          J.leftElbow.rotation.set(-0.75, 0, 0); J.rightElbow.rotation.set(-0.75, 0, 0);
+          groundFeet(ch, COURT_Y);
+        }
+
+        function applyThrowArm(ch, uPhase, isLow) {
+          var J = ch.joints;
+          // uPhase: 0..0.4 windup -> 0.4..0.7 release whip -> 0.7..1.0 follow-through
+          if (uPhase < 0.4) {
+            var u = smoothstep(0, 0.4, uPhase);
+            J.torso.rotation.set(lerp(0.06, 0.02, u), lerp(0, -0.32, u), 0);
+            J.rightShoulder.rotation.set(lerp(-0.85, isLow ? -0.30 : -2.15, u), 0, 0.22);
+            J.rightElbow.rotation.set(lerp(-0.65, -0.85, u), 0, 0);
+          } else if (uPhase < 0.7) {
+            var u2 = smoothstep(0.4, 0.7, uPhase);
+            J.torso.rotation.set(lerp(0.02, 0.16, u2), lerp(-0.32, 0.28, u2), 0);
+            J.rightShoulder.rotation.set(lerp(isLow ? -0.30 : -2.15, isLow ? -1.12 : -1.55, u2), 0, 0.14);
+            J.rightElbow.rotation.set(lerp(-0.85, -0.22, u2), 0, 0);
+          } else {
+            var u3 = smoothstep(0.7, 1.0, uPhase);
+            J.torso.rotation.set(lerp(0.16, 0.08, u3), lerp(0.28, 0.0, u3), 0);
+            J.rightShoulder.rotation.set(lerp(isLow ? -1.12 : -1.55, -0.80, u3), 0, 0.18);
+            J.rightElbow.rotation.set(lerp(-0.22, -0.72, u3), 0, 0);
+          }
+          J.leftShoulder.rotation.set(-0.65, 0, -0.24); J.leftElbow.rotation.set(-0.75, 0, 0);
+          J.leftHip.rotation.set(-0.22, 0, -0.06); J.rightHip.rotation.set(0.10, 0, 0.06);
+          J.leftKnee.rotation.set(0.28, 0, 0); J.rightKnee.rotation.set(0.18, 0, 0);
+          J.leftAnkle.rotation.set(-0.06, 0, 0); J.rightAnkle.rotation.set(-0.28, 0, 0);
+          groundFeet(ch, COURT_Y);
+        }
+
+        function applyCatchPose(ch) {
+          var J = ch.joints;
+          J.torso.rotation.set(0.10, 0, 0);
+          J.leftShoulder.rotation.set(-1.32, 0.14, -0.10); J.rightShoulder.rotation.set(-1.32, -0.14, 0.10);
+          J.leftElbow.rotation.set(-0.55, 0, 0); J.rightElbow.rotation.set(-0.55, 0, 0);
+          J.leftHip.rotation.set(-0.18, 0, -0.06); J.rightHip.rotation.set(-0.18, 0, 0.06);
+          J.leftKnee.rotation.set(0.32, 0, 0); J.rightKnee.rotation.set(0.32, 0, 0);
+          J.leftAnkle.rotation.set(-0.14, 0, 0); J.rightAnkle.rotation.set(-0.14, 0, 0);
+          groundFeet(ch, COURT_Y);
+        }
+
+        /* ---- State Labels & Prop Visibility ---- */
+        var simTime = 0;
+        var phaseBadgeEl = document.getElementById('simPhaseBadge');
+        var metricBadgeEl = document.getElementById('simMetricBadge');
+        function setPhase(txt) { if (phaseBadgeEl && phaseBadgeEl.textContent !== txt) phaseBadgeEl.textContent !== txt && (phaseBadgeEl.textContent = txt); }
+        function setMetric(txt, modeType) {
+          if (!metricBadgeEl) return;
+          if (metricBadgeEl.textContent !== txt) metricBadgeEl.textContent = txt;
+          metricBadgeEl.classList.toggle('is-error-pill', modeType === 'error');
+          metricBadgeEl.classList.toggle('is-warm-pill', modeType === 'warm');
+        }
+
+        function updateSkillSceneProps() {
+          ovVasati1.visible = (activeSkill === 'vasati' && vasatiTool === 'single');
+          ovVasati2.visible = (activeSkill === 'vasati' && vasatiTool === 'double');
+          ovHaftsang.visible = (activeSkill === 'haftsang');
+          cubesGroup.visible = (activeSkill === 'haftsang');
+          ovTug.visible = (activeSkill === 'tug');
+          tugRopeGroup.visible = (activeSkill === 'tug');
+          ovHopscotch.visible = (activeSkill === 'hopscotch');
+          ovWolf.visible = (activeSkill === 'chase' && chaseTool === 'wolf');
+          ovDomkeshi.visible = (activeSkill === 'chase' && chaseTool === 'domkeshi');
+          ovOneHoop.visible = (activeSkill === 'onehoop');
+          wristCoil.visible = false; waistCoil.visible = false; pulledTail.visible = false;
+          allPlayers.forEach(function (pl) { if (pl._tailPivot) { pl._tailPivot.visible = false; pl._tailKnot.visible = false; } });
+          setCamView(camMode);
+        }
+        updateScenePropsHook = updateSkillSceneProps;
+
+        function setActivePlayers(list) {
+          allPlayers.forEach(function (p) { p.root.visible = (list.indexOf(p) !== -1); });
+        }
+
+        /* ================= 1A. VASATI SINGLE (وسطی تک‌توپه) ================= */
+        function animateVasatiSingle(t, isErr) {
+          setActivePlayers([pBlue, pOrange, pPurple]);
+          foamBall1.visible = true; foamBall2.visible = false; sandbagMesh.visible = false;
+          resetPose(pBlue); resetPose(pOrange); resetPose(pPurple);
+
+          var cyc = (t * 0.22) % 1.0;
+          pOrange.root.position.set(0, 0, -2.85); faceXZ(pOrange, 0, 0);
+          pPurple.root.position.set(0, 0,  2.85); faceXZ(pPurple, 0, 0);
+
+          if (!isErr) {
+            // Smooth continuous dodge inside center box while low ball arcs cleanly between outer hands!
+            var dodgeX = cyc < 0.50 ? lerp(0, -0.92, smoothstep(0.14, 0.44, cyc)) : lerp(-0.92, 0, smoothstep(0.58, 0.88, cyc));
+            pBlue.root.position.set(dodgeX, 0, 0); faceXZ(pBlue, 0, cyc < 0.5 ? -2.85 : 2.85);
+            applyReadyPose(pBlue, t, 0.42);
+
+            if (cyc < 0.22) {
+              var u = cyc / 0.22;
+              applyThrowArm(pOrange, u * 0.55, true);
+              applyCatchPose(pPurple);
+              placeBallInPalm(foamBall1, pOrange, 'right', 0.115);
+              setPhase('فاز ۱: آماده‌سازی پرتاب آرام پایین بدن (زیر زانو) با توپ فومی نرم');
+            } else if (cyc < 0.46) {
+              var uF = (cyc - 0.22) / 0.24;
+              applyThrowArm(pOrange, 0.55, true); getPalm(pOrange, 'right', _pRel);
+              applyThrowArm(pOrange, 0.55 + uF * 0.45, true);
+              applyCatchPose(pPurple); getPalm(pPurple, 'right', _pCat);
+              foamBall1.position.lerpVectors(_pRel, _pCat, uF);
+              foamBall1.position.y = lerp(_pRel.y, 0.42, Math.sin(uF * Math.PI) * 0.9) + (1 - Math.sin(uF * Math.PI)) * (lerp(_pRel.y, _pCat.y, uF) - _pRel.y);
+              setPhase('فاز ۲: عبور توپ در ارتفاع پایین و جاخالی چابک داخل محدوده مرکزی ✓');
+            } else if (cyc < 0.68) {
+              var u2 = (cyc - 0.46) / 0.22;
+              applyReadyPose(pOrange, t, 0.25);
+              applyThrowArm(pPurple, u2 * 0.55, true);
+              placeBallInPalm(foamBall1, pPurple, 'right', 0.115);
+              setPhase('فاز ۳: گرفتن تمیز توپ با دو دست در هوا («گل») و آماده شدن برای نوبت بعد ✓');
+            } else if (cyc < 0.92) {
+              var uF2 = (cyc - 0.68) / 0.24;
+              applyThrowArm(pPurple, 0.55, true); getPalm(pPurple, 'right', _pRel);
+              applyThrowArm(pPurple, 0.55 + uF2 * 0.45, true);
+              applyCatchPose(pOrange); getPalm(pOrange, 'right', _pCat);
+              foamBall1.position.lerpVectors(_pRel, _pCat, uF2);
+              foamBall1.position.y = lerp(_pRel.y, _pCat.y, uF2) - Math.sin(uF2 * Math.PI) * 0.16;
+              setPhase('فاز ۴: برگشت آرام توپ پایین بدن و ادامه بازی منصفانه داخل خط ✓');
+            } else {
+              applyCatchPose(pOrange); applyReadyPose(pPurple, t, 0.25);
+              placeBallInPalm(foamBall1, pOrange, 'right', 0.115);
+            }
+            pBlue.setExpression('happy'); pOrange.setExpression('happy'); pPurple.setExpression('happy');
+            okRing1.visible = showGuides; okRing1.position.set(dodgeX, 0.015, 0); okRing1.rotation.x = -Math.PI / 2;
+            warnRing1.visible = false; warnRing2.visible = false;
+            setMetric('هدف‌گیری پایین بدن (زیر زانو) ✓', 'ok');
+          } else {
+            // Error: High unsafe throw at face/chest + defender steps OUTSIDE line!
+            var uE = smoothstep(0.0, 0.55, cyc);
+            pBlue.root.position.set(lerp(0, 0.35, uE), 0, lerp(0, -1.82, uE)); faceXZ(pBlue, 0, -2.85);
+            applyReadyPose(pBlue, t, 0.35);
+            pBlue.joints.neck.rotation.x = -0.20;
+            applyCatchPose(pPurple);
+            if (cyc < 0.25) {
+              applyThrowArm(pOrange, (cyc / 0.25) * 0.55, false);
+              placeBallInPalm(foamBall1, pOrange, 'right', 0.115);
+            } else if (cyc < 0.65) {
+              var uFE = (cyc - 0.25) / 0.40;
+              applyThrowArm(pOrange, 0.55, false); getPalm(pOrange, 'right', _pRel);
+              applyThrowArm(pOrange, 0.55 + uFE * 0.45, false);
+              _pCat.set(pBlue.root.position.x, 1.32, pBlue.root.position.z + 0.18);
+              foamBall1.position.lerpVectors(_pRel, _pCat, uFE);
+              foamBall1.position.y += Math.sin(uFE * Math.PI) * 0.14;
+            } else {
+              applyThrowArm(pOrange, 0.9, false);
+              foamBall1.position.set(pBlue.root.position.x, Math.max(0.115, 1.32 - ((cyc - 0.65) / 0.35) * 1.15), lerp(pBlue.root.position.z + 0.18, 2.2, (cyc - 0.65) / 0.35));
+            }
+            pBlue.setExpression('error'); pOrange.setExpression('error');
+            warnRing1.visible = showGuides; warnRing1.position.set(pBlue.root.position.x, 1.28, pBlue.root.position.z + 0.18); warnRing1.lookAt(camera.position);
+            warnRing2.visible = showGuides; warnRing2.position.set(pBlue.root.position.x, 0.02, -1.60); warnRing2.rotation.x = -Math.PI / 2;
+            okRing1.visible = false;
+            setPhase('خطای ایمنی و فنی: پرتاب به سمت صورت و خروج پای بازیکن وسط از خط مرزی!');
+            setMetric('پرتاب بالا ممنوع + خطای خروج از خط!', 'error');
+          }
+        }
+
+        /* ================= 1B. VASATI DOUBLE (وسطی دو توپه ۱۸×۹) ================= */
+        function animateVasatiDouble(t, isErr) {
+          setActivePlayers([pBlue, pOrange, pPurple]);
+          foamBall1.visible = true; foamBall2.visible = true; sandbagMesh.visible = false;
+          resetPose(pBlue); resetPose(pOrange); resetPose(pPurple);
+
+          var cyc = (t * 0.24) % 1.0;
+          pOrange.root.position.set(-2.90, 0, -0.55); faceXZ(pOrange, 0, -0.55);
+          pPurple.root.position.set( 2.90, 0,  0.55); faceXZ(pPurple, 0,  0.55);
+
+          if (!isErr) {
+            var dodgeZ = Math.sin(cyc * Math.PI * 2) * 0.85;
+            pBlue.root.position.set(0, 0, dodgeZ);
+            pBlue.root.rotation.y = Math.sin(cyc * Math.PI * 2) * 0.55;
+            applyReadyPose(pBlue, t, 0.40);
+
+            if (cyc < 0.22) {
+              var u = cyc / 0.22;
+              applyThrowArm(pOrange, u * 0.55, true);
+              applyThrowArm(pPurple, u * 0.55, true);
+              placeBallInPalm(foamBall1, pOrange, 'right', 0.115);
+              placeBallInPalm(foamBall2, pPurple, 'right', 0.115);
+              setPhase('فاز ۱: آماده‌سازی دو پرتاب کنترل‌شده و هم‌زمان از دو جناح');
+            } else if (cyc < 0.55) {
+              var uF = (cyc - 0.22) / 0.33;
+              applyThrowArm(pOrange, 0.55, true); getPalm(pOrange, 'right', _pRel);
+              applyThrowArm(pOrange, 0.55 + uF * 0.45, true);
+              _pCat.set(2.90, 0.58, -0.55);
+              foamBall1.position.lerpVectors(_pRel, _pCat, uF);
+              foamBall1.position.y = lerp(_pRel.y, _pCat.y, uF) - Math.sin(uF * Math.PI) * 0.10;
+
+              applyThrowArm(pPurple, 0.55, true); getPalm(pPurple, 'right', _v1);
+              applyThrowArm(pPurple, 0.55 + uF * 0.45, true);
+              _v2.set(-2.90, 0.58, 0.55);
+              foamBall2.position.lerpVectors(_v1, _v2, uF);
+              foamBall2.position.y = lerp(_v1.y, _v2.y, uF) - Math.sin(uF * Math.PI) * 0.10;
+              setPhase('فاز ۲: پایش دوطرفه و جاخالی گروه مرکزی درون بخش میانی بدون خروج ✓');
+            } else if (cyc < 0.78) {
+              applyCatchPose(pOrange); applyCatchPose(pPurple);
+              foamBall1.position.set(2.60, 0.58, -0.55);
+              foamBall2.position.set(-2.60, 0.58, 0.55);
+              setPhase('فاز ۳: دریافت آرام در دو جناح و آماده‌شدن برای دور بعدی ✓');
+            } else {
+              var uR = (cyc - 0.78) / 0.22;
+              applyReadyPose(pOrange, t, 0.22); applyReadyPose(pPurple, t, 0.22);
+              foamBall1.position.lerpVectors(_v3.set(2.60, 0.58, -0.55), getPalm(pOrange, 'right', _v1), uR);
+              foamBall2.position.lerpVectors(_v3.set(-2.60, 0.58, 0.55), getPalm(pPurple, 'right', _v2), uR);
+              setPhase('فاز ۴: حفظ نظم سه‌بخش زمین و آماده پرتاب بعدی ✓');
+            }
+            pBlue.setExpression('happy'); pOrange.setExpression('happy'); pPurple.setExpression('happy');
+            okRing1.visible = showGuides; okRing1.position.set(0, 0.015, dodgeZ); okRing1.rotation.x = -Math.PI / 2;
+            warnRing1.visible = false; warnRing2.visible = false;
+            setMetric('تقسیم توجه دوطرفه داخل زمین ۱۸×۹ ✓', 'ok');
+          } else {
+            var uE = smoothstep(0.0, 0.55, cyc);
+            pBlue.root.position.set(lerp(0, -1.72, uE), 0, 0); faceXZ(pBlue, -2.9, 0);
+            applyReadyPose(pBlue, t, 0.35);
+            applyThrowArm(pOrange, 0.60, false); applyThrowArm(pPurple, 0.60, true);
+            getPalm(pOrange, 'right', _pRel);
+            foamBall1.position.lerpVectors(_pRel, _v1.set(pBlue.root.position.x, 1.25, 0), clamp(cyc / 0.55, 0, 1));
+            placeBallInPalm(foamBall2, pPurple, 'right', 0.115);
+            pBlue.setExpression('error'); pOrange.setExpression('error');
+            warnRing1.visible = showGuides; warnRing1.position.set(-1.50, 0.02, 0); warnRing1.rotation.x = -Math.PI / 2;
+            warnRing2.visible = showGuides; warnRing2.position.set(pBlue.root.position.x, 1.25, 0); warnRing2.lookAt(camera.position);
+            okRing1.visible = false;
+            setPhase('خطا: عبور پای بازیکن وسط از مرز بخش و پرتاب خطرناک به بالای بدن!');
+            setMetric('خطای خروج از بخش + پرتاب بالا!', 'error');
+          }
+        }
+
+        /* ================= 2A. HAFTSANG THROW (هفت‌سنگ — پرتاب ۷ متری) ================= */
+        var cubeScatterTargets = [
+          [-0.45, -0.35, 0.4], [0.42, -0.28, -0.7], [-0.28, 0.48, 0.9],
+          [0.52, 0.44, 0.2], [0.02, -0.68, 1.2], [-0.72, 0.12, -0.3], [0.76, -0.05, 0.6]
+        ];
+        function resetCubesStacked() {
+          for (var i = 0; i < 7; i++) {
+            cubes[i].position.set(0, i * CUBE_H + CUBE_H * 0.5, 0);
+            cubes[i].rotation.set(0, 0, 0);
+          }
+        }
+
+        function animateHaftsangThrow(t, isErr) {
+          setActivePlayers([pBlue, pBlue2, pOrange]);
+          foamBall1.visible = true; foamBall2.visible = false; sandbagMesh.visible = false;
+          resetPose(pBlue); resetPose(pBlue2); resetPose(pOrange);
+          var cyc = (t * 0.20) % 1.0;
+
+          pBlue2.root.position.set(1.65, 0, 2.95); faceXZ(pBlue2, 0, 0); applyReadyPose(pBlue2, t, 0.18);
+
+          if (!isErr) {
+            pBlue.root.position.set(0, 0, 3.68); faceXZ(pBlue, 0, 0); // Strictly behind z=3.35 line!
+            pOrange.root.position.set(0, 0, -2.35); faceXZ(pOrange, 0, 0); applyReadyPose(pOrange, t, 0.30); // Behind def arc!
+
+            if (cyc < 0.28) {
+              applyThrowArm(pBlue, (cyc / 0.28) * 0.55, true);
+              placeBallInPalm(foamBall1, pBlue, 'right', 0.115);
+              resetCubesStacked();
+              setPhase('فاز ۱: استقرار کامل پای جلو پشت خط پرتاب ۷ متری و نشانه روی ۷ مکعب چوبی');
+            } else if (cyc < 0.52) {
+              var uF = (cyc - 0.28) / 0.24;
+              applyThrowArm(pBlue, 0.55, true); getPalm(pBlue, 'right', _pRel);
+              applyThrowArm(pBlue, 0.55 + uF * 0.45, true);
+              _pCat.set(0, 0.34, 0.08);
+              foamBall1.position.lerpVectors(_pRel, _pCat, uF);
+              foamBall1.position.y += Math.sin(uF * Math.PI) * 0.30;
+              resetCubesStacked();
+              setPhase('فاز ۲: پرتاب روان به مرکز مکعب‌های چوبی ایمن (مدافع پشت قوس دفاع) ✓');
+            } else if (cyc < 0.78) {
+              var uS = smoothstep(0.52, 0.70, cyc);
+              applyThrowArm(pBlue, 0.95, true);
+              foamBall1.position.set(lerp(0, -0.55, uS), Math.max(0.115, 0.34 * (1 - uS) + 0.115), lerp(0.08, -1.65, uS));
+              for (var i = 0; i < 7; i++) {
+                var tg = cubeScatterTargets[i];
+                var arcUp = Math.sin(uS * Math.PI) * (0.10 + i * 0.11);
+                cubes[i].position.set(lerp(0, tg[0], uS), lerp(i * CUBE_H + CUBE_H * 0.5, CUBE_H * 0.5, uS) + arcUp, lerp(0, tg[1], uS));
+                cubes[i].rotation.set(0, uS * tg[2], 0);
+              }
+              setPhase('فاز ۳: فروریختن مکعب‌های چوبی بدون برخورد به افراد — آغاز بازی! ✓');
+            } else {
+              var uRes = smoothstep(0.78, 1.0, cyc);
+              applyReadyPose(pBlue, t, 0.20);
+              foamBall1.position.lerpVectors(_v1.set(-0.55, 0.115, -1.65), getPalm(pBlue, 'right', _v2), uRes);
+              for (var j = 0; j < 7; j++) {
+                var t2 = cubeScatterTargets[j];
+                var arcRet = Math.sin(uRes * Math.PI) * (0.08 + j * 0.09);
+                cubes[j].position.set(lerp(t2[0], 0, uRes), lerp(CUBE_H * 0.5, j * CUBE_H + CUBE_H * 0.5, uRes) + arcRet, lerp(t2[1], 0, uRes));
+                cubes[j].rotation.set(0, lerp(t2[2], 0, uRes), 0);
+              }
+              setPhase('آماده‌سازی نوبت پرتاب بعدی در پشت خط ۷ متر');
+            }
+            pBlue.setExpression('happy'); pOrange.setExpression('happy');
+            okRing1.visible = showGuides; okRing1.position.set(0, 0.015, 3.62); okRing1.rotation.x = -Math.PI / 2;
+            warnRing1.visible = false; warnRing2.visible = false;
+            setMetric('پشت خط پرتاب ۷ متر + مکعب چوبی ✓', 'ok');
+          } else {
+            // Error: Attacker foot CROSSES over 7m line AND defender crosses inside arc!
+            pBlue.root.position.set(0, 0, 2.98); faceXZ(pBlue, 0, 0);
+            pOrange.root.position.set(0, 0, -0.78); faceXZ(pOrange, 0, 0);
+            applyThrowArm(pBlue, clamp(cyc * 1.4, 0, 0.85), true);
+            applyReadyPose(pOrange, t, 0.35);
+            placeBallInPalm(foamBall1, pBlue, 'right', 0.115);
+            resetCubesStacked();
+            pBlue.setExpression('error'); pOrange.setExpression('error');
+            warnRing1.visible = showGuides; warnRing1.position.set(0, 0.02, 3.35); warnRing1.rotation.x = -Math.PI / 2;
+            warnRing2.visible = showGuides; warnRing2.position.set(0, 0.02, -0.78); warnRing2.rotation.x = -Math.PI / 2;
+            okRing1.visible = false;
+            setPhase('خطای فنی: عبور پای پرتاب‌کننده از خط ۷ متری و نزدیک‌شدن مدافع جلوتر از قوس!');
+            setMetric('خطای عبور از خط پرتاب و قوس دفاع!', 'error');
+          }
+        }
+
+        /* ================= 2B. HAFTSANG REBUILD (هفت‌سنگ — بازچینی و جاخالی) ================= */
+        function animateHaftsangRebuild(t, isErr) {
+          setActivePlayers([pBlue, pBlue2, pOrange]);
+          foamBall1.visible = true; foamBall2.visible = false; sandbagMesh.visible = false;
+          resetPose(pBlue); resetPose(pBlue2); resetPose(pOrange);
+          var cyc = (t * 0.22) % 1.0;
+
+          // Only <=2 attackers near center circle rebuilding!
+          pBlue.root.position.set(0, 0, 0.65); faceXZ(pBlue, 0, 0);
+          pBlue2.root.position.set(1.45, 0, 0.45); faceXZ(pBlue2, -2.0, -1.5); applyReadyPose(pBlue2, t, 0.36);
+
+          if (!isErr) {
+            pOrange.root.position.set(-2.35, 0, -1.55); faceXZ(pOrange, 1.45, 0.45);
+            // Kneel-crouch stack builder placing cubes cleanly 1 -> 7
+            var Jb = pBlue.joints;
+            Jb.torso.rotation.set(0.45, 0, 0);
+            Jb.leftHip.rotation.set(-1.15, 0, -0.10); Jb.rightHip.rotation.set(-1.15, 0, 0.10);
+            Jb.leftKnee.rotation.set(1.55, 0, 0); Jb.rightKnee.rotation.set(1.55, 0, 0);
+            Jb.leftAnkle.rotation.set(-0.40, 0, 0); Jb.rightAnkle.rotation.set(-0.40, 0, 0);
+            var reach = Math.sin(cyc * Math.PI * 2) * 0.20;
+            Jb.rightShoulder.rotation.set(-1.05 - reach, 0, 0.10); Jb.leftShoulder.rotation.set(-0.92, 0, -0.12);
+            Jb.rightElbow.rotation.set(-0.55, 0, 0); Jb.leftElbow.rotation.set(-0.65, 0, 0);
+            groundFeet(pBlue, COURT_Y);
+
+            var built = Math.floor(cyc * 7);
+            for (var i = 0; i < 7; i++) {
+              if (i < built) {
+                cubes[i].position.set(0, i * CUBE_H + CUBE_H * 0.5, 0); cubes[i].rotation.set(0, 0, 0);
+              } else {
+                var tg = cubeScatterTargets[i];
+                cubes[i].position.set(tg[0], CUBE_H * 0.5, tg[1]); cubes[i].rotation.set(0, tg[2], 0);
+              }
+            }
+            if (cyc < 0.35) {
+              applyThrowArm(pOrange, (cyc / 0.35) * 0.55, true);
+              placeBallInPalm(foamBall1, pOrange, 'right', 0.115);
+            } else if (cyc < 0.72) {
+              var uF = (cyc - 0.35) / 0.37;
+              applyThrowArm(pOrange, 0.55, true); getPalm(pOrange, 'right', _pRel);
+              applyThrowArm(pOrange, 0.55 + uF * 0.45, true);
+              _pCat.set(1.45, 0.42, 0.45);
+              foamBall1.position.lerpVectors(_pRel, _pCat, uF);
+              foamBall1.position.y += Math.sin(uF * Math.PI) * 0.18;
+            } else {
+              applyReadyPose(pOrange, t, 0.28);
+              foamBall1.position.lerpVectors(_v1.set(1.45, 0.42, 0.45), getPalm(pOrange, 'right', _v2), (cyc - 0.72) / 0.28);
+            }
+            pBlue.setExpression('happy'); pBlue2.setExpression('happy'); pOrange.setExpression('happy');
+            okRing1.visible = showGuides; okRing1.position.set(0, 0.015, 0); okRing1.rotation.x = -Math.PI / 2;
+            warnRing1.visible = false; warnRing2.visible = false;
+            setPhase('حداکثر ۲ مهاجم در دایره مرکزی برای چیدن مکعب‌ها همراه با پوشش هم‌تیمی ✓');
+            setMetric('بازچینی ایمن + فاصله مناسب مدافع ✓', 'ok');
+          } else {
+            // Error: Defender walks right up (dist ~0.82m -> NO mesh overlap!) and tries rubbing ball directly against attacker!
+            pOrange.root.position.set(-0.78, 0, 0.35); faceXZ(pOrange, 0, 0.65);
+            var Jo = pOrange.joints;
+            Jo.torso.rotation.set(0.18, 0, 0);
+            Jo.rightShoulder.rotation.set(-1.55, 0, 0.05); Jo.rightElbow.rotation.set(-0.12, 0, 0);
+            groundFeet(pOrange, COURT_Y);
+            placeBallInPalm(foamBall1, pOrange, 'right', 0.115);
+            applyReadyPose(pBlue, t, 0.30);
+            for (var k = 0; k < 7; k++) {
+              cubes[k].position.set(cubeScatterTargets[k][0], CUBE_H * 0.5, cubeScatterTargets[k][1]); cubes[k].rotation.set(0, cubeScatterTargets[k][2], 0);
+            }
+            pBlue.setExpression('error'); pOrange.setExpression('error');
+            warnRing1.visible = showGuides; warnRing1.position.copy(foamBall1.position); warnRing1.lookAt(camera.position);
+            warnRing2.visible = false; okRing1.visible = false;
+            setPhase('خطای اخراج: نزدیک‌شدن غیرمجاز مدافع و مالیدن مستقیم توپ به بدن مهاجم!');
+            setMetric('گرفتن بازیکن و مالیدن توپ ممنوع!', 'error');
+          }
+        }
+
+        /* ================= 3. TUG OF WAR (طناب‌کشی — مقیاس مدرسه & نمای ۵ نوار) ================= */
+        function animateTug(t, isErr) {
+          setActivePlayers([pBlue, pBlue2, pOrange, pPurple]);
+          foamBall1.visible = false; foamBall2.visible = false; sandbagMesh.visible = false;
+          resetPose(pBlue); resetPose(pBlue2); resetPose(pOrange); resetPose(pPurple);
+
+          var sway = Math.sin(t * 2.1);
+          var ropeShift = isErr ? 0.12 : (-0.18 + sway * 0.22);
+
+          // Left Team (Blue, pulling toward -X, facing +X)
+          pBlue.root.position.set(-1.82 + ropeShift, 0, 0); pBlue.root.rotation.y = Math.PI / 2;
+          pBlue2.root.position.set(-2.90 + ropeShift, 0, 0); pBlue2.root.rotation.y = Math.PI / 2;
+          // Right Team (Orange/Amber, pulling toward +X, facing -X)
+          pOrange.root.position.set(1.82 + ropeShift, 0, 0); pOrange.root.rotation.y = -Math.PI / 2;
+          pPurple.root.position.set(2.90 + ropeShift, 0, 0); pPurple.root.rotation.y = -Math.PI / 2;
+
+          function poseTugPuller(ch, leanBack, frontHand) {
+            var J = ch.joints;
+            ch.setHandPose('grip');
+            J.pelvis.rotation.x = -leanBack * 0.48;
+            J.torso.rotation.set(-leanBack * 0.52, 0, 0);
+            J.neck.rotation.set(leanBack * 0.55, 0, 0);
+            // Feet braced firmly FORWARD ahead of knees!
+            J.leftHip.rotation.set(-0.42, 0, -0.05); J.rightHip.rotation.set(-0.14, 0, 0.05);
+            J.leftKnee.rotation.set(0.18, 0, 0); J.rightKnee.rotation.set(0.28, 0, 0);
+            J.leftAnkle.rotation.set(0.24 + leanBack * 0.48, 0, 0);
+            J.rightAnkle.rotation.set(-0.14 + leanBack * 0.48, 0, 0);
+            // Both hands forward gripping rope horizontally at chest height
+            J.leftShoulder.rotation.set(-1.25 + leanBack * 0.65, 0, -0.04);
+            J.rightShoulder.rotation.set(-1.32 + leanBack * 0.65, 0, 0.04);
+            J.leftElbow.rotation.set(-0.22, 0, 0); J.rightElbow.rotation.set(-0.16, 0, 0);
+            groundFeet(ch, COURT_Y);
+          }
+
+          poseTugPuller(pBlue, 0.34, true);
+          poseTugPuller(pBlue2, 0.30, false);
+          poseTugPuller(pPurple, 0.32, false);
+
+          if (!isErr) {
+            poseTugPuller(pOrange, 0.34, true);
+            wristCoil.visible = false; waistCoil.visible = false;
+            pBlue.setExpression('happy'); pOrange.setExpression('happy');
+            okRing1.visible = showGuides; okRing1.position.set(ropeShift, 0.015, 0); okRing1.rotation.x = -Math.PI / 2;
+            warnRing1.visible = false; warnRing2.visible = false;
+            setPhase(tugTool === 'ribbon' ? 'نمای ۵ نوار طناب: قرمز وسط، زرد (۴ متر)، مشکی (۵ متر) و دست آزاد روی طناب ✓' : 'کشش هم‌زمان با پاهای جلوتر از زانو و گرفتن آزاد طناب داخل کف دست ✓');
+            setMetric('طناب بدون گره + پاها جلوتر از زانو ✓', 'ok');
+          } else {
+            // Error: pOrange dangerously wraps rope around wrist AND waist and leans forward off balance!
+            var Jo = pOrange.joints;
+            pOrange.setHandPose('grip');
+            Jo.pelvis.rotation.x = 0.25;
+            Jo.torso.rotation.set(0.32, 0, 0);
+            Jo.leftHip.rotation.set(-0.45, 0, -0.06); Jo.rightHip.rotation.set(-0.20, 0, 0.06);
+            Jo.leftKnee.rotation.set(0.75, 0, 0); Jo.rightKnee.rotation.set(0.55, 0, 0);
+            Jo.leftShoulder.rotation.set(-2.05, 0, -0.05); Jo.rightShoulder.rotation.set(-2.11, 0, 0.05);
+            Jo.leftElbow.rotation.set(-0.18, 0, 0); Jo.rightElbow.rotation.set(-0.14, 0, 0);
+            groundFeet(pOrange, COURT_Y);
+            wristCoil.visible = true; waistCoil.visible = true;
+            pOrange.setExpression('error');
+            warnRing1.visible = showGuides; getPalm(pOrange, 'right', warnRing1.position); warnRing1.lookAt(camera.position);
+            warnRing2.visible = showGuides; pOrange.joints.pelvis.getWorldPosition(warnRing2.position); warnRing2.lookAt(camera.position);
+            okRing1.visible = false;
+            setPhase('خطای خطرناک: پیچاندن طناب دور مچ دست یا کمر و از دست رفتن تعادل پاها!');
+            setMetric('پیچاندن طناب دور مچ و کمر ممنوع!', 'error');
+          }
+
+          // Level straight hemp rope passing horizontally through gripping hands of all 4 tug-of-war players!
+          getPalm(pBlue, 'right', _v1); getPalm(pOrange, 'right', _v2);
+          tugRopeGroup.position.set(ropeShift, _v1.y, 0);
+          tugRopeGroup.rotation.set(0, 0, 0);
+        }
+
+        /* ================= 4. HOPSCOTCH (لی‌لی با کیسه شن) ================= */
+        function animateHopscotch(t, isErr) {
+          setActivePlayers([pBlue]);
+          foamBall1.visible = false; foamBall2.visible = false; sandbagMesh.visible = true;
+          resetPose(pBlue);
+          var cyc = (t * 0.17) % 1.0;
+          var hopSeq = [
+            { x: 0, z: 2.55, feet: 2 },
+            { x: 0, z: 2.00, feet: 1 },
+            { x: 0, z: 0.76, feet: 1 }, // Skips Box 2 containing sandbag!
+            { x: 0, z: 0.14, feet: 2 },
+            { x: 0, z: -0.48, feet: 1 },
+            { x: 0, z: -1.10, feet: 2 },
+            { x: 0, z: -1.72, feet: 1 },
+            { x: 0, z: -2.34, feet: 2 }
+          ];
+
+          if (cyc < 0.20) {
+            // Toss sandbag gently from right hand into center of Box 2 (0, 0.031, 1.38)
+            var u = cyc / 0.20;
+            pBlue.root.position.set(0, 0, 2.55); faceXZ(pBlue, 0, 1.38);
+            applyThrowArm(pBlue, u, true);
+            if (u < 0.45) {
+              placeBallInPalm(sandbagMesh, pBlue, 'right', 0.044);
+            } else {
+              var uf = (u - 0.45) / 0.55;
+              applyThrowArm(pBlue, 0.45, true); getPalm(pBlue, 'right', _pRel);
+              applyThrowArm(pBlue, u, true);
+              _pCat.set(0, TILE_TOP_Y + 0.022, 1.38);
+              sandbagMesh.position.lerpVectors(_pRel, _pCat, uf);
+              sandbagMesh.position.y += Math.sin(uf * Math.PI) * 0.28;
+            }
+            setPhase('فاز ۱: انداختن آرام کیسه شن نرم (به‌جای سنگ تیز) درون خانه شماره ۲');
+            setMetric('استفاده از کیسه شن نرم و ایمن ✓', 'warm');
+            okRing1.visible = showGuides; okRing1.position.set(0, 0.015, 1.38); okRing1.rotation.x = -Math.PI / 2;
+            warnRing1.visible = false;
+          } else {
+            sandbagMesh.position.set(0, TILE_TOP_Y + 0.022, 1.38);
+            var hU = (cyc - 0.20) / 0.80;
+            var segs = hopSeq.length - 1;
+            var fi = Math.min(segs - 0.001, hU * segs);
+            var idx = Math.floor(fi);
+            var uf2 = fi - idx;
+            var a = hopSeq[idx], b = hopSeq[idx + 1];
+            var hx = lerp(a.x, b.x, uf2) + (isErr ? 0.24 * smoothstep(0.0, 0.14, hU) : 0);
+            var hz = lerp(a.z, b.z, uf2);
+            var air = Math.sin(uf2 * Math.PI);
+            pBlue.root.position.set(hx, 0, hz); pBlue.root.rotation.y = Math.PI;
+            var J = pBlue.joints;
+
+            if (!isErr) {
+              var bend = 0.28 + (1 - air) * 0.34;
+              if (b.feet === 1) {
+                // Single-foot hop balance on right leg, left leg tucked neatly behind!
+                J.rightHip.rotation.set(-bend * 0.5, 0, 0); J.rightKnee.rotation.set(bend, 0, 0);
+                J.rightAnkle.rotation.set(air > 0.25 ? 0.24 : -bend * 0.5, 0, 0);
+                J.leftHip.rotation.set(-0.35, 0, -0.05); J.leftKnee.rotation.set(1.42, 0, 0);
+              } else {
+                J.leftHip.rotation.set(-bend * 0.5, 0, -0.18); J.rightHip.rotation.set(-bend * 0.5, 0, 0.18);
+                J.leftKnee.rotation.set(bend, 0, 0); J.rightKnee.rotation.set(bend, 0, 0);
+                J.leftAnkle.rotation.set(air > 0.25 ? 0.22 : -bend * 0.5, 0, 0); J.rightAnkle.rotation.set(J.leftAnkle.rotation.x, 0, 0);
+              }
+              J.leftShoulder.rotation.set(0, 0, -0.95); J.rightShoulder.rotation.set(0, 0, 0.95);
+              J.leftElbow.rotation.set(-0.35, 0, 0); J.rightElbow.rotation.set(-0.35, 0, 0);
+              groundFeet(pBlue, TILE_TOP_Y);
+              pBlue.root.position.y += air * 0.16;
+              pBlue.setExpression('happy');
+              okRing1.visible = showGuides; okRing1.position.set(b.x, 0.015, b.z); okRing1.rotation.x = -Math.PI / 2;
+              warnRing1.visible = false;
+              setPhase('فاز ۲: لی‌لی کنترل‌شده روی یک پا با عبور از خانه ۲ و فرود نرم سینه پا ✓');
+              setMetric('تعادل تک‌پا و فرود زانوی نرم ✓', 'ok');
+            } else {
+              // Error: Stiff straight-knee heel slam directly onto the box border line!
+              J.leftHip.rotation.set(0.05, 0, -0.04); J.rightHip.rotation.set(0.05, 0, 0.04);
+              J.leftKnee.rotation.set(0.08, 0, 0); J.rightKnee.rotation.set(0.08, 0, 0);
+              J.leftAnkle.rotation.set(-0.24, 0, 0); J.rightAnkle.rotation.set(-0.24, 0, 0);
+              groundFeet(pBlue, TILE_TOP_Y);
+              pBlue.root.position.y += air * 0.14;
+              pBlue.setExpression('error');
+              warnRing1.visible = showGuides; warnRing1.position.set(hx, 0.02, hz); warnRing1.rotation.x = -Math.PI / 2;
+              okRing1.visible = false;
+              setPhase('اشتباه رایج: فرود خشک پاشنه با زانوی قفل و گذاشتن پا روی خطوط جدول!');
+              setMetric('خطای لمس خط + فرود سفت روی پاشنه!', 'error');
+            }
+          }
+        }
+
+        /* ================= 5A. WOLF & FLOCK (گرگ و گله) ================= */
+        function animateWolf(t, isErr) {
+          setActivePlayers([pBlue, pBlue2, pOrange]);
+          foamBall1.visible = false; foamBall2.visible = false; sandbagMesh.visible = false;
+          resetPose(pBlue); resetPose(pBlue2); resetPose(pOrange);
+          var cyc = (t * 0.22) % 1.0;
+
+          if (cyc < 0.24) {
+            // Rhythmic call-and-response stance behind safe pen line!
+            pBlue.root.position.set(-1.15, 0, -2.10); faceXZ(pBlue, 0, 1.8); applyReadyPose(pBlue, t, 0.35);
+            pBlue2.root.position.set( 1.15, 0, -2.10); faceXZ(pBlue2, 0, 1.8); applyReadyPose(pBlue2, t, 0.35);
+            pOrange.root.position.set(0, 0, 1.80); faceXZ(pOrange, 0, -2.10); applyReadyPose(pOrange, t, 0.35);
+            okRing1.visible = showGuides; okRing1.position.set(0, 0.015, -1.65); okRing1.rotation.x = -Math.PI / 2;
+            warnRing1.visible = false;
+            setPhase('فاز ۱: گفت‌وگوی آهنگین («گرگم و گله می‌برم…») پیش از آغاز تعقیب');
+            setMetric('آمادگی پشت خط آغل امن ✓', 'warm');
+          } else {
+            var uR = (cyc - 0.24) / 0.76;
+            var nSt = 8, stL = 0.42;
+            var fi = Math.min(nSt - 0.001, uR * nSt);
+            var si = Math.floor(fi), us = fi - si;
+            var isL = (si % 2 === 0);
+
+            if (!isErr) {
+              // Curved non-overlapping paths (min dist >= 1.1m!)
+              var bx1 = lerp(-1.15, -1.85, Math.sin(uR * Math.PI)), bz1 = lerp(-2.0, 1.9, Math.sin(uR * Math.PI * 0.85));
+              var bx2 = lerp( 1.15,  1.85, Math.sin(uR * Math.PI)), bz2 = lerp(-2.0, 1.6, Math.sin(uR * Math.PI * 0.85));
+              var ox  = Math.sin(uR * Math.PI * 2) * 0.72, oz = lerp(1.80, -0.45, Math.sin(uR * Math.PI));
+              var yB1 = Math.atan2(0.01, 1.0);
+              applyLockedStep(pBlue,  bx1, bz1 - (us - 0.5) * stL, bx1, bz1, us, stL, isL, COURT_Y, yB1, 0.58);
+              applyLockedStep(pBlue2, bx2, bz2 - (us - 0.5) * stL, bx2, bz2, us, stL, !isL, COURT_Y, yB1, 0.58);
+              applyLockedStep(pOrange, ox, oz + (us - 0.5) * stL, ox, oz, us, stL, isL, COURT_Y, Math.atan2(bx1 - ox, bz1 - oz), 0.58);
+              pBlue.setExpression('happy'); pOrange.setExpression('happy');
+              okRing1.visible = showGuides; okRing1.position.set(ox, 0.015, oz); okRing1.rotation.x = -Math.PI / 2;
+              warnRing1.visible = false;
+              setPhase('فاز ۲: تغییر جهت چابک گله و تعقیب ایمن گرگ بدون برخورد بدنی ✓');
+              setMetric('تعقیب با فاصله امن و گام روان ✓', 'ok');
+            } else {
+              // Error: Wolf smoothly chases into close proximity from pen line, then shoves forward (ZERO teleport!)
+              var uApp = smoothstep(0.0, 0.52, uR);
+              var bxE = lerp(-1.15, -0.32, uApp), bzE = lerp(-2.10, -0.10, uApp);
+              var bx2E = lerp(1.15, 1.55, uApp), bz2E = lerp(-2.10, -1.25, uApp);
+              var oxE = lerp(0.0, 0.32, uApp), ozE = lerp(1.80, 0.42, uApp);
+              if (uR < 0.52) {
+                applyLockedStep(pBlue,  bxE, bzE, bxE, bzE, us, stL, isL, COURT_Y, Math.atan2(oxE - bxE, ozE - bzE), 0.52);
+                applyLockedStep(pBlue2, bx2E, bz2E, bx2E, bz2E, us, stL, !isL, COURT_Y, Math.atan2(0 - bx2E, 0 - bz2E), 0.50);
+                applyLockedStep(pOrange, oxE, ozE, oxE, ozE, us, stL, isL, COURT_Y, Math.atan2(bxE - oxE, bzE - ozE), 0.54);
+              } else {
+                pBlue.root.position.set(bxE, 0, bzE); faceXZ(pBlue, oxE, ozE); applyReadyPose(pBlue, t, 0.28);
+                pBlue2.root.position.set(bx2E, 0, bz2E); faceXZ(pBlue2, 0, 0); applyReadyPose(pBlue2, t, 0.25);
+                pOrange.root.position.set(oxE, 0, ozE); faceXZ(pOrange, bxE, bzE);
+                var Jo = pOrange.joints;
+                Jo.torso.rotation.set(0.24, 0, 0);
+                Jo.leftShoulder.rotation.set(-1.52, 0, -0.08); Jo.rightShoulder.rotation.set(-1.52, 0, 0.08);
+                Jo.leftElbow.rotation.set(-0.08, 0, 0); Jo.rightElbow.rotation.set(-0.08, 0, 0);
+                groundFeet(pOrange, COURT_Y);
+              }
+              pBlue.setExpression('error'); pOrange.setExpression('error');
+              warnRing1.visible = showGuides && uR >= 0.48; warnRing1.position.set(0, 1.02, 0.16); warnRing1.lookAt(camera.position);
+              okRing1.visible = false;
+              setPhase('خطای اخلاقی و ایمنی: هول دادن یا گرفتن لباس همکلاسی هنگام تعقیب!');
+              setMetric('هول دادن و برخورد فیزیکی ممنوع!', 'error');
+            }
+          }
+        }
+
+        /* ================= 5B. DOMKESHI (دُم‌کشی داخل دایره) ================= */
+        function animateDomkeshi(t, isErr) {
+          setActivePlayers([pBlue, pBlue2, pOrange]);
+          foamBall1.visible = false; foamBall2.visible = false; sandbagMesh.visible = false;
+          resetPose(pBlue); resetPose(pBlue2); resetPose(pOrange);
+          [pBlue, pBlue2, pOrange].forEach(function (pl) { pl._tailPivot.visible = true; pl._tailKnot.visible = false; });
+          pulledTail.visible = false;
+
+          var cyc = (t * 0.22) % 1.0;
+          var ang = cyc * Math.PI * 2;
+          var stLen = 0.38;
+          var fi = (cyc * 10) % 10, si = Math.floor(fi), us = fi - si;
+
+          if (!isErr) {
+            // Smooth circle run inside R=2.62m keeping >=0.85m clearance!
+            var ox = Math.cos(ang) * 1.45, oz = Math.sin(ang) * 1.45;
+            var oYaw = Math.atan2(-Math.sin(ang), Math.cos(ang));
+            applyLockedStep(pOrange, ox, oz, ox, oz, us, stLen, si % 2 === 0, COURT_Y, oYaw, 0.52);
+
+            var b2a = ang + 2.3;
+            var b2x = Math.cos(b2a) * 1.55, b2z = Math.sin(b2a) * 1.55;
+            applyLockedStep(pBlue2, b2x, b2z, b2x, b2z, us, stLen, si % 2 === 1, COURT_Y, Math.atan2(-Math.sin(b2a), Math.cos(b2a)), 0.52);
+
+            var bAngle = ang - lerp(0.85, 0.55, smoothstep(0.30, 0.62, cyc));
+            var bx = Math.cos(bAngle) * 1.45, bz = Math.sin(bAngle) * 1.45;
+            var bYaw = Math.atan2(ox - bx, oz - bz);
+            applyLockedStep(pBlue, bx, bz, bx, bz, us, stLen, si % 2 === 0, COURT_Y, bYaw, 0.52);
+
+            // Cloth tails flutter behind running hips!
+            pBlue._tailPivot.rotation.x = 0.25 + Math.sin(t * 7) * 0.14;
+            pBlue2._tailPivot.rotation.x = 0.25 + Math.cos(t * 7) * 0.14;
+
+            if (cyc >= 0.58) {
+              // Reach right palm & cleanly pull loose ribbon free!
+              pBlue.joints.rightShoulder.rotation.set(-1.38, 0, 0.08); pBlue.joints.rightElbow.rotation.set(-0.22, 0, 0);
+              pBlue.setHandPose('grip');
+              pOrange._tailPivot.visible = false;
+              pulledTail.visible = true;
+              getPalm(pBlue, 'right', pulledTail.position);
+              pulledTail.position.y -= 0.16; pulledTail.rotation.x = 0.45;
+              setPhase('فاز ۲: گرفتن تمیز انتهای آزاد نوار پارچه‌ای («دُم») بدون گرفتن لباس حریف ✓');
+            } else {
+              pOrange._tailPivot.rotation.x = 0.30 + Math.sin(t * 7.5) * 0.16;
+              setPhase('فاز ۱: چرخش چابک درون دایره با نوار پارچه‌ای آزاد پشت کمر (بدون گره) ✓');
+            }
+            pBlue.setExpression('happy'); pOrange.setExpression('happy');
+            okRing1.visible = showGuides; okRing1.position.set(ox, 0.015, oz); okRing1.rotation.x = -Math.PI / 2;
+            warnRing1.visible = false;
+            setMetric('نوار آزاد بدون گره داخل دایره ✓', 'ok');
+          } else {
+            // Error: Knot tied tightly around waist (red knot ring!) -> tug pulls waist awkwardly sideways!
+            pOrange.root.position.set(0.38, 0, 0); pOrange.root.rotation.set(0, -0.45, -0.22);
+            pBlue.root.position.set(-0.48, 0, -0.35); faceXZ(pBlue, 0.38, 0);
+            pBlue2.root.position.set(1.65, 0, 1.15); faceXZ(pBlue2, 0, 0); applyReadyPose(pBlue2, t, 0.24);
+            applyReadyPose(pOrange, t, 0.30);
+            pOrange._tailKnot.visible = true;
+            pOrange._tailPivot.rotation.set(0.1, 0, 0.35);
+            pBlue.joints.rightShoulder.rotation.set(-1.35, 0, 0.10); pBlue.joints.rightElbow.rotation.set(-0.18, 0, 0); pBlue.setHandPose('grip');
+            groundFeet(pBlue, COURT_Y); groundFeet(pOrange, COURT_Y);
+            pBlue.setExpression('error'); pOrange.setExpression('error');
+            warnRing1.visible = showGuides; pOrange.joints.pelvis.getWorldPosition(warnRing1.position); warnRing1.lookAt(camera.position);
+            okRing1.visible = false;
+            setPhase('خطای پرخطر: گره‌زدن پارچه دور کمر که هنگام کشیده‌شدن باعث آسیب کمر و سقوط می‌شود!');
+            setMetric('گره‌زدن دُم دور کمر اکیداً ممنوع!', 'error');
+          }
+        }
+
+        /* ================= 6. ONE-HOOP (تک‌حلقه — ۳ پاس واقعی + بدون راه‌رفتن با توپ!) ================= */
+        function animateOneHoop(t, isErr) {
+          setActivePlayers([pBlue, pBlue2, pOrange]);
+          foamBall1.visible = true; foamBall2.visible = false; sandbagMesh.visible = false;
+          resetPose(pBlue); resetPose(pBlue2); resetPose(pOrange);
+          var cyc = (t * 0.16) % 1.0;
+
+          if (!isErr) {
+            var defX = Math.sin(cyc * Math.PI * 3) * 0.55;
+            pOrange.root.position.set(defX, 0, -0.78); faceXZ(pOrange, 0, 0.85); applyReadyPose(pOrange, t, 0.34);
+
+            // Attacker positions: ball-holder NEVER moves feet! Off-ball teammate moves smoothly!
+            var p1X = -1.35, p1Z = 0.90;
+            var p2X = 1.35, p2Z = (cyc < 0.38 ? 0.65 : (cyc < 0.56 ? lerp(0.65, -0.95, smoothstep(0.38, 0.56, cyc)) : -0.95));
+
+            pBlue.root.position.set(p1X, 0, p1Z); faceXZ(pBlue, p2X, p2Z);
+            pBlue2.root.position.set(p2X, 0, p2Z);
+            var yawToMate = Math.atan2(p1X - p2X, p1Z - p2Z);
+            var yawToRim = Math.atan2(RIM_POS.x - p2X, RIM_POS.z - p2Z);
+            var turnU = cyc >= 0.60 ? smoothstep(0.60, 0.69, cyc) : 0;
+            // Shortest angle lerp from teammate to rim (zero instant 180 spin!)
+            var dYaw = ((yawToRim - yawToMate + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+            pBlue2.root.rotation.y = yawToMate + dYaw * turnU;
+
+            if (cyc < 0.20) {
+              // PASS 1: pBlue (feet LOCKED!) -> pBlue2
+              var u1 = cyc / 0.20;
+              if (u1 < 0.35) {
+                applyThrowArm(pBlue, (u1 / 0.35) * 0.55, false); applyCatchPose(pBlue2);
+                placeBallInPalm(foamBall1, pBlue, 'right', 0.115);
+              } else {
+                var uf1 = (u1 - 0.35) / 0.65;
+                applyThrowArm(pBlue, 0.55, false); getPalm(pBlue, 'right', _pRel); applyThrowArm(pBlue, 0.55 + uf1 * 0.45, false);
+                applyCatchPose(pBlue2); getPalm(pBlue2, 'right', _pCat);
+                foamBall1.position.lerpVectors(_pRel, _pCat, uf1); foamBall1.position.y += Math.sin(uf1 * Math.PI) * 0.22;
+              }
+              setPhase('پاس ۱ از ۳: توقف کامل پا حین داشتن توپ و پاس به هم‌تیمی آماده ✓');
+              setMetric('پاس ۱ تکمیل می‌شود — پاها ثابت ✓', 'warm');
+            } else if (cyc < 0.40) {
+              // PASS 2: pBlue2 (feet LOCKED!) -> pBlue
+              var u2 = (cyc - 0.20) / 0.20;
+              if (u2 < 0.35) {
+                applyCatchPose(pBlue); applyThrowArm(pBlue2, (u2 / 0.35) * 0.55, false);
+                placeBallInPalm(foamBall1, pBlue2, 'right', 0.115);
+              } else {
+                var uf2 = (u2 - 0.35) / 0.65;
+                applyThrowArm(pBlue2, 0.55, false); getPalm(pBlue2, 'right', _pRel); applyThrowArm(pBlue2, 0.55 + uf2 * 0.45, false);
+                applyCatchPose(pBlue); getPalm(pBlue, 'right', _pCat);
+                foamBall1.position.lerpVectors(_pRel, _pCat, uf2); foamBall1.position.y += Math.sin(uf2 * Math.PI) * 0.22;
+              }
+              setPhase('پاس ۲ از ۳: همکاری گروهی و گردش توپ پیش از شوت ✓');
+              setMetric('پاس ۲ تکمیل می‌شود — ۱ پاس مانده ✓', 'warm');
+            } else if (cyc < 0.60) {
+              // PASS 3: pBlue (feet LOCKED!) -> pBlue2 moving into open layup/shot spot!
+              var u3 = (cyc - 0.40) / 0.20;
+              if (u3 < 0.35) {
+                applyThrowArm(pBlue, (u3 / 0.35) * 0.55, false); applyCatchPose(pBlue2);
+                placeBallInPalm(foamBall1, pBlue, 'right', 0.115);
+              } else {
+                var uf3 = (u3 - 0.35) / 0.65;
+                applyThrowArm(pBlue, 0.55, false); getPalm(pBlue, 'right', _pRel); applyThrowArm(pBlue, 0.55 + uf3 * 0.45, false);
+                applyCatchPose(pBlue2); getPalm(pBlue2, 'right', _pCat);
+                foamBall1.position.lerpVectors(_pRel, _pCat, uf3); foamBall1.position.y += Math.sin(uf3 * Math.PI) * 0.25;
+              }
+              setPhase('پاس ۳ از ۳: تکمیل قانون ۳ پاس و آماده‌شدن برای شوت تیمی ✓');
+              setMetric('قانون ۳ پاس تکمیل شد — مجاز به شوت ✓', 'ok');
+            } else if (cyc < 0.86) {
+              // Smooth pivot + arc SHOT through center of mini-basketball rim (0, 2.08, -3.05)!
+              var uS = (cyc - 0.60) / 0.26;
+              applyReadyPose(pBlue, t, 0.16);
+              if (uS < 0.36) {
+                applyThrowArm(pBlue2, (uS / 0.36) * 0.55, false);
+                placeBallInPalm(foamBall1, pBlue2, 'right', 0.115);
+              } else {
+                var ufS = (uS - 0.36) / 0.64;
+                applyThrowArm(pBlue2, 0.55, false); getPalm(pBlue2, 'right', _pRel);
+                applyThrowArm(pBlue2, 0.55 + ufS * 0.45, false);
+                foamBall1.position.lerpVectors(_pRel, RIM_POS, ufS);
+                foamBall1.position.y += Math.sin(ufS * Math.PI) * 0.72;
+              }
+              setPhase('شوت تیمی نرم پس از ۳ پاس کامل — توپ مستقیم وارد حلقه می‌شود! ✓');
+              setMetric('شوت قانونی پس از ۳ پاس ✓', 'ok');
+            } else {
+              // Ball drops vertically through rim cleanly onto court without hitting backboard/pole!
+              var uD = (cyc - 0.86) / 0.14;
+              applyReadyPose(pBlue, t, 0.18); applyReadyPose(pBlue2, t, 0.18);
+              foamBall1.position.set(RIM_POS.x, Math.max(0.115, lerp(RIM_POS.y, 0.115, uD)), RIM_POS.z);
+              setPhase('گل! ثبت امتیاز تیمی پس از رعایت کامل قانون ۳ پاس و توقف پا ✓');
+              setMetric('امتیاز تیمی ✓', 'ok');
+            }
+            pBlue.setExpression('happy'); pBlue2.setExpression('happy'); pOrange.setExpression('happy');
+            okRing1.visible = showGuides; okRing1.position.set((cyc >= 0.20 && cyc < 0.40 || cyc >= 0.60) ? p2X : p1X, 0.015, (cyc >= 0.20 && cyc < 0.40 || cyc >= 0.60) ? p2Z : p1Z); okRing1.rotation.x = -Math.PI / 2;
+            warnRing1.visible = false; warnRing2.visible = false;
+          } else {
+            // Error: pBlue runs 4 traveling steps holding ball + shoots prematurely after 0 passes (misses off rim side!)
+            pOrange.root.position.set(0.25, 0, -0.78); faceXZ(pOrange, -0.5, 0.4); applyReadyPose(pOrange, t, 0.30);
+            pBlue2.root.position.set(1.65, 0, 0.55); faceXZ(pBlue2, -0.5, 0.5); applyReadyPose(pBlue2, t, 0.18);
+            var nSt = 5, stL = 0.36;
+            if (cyc < 0.52) {
+              var uT = cyc / 0.52;
+              var fi = Math.min(nSt - 0.001, uT * nSt), si = Math.floor(fi), us = fi - si;
+              var tx = lerp(-1.35, -0.15, uT), tz = lerp(1.05, -0.35, uT);
+              applyLockedStep(pBlue, tx, tz, tx, tz, us, stL, si % 2 === 0, COURT_Y, Math.atan2(1.2, -1.4), 0.48);
+              pBlue.joints.leftShoulder.rotation.set(-1.12, 0.15, -0.08); pBlue.joints.rightShoulder.rotation.set(-1.12, -0.15, 0.08);
+              pBlue.joints.leftElbow.rotation.set(-0.62, 0, 0); pBlue.joints.rightElbow.rotation.set(-0.62, 0, 0);
+              placeBallInPalm(foamBall1, pBlue, 'right', 0.115);
+              setPhase('خطای فنی ۱: دویدن و راه‌رفتن با توپ در دست بدون پاس دادن!');
+            } else {
+              var uS2 = (cyc - 0.52) / 0.48;
+              pBlue.root.position.set(-0.15, 0, -0.35);
+              var yRun = Math.atan2(1.2, -1.4);
+              var yShot = Math.atan2(0.25 - (-0.15), -3.05 - (-0.35));
+              var dyE = ((yShot - yRun + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+              pBlue.root.rotation.y = yRun + dyE * smoothstep(0.0, 0.22, uS2);
+              applyThrowArm(pBlue, clamp(uS2 * 1.4, 0, 0.9), false);
+              if (uS2 < 0.24) {
+                placeBallInPalm(foamBall1, pBlue, 'right', 0.115);
+              } else {
+                var ufB = (uS2 - 0.24) / 0.76;
+                getPalm(pBlue, 'right', _pRel);
+                var rimEdge = _v2.set(RIM_POS.x + 0.34, RIM_POS.y, RIM_POS.z + 0.05);
+                foamBall1.position.lerpVectors(_pRel, rimEdge, Math.min(1, ufB));
+                foamBall1.position.y += Math.sin(Math.min(1, ufB) * Math.PI) * 0.52;
+              }
+              setPhase('خطای فنی ۲: شوت تک‌روانه پیش از اجرای ۳ پاس — توپ به تیم حریف می‌رسد!');
+            }
+            pBlue.setExpression('error');
+            warnRing1.visible = showGuides; warnRing1.position.set(pBlue.root.position.x, 0.02, pBlue.root.position.z); warnRing1.rotation.x = -Math.PI / 2;
+            warnRing2.visible = false; okRing1.visible = false;
+            setMetric('خطای راه‌رفتن با توپ و نبود ۳ پاس!', 'error');
+          }
+        }
+
+        function evalCurrentSkill() {
+          var isErr = (activeMode === 'error');
+          if (activeSkill === 'vasati') {
+            if (vasatiTool === 'double') animateVasatiDouble(simTime, isErr);
+            else animateVasatiSingle(simTime, isErr);
+          } else if (activeSkill === 'haftsang') {
+            if (haftTool === 'rebuild') animateHaftsangRebuild(simTime, isErr);
+            else animateHaftsangThrow(simTime, isErr);
+          } else if (activeSkill === 'tug') {
+            animateTug(simTime, isErr);
+          } else if (activeSkill === 'hopscotch') {
+            animateHopscotch(simTime, isErr);
+          } else if (activeSkill === 'chase') {
+            if (chaseTool === 'domkeshi') animateDomkeshi(simTime, isErr);
+            else animateWolf(simTime, isErr);
+          } else {
+            animateOneHoop(simTime, isErr);
+          }
+        }
+
+        function handleResize() {
+          var w = Math.max(300, wrap.clientWidth || 640);
+          var h = Math.max(340, wrap.clientHeight || 440);
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        window.addEventListener('resize', handleResize);
+        if (window.ResizeObserver) { new ResizeObserver(handleResize).observe(wrap); }
+        handleResize();
+        updateSkillSceneProps();
+
+        var lastNow = performance.now();
+        function animate(now) {
+          rafId = requestAnimationFrame(animate);
+          if (contextLost || !isSimTabActive) { lastNow = now; return; }
+          var rawDt = Math.min((now - lastNow) / 1000, 0.05);
+          lastNow = now;
+          simTime += simPlaying ? rawDt * simSpeed : 0;
+
+          evalCurrentSkill();
+          allPlayers.forEach(function (pl) {
+            if (pl.root.visible) pl.update(rawDt, { breathing: !simPlaying, floorY: COURT_Y });
+          });
+
+          controls.update();
+          renderer.render(scene, camera);
+        }
+
+        function syncSimLoopState() {
+          if (isSimTabActive && !document.hidden && !contextLost) {
+            handleResize(); lastNow = performance.now();
+            if (!rafId) rafId = requestAnimationFrame(animate);
+          } else {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          }
+        }
+        onSimVisibilityChange = syncSimLoopState;
+        document.addEventListener('visibilitychange', syncSimLoopState);
+        syncSimLoopState();
+      }
+
+      syncSkillUI();
+      bootSimulator();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>آموزش سه‌بعدی حرکات پایه و شناخت فضا و نیرو | دبستان پسرانه شهید حاجت‌مند</title>
+  <style>
+    /* Vazirmatn: Local ../../vendor/ First -> Online CDN Fallback */
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Regular.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Medium.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2') format('woff2');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-SemiBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-SemiBold.woff2') format('woff2');
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Bold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+      font-weight: 800; font-style: normal; font-display: swap;
+    }
+
+    :root {
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-edge: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(255, 255, 255, 0.36);
+      --primary: #1D6FE8;
+      --primary-dark: #144FB0;
+      --accent: #FF7A1A;
+      --accent-dark: #D45B07;
+      --success: #16B364;
+      --success-dark: #0E8549;
+      --sky: #0EA5E9;
+      --indigo: #4F46E5;
+      --danger: #EF4444;
+      --danger-dark: #B91C1C;
+      --ink: #0B1B34;
+      --muted: #3A506E;
+      --radius-lg: 22px;
+      --shadow-card: 0 14px 36px rgba(13, 38, 76, 0.09), 0 3px 10px rgba(29, 111, 232, 0.05);
+      --font-stack: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-stack);
+      background: linear-gradient(135deg, #98C2FA 0%, #B4D7FE 34%, #95DAF7 68%, #C0B9FD 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #bgAmbientCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; display: block;
+    }
+
+    .tabs-shell, .main-content, .site-footer { position: relative; z-index: 1; }
+    .nums { font-variant-numeric: tabular-nums; }
+    .app-container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(235, 245, 255, 0.56) 100%);
+      border-bottom: 1.5px solid var(--glass-border);
+      box-shadow: 0 10px 28px rgba(13, 38, 76, 0.08);
+      padding: 12px 0;
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px) saturate(165%); -webkit-backdrop-filter: blur(12px) saturate(165%);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(145deg, #2575FC 0%, #0EA5E9 55%, #16B364 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.72); border-bottom: 3px solid var(--primary-dark);
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(29, 111, 232, 0.28);
+    }
+    .brand-title { font-size: clamp(0.96rem, 2vw, 1.24rem); font-weight: 800; color: var(--ink); line-height: 1.35; }
+    .brand-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 3px; }
+    .meta-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255, 255, 255, 0.72); border: 1.5px solid rgba(255, 255, 255, 0.90);
+      color: var(--muted); font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+    }
+
+    /* Main 3-Tab Bar */
+    .tabs-shell { margin: 14px auto 0; width: 100%; max-width: 1320px; padding: 0 16px; }
+    .tabs-bar {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.40) 100%);
+      backdrop-filter: blur(12px) saturate(165%); -webkit-backdrop-filter: blur(12px) saturate(165%);
+      padding: 6px; border-radius: 19px; border: 1.5px solid var(--glass-border);
+      box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+    .tab-btn {
+      font-family: var(--font-stack); appearance: none; border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.90rem; padding: 10px 10px; min-height: 46px;
+      border-radius: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.62); color: var(--ink); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2176FF 0%, #0EA5E9 100%); color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--primary-dark), 0 10px 20px rgba(29, 111, 232, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* Sub-Tabs (Clean Decluttered Navigation) */
+    .subtabs-bar {
+      display: inline-flex; flex-wrap: wrap; gap: 6px;
+      background: rgba(255, 255, 255, 0.56); padding: 5px; border-radius: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.88); margin-bottom: 16px;
+    }
+    .subtab-btn {
+      font-family: var(--font-stack); border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-weight: 800; font-size: 0.83rem; padding: 8px 15px; border-radius: 11px;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .subtab-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.72); color: var(--ink); }
+    .subtab-btn.active {
+      background: linear-gradient(135deg, #2176FF, #0EA5E9); color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(29, 111, 232, 0.24);
+    }
+    .subtab-panel { display: none; }
+    .subtab-panel.active { display: block; animation: tabFadeIn 0.2s ease; }
+
+    .main-content { flex: 1; padding: 18px 0 40px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: tabFadeIn 0.22s ease; }
+    @keyframes tabFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-block { margin-bottom: 22px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .section-title { font-size: 1.04rem; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 9px; }
+
+    .title-icon-badge {
+      width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0;
+      color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 5px 12px rgba(15, 37, 71, 0.14);
+    }
+    .tib-blue   { background: linear-gradient(145deg, #2575FC, #0EA5E9); }
+    .tib-green  { background: linear-gradient(145deg, #16B364, #06B6D4); }
+    .tib-amber  { background: linear-gradient(145deg, #FF7A1A, #F59E0B); }
+    .tib-indigo { background: linear-gradient(145deg, #4F46E5, #7C3AED); }
+    .tib-red    { background: linear-gradient(145deg, #EF4444, #F97316); }
+
+    .section-tag {
+      font-size: 0.74rem; font-weight: 800; padding: 3px 11px; border-radius: 999px;
+      background: rgba(230, 241, 255, 0.80); border: 1px solid rgba(255, 255, 255, 0.90); color: var(--primary-dark);
+    }
+
+    .card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.62) 0%, rgba(242, 249, 255, 0.42) 100%);
+      backdrop-filter: blur(12px) saturate(165%); -webkit-backdrop-filter: blur(12px) saturate(165%);
+      border: 1.5px solid var(--glass-border); border-radius: var(--radius-lg);
+      padding: 18px; box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+    .sub-card {
+      background: rgba(255, 255, 255, 0.70); border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 16px; padding: 15px 16px; box-shadow: 0 4px 14px rgba(15, 37, 71, 0.04);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-stack); border: 1px solid transparent; border-radius: 12px; padding: 7px 12px; min-height: 38px;
+      font-size: 0.81rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.64); color: var(--ink); border: 1.5px solid rgba(255, 255, 255, 0.90);
+      box-shadow: 0 3px 0 rgba(168, 194, 224, 0.60), 0 4px 10px rgba(15, 37, 71, 0.04);
+    }
+    .btn-soft:hover:not(.active-chip):not(.active-success):not(.active-error) { background: rgba(255, 255, 255, 0.86); }
+    .btn-soft.active-chip {
+      background: linear-gradient(145deg, rgba(220, 238, 255, 0.95), rgba(198, 228, 255, 0.84));
+      border-color: rgba(29, 111, 232, 0.78); color: var(--primary-dark);
+      box-shadow: 0 3px 0 rgba(132, 180, 248, 0.82);
+    }
+    .btn-soft.active-success {
+      background: linear-gradient(145deg, rgba(220, 250, 234, 0.95), rgba(196, 245, 220, 0.84));
+      border-color: rgba(22, 179, 100, 0.78); color: var(--success-dark);
+      box-shadow: 0 3px 0 rgba(130, 222, 175, 0.85);
+    }
+    .btn-soft.active-error {
+      background: linear-gradient(145deg, rgba(254, 230, 230, 0.95), rgba(254, 212, 212, 0.84));
+      border-color: rgba(239, 68, 68, 0.78); color: var(--danger-dark);
+      box-shadow: 0 3px 0 rgba(244, 165, 165, 0.88);
+    }
+
+    /* 3D Simulator Workspace */
+    .sim-workspace { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(350px, 1fr); gap: 18px; align-items: start; }
+    .sim-stage-card { padding: 13px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 88px; }
+    .sim-canvas-wrap {
+      position: relative; width: 100%; height: clamp(430px, 60vh, 560px);
+      border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #CFE8FF 0%, #E7F3FF 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.90);
+      box-shadow: 0 10px 24px rgba(15, 37, 71, 0.10);
+      touch-action: none;
+    }
+    #simCanvas { width: 100%; height: 100%; display: block; }
+
+    .sim-overlay-top {
+      position: absolute; top: 12px; right: 12px; left: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; flex-wrap: wrap; z-index: 5;
+    }
+    .sim-overlay-bottom {
+      position: absolute; bottom: 14px; right: 14px; left: 68px;
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap; pointer-events: none; z-index: 5;
+    }
+    .hud-pill {
+      pointer-events: auto; background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.94); border-radius: 999px; padding: 5px 12px;
+      font-size: 0.75rem; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 5px 14px rgba(15, 37, 71, 0.10); white-space: nowrap;
+    }
+    .hud-pill.is-phase { background: rgba(11, 27, 52, 0.80); color: #F8FAFC; border-color: rgba(255, 255, 255, 0.25); }
+    .hud-pill.is-error-pill { background: rgba(239, 68, 68, 0.92); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.45); }
+    .sim-status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+
+    .sim-play-fab {
+      position: absolute; bottom: 14px; left: 14px; z-index: 6; width: 44px; height: 44px; border-radius: 50%;
+      appearance: none; border: 1.5px solid rgba(255, 255, 255, 0.94);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.90), rgba(232, 243, 255, 0.78));
+      color: var(--primary-dark); display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 8px 18px rgba(15, 37, 71, 0.18); transition: transform 0.14s ease;
+    }
+    .sim-play-fab:hover { transform: scale(1.05); }
+    .sim-play-fab.is-paused { background: linear-gradient(135deg, #2176FF 0%, #0EA5E9 100%); color: #FFFFFF; }
+
+    .sim-fallback {
+      position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; background: rgba(240, 247, 255, 0.95); z-index: 10; gap: 8px;
+    }
+
+    .stage-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+    .toolbar-group { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+    /* Control Panel */
+    .control-stack { display: flex; flex-direction: column; gap: 14px; }
+    .control-label {
+      font-size: 0.78rem; font-weight: 800; color: var(--muted); margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .skill-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .skill-btn { justify-content: space-between; padding: 9px 11px; min-height: 44px; }
+    .skill-btn:last-child { grid-column: span 2; }
+    .skill-cat-pill {
+      font-size: 0.67rem; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+      background: rgba(29, 111, 232, 0.12); color: var(--primary-dark);
+    }
+
+    .mode-switch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .lesson-bar {
+      background: linear-gradient(145deg, rgba(225, 249, 236, 0.82), rgba(240, 253, 244, 0.74));
+      border: 1.5px solid rgba(22, 179, 100, 0.44);
+      border-radius: 16px; padding: 13px 15px; transition: all 0.2s ease;
+    }
+    .lesson-bar.is-error {
+      background: linear-gradient(145deg, rgba(254, 226, 226, 0.86), rgba(255, 241, 242, 0.76));
+      border-color: rgba(239, 68, 68, 0.48);
+    }
+    .lesson-title { font-size: 0.92rem; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .lesson-desc { font-size: 0.81rem; color: #1E3350; line-height: 1.65; }
+    .kid-cue-box {
+      margin-top: 9px; padding: 8px 11px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.78); border: 1px dashed rgba(29, 111, 232, 0.42);
+      font-size: 0.78rem; font-weight: 700; color: var(--primary-dark);
+    }
+
+    .points-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .points-list li {
+      font-size: 0.80rem; padding: 7px 10px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.70); border: 1px solid rgba(255, 255, 255, 0.90);
+      display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
+    }
+    .dot-ok { width: 8px; height: 8px; border-radius: 50%; background: var(--success); margin-top: 7px; flex-shrink: 0; }
+    .dot-err { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); margin-top: 7px; flex-shrink: 0; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 15px; border: 1.5px solid rgba(255, 255, 255, 0.90); background: rgba(255, 255, 255, 0.66); }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 0.82rem; }
+    th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid rgba(15, 37, 71, 0.08); }
+    th { background: rgba(29, 111, 232, 0.11); font-weight: 800; color: var(--ink); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Concept Cards */
+    .kid-badge {
+      font-size: 0.71rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: rgba(255, 122, 26, 0.14); color: var(--accent-dark); white-space: nowrap;
+    }
+    .stage-num { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 800; margin-bottom: 6px; }
+    .s-init { background: rgba(245, 158, 11, 0.18); color: #B45309; }
+    .s-elem { background: rgba(14, 165, 233, 0.18); color: #0369A1; }
+    .s-mat  { background: rgba(22, 179, 100, 0.18); color: #0E8549; }
+
+    /* Interactive Ball Selector */
+    .range-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 14px; }
+    input[type="range"] { flex: 1; min-width: 200px; accent-color: var(--primary); cursor: pointer; }
+    .age-badge-big {
+      background: linear-gradient(135deg, #2176FF, #0EA5E9); color: #FFFFFF;
+      font-weight: 800; font-size: 0.90rem; padding: 6px 15px; border-radius: 999px;
+    }
+    .game-num {
+      width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #16B364, #0EA5E9); color: #fff; font-weight: 800; font-size: 0.80rem; flex-shrink: 0;
+    }
+    .alert-box {
+      background: linear-gradient(145deg, rgba(254, 242, 242, 0.86), rgba(255, 247, 237, 0.78));
+      border: 1.5px solid rgba(239, 68, 68, 0.35); border-radius: 18px; padding: 16px;
+    }
+    .disclaimer-note {
+      margin-top: 12px; font-size: 0.78rem; color: var(--muted); font-style: italic;
+      background: rgba(255, 255, 255, 0.65); padding: 9px 13px; border-radius: 11px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: rgba(255, 255, 255, 0.56); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--glass-border); padding: 13px 0; font-size: 0.81rem; color: var(--muted);
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-weight: 700; }
+
+    @media (max-width: 1040px) {
+      .sim-workspace { grid-template-columns: 1fr; }
+      .sim-stage-card { position: static; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .tabs-bar, .skill-pills { grid-template-columns: 1fr; }
+      .skill-btn:last-child { grid-column: auto; }
+      .sim-canvas-wrap { height: 390px; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../shared/academy-theme.css">
+  <script src="../../shared/academy-theme.js"></script>
+</head>
+<body>
+  <canvas id="bgAmbientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="app-container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <circle cx="15.5" cy="6.2" r="2.7" fill="#FFFFFF"/>
+            <path d="M9 19.5l3.6-4.8 3.2 2.2 4.6-4.4" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11.8 14.7l-2.6-3.2 4.4-1.3 3.4 3.1" stroke="#FDE047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 23h18" stroke="#BAE6FD" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">آموزش سه‌بعدی حرکات پایه، فضا و نیرو <span data-school-name>دبستان پسرانه شهید حاجت‌مند</span></h1>
+          <div class="brand-meta">
+            <span class="meta-pill">مدیریت: <span data-principal-name>جناب آقای رحمانی</span></span>
+            <span class="meta-pill">دبیر تربیت بدنی: <span data-teacher-name>آقای شریفی‌زاده</span></span>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn-soft" href="../../index.html" style="text-decoration:none;white-space:nowrap;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+        <span>بازگشت به پرتال اصلی</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 3-Tab Navigation -->
+  <nav class="tabs-shell" aria-label="بخش‌های آموزشی ماژول دوم">
+    <div class="tabs-bar" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-sim">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>شبیه‌ساز سه‌بعدی و ۵ مهارت پایه</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-theory">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/></svg>
+        <span>شناخت حرکت، فضا و توان بدن</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-parents">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>راهنمای والدین، توپ و ایمنی</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="app-container">
+
+      <!-- ==================== TAB 1: 3D SIMULATOR ==================== -->
+      <section id="tab-sim" class="tab-panel active" role="tabpanel">
+        <div class="section-block">
+          <div class="sim-workspace">
+            <!-- 3D Stage -->
+            <div class="card sim-stage-card">
+              <div class="sim-canvas-wrap" id="simCanvasWrap">
+                <canvas id="simCanvas"></canvas>
+
+                <div class="sim-overlay-top">
+                  <div class="hud-pill" id="simStatusPill">
+                    <span class="sim-status-dot" id="simStatusDot"></span>
+                    <span id="simPatternBadge">لی‌لی کردن — روش درست</span>
+                  </div>
+                  <div class="hud-pill" id="simMetricBadge">فرود نرم روی پنجه پا | جذب ضربه</div>
+                </div>
+
+                <div class="sim-overlay-bottom">
+                  <div class="hud-pill is-phase" id="simPhaseBadge">مرحله ۱: آماده‌شدن و خم کردن زانو</div>
+                  <div class="hud-pill" id="simCategoryBadge">حرکت جابه‌جایی</div>
+                </div>
+
+                <button type="button" class="sim-play-fab" id="playPauseBtn" aria-label="توقف موقت" title="توقف موقت (Space)">
+                  <svg id="playPauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/>
+                  </svg>
+                </button>
+
+                <div class="sim-fallback" id="simFallback">
+                  <h3 style="font-size:1rem;font-weight:800;">موتور سه‌بعدی در دسترس نیست</h3>
+                  <p style="font-size:0.83rem;color:var(--muted);max-width:400px;">مطمئن شوید پوشه <code>vendor/</code> و <code>athlete-template/athlete-rig.js</code> در کنار پروژه هستند.</p>
+                </div>
+              </div>
+
+              <!-- Camera & Speed -->
+              <div class="stage-toolbar">
+                <div class="toolbar-group" id="cameraBar">
+                  <button type="button" class="btn btn-soft active-chip" data-cam="free">نمای آزاد</button>
+                  <button type="button" class="btn btn-soft" data-cam="side">جانبی</button>
+                  <button type="button" class="btn btn-soft" data-cam="front">روبه‌رو</button>
+                  <button type="button" class="btn btn-soft" data-cam="feet">پا و زانو</button>
+                  <button type="button" class="btn btn-soft" data-cam="hands">دست و انگشتان</button>
+                </div>
+                <div class="toolbar-group" id="speedBar">
+                  <button type="button" class="btn btn-soft" data-speed="0.35">۰.۳۵x</button>
+                  <button type="button" class="btn btn-soft" data-speed="0.65">۰.۶۵x</button>
+                  <button type="button" class="btn btn-soft active-chip" data-speed="1">۱x</button>
+                </div>
+              </div>
+
+              <!-- Overlays & Environment -->
+              <div class="stage-toolbar">
+                <div class="toolbar-group">
+                  <button type="button" class="btn btn-soft active-chip" id="toggleVectorsBtn">فلش‌های جهت و نیرو</button>
+                  <button type="button" class="btn btn-soft" id="toggleSpaceBtn">حباب فضای شخصی</button>
+                  <button type="button" class="btn btn-soft" id="toggleJointsBtn">مفاصل بدن</button>
+                  <button type="button" class="btn btn-soft active-chip" id="toggleAudioBtn">صدا: روشن</button>
+                </div>
+                <div class="toolbar-group" id="envBar">
+                  <button type="button" class="btn btn-soft active-chip" data-env="gym">سالن</button>
+                  <button type="button" class="btn btn-soft" data-env="field">چمن</button>
+                  <button type="button" class="btn btn-soft" data-env="lab">آزمایشگاه</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Clean Focused Control Column -->
+            <div class="control-stack">
+              <div class="card">
+                <div class="control-label">
+                  <span>۱. انتخاب مهارت پایه</span>
+                  <span class="section-tag">۷ تا ۱۲ سال</span>
+                </div>
+                <div class="skill-pills" id="skillSelector">
+                  <button type="button" class="btn btn-soft skill-btn active-chip" data-skill="hop">
+                    <span>۱. لی‌لی کردن</span><span class="skill-cat-pill">جابه‌جایی</span>
+                  </button>
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="push">
+                    <span>۲. هل دادن ایمن</span><span class="skill-cat-pill">تعادل و نیرو</span>
+                  </button>
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="dodge">
+                    <span>۳. جاخالی دادن</span><span class="skill-cat-pill">تغییر مسیر</span>
+                  </button>
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="throw">
+                    <span>۴. پرتاب بالای شانه</span><span class="skill-cat-pill">کار با توپ</span>
+                  </button>
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="catch">
+                    <span>۵. گرفتن توپ (انگشتان عنکبوتی و دست‌های نرم)</span><span class="skill-cat-pill">کار با توپ</span>
+                  </button>
+                </div>
+
+                <div style="margin-top:12px;">
+                  <div class="control-label">
+                    <span>۲. مقایسه حالت اجرا</span>
+                    <span id="catchHeightWrap" style="display:none;gap:5px;align-items:center;">
+                      <button type="button" class="btn btn-soft active-chip" style="min-height:28px;padding:2px 9px;font-size:0.73rem;" data-catch-h="high">بالای کمر (شست‌ها کنار هم)</button>
+                      <button type="button" class="btn btn-soft" style="min-height:28px;padding:2px 9px;font-size:0.73rem;" data-catch-h="low">پایین کمر (انگشتان کوچک کنار هم)</button>
+                    </span>
+                  </div>
+                  <div class="mode-switch-row" id="modeSwitch">
+                    <button type="button" class="btn btn-soft active-success" data-mode="correct">روش درست و استاندارد</button>
+                    <button type="button" class="btn btn-soft" data-mode="error">اشتباه رایج کودکان</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Active Mode Coaching Card (Only active mode points shown = Clean & Uncluttered!) -->
+              <div class="card">
+                <div class="lesson-bar" id="activeLessonBar">
+                  <div class="lesson-title" id="activeLessonTitle"></div>
+                  <div class="lesson-desc" id="activeLessonDesc"></div>
+                  <div class="kid-cue-box" id="activeKidCue"></div>
+                </div>
+                <div style="margin-top:12px;">
+                  <div class="control-label" style="margin-bottom:4px;">
+                    <span id="pointsHeading">نکات کلیدی اجرای صحیح</span>
+                    <span class="section-tag" id="skillWindowBadge"></span>
+                  </div>
+                  <ul class="points-list" id="activePointsList"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean Reference Box with Sub-tabs -->
+        <div class="card">
+          <div class="subtabs-bar" data-subtab-group="sim-ref">
+            <button type="button" class="subtab-btn active" data-subtab="ref-stages">۳ مرحله یادگیری حرکت</button>
+            <button type="button" class="subtab-btn" data-subtab="ref-table">جدول خلاصه ۵ مهارت پایه</button>
+          </div>
+
+          <div id="ref-stages" class="subtab-panel active" data-subtab-group="sim-ref">
+            <div class="grid-3">
+              <div class="sub-card">
+                <span class="stage-num s-init">۱. مرحله شروع (تازه‌کار)</span>
+                <p style="font-size:0.82rem;color:var(--muted);">حرکات هنوز سفت و ناهماهنگ است؛ مثل پرتاب کردن فقط با بازو بدون گام برداشتن یا بغل کردن توپ با چشم بسته.</p>
+              </div>
+              <div class="sub-card">
+                <span class="stage-num s-elem">۲. مرحله میانی (در حال یادگیری)</span>
+                <p style="font-size:0.82rem;color:var(--muted);">ریتم حرکت بهتر می‌شود، اما کمر و شانه با هم می‌چرخند، پای هم‌جهت جلو می‌رود یا پاها هنگام گرفتن توپ ثابت می‌ماند.</p>
+              </div>
+              <div class="sub-card">
+                <span class="stage-num s-mat">۳. مرحله پیشرفته (دوران طلایی ۹ تا ۱۲ سال)</span>
+                <p style="font-size:0.82rem;color:var(--muted);">اجرای روان، پرقدرت و ایمن؛ این مهارت تنها با آموزش درست و بازی‌های متنوع (نه صرفاً بالا رفتن سن) به دست می‌آید.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="ref-table" class="subtab-panel" data-subtab-group="sim-ref">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>مهارت</th><th>نوع حرکت</th><th>سن مناسب یادگیری</th><th>هدف اصلی حرکت</th><th>نکات کلیدی بدن</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>لی‌لی کردن</strong></td><td>جابه‌جایی</td><td>۴ سال تا پایان پایه چهارم</td><td>پرش موزون و فرود بی‌صدا</td><td>تاب خوردن آزادانه پای عقب، بازوهای خم، فرود نرم روی پنجه پا</td></tr>
+                  <tr><td><strong>هل دادن ایمن</strong></td><td>تعادل و نیرو</td><td>پایه‌های سوم تا پنجم</td><td>هل دادن قوی بدون فشار به کمر</td><td>یک پا جلو و یک پا عقب، کمر صاف و فشار از پای عقب</td></tr>
+                  <tr><td><strong>جاخالی دادن</strong></td><td>تغییر مسیر</td><td>دوران دبستان</td><td>تغییر مسیر ناگهانی و ایمن</td><td>کم کردن سرعت پیش از پیچ و صاف ماندن زانو هم‌جهت با نوک پا</td></tr>
+                  <tr><td><strong>پرتاب بالای شانه</strong></td><td>کار با توپ</td><td>تا ۱۰ سالگی با تمرین</td><td>پرتاب دقیق و پرقدرت</td><td>گام با پای مخالف، چرخش کمر و شانه، پیگیری دست تا پایین</td></tr>
+                  <tr><td><strong>گرفتن توپ</strong></td><td>کار با توپ</td><td>۶ تا ۹ سال</td><td>مهار نرم توپ بدون ترس</td><td>انگشتان باز، چرخش درست مچ‌ها و خم کردن نرم آرنج مثل بالش</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: SPACE, FORCE & BRAIN SCIENCE ==================== -->
+      <section id="tab-theory" class="tab-panel" role="tabpanel">
+        <div class="card">
+          <div class="subtabs-bar" data-subtab-group="theory-sec">
+            <button type="button" class="subtab-btn active" data-subtab="th-families">۳ گروه اصلی حرکات پایه</button>
+            <button type="button" class="subtab-btn" data-subtab="th-laban">۶ راز کنترل فضا و نیرو</button>
+            <button type="button" class="subtab-btn" data-subtab="th-science">چرا این حرکات برای بدن و مغز مهم‌اند؟</button>
+          </div>
+
+          <!-- Subtab 2.1: 3 Families -->
+          <div id="th-families" class="subtab-panel active" data-subtab-group="theory-sec">
+            <div class="grid-3">
+              <div class="sub-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+                  <strong>۱. حرکات جابه‌جایی</strong><span class="kid-badge">سفر با قطار</span>
+                </div>
+                <p style="font-size:0.82rem;color:var(--muted);">وقتی کل بدن از یک نقطه به نقطه دیگر حرکت می‌کند؛ مثل دویدن، لی‌لی کردن، پریدن و جاخالی دادن.</p>
+              </div>
+              <div class="sub-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+                  <strong>۲. حرکات درجا و تعادل</strong><span class="kid-badge">درخت ریشه‌دار</span>
+                </div>
+                <p style="font-size:0.82rem;color:var(--muted);">حرکاتی که بدون دویدن و روی تکیه‌گاه ثابت انجام می‌شوند؛ مثل ایستادن روی یک پا، خم شدن، چرخیدن و هل دادن ایمن.</p>
+              </div>
+              <div class="sub-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+                  <strong>۳. حرکات کار با توپ و وسایل</strong><span class="kid-badge">فرمانده توپ</span>
+                </div>
+                <p style="font-size:0.82rem;color:var(--muted);">وارد کردن نیرو به توپ یا گرفتن نرم آن؛ مثل پرتاب بالای شانه، گرفتن توپ، شوت زدن و دریبل.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab 2.2: 6 Space & Force Concepts -->
+          <div id="th-laban" class="subtab-panel" data-subtab-group="theory-sec">
+            <div class="grid-3">
+              <div class="sub-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                  <strong>فضای شخصی و زمین بازی</strong><span class="kid-badge">حباب شخصی</span>
+                </div>
+                <p style="font-size:0.81rem;color:var(--muted);">تشخیص حریم اطراف بدن در زمین بازی مشترک برای حفظ فاصله ایمن و پیدا کردن فضای آزاد بدون برخورد.</p>
+              </div>
+              <div class="sub-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                  <strong>مسیرهای حرکت</strong><span class="kid-badge">نقشه مسیر</span>
+                </div>
+                <p style="font-size:0.81rem;color:var(--muted);">حرکت در مسیرهای صاف، منحنی و زیگزاگ برای تغییر مسیر روان و بازی بدون برخورد با دیگران.</p>
+              </div>
+              <div class="sub-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                  <strong>هدف‌گیری و جهت بدن</strong><span class="kid-badge">چراغ لیزری</span>
+                </div>
+                <p style="font-size:0.81rem;color:var(--muted);">هم‌جهت کردن پنجه پا، زانو و سینه رو به هدف در لی‌لی کردن، جاخالی دادن و پرتاب.</p>
+              </div>
+              <div class="sub-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                  <strong>ارتفاع بدن</strong><span class="kid-badge">آسانسور بدن</span>
+                </div>
+                <p style="font-size:0.81rem;color:var(--muted);">تغییر قد بدن در حالت پایین (خمیده)، میانی (هل دادن و جاخالی) و بالا (پرش) برای تعادل و کنترل بیشتر.</p>
+              </div>
+              <div class="sub-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                  <strong>کنترل سرعت</strong><span class="kid-badge">تند و آهسته</span>
+                </div>
+                <p style="font-size:0.81rem;color:var(--muted);">تنظیم سرعت بین دویدن سریع و ترمز گرفتن به‌موقع پیش از پیچ، یا هماهنگ شدن با سرعت پرواز توپ.</p>
+              </div>
+              <div class="sub-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                  <strong>تنظیم قدرت و نرمی</strong><span class="kid-badge">دکمه قدرت</span>
+                </div>
+                <p style="font-size:0.81rem;color:var(--muted);">تنظیم فشار دست و پا؛ از نرمی دست‌های بالشی هنگام گرفتن توپ تا فشار پرقدرت در هل دادن و پرتاب.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab 2.3: Physics & Brain Science -->
+          <div id="th-science" class="subtab-panel" data-subtab-group="theory-sec">
+            <div class="grid-2">
+              <div class="sub-card">
+                <h4 style="font-size:0.90rem;font-weight:800;color:var(--primary-dark);margin-bottom:5px;">همکاری پاها و مفاصل برای قدرت و ایمنی</h4>
+                <p style="font-size:0.82rem;color:var(--muted);">بیش از نیمی از قدرت پرتاب از گام برداشتن پاها و چرخش کمر می‌آید. هنگام فرود یا گرفتن توپ، خم کردن نرم زانو و آرنج ضربه را می‌گیرد؛ همچنین هم‌راستا ماندن زانو با پنجه از پیچ‌خوردگی و فشار به رباط زانو جلوگیری می‌کند.</p>
+              </div>
+              <div class="sub-card">
+                <h4 style="font-size:0.90rem;font-weight:800;color:var(--success-dark);margin-bottom:5px;">تمرین منظم و آماده‌سازی عصب و عضله (۷ تا ۱۲ سال)</h4>
+                <p style="font-size:0.82rem;color:var(--muted);">بازی و تمرین متنوع (حداقل ۳ بار در هفته) مسیرهای عصبی بین مغز و عضلات را تقویت می‌کند. بچه‌هایی که پیش از جهش رشد نوجوانی این حرکات را یاد می‌گیرند، هماهنگی بدنی بسیار بهتری دارند.</p>
+              </div>
+              <div class="sub-card">
+                <h4 style="font-size:0.90rem;font-weight:800;color:var(--indigo);margin-bottom:5px;">ارتباط مهارت‌های حرکتی با خواندن و نوشتن</h4>
+                <p style="font-size:0.82rem;color:var(--muted);">پرتاب بالای شانه، گرفتن توپ و جاخالی دادن ارتباط بین دو نیمه چپ و راست مغز را قوی‌تر می‌کند و هماهنگی چشم و دست را برای روان‌خوانی و خوش‌خطی بهبود می‌بخشد.</p>
+              </div>
+              <div class="sub-card">
+                <h4 style="font-size:0.90rem;font-weight:800;color:var(--accent-dark);margin-bottom:5px;">قطب‌نمای تعادل بدن (گوش درونی و مغز)</h4>
+                <p style="font-size:0.82rem;color:var(--muted);">بخش تعادلی گوش درونی همراه با مغز، سرعت، جهت چرخش سر و زمان‌بندی حرکت دست و پا را به‌طور خودکار تنظیم می‌کنند تا کودک در بازی زمین نخورد.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PARENTS GUIDE ==================== -->
+      <section id="tab-parents" class="tab-panel" role="tabpanel">
+        <div class="card">
+          <div class="subtabs-bar" data-subtab-group="parent-sec">
+            <button type="button" class="subtab-btn active" data-subtab="pr-ball">انتخاب توپ نرم و ایمنی خانه</button>
+            <button type="button" class="subtab-btn" data-subtab="pr-games">۵ بازی خانگی امن</button>
+            <button type="button" class="subtab-btn" data-subtab="pr-dcd">نشانه‌های نیازمند توجه و مشورت</button>
+          </div>
+
+          <!-- Subtab 3.1: Ball Selector & Safety -->
+          <div id="pr-ball" class="subtab-panel active" data-subtab-group="parent-sec">
+            <div class="sub-card" style="margin-bottom:14px;">
+              <strong style="font-size:0.93rem;">راهنمای انتخاب توپ نرم و سبک بر اساس سن (۷ تا ۱۲ سال)</strong>
+              <p style="font-size:0.81rem;color:var(--muted);margin-top:3px;">توپ‌های پلاستیکی یا لاستیکی سفت باعث درد و سوزش دست و ترس کودک از گرفتن توپ می‌شوند؛ برای شروع از توپ ابری (فومی) نرم با روکش لطیف استفاده کنید:</p>
+              <div class="range-wrap">
+                <label for="ageSlider" style="font-weight:800;font-size:0.85rem;">سن کودک:</label>
+                <input type="range" id="ageSlider" min="7" max="12" step="1" value="8">
+                <span class="age-badge-big nums" id="ageDisplay">۸ سال</span>
+              </div>
+              <div class="grid-3">
+                <div class="sub-card" style="background:#fff;">
+                  <div style="font-size:0.73rem;color:var(--muted);font-weight:700;">اندازه (قطر) پیشنهادی</div>
+                  <div class="nums" id="ballDiameterOut" style="font-size:0.86rem;font-weight:800;margin-top:3px;"></div>
+                </div>
+                <div class="sub-card" style="background:#fff;">
+                  <div style="font-size:0.73rem;color:var(--muted);font-weight:700;">نرمی و وزن توپ</div>
+                  <div id="ballDensityOut" style="font-size:0.86rem;font-weight:800;margin-top:3px;"></div>
+                </div>
+                <div class="sub-card" style="background:#fff;">
+                  <div style="font-size:0.73rem;color:var(--muted);font-weight:700;">مناسب برای چه تمرینی؟</div>
+                  <div id="ballUseOut" style="font-size:0.80rem;font-weight:700;color:var(--muted);margin-top:3px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="sub-card">
+                <strong style="font-size:0.86rem;">زمین هموار و بدون سر خوردن</strong>
+                <p style="font-size:0.80rem;color:var(--muted);margin-top:4px;">قالیچه‌های سر خورنده را کنار بزنید؛ سطح لغزنده خطر زمین‌خوردن را بالا می‌برد و قدرت هل دادن را نزدیک به نصف کم می‌کند.</p>
+              </div>
+              <div class="sub-card">
+                <strong style="font-size:0.86rem;">پای برهنه یا کفش سبک و تخت</strong>
+                <p style="font-size:0.80rem;color:var(--muted);margin-top:4px;">در خانه، تمرین با پای برهنه یا کفش سبک با کفی تخت و پنجه پهن کمک می‌کند کف پا زمین را بهتر حس کند و تعادل قوی‌تر شود.</p>
+              </div>
+              <div class="sub-card">
+                <strong style="font-size:0.86rem;">گرم کردن شاد و زمان‌های کوتاه</strong>
+                <p style="font-size:0.80rem;color:var(--muted);margin-top:4px;">پیش از بازی ۳ تا ۵ دقیقه بدن را گرم کنید؛ اجازه ندهید کودک بیش از ۱ ساعت بی‌تحرک بماند و پرش‌های لی‌لی را در نوبت‌های کوتاه انجام دهید.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab 3.2: 5 Safe Home Games -->
+          <div id="pr-games" class="subtab-panel" data-subtab-group="parent-sec">
+            <div class="grid-2">
+              <div class="sub-card" style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="game-num">۱</span>
+                <div><strong style="font-size:0.87rem;">مسیرهای رنگی لی‌لی</strong><p style="font-size:0.81rem;color:var(--muted);margin-top:2px;">روی زمین با چسب کاغذی خط صاف و مارپیچ بکشید؛ با الگوی «چپ-چپ، راست-راست» نگاه به جلو و پای آزاد پشت پای پرش تمرین کنید.</p></div>
+              </div>
+              <div class="sub-card" style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="game-num">۲</span>
+                <div><strong style="font-size:0.87rem;">راه رفتن خرسی و هل دادن کارتن</strong><p style="font-size:0.81rem;color:var(--muted);margin-top:2px;">راه رفتن چهار دست و پا مثل خرس برای قوی شدن شانه‌ها، یا هل دادن کارتن سبک پر از بالشتک با کمر صاف و یک پا جلو، یک پا عقب.</p></div>
+              </div>
+              <div class="sub-card" style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="game-num">۳</span>
+                <div><strong style="font-size:0.87rem;">بازی چراغ راهنمای جاخالی</strong><p style="font-size:0.81rem;color:var(--muted);margin-top:2px;">دو کوسن را با فاصله ۴ تا ۵ متر بگذارید؛ یک قدم مانده به مانع سرعت را کم کنید، زانو را هم‌راستای نوک پا نگه دارید و سریع جهت را عوض کنید.</p></div>
+              </div>
+              <div class="sub-card" style="display:flex;gap:10px;align-items:flex-start;">
+                <span class="game-num">۴</span>
+                <div><strong style="font-size:0.87rem;">پرتاب با برداشتن توپ از سمت مخالف</strong><p style="font-size:0.81rem;color:var(--muted);margin-top:2px;">سبد توپ را سمت مخالف دست برتر کودک بگذارید تا دستش از جلوی بدن رد شود؛ سپس به پهلو بایستد، با پای مخالف گام بردارد و از بالای شانه پرتاب کند.</p></div>
+              </div>
+              <div class="sub-card" style="display:flex;gap:10px;align-items:flex-start;grid-column:span 2;">
+                <span class="game-num">۵</span>
+                <div><strong style="font-size:0.87rem;">گرفتن توپ با سبد و دست‌های نرم</strong><p style="font-size:0.81rem;color:var(--muted);margin-top:2px;">ابتدا با یک سبد پارچه‌ای کوچک تمرین کنید هنگام افتادن توپ نرم، سبد کمی پایین بیاید تا توپ بیرون نپرد؛ سپس همین خم کردن نرم آرنج را با دست‌های باز اجرا کنید.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab 3.3: Motor Delay Signs -->
+          <div id="pr-dcd" class="subtab-panel" data-subtab-group="parent-sec">
+            <div class="alert-box">
+              <p style="font-size:0.84rem;color:#7F1D1D;font-weight:800;margin-bottom:10px;">
+                اگر با وجود فرصت کافی برای بازی و تمرین، دو مورد یا بیشتر از نشانه‌های زیر را به‌طور همیشگی دیدید، مشورت با متخصص توصیه می‌شود:
+              </p>
+              <div class="grid-2" style="gap:10px;">
+                <div class="sub-card" style="font-size:0.81rem;"><strong>• رد نکردن دست از جلوی بدن:</strong> عوض کردن دست در وسط حرکت یا چرخاندن کل بدن برای برداشتن وسیله‌ای که در سمت دیگر است.</div>
+                <div class="sub-card" style="font-size:0.81rem;"><strong>• ناهماهنگی یا ترس همیشگی از توپ:</strong> ادامه بستن چشم و بغل کردن توپ پس از ۸ تا ۹ سالگی یا تفاوت زیاد دو پا در پرش و چرخش.</div>
+                <div class="sub-card" style="font-size:0.81rem;"><strong>• تعادل ضعیف روی یک پا:</strong> به‌طور معمول کودک در ۶ سالگی حدود ۱۵ ثانیه و در ۸ تا ۱۲ سالگی حدود ۱ تا ۲ دقیقه روی یک پا می‌ایستد.</div>
+                <div class="sub-card" style="font-size:0.81rem;"><strong>• سختی در کارهای ظریف یا دوری از بازی:</strong> مشکل همیشگی در بستن بند کفش، بریدن با قیچی، نوشتن خسته‌کننده و کناره‌گیری از زنگ ورزش.</div>
+              </div>
+              <div class="sub-card" style="margin-top:11px;font-size:0.81rem;background:#fff;">
+                <strong>مسیر پیگیری مطمئن:</strong> ابتدا مراجعه به <strong>پزشک متخصص کودکان</strong> (برای اطمینان از سلامت چشم، اعصاب و مفاصل) ← سپس در صورت نیاز مشورت با <strong>کاردرمانگر</strong> یا <strong>فیزیوتراپیست کودکان</strong> برای ارزیابی دقیق و برنامه بازی‌درمانی.
+              </div>
+              <p class="disclaimer-note">این مطالب صرفاً برای آگاهی آموزشی است و جایگزین معاینه یا نظر پزشک و متخصص نیست.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="app-container footer-inner">
+      <span data-school-name>دبستان پسرانه شهید حاجت‌مند</span>
+      <span>مدیریت: <span data-principal-name>جناب آقای رحمانی</span> | دبیر تربیت بدنی: <span data-teacher-name>آقای شریفی‌زاده</span></span>
+    </div>
+  </footer>
+
+  <script src="../../school-config.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= Main Tabs & Subtabs ================= */
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('.tab-panel').forEach(function (p) {
+            p.classList.toggle('active', p.id === targetId);
+          });
+          isSimTabActive = (targetId === 'tab-sim');
+          onSimVisibilityChange();
+          if (isSimTabActive && typeof window.__resizeSim3D === 'function') {
+            setTimeout(window.__resizeSim3D, 40);
+          }
+        });
+      });
+
+      document.querySelectorAll('.subtabs-bar').forEach(function (bar) {
+        var group = bar.dataset.subtabGroup;
+        bar.querySelectorAll('.subtab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.dataset.subtab;
+            bar.querySelectorAll('.subtab-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            document.querySelectorAll('.subtab-panel[data-subtab-group="' + group + '"]').forEach(function (p) {
+              p.classList.toggle('active', p.id === id);
+            });
+          });
+        });
+      });
+
+      /* ================= Interactive Soft Ball Selector ================= */
+      var BALL_DATA = {
+        7:  { label: '۷ سال (دبستان اولیه)', diameter: '۱۲٫۷ تا ۱۶ سانتی‌متر (حدود یک کف دست تا وجب)', density: 'فوم بسیار نرم و سبک (حدود ۷۷ گرم) که دست را نمی‌سوزاند', use: 'کاهش ترس از توپ و راحت‌تر شدن گرفتن توپ با دو دست.' },
+        8:  { label: '۸ سال (دبستان اولیه)', diameter: '۱۲٫۷ تا ۱۶ سانتی‌متر (متناسب با دست کودک)', density: 'فوم نرم و سبک (حدود ۷۷ گرم) ضدسوزش', use: 'عادت کردن به گرفتن توپ با انگشت‌های باز و گام با پای مخالف.' },
+        9:  { label: '۹ سال (دبستان میانی)', diameter: '۱۶ تا ۱۷٫۸ سانتی‌متر (اندازه متوسط)', density: 'فوم با نرمی متوسط و روکش کمی چسبنده', use: 'تعادل خوب برای تمرین پرتاب پرقدرت‌تر و گرفتن توپ با دو دست.' },
+        10: { label: '۱۰ سال (دبستان بالایی)', diameter: '۱۶ تا ۱۷٫۸ سانتی‌متر (اندازه متوسط)', density: 'فوم متوسط (حدود ۱۲۰ گرم)', use: 'پاس‌های سریع‌تر و تمرین نشانه گرفتن دقیق بالای شانه.' },
+        11: { label: '۱۱ سال (آستانه نوجوانی)', diameter: '۱۶ تا ۲۰٫۳ سانتی‌متر (متوسط تا بزرگ)', density: 'فوم محکم‌تر با جهش مناسب و قابل‌کنترل', use: 'تمرین پرتاب از راه دورتر و دقت بالا بدون آسیب به دست.' },
+        12: { label: '۱۲ سال (آستانه نوجوانی)', diameter: '۱۶ تا ۲۰٫۳ سانتی‌متر (متوسط تا بزرگ)', density: 'فوم محکم‌تر (حدود ۱۲۰ گرم)', use: 'آمادگی برای ورزش‌های تیمی؛ هنوز از توپ‌های پلاستیکی سفت و سنگین دوری کنید.' }
+      };
+      var ageSlider = document.getElementById('ageSlider');
+      function updateBallGuide() {
+        if (!ageSlider) return;
+        var d = BALL_DATA[parseInt(ageSlider.value, 10)] || BALL_DATA[8];
+        document.getElementById('ageDisplay').textContent = d.label;
+        document.getElementById('ballDiameterOut').textContent = d.diameter;
+        document.getElementById('ballDensityOut').textContent = d.density;
+        document.getElementById('ballUseOut').textContent = d.use;
+      }
+      if (ageSlider) { ageSlider.addEventListener('input', updateBallGuide); updateBallGuide(); }
+
+      /* ================= Concise Skill Coaching Data ================= */
+      var SKILLS_DATA = {
+        hop: {
+          name: 'لی‌لی کردن', category: 'حرکت جابه‌جایی', window: 'سن طلایی: ۴ تا ۱۰ سال',
+          metricOk: 'فرود نرم روی پنجه | جذب ضربه', metricErr: 'هشدار: فرود سفت و پای آزاد بی‌حرکت!',
+          correctTitle: 'لی‌لی کردن — روش درست و استاندارد',
+          correctDesc: 'پرش پشت‌سرهم روی یک پا؛ پای آزاد از عقب به جلو تاب می‌خورد تا به پرش کمک کند، دست‌های خم هم‌زمان تکان می‌خورند و فرود به نرمی روی پنجه پا با خم شدن زانو و مچ انجام می‌شود.',
+          errorTitle: 'لی‌لی کردن — اشتباه رایج کودکان',
+          errorDesc: 'پای آزاد بدون حرکت می‌ماند یا جلو می‌آید، زانو هنگام فرود صاف و سفت است (فرود سنگین روی کل کف پا) و کودک به زمین نگاه می‌کند.',
+          kidCueOk: 'نکته ساده: «روی پنجه‌ات مثل فنر نرم فرود بیا، پای آزادت مثل تاب جلو برود و جلو را نگاه کن!»',
+          kidCueErr: 'اصلاح فوری: هنگام پایین آمدن، زانو و مچ را نرم خم کن تا فرود بی‌صدا شود و سر را بالا بگیر.',
+          criteria: [
+            'تاب خوردن پای آزاد از عقب به جلو برای جلو رفتن راحت‌تر',
+            'تکان خوردن هماهنگ دست‌های خم‌شده در کنار بدن',
+            'فرود نرم و بی‌صدا روی پنجه با خم شدن زانو و مچ',
+            'نگاه رو به جلو و صاف نگه داشتن بالاتنه'
+          ],
+          errors: [
+            'بی‌حرکت ماندن پای آزاد (رایج‌ترین اشتباه در کودکان)',
+            'جلو آوردن پای آزاد یا گیر انداختن آن پشت پای دیگر',
+            'فرود سفت و سنگین روی پاشنه یا کل کف پا با زانوی قفل',
+            'آویزان ماندن دست‌ها و نگاه کردن به پایین'
+          ]
+        },
+        push: {
+          name: 'هل دادن ایمن', category: 'حرکت قدرتی درجا', window: 'مناسب پایه‌های ۳ تا ۵',
+          metricOk: 'یک‌پا جلو یک‌پا عقب | کف دست وسط جعبه', metricErr: 'هشدار: پاهای کنار هم و گودی کمر!',
+          correctTitle: 'هل دادن ایمن — روش درست برای کمر و پاها',
+          correctDesc: 'پاها به‌صورت یک‌پا جلو و یک‌پا عقب با زانوی خم قرار می‌گیرند، کمر صاف و محکم می‌ماند، کف دو دست باز درست وسط جعبه است و فشار اصلی از پای عقب می‌آید.',
+          errorTitle: 'هل دادن — اشتباه رایج کودکان',
+          errorDesc: 'پاها کنار هم و صاف است، کمر به سمت جلو گود می‌شود، شانه‌ها بالا می‌روند و کودک فقط با بازو از لبه بالای جعبه فشار می‌آورد که تعادل را به هم می‌زند.',
+          kidCueOk: 'نکته ساده: «یک پا جلو و یک پا عقب بایست، کمرت را صاف نگه دار و با فشار پای عقب جعبه را حرکت بده!»',
+          kidCueErr: 'اصلاح فوری: یک پا را عقب بگذار، زانوها را کمی خم کن و کف دست‌ها را وسط جعبه بگذار نه روی لبه بالا.',
+          criteria: [
+            'فاصله دادن پاها (یک پا جلو، یک پا عقب) روی زمین غیرلغزنده',
+            'صاف نگه داشتن کمر بدون قوز کردن یا گودی کمر',
+            'گذاشتن کف دو دست باز در میانه ارتفاع جعبه و آرنج‌های نزدیک بدن',
+            'فشار آوردن با نیروی پاها و برداشتن گام‌های کوتاه بدون چرخاندن کمر'
+          ],
+          errors: [
+            'جفت کردن پاها، صاف نگه داشتن زانوها و بالا بودن وزن بدن',
+            'شل کردن شکم و زیاد شدن گودی کمر هنگام فشار',
+            'بالا بردن شانه‌ها و باز کردن بیش از حد آرنج‌ها به طرفین',
+            'هل دادن با یک دست یا فشار آوردن از لبه بالایی جعبه'
+          ]
+        },
+        dodge: {
+          name: 'جاخالی دادن', category: 'چابکی و حفظ تعادل', window: 'بسیار مهم پیش از سن رشد قد',
+          metricOk: 'ترمز پیش از پیچ | زانو هم‌جهت پنجه', metricErr: 'هشدار: خم شدن زانو به داخل و ترمز نکردن!',
+          correctTitle: 'جاخالی دادن — روش درست و ایمن برای زانو',
+          correctDesc: 'اول کمی پیش از مانع سرعت را کم می‌کنیم، زانوها و تنه را کمی پایین می‌آوریم، پای بیرونی را محکم طوری می‌گذاریم که زانو دقیقاً هم‌جهت پنجه باشد و با سرعت به مسیر جدید می‌رویم.',
+          errorTitle: 'جاخالی دادن — اشتباه رایج (فشار به زانو)',
+          errorDesc: 'کودک بدون کم کردن سرعت و با کمر صاف می‌دود، سر پیچ پای بیرونی را سفت می‌گذارد و زانو به سمت داخل می‌شکند که به زانو فشار می‌آورد.',
+          kidCueOk: 'نکته ساده: «قبل از پیچ کمی ترمز کن، بدنت را کمی پایین بیاور و حواست باشد زانو با نوک پایت هم‌جهت بماند!»',
+          kidCueErr: 'اصلاح فوری: نگذار زانو به سمت داخل خم شود؛ باسن را کمی عقب و پایین ببر و با یک گام محکم جهتت را عوض کن.',
+          criteria: [
+            'کم کردن سرعت با یک گام کوتاه درست پیش از رسیدن به مانع',
+            'پایین آوردن قد بدن با خم کردن زانو و متمایل شدن تنه به جلو',
+            'قرار گرفتن زانو دقیقاً هم‌راستا با وسط کف پا و پنجه (خم نشدن به داخل)',
+            'فشار قوی با پای بیرونی و تغییر جهت سریع در یک حرکت'
+          ],
+          errors: [
+            'خم شدن زانو به سمت داخل هنگام چرخش که به رباط زانو فشار می‌آورد',
+            'تغییر جهت با زانوهای صاف و بالاتنه کاملاً عمودی',
+            'کج شدن بیش‌ازحد بالاتنه به پهلو هنگام گذاشتن پا',
+            'لیز خوردن یا چند گام لرزان و کوچک به‌جای یک گام محکم'
+          ]
+        },
+        throw: {
+          name: 'پرتاب بالای شانه', category: 'پرتاب و کنترل توپ', window: 'سن طلایی: ۶ تا ۱۰ سال',
+          metricOk: 'گام با پای مخالف | چرخش کمر و شانه', metricErr: 'هشدار: پرتاب فقط با دست و بدون گام!',
+          correctTitle: 'پرتاب بالای شانه — روش درست و پرقدرت',
+          correctDesc: 'دست مثل کمان به پایین و عقب می‌رود، پهلو به سمت هدف قرار می‌گیرد و پای مخالف دست پرتاب جلو گذاشته می‌شود؛ سپس اول کمر و بعد شانه می‌چرخد، توپ بالای سر رها می‌شود و دست تا سمت ران مخالف ادامه پیدا می‌کند.',
+          errorTitle: 'پرتاب بالای شانه — اشتباه رایج کودکان',
+          errorDesc: 'کودک رو به هدف می‌ایستد و بدون گام برداشتن و بدون چرخش کمر، توپ را فقط با دست به جلو هل می‌دهد و آرنج را پایین نگه می‌دارد.',
+          kidCueOk: 'نکته ساده: «پهلو به هدف بایست، با پای مخالف قدم بردار، اول کمر و بعد شانه را بچرخان و دستت را تا پای مخالف بیاور!»',
+          kidCueErr: 'اصلاح فوری: فقط با دست هل نده؛ با پای مخالف گام بردار و آرنج دست پرتاب را هم‌سطح شانه نگه دار.',
+          criteria: [
+            'تاب دادن دست به سمت پایین و عقب پیش از پرتاب',
+            'چرخیدن پهلو به سمت هدف و گام برداشتن با پای مخالف دست پرتاب',
+            'چرخش پشت‌سرهم از کمر به شانه برای پرقدرت شدن پرتاب',
+            'رها کردن توپ بالای شانه و ادامه حرکت دست تا جلوی ران مخالف'
+          ],
+          errors: [
+            'هل دادن توپ فقط با بازو بدون بردن دست به عقب',
+            'گام برنداشتن یا جلو گذاشتن پای هم‌طرف دست پرتاب',
+            'ثابت ماندن بدن و نچرخیدن کمر و شانه‌ها هنگام پرتاب',
+            'پایین افتادن آرنج زیر شانه و متوقف کردن ناگهانی دست بعد از پرتاب'
+          ]
+        },
+        catch: {
+          name: 'دریافت توپ', category: 'گرفتن و هماهنگی چشم و دست', window: 'سن طلایی: ۶ تا ۹ سال',
+          metricOk: 'انگشتان باز و آماده | خم شدن نرم آرنج', metricErr: 'هشدار: ترس از توپ و دست‌های سفت!',
+          correctTitle: 'دریافت توپ — روش درست (دست‌های نرم)',
+          correctDesc: 'نگاه پیوسته روی توپ است، دو دست با انگشت‌های باز به استقبال توپ می‌روند (برای توپ بالا، شست‌ها کنار هم و برای توپ پایین، انگشت‌های کوچک کنار هم) و با گرفتن توپ، آرنج‌ها مثل بالشت نرم خم می‌شوند.',
+          errorTitle: 'دریافت توپ — اشتباه رایج کودکان',
+          errorDesc: 'کودک از ترس سرش را برمی‌گرداند، دست‌ها و آرنج‌ها را صاف و سفت نگه می‌دارد یا می‌خواهد توپ را به سینه بچسباند که باعث می‌شود توپ بیرون بپرد.',
+          kidCueOk: 'نکته ساده: «چشمت به توپ باشد، انگشت‌هایت را باز کن و موقع گرفتن، دست‌هایت را مثل بالشت نرم کمی عقب ببر!»',
+          kidCueErr: 'اصلاح فوری: سرت را برنگردان؛ توپ را با انگشت‌ها بگیر نه با سینه، و بلافاصله آرنج‌ها را نرم خم کن.',
+          criteria: [
+            'دنبال کردن پیوسته توپ با چشم تا لحظه رسیدن به دست‌ها',
+            'آوردن دست‌ها به جلو با انگشت‌های باز و نرم',
+            'توپ بالای کمر: شست‌ها نزدیک هم | توپ پایین کمر: انگشت‌های کوچک نزدیک هم',
+            'گرفتن توپ فقط با دست‌ها و خم کردن نرم آرنج برای کم کردن ضربه'
+          ],
+          errors: [
+            'بستن چشم‌ها، برگرداندن سر یا عقب کشیدن بدن از ترس توپ',
+            'چسباندن توپ به سینه به‌جای گرفتن با کف و انگشت‌های دست',
+            'صاف و سفت نگه داشتن آرنج‌ها که باعث پریدن توپ از دست می‌شود',
+            'چیدمان اشتباه انگشت‌ها و شست‌ها نسبت به ارتفاع توپ'
+          ]
+        }
+      };
+
+      /* ================= Simulator State ================= */
+      var activeSkill = 'hop';
+      var activeMode = 'correct';
+      var catchHeight = 'high';
+      var simSpeed = 1.0;
+      var isSimTabActive = true;
+      var simPlaying = true;
+      var audioEnabled = true;
+      var showVectors = true;
+      var showSpace = false;
+      var showJoints = false;
+
+      var audioCtx = null;
+      function playCueSound(type) {
+        if (!audioEnabled) return;
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          var now = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          if (type === 'error') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(190, now);
+            osc.frequency.exponentialRampToValueAtTime(85, now + 0.08);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          } else if (type === 'hit') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(640, now);
+            osc.frequency.exponentialRampToValueAtTime(960, now + 0.09);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          } else {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(460, now);
+            osc.frequency.exponentialRampToValueAtTime(210, now + 0.055);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          }
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.12);
+        } catch (e) {}
+      }
+
+      var onSimStateChange = function () {};
+      var onSimVisibilityChange = function () {};
+      function syncSkillUI() {
+        var d = SKILLS_DATA[activeSkill];
+        var isErr = activeMode === 'error';
+        document.getElementById('simPatternBadge').textContent = d.name + ' — ' + (isErr ? 'اشتباه رایج' : 'روش درست');
+        var dot = document.getElementById('simStatusDot');
+        if (dot) dot.style.background = isErr ? '#EF4444' : (simPlaying ? '#16B364' : '#FF7A1A');
+
+        var metricEl = document.getElementById('simMetricBadge');
+        metricEl.textContent = isErr ? d.metricErr : d.metricOk;
+        metricEl.classList.toggle('is-error-pill', isErr);
+
+        document.getElementById('simCategoryBadge').textContent = d.category;
+        document.getElementById('skillWindowBadge').textContent = d.window;
+
+        var bar = document.getElementById('activeLessonBar');
+        bar.classList.toggle('is-error', isErr);
+        document.getElementById('activeLessonTitle').textContent = isErr ? d.errorTitle : d.correctTitle;
+        document.getElementById('activeLessonDesc').textContent = isErr ? d.errorDesc : d.correctDesc;
+        document.getElementById('activeKidCue').textContent = isErr ? d.kidCueErr : d.kidCueOk;
+
+        document.getElementById('pointsHeading').textContent = isErr ? '۴ اشتباه رایج در این حرکت' : '۴ نکته مهم اجرای درست';
+        var items = isErr ? d.errors : d.criteria;
+        var dotCls = isErr ? 'dot-err' : 'dot-ok';
+        document.getElementById('activePointsList').innerHTML = items.map(function (it) {
+          return '<li><span class="' + dotCls + '"></span><span>' + it + '</span></li>';
+        }).join('');
+
+        var catchWrap = document.getElementById('catchHeightWrap');
+        if (catchWrap) catchWrap.style.display = activeSkill === 'catch' ? 'inline-flex' : 'none';
+
+        document.querySelectorAll('#skillSelector .skill-btn').forEach(function (b) {
+          b.classList.toggle('active-chip', b.dataset.skill === activeSkill);
+        });
+        document.querySelectorAll('#modeSwitch .btn').forEach(function (b) {
+          b.classList.remove('active-success', 'active-error');
+          if (b.dataset.mode === activeMode) b.classList.add(isErr ? 'active-error' : 'active-success');
+        });
+        onSimStateChange();
+      }
+
+      document.querySelectorAll('#skillSelector .skill-btn').forEach(function (b) {
+        b.addEventListener('click', function () { activeSkill = b.dataset.skill; syncSkillUI(); });
+      });
+      document.querySelectorAll('#modeSwitch .btn').forEach(function (b) {
+        b.addEventListener('click', function () { activeMode = b.dataset.mode; syncSkillUI(); });
+      });
+      document.querySelectorAll('[data-catch-h]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          catchHeight = b.dataset.catchH;
+          document.querySelectorAll('[data-catch-h]').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          onSimStateChange();
+        });
+      });
+      document.querySelectorAll('#speedBar .btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          simSpeed = parseFloat(b.dataset.speed) || 1;
+          document.querySelectorAll('#speedBar .btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+        });
+      });
+
+      var playBtn = document.getElementById('playPauseBtn');
+      var playIcon = document.getElementById('playPauseIcon');
+      function togglePlayPause() {
+        simPlaying = !simPlaying;
+        playBtn.classList.toggle('is-paused', !simPlaying);
+        playIcon.innerHTML = simPlaying
+          ? '<rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/>'
+          : '<polygon points="8,4.5 20,12 8,19.5"/>';
+        var dot = document.getElementById('simStatusDot');
+        if (dot && activeMode !== 'error') dot.style.background = simPlaying ? '#16B364' : '#FF7A1A';
+      }
+      playBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+      playBtn.addEventListener('click', function (e) { e.stopPropagation(); togglePlayPause(); });
+      window.addEventListener('keydown', function (e) {
+        if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'BUTTON') {
+          e.preventDefault(); togglePlayPause();
+        }
+      });
+      document.getElementById('toggleAudioBtn').addEventListener('click', function () {
+        audioEnabled = !audioEnabled;
+        this.textContent = audioEnabled ? 'صدا: روشن' : 'صدا: خاموش';
+        this.classList.toggle('active-chip', audioEnabled);
+      });
+      syncSkillUI();
+
+      /* ================= Ambient Backdrop ================= */
+      (function initAmbientBackdrop() {
+        var bgCanvas = document.getElementById('bgAmbientCanvas');
+        if (!bgCanvas) return;
+        var ctx = bgCanvas.getContext('2d');
+        if (!ctx) return;
+        function makeGlow(size, c0, c1) {
+          var off = document.createElement('canvas'); off.width = size; off.height = size;
+          var octx = off.getContext('2d');
+          var g = octx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+          g.addColorStop(0, c0); g.addColorStop(0.5, c1); g.addColorStop(1, 'rgba(255,255,255,0)');
+          octx.fillStyle = g; octx.fillRect(0, 0, size, size);
+          return off;
+        }
+        var sprites = [
+          makeGlow(160, 'rgba(29,111,232,0.45)', 'rgba(29,111,232,0.12)'),
+          makeGlow(160, 'rgba(6,182,212,0.42)',  'rgba(6,182,212,0.12)'),
+          makeGlow(160, 'rgba(16,185,129,0.38)', 'rgba(16,185,129,0.10)')
+        ];
+        var vw = window.innerWidth, vh = window.innerHeight;
+        function resizeBg() {
+          vw = Math.max(320, window.innerWidth); vh = Math.max(320, window.innerHeight);
+          bgCanvas.width = vw; bgCanvas.height = vh;
+        }
+        resizeBg(); window.addEventListener('resize', resizeBg);
+        var auras = Array.from({ length: 5 }, function (_, i) {
+          return { x: (i + 0.5) / 5 * vw, y: (i * 0.37 % 1) * vh, vx: (i % 2 ? 1 : -1) * 26, vy: (i % 3 ? -1 : 1) * 18, r: 240, sp: sprites[i % sprites.length] };
+        });
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var lastT = performance.now();
+        var renderedOnce = false;
+        function loop(now) {
+          if (!reduceMotion) requestAnimationFrame(loop);
+          if (document.hidden && renderedOnce) { lastT = now; return; }
+          if (renderedOnce && now - lastT < 40) return;
+          var dt = renderedOnce ? Math.min((now - lastT) / 1000, 0.08) : 0.016;
+          lastT = now;
+          renderedOnce = true;
+          ctx.clearRect(0, 0, vw, vh);
+          for (var i = 0; i < auras.length; i++) {
+            var a = auras[i];
+            if (!reduceMotion) {
+              a.x += a.vx * dt; a.y += a.vy * dt;
+              if (a.x < -a.r) a.x = vw + a.r; else if (a.x > vw + a.r) a.x = -a.r;
+              if (a.y < -a.r) a.y = vh + a.r; else if (a.y > vh + a.r) a.y = -a.r;
+            }
+            ctx.drawImage(a.sp, a.x - a.r, a.y - a.r, a.r * 2, a.r * 2);
+          }
+        }
+        requestAnimationFrame(loop);
+      })();
+
+      /* ================= Hybrid Loader ================= */
+      var canvas = document.getElementById('simCanvas');
+      var wrap = document.getElementById('simCanvasWrap');
+      var fallback = document.getElementById('simFallback');
+      function showSimFallback() { if (fallback) fallback.style.display = 'flex'; }
+
+      function loadScriptSequential(urls, isReady, onSuccess, onFailure) {
+        var idx = 0;
+        function tryNext() {
+          if (isReady()) { onSuccess(); return; }
+          if (idx >= urls.length) { onFailure(); return; }
+          var src = urls[idx++], s = document.createElement('script');
+          s.src = src; s.async = false;
+          var done = false;
+          var timer = /^https?:\/\//i.test(src) ? setTimeout(function () { if (!done) { done = true; s.remove(); tryNext(); } }, 7000) : null;
+          s.onload = function () { if (!done) { done = true; if (timer) clearTimeout(timer); if (isReady()) onSuccess(); else { s.remove(); tryNext(); } } };
+          s.onerror = function () { if (!done) { done = true; if (timer) clearTimeout(timer); s.remove(); tryNext(); } };
+          document.head.appendChild(s);
+        }
+        tryNext();
+      }
+
+      function bootSimulator() {
+        loadScriptSequential(
+          ['../../vendor/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js'],
+          function () { return typeof window.THREE !== 'undefined'; },
+          function () {
+            loadScriptSequential(
+              ['../../vendor/OrbitControls.js', 'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js'],
+              function () { return typeof window.THREE !== 'undefined' && typeof window.THREE.OrbitControls !== 'undefined'; },
+              function () {
+                loadScriptSequential(
+                  ['../../athlete-template/athlete-rig.js'],
+                  function () { return typeof window.createAthleteCharacter === 'function'; },
+                  function () { try { init3DScene(); } catch (err) { console.error(err); showSimFallback(); } },
+                  showSimFallback
+                );
+              },
+              showSimFallback
+            );
+          },
+          showSimFallback
+        );
+      }
+
+      /* ================= 3D Scene with Articulated 5-Finger Hands & Exact Ground Contact Solver ================= */
+      function init3DScene() {
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.06;
+
+        // Graceful WebGL context recovery & GPU memory cleanup on navigation
+        var contextLost = false;
+        var rafId = 0;
+        canvas.addEventListener('webglcontextlost', function (ev) {
+          ev.preventDefault();
+          contextLost = true;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        }, false);
+        canvas.addEventListener('webglcontextrestored', function () {
+          contextLost = false;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+          renderer.outputEncoding = THREE.sRGBEncoding;
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.06;
+          handleResize();
+          syncSimLoopState();
+        }, false);
+        window.addEventListener('pagehide', function () {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          try { if (controls && controls.dispose) controls.dispose(); } catch (e) {}
+          try { if (athlete && athlete.dispose) athlete.dispose(); } catch (e) {}
+          try {
+            scene.traverse(function (obj) {
+              if (obj.geometry && obj.geometry.dispose) obj.geometry.dispose();
+              if (obj.material) {
+                if (Array.isArray(obj.material)) obj.material.forEach(function (m) { if (m && m.dispose) m.dispose(); });
+                else if (obj.material.dispose) obj.material.dispose();
+              }
+            });
+          } catch (e) {}
+          try { renderer.dispose(); } catch (e) {}
+        });
+
+        // Pre-allocated reusable vectors & colors (zero per-frame GC allocations!)
+        var _cGreen  = new THREE.Color('#16B364');
+        var _cBlue   = new THREE.Color('#0EA5E9');
+        var _cRed    = new THREE.Color('#EF4444');
+        var _vDir    = new THREE.Vector3();
+        var _vP1     = new THREE.Vector3();
+        var _vP2     = new THREE.Vector3();
+        var _vSpark  = new THREE.Vector3();
+        var _vThrowS = new THREE.Vector3();
+        var _vThrowE = new THREE.Vector3();
+        var _vCatchS = new THREE.Vector3();
+        var _vCatchC = new THREE.Vector3();
+        var _tmpC    = new THREE.Color();
+        var _dummy   = new THREE.Object3D();
+
+        var scene = new THREE.Scene();
+        var bgColorCurrent = new THREE.Color('#CBE5FA');
+        var bgColorGoal = new THREE.Color('#CBE5FA');
+        var fogColorGoal = new THREE.Color('#D5E8F7');
+        scene.background = bgColorCurrent;
+        scene.fog = new THREE.Fog('#D5E8F7', 12, 28);
+
+        var camera = new THREE.PerspectiveCamera(40, (wrap.clientWidth || 640) / (wrap.clientHeight || 440), 0.08, 46);
+        var controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.075;
+        controls.enablePan = false;
+        controls.minDistance = 0.85;
+        controls.maxDistance = 7.6;
+        controls.minPolarAngle = 0.14;
+        controls.maxPolarAngle = Math.PI / 2 - 0.035;
+
+        // Well-framed presets so full character (head to shoes) is NEVER clipped!
+        var CAM_PRESETS = {
+          free:  { offset: new THREE.Vector3(2.45, 1.48, 3.15), targetOffset: new THREE.Vector3(0, 0.84, 0.10) },
+          side:  { offset: new THREE.Vector3(3.30, 1.15, 0.18), targetOffset: new THREE.Vector3(0, 0.82, 0.12) },
+          front: { offset: new THREE.Vector3(0.06, 1.12, 3.35), targetOffset: new THREE.Vector3(0, 0.84, 0.08) },
+          feet:  { offset: new THREE.Vector3(1.50, 0.44, 1.05), targetOffset: new THREE.Vector3(0, 0.28, 0.04) },
+          hands: { offset: new THREE.Vector3(0.82, 1.12, 1.15), targetOffset: new THREE.Vector3(0, 0.96, 0.22) }
+        };
+        var activeCamKey = 'free';
+        var camFollowEnabled = true;
+        var camGoalPos = CAM_PRESETS.free.offset.clone();
+        var camGoalTarget = CAM_PRESETS.free.targetOffset.clone();
+        camera.position.copy(camGoalPos);
+        controls.target.copy(camGoalTarget);
+        controls.update();
+        controls.addEventListener('start', function () { camFollowEnabled = false; });
+
+        function applyCamPreset(key) {
+          if (!CAM_PRESETS[key]) return;
+          activeCamKey = key;
+          camFollowEnabled = true;
+          document.querySelectorAll('#cameraBar .btn').forEach(function (b) {
+            b.classList.toggle('active-chip', b.dataset.cam === key);
+          });
+        }
+        document.querySelectorAll('#cameraBar .btn').forEach(function (b) {
+          b.addEventListener('click', function () { applyCamPreset(b.dataset.cam); });
+        });
+
+        /* ---- Lighting ---- */
+        var hemiSkyGoal = new THREE.Color('#E3F2FF');
+        var hemiGroundGoal = new THREE.Color('#C49055');
+        var sunColorGoal = new THREE.Color('#FFF2D8');
+        var hemiIntensityGoal = 0.64;
+        var sunIntensityGoal = 1.28;
+
+        var hemiLight = new THREE.HemisphereLight('#E3F2FF', '#C49055', 0.64);
+        scene.add(hemiLight);
+
+        var sunLight = new THREE.DirectionalLight('#FFF2D8', 1.28);
+        sunLight.position.set(4.5, 6.2, 3.4);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.set(1024, 1024);
+        sunLight.shadow.camera.near = 1.0; sunLight.shadow.camera.far = 18;
+        sunLight.shadow.camera.left = -4.5; sunLight.shadow.camera.right = 4.5;
+        sunLight.shadow.camera.top = 4.2; sunLight.shadow.camera.bottom = -3.8;
+        sunLight.shadow.bias = -0.0004; sunLight.shadow.normalBias = 0.015;
+        scene.add(sunLight);
+
+        var fillLight = new THREE.DirectionalLight('#BAE0FF', 0.42);
+        fillLight.position.set(-4.0, 3.2, 2.2);
+        scene.add(fillLight);
+
+        var rimLight = new THREE.DirectionalLight('#FFE4B5', 0.46);
+        rimLight.position.set(-1.5, 3.5, -3.8);
+        scene.add(rimLight);
+
+        /* ---- Environments ---- */
+        function buildFloorTexture(type) {
+          var c = document.createElement('canvas'); c.width = 512; c.height = 512;
+          var ctx = c.getContext('2d');
+          if (type === 'gym') {
+            var shades = ['#C99455', '#D4A162', '#BC8748', '#DDA96B'];
+            for (var r = 0; r < 16; r++) {
+              var y = r * 32, off = (r % 2) * 64;
+              for (var col = -1; col < 5; col++) {
+                ctx.fillStyle = shades[(r * 3 + col + 4) & 3];
+                ctx.fillRect(col * 128 + off, y, 128, 32);
+                ctx.fillStyle = 'rgba(255,255,255,0.06)';
+                ctx.fillRect(col * 128 + off + 4, y + 4, 120, 4);
+                ctx.strokeStyle = 'rgba(92,52,18,0.24)';
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(col * 128 + off + 1, y + 1, 126, 30);
+              }
+            }
+          } else if (type === 'field') {
+            for (var b = 0; b < 8; b++) {
+              ctx.fillStyle = (b % 2 === 0) ? '#3A9A49' : '#31893F';
+              ctx.fillRect(0, b * 64, 512, 64);
+            }
+            ctx.fillStyle = 'rgba(255,255,255,0.04)';
+            for (var s = 0; s < 3000; s++) ctx.fillRect((s * 79) % 512, (s * 137) % 512, 2, 2);
+          } else {
+            ctx.fillStyle = '#E8F2FC'; ctx.fillRect(0, 0, 512, 512);
+            ctx.strokeStyle = 'rgba(29,111,232,0.12)'; ctx.lineWidth = 2;
+            for (var g = 0; g <= 512; g += 64) {
+              ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, 512); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(0, g); ctx.lineTo(512, g); ctx.stroke();
+            }
+          }
+          var tex = new THREE.CanvasTexture(c);
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(6, 6); tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+        var FLOOR_TEX = { gym: buildFloorTexture('gym'), field: buildFloorTexture('field'), lab: buildFloorTexture('lab') };
+        var floorMat = new THREE.MeshStandardMaterial({ map: FLOOR_TEX.gym, roughness: 0.42, metalness: 0.04 });
+        var floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), floorMat);
+        floorMesh.rotation.x = -Math.PI / 2; floorMesh.receiveShadow = true;
+        scene.add(floorMesh);
+
+        var centerRing = new THREE.Mesh(
+          new THREE.RingGeometry(1.55, 1.63, 64),
+          new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.62, side: THREE.DoubleSide })
+        );
+        centerRing.rotation.x = -Math.PI / 2; centerRing.position.y = 0.004;
+        scene.add(centerRing);
+
+        // Complete Enclosed Gymnasium Architecture (matching Module 5 indoor hall, lightweight < 200 meshes!)
+        var gymEnvGroup = new THREE.Group();
+        function buildGymWallTex() {
+          var wc = document.createElement('canvas'); wc.width = 512; wc.height = 512;
+          var ctx = wc.getContext('2d');
+          // Upper clean sports-hall wall (top 75% -> y = 1.3..5.2m)
+          var ug = ctx.createLinearGradient(0, 0, 0, 384);
+          ug.addColorStop(0, '#E3ECF5');
+          ug.addColorStop(1, '#F1F6FB');
+          ctx.fillStyle = ug; ctx.fillRect(0, 0, 512, 384);
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)'; ctx.lineWidth = 2;
+          for (var px = 64; px < 512; px += 64) {
+            ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, 384); ctx.stroke();
+          }
+          // Oak chair rail trim
+          ctx.fillStyle = '#8F5D32'; ctx.fillRect(0, 382, 512, 10);
+          ctx.fillStyle = '#B8834D'; ctx.fillRect(0, 382, 512, 3);
+          // Lower wooden wainscot slats (matching Module 5)
+          ctx.fillStyle = '#B8834D'; ctx.fillRect(0, 392, 512, 104);
+          for (var wx = 0; wx < 512; wx += 16) {
+            ctx.fillStyle = (wx % 32 === 0) ? '#C38F59' : '#AE7944';
+            ctx.fillRect(wx, 392, 14, 104);
+            ctx.fillStyle = 'rgba(60, 32, 10, 0.24)';
+            ctx.fillRect(wx + 14, 392, 2, 104);
+          }
+          // Slate baseboard
+          ctx.fillStyle = '#334155'; ctx.fillRect(0, 496, 512, 16);
+          var tex = new THREE.CanvasTexture(wc);
+          tex.wrapS = THREE.RepeatWrapping; tex.repeat.set(3, 1); tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+        function buildGymCeilingTex() {
+          var cc = document.createElement('canvas'); cc.width = 256; cc.height = 256;
+          var ctx = cc.getContext('2d');
+          ctx.fillStyle = '#E6EEF8'; ctx.fillRect(0, 0, 256, 256);
+          ctx.strokeStyle = 'rgba(100, 116, 139, 0.22)'; ctx.lineWidth = 3;
+          for (var i = 0; i <= 256; i += 64) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 256); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(256, i); ctx.stroke();
+          }
+          var tex = new THREE.CanvasTexture(cc);
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(5, 4); tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+        function buildGymWindowTex() {
+          var wc = document.createElement('canvas'); wc.width = 256; wc.height = 144;
+          var ctx = wc.getContext('2d');
+          ctx.fillStyle = '#475569'; ctx.fillRect(0, 0, 256, 144);
+          var wg = ctx.createLinearGradient(0, 10, 0, 134);
+          wg.addColorStop(0.0, '#6AB2F5');
+          wg.addColorStop(0.45, '#A9D7FC');
+          wg.addColorStop(0.84, '#FFEBC4');
+          wg.addColorStop(1.0, '#FFD89C');
+          ctx.fillStyle = wg; ctx.fillRect(10, 10, 236, 124);
+          // Center vertical mullion & subtle top glare
+          ctx.fillStyle = '#475569'; ctx.fillRect(124, 8, 8, 128);
+          ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(14, 14, 104, 18);
+          var tex = new THREE.CanvasTexture(wc);
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        // 4 single-sided perimeter walls (FrontSide culling keeps outside orbit views unobstructed!)
+        var gymWallMat = new THREE.MeshStandardMaterial({ map: buildGymWallTex(), roughness: 0.82 });
+        [
+          { w: 13.2, x:  0,    z: -5.2, ry: 0 },
+          { w: 13.2, x:  0,    z:  6.4, ry: Math.PI },
+          { w: 11.6, x: -6.6,  z:  0.6, ry: Math.PI / 2 },
+          { w: 11.6, x:  6.6,  z:  0.6, ry: -Math.PI / 2 }
+        ].forEach(function (wc) {
+          var wall = new THREE.Mesh(new THREE.PlaneGeometry(wc.w, 5.2), gymWallMat);
+          wall.position.set(wc.x, 2.6, wc.z);
+          wall.rotation.y = wc.ry;
+          wall.receiveShadow = true;
+          gymEnvGroup.add(wall);
+        });
+
+        // Enclosed Ceiling (no castShadow so sunLight stays bright inside!)
+        var gymCeiling = new THREE.Mesh(
+          new THREE.PlaneGeometry(13.2, 11.6),
+          new THREE.MeshStandardMaterial({ map: buildGymCeilingTex(), roughness: 0.90 })
+        );
+        gymCeiling.position.set(0, 5.2, 0.6);
+        gymCeiling.rotation.x = Math.PI / 2;
+        gymEnvGroup.add(gymCeiling);
+
+        // Roof Beams & Longitudinal Purlins (1 InstancedMesh = 8 structural beams)
+        var beamGeo = new THREE.BoxGeometry(1, 1, 1);
+        var beamMat = new THREE.MeshStandardMaterial({ color: '#64748B', roughness: 0.55, metalness: 0.25 });
+        var beamsInst = new THREE.InstancedMesh(beamGeo, beamMat, 8);
+        beamsInst.frustumCulled = false;
+        var beamZList = [-3.8, -1.5, 0.8, 3.1, 5.2];
+        for (var bi = 0; bi < 5; bi++) {
+          _dummy.position.set(0, 5.05, beamZList[bi]);
+          _dummy.rotation.set(0, 0, 0);
+          _dummy.scale.set(13.0, 0.24, 0.16);
+          _dummy.updateMatrix();
+          beamsInst.setMatrixAt(bi, _dummy.matrix);
+        }
+        var purlinXList = [-3.8, 0, 3.8];
+        for (var pi = 0; pi < 3; pi++) {
+          _dummy.position.set(purlinXList[pi], 5.10, 0.6);
+          _dummy.rotation.set(0, 0, 0);
+          _dummy.scale.set(0.12, 0.14, 11.4);
+          _dummy.updateMatrix();
+          beamsInst.setMatrixAt(5 + pi, _dummy.matrix);
+        }
+        beamsInst.instanceMatrix.needsUpdate = true;
+        gymEnvGroup.add(beamsInst);
+
+        // 6 Suspended Ceiling LED High-Bay Lights (2 InstancedMeshes: housings + glowing diffusers)
+        var lightHousingInst = new THREE.InstancedMesh(beamGeo, new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.45, metalness: 0.4 }), 6);
+        var lightGlowInst = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.86, 0.28), new THREE.MeshBasicMaterial({ color: '#FFFDF5' }), 6);
+        lightHousingInst.frustumCulled = false;
+        lightGlowInst.frustumCulled = false;
+        var lightCoords = [[-2.6, -2.6], [2.6, -2.6], [-2.6, 0.6], [2.6, 0.6], [-2.6, 3.8], [2.6, 3.8]];
+        for (var li = 0; li < lightCoords.length; li++) {
+          _dummy.position.set(lightCoords[li][0], 4.91, lightCoords[li][1]);
+          _dummy.rotation.set(0, 0, 0);
+          _dummy.scale.set(0.96, 0.08, 0.36);
+          _dummy.updateMatrix();
+          lightHousingInst.setMatrixAt(li, _dummy.matrix);
+
+          _dummy.position.set(lightCoords[li][0], 4.868, lightCoords[li][1]);
+          _dummy.rotation.set(Math.PI / 2, 0, 0);
+          _dummy.scale.set(1, 1, 1);
+          _dummy.updateMatrix();
+          lightGlowInst.setMatrixAt(li, _dummy.matrix);
+        }
+        lightHousingInst.instanceMatrix.needsUpdate = true;
+        lightGlowInst.instanceMatrix.needsUpdate = true;
+        gymEnvGroup.add(lightHousingInst, lightGlowInst);
+
+        // 10 Clerestory Daylight Windows (1 InstancedMesh with crisp sky-to-golden gradient & mullions)
+        var winInst = new THREE.InstancedMesh(
+          new THREE.BoxGeometry(1.76, 0.94, 0.04),
+          new THREE.MeshBasicMaterial({ map: buildGymWindowTex() }),
+          10
+        );
+        winInst.frustumCulled = false;
+        var winSpecs = [
+          [-4.2, 3.65, -5.16, 0], [-1.4, 3.65, -5.16, 0], [1.4, 3.65, -5.16, 0], [4.2, 3.65, -5.16, 0],
+          [-6.56, 3.65, -2.6, Math.PI / 2], [-6.56, 3.65, 0.6, Math.PI / 2], [-6.56, 3.65, 3.8, Math.PI / 2],
+          [6.56, 3.65, -2.6, -Math.PI / 2], [6.56, 3.65, 0.6, -Math.PI / 2], [6.56, 3.65, 3.8, -Math.PI / 2]
+        ];
+        for (var wi = 0; wi < winSpecs.length; wi++) {
+          _dummy.position.set(winSpecs[wi][0], winSpecs[wi][1], winSpecs[wi][2]);
+          _dummy.rotation.set(0, winSpecs[wi][3], 0);
+          _dummy.scale.set(1, 1, 1);
+          _dummy.updateMatrix();
+          winInst.setMatrixAt(wi, _dummy.matrix);
+        }
+        winInst.instanceMatrix.needsUpdate = true;
+        gymEnvGroup.add(winInst);
+
+        // 14 Colorful 3D Padded Safety Wall Guards (1 InstancedMesh)
+        var padInst = new THREE.InstancedMesh(
+          beamGeo,
+          new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.52 }),
+          14
+        );
+        padInst.receiveShadow = true;
+        padInst.frustumCulled = false;
+        var padPalette = ['#1D6FE8', '#0EA5E9', '#16B364', '#FF7A1A'];
+        var padIdx = 0;
+        for (var bp = 0; bp < 6; bp++) {
+          _dummy.position.set(-5.0 + bp * 2.0, 0.72, -5.13);
+          _dummy.rotation.set(0, 0, 0);
+          _dummy.scale.set(1.90, 1.24, 0.10);
+          _dummy.updateMatrix();
+          padInst.setMatrixAt(padIdx, _dummy.matrix);
+          padInst.setColorAt(padIdx++, _tmpC.set(padPalette[bp % padPalette.length]));
+        }
+        for (var sp = 0; sp < 4; sp++) {
+          _dummy.position.set(-6.53, 0.72, -2.6 + sp * 2.05);
+          _dummy.rotation.set(0, Math.PI / 2, 0);
+          _dummy.scale.set(1.94, 1.24, 0.10);
+          _dummy.updateMatrix();
+          padInst.setMatrixAt(padIdx, _dummy.matrix);
+          padInst.setColorAt(padIdx++, _tmpC.set(padPalette[(sp + 1) % padPalette.length]));
+
+          _dummy.position.set(6.53, 0.72, -2.6 + sp * 2.05);
+          _dummy.rotation.set(0, -Math.PI / 2, 0);
+          _dummy.scale.set(1.94, 1.24, 0.10);
+          _dummy.updateMatrix();
+          padInst.setMatrixAt(padIdx, _dummy.matrix);
+          padInst.setColorAt(padIdx++, _tmpC.set(padPalette[(sp + 2) % padPalette.length]));
+        }
+        padInst.instanceMatrix.needsUpdate = true;
+        if (padInst.instanceColor) padInst.instanceColor.needsUpdate = true;
+        gymEnvGroup.add(padInst);
+
+        // Module 5 Depth Props: Stacked Blue Corner Gym Mats + Swedish Wall Bars (2 InstancedMeshes)
+        var stackMatsInst = new THREE.InstancedMesh(
+          new THREE.BoxGeometry(1.45, 0.14, 0.90),
+          new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.72 }),
+          3
+        );
+        stackMatsInst.castShadow = true; stackMatsInst.receiveShadow = true; stackMatsInst.frustumCulled = false;
+        ['#1E40AF', '#1D4ED8', '#2563EB'].forEach(function (mc, mi) {
+          _dummy.position.set(-5.0, 0.07 + mi * 0.145, -4.15);
+          _dummy.rotation.set(0, 0.08 * (mi - 1), 0);
+          _dummy.scale.set(1, 1, 1);
+          _dummy.updateMatrix();
+          stackMatsInst.setMatrixAt(mi, _dummy.matrix);
+          stackMatsInst.setColorAt(mi, _tmpC.set(mc));
+        });
+        stackMatsInst.instanceMatrix.needsUpdate = true;
+        if (stackMatsInst.instanceColor) stackMatsInst.instanceColor.needsUpdate = true;
+        gymEnvGroup.add(stackMatsInst);
+
+        var swedishInst = new THREE.InstancedMesh(
+          new THREE.CylinderGeometry(1, 1, 1, 10),
+          new THREE.MeshStandardMaterial({ color: '#B57B42', roughness: 0.48 }),
+          10
+        );
+        swedishInst.castShadow = true; swedishInst.frustumCulled = false;
+        [-0.36, 0.36].forEach(function (rx, ri) {
+          _dummy.position.set(-2.9 + rx, 1.18, -5.02);
+          _dummy.rotation.set(0, 0, 0);
+          _dummy.scale.set(0.026, 2.35, 0.026);
+          _dummy.updateMatrix();
+          swedishInst.setMatrixAt(ri, _dummy.matrix);
+        });
+        for (var rIdx = 0; rIdx < 8; rIdx++) {
+          _dummy.position.set(-2.9, 0.32 + rIdx * 0.25, -5.02);
+          _dummy.rotation.set(0, 0, Math.PI / 2);
+          _dummy.scale.set(0.017, 0.72, 0.017);
+          _dummy.updateMatrix();
+          swedishInst.setMatrixAt(2 + rIdx, _dummy.matrix);
+        }
+        swedishInst.instanceMatrix.needsUpdate = true;
+        gymEnvGroup.add(swedishInst);
+
+        scene.add(gymEnvGroup);
+
+        // Field trees (InstancedMesh = 2 meshes total)
+        var fieldEnvGroup = new THREE.Group(); fieldEnvGroup.visible = false;
+        var treeCoords = [[-6.0, -5.5], [-3.6, -6.2], [3.6, -6.0], [5.8, -5.2]];
+        var trunksInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.17, 1.2, 8), new THREE.MeshStandardMaterial({ color: '#7C4D2B', roughness: 0.9 }), 4);
+        var crownsInst = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.85, 0), new THREE.MeshStandardMaterial({ color: '#2E8B45', roughness: 0.78 }), 4);
+        trunksInst.frustumCulled = false; crownsInst.frustumCulled = false;
+        treeCoords.forEach(function (tc, ti) {
+          _dummy.position.set(tc[0], 0.6, tc[1]); _dummy.rotation.set(0, 0, 0); _dummy.scale.set(1, 1, 1); _dummy.updateMatrix();
+          trunksInst.setMatrixAt(ti, _dummy.matrix);
+          _dummy.position.set(tc[0], 1.65, tc[1]); _dummy.updateMatrix();
+          crownsInst.setMatrixAt(ti, _dummy.matrix);
+        });
+        trunksInst.instanceMatrix.needsUpdate = true; crownsInst.instanceMatrix.needsUpdate = true;
+        fieldEnvGroup.add(trunksInst, crownsInst);
+        scene.add(fieldEnvGroup);
+
+        document.querySelectorAll('#envBar .btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var key = b.dataset.env;
+            floorMat.map = FLOOR_TEX[key] || FLOOR_TEX.gym;
+            floorMat.roughness = key === 'gym' ? 0.42 : (key === 'field' ? 0.85 : 0.34);
+            floorMat.needsUpdate = true;
+            gymEnvGroup.visible = (key === 'gym');
+            fieldEnvGroup.visible = (key === 'field');
+            if (key === 'gym') { bgColorGoal.set('#CBE5FA'); fogColorGoal.set('#D5E8F7'); hemiSkyGoal.set('#E3F2FF'); hemiGroundGoal.set('#C49055'); sunColorGoal.set('#FFF2D8'); }
+            else if (key === 'field') { bgColorGoal.set('#96D2FF'); fogColorGoal.set('#BBE4FF'); hemiSkyGoal.set('#D8F0FF'); hemiGroundGoal.set('#4D9B55'); sunColorGoal.set('#FFF7DD'); }
+            else { bgColorGoal.set('#DDEAF7'); fogColorGoal.set('#E3EEF9'); hemiSkyGoal.set('#F0F7FF'); hemiGroundGoal.set('#B9CDE2'); sunColorGoal.set('#FFFFFF'); }
+            document.querySelectorAll('#envBar .btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          });
+        });
+
+        /* ---- Athlete Character ---- */
+        var athlete = createAthleteCharacter(THREE, {
+          scene: scene, showJoints: false, castShadow: true,
+          jerseyColor: '#1D6FE8', jerseySideColor: '#0E48A8', jerseyStripeColor: '#FFFFFF', jerseyAccentColor: '#FFB703',
+          shortsColor: '#172554', shortsStripeColor: '#38BDF8', shoeColor: '#FF6B1A', shoeAccentColor: '#FDE047'
+        });
+        scene.add(athlete.root);
+
+        /* ---- UPGRADE 1: Detailed Articulated 5-Finger Hands + Sporty Wristbands ---- */
+        function upgradeDetailedHands() {
+          var skinMat = new THREE.MeshStandardMaterial({ color: '#F3C7A6', roughness: 0.62, metalness: 0.02 });
+          var palmInnerMat = new THREE.MeshStandardMaterial({ color: '#EBB895', roughness: 0.68 });
+          var bandMat = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.55 });
+          var bandStripeMat = new THREE.MeshStandardMaterial({ color: '#1D6FE8', roughness: 0.5 });
+
+          function buildHand(wristGroup, handSocket, side) {
+            // Remove primitive mitten/blob meshes while keeping jointRing & handSocket
+            var toRemove = [];
+            wristGroup.children.forEach(function (ch) {
+              if (ch.isMesh) toRemove.push(ch);
+            });
+            toRemove.forEach(function (m) { wristGroup.remove(m); });
+
+            // Sporty Wristband right above the wrist crease
+            var band = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.023, 0.036, 14), bandMat);
+            band.position.set(0, 0.012, 0);
+            band.castShadow = true;
+            wristGroup.add(band);
+            var bandStripe = new THREE.Mesh(new THREE.CylinderGeometry(0.0246, 0.0246, 0.009, 14), bandStripeMat);
+            bandStripe.position.set(0, 0.012, 0);
+            wristGroup.add(bandStripe);
+
+            // Wrist joint knuckle
+            var wristBall = new THREE.Mesh(new THREE.SphereGeometry(0.020, 12, 10), skinMat);
+            wristGroup.add(wristBall);
+
+            // Sculpted Palm (anatomical width & thickness, palm facing inward toward -side)
+            var palmGroup = new THREE.Group();
+            palmGroup.position.set(0, -0.040, 0.004);
+            wristGroup.add(palmGroup);
+
+            var palmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.068, 0.064), skinMat);
+            palmMesh.castShadow = true;
+            palmGroup.add(palmMesh);
+
+            // Rounded back & palm pad for organic look
+            var palmPad = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 10), palmInnerMat);
+            palmPad.scale.set(0.45, 1.05, 1.02);
+            palmPad.position.set(-side * 0.006, -0.004, 0.002);
+            palmGroup.add(palmPad);
+
+            // 4 Articulated Fingers (Index, Middle, Ring, Pinky) along Z from +0.024 (index) to -0.024 (pinky)
+            var fingerSpecs = [
+              { name: 'index',  z:  0.023, len1: 0.032, len2: 0.026, r: 0.0072, spread:  0.22 },
+              { name: 'middle', z:  0.008, len1: 0.036, len2: 0.029, r: 0.0074, spread:  0.06 },
+              { name: 'ring',   z: -0.008, len1: 0.033, len2: 0.026, r: 0.0070, spread: -0.08 },
+              { name: 'pinky',  z: -0.023, len1: 0.026, len2: 0.021, r: 0.0062, spread: -0.24 }
+            ];
+            var fingers = [];
+            fingerSpecs.forEach(function (fs) {
+              var base = new THREE.Group();
+              base.position.set(0, -0.034, fs.z);
+              palmGroup.add(base);
+
+              var knuckle = new THREE.Mesh(new THREE.SphereGeometry(fs.r * 1.08, 8, 8), skinMat);
+              base.add(knuckle);
+
+              var phal1 = new THREE.Mesh(new THREE.CylinderGeometry(fs.r, fs.r * 0.90, fs.len1, 8), skinMat);
+              phal1.position.y = -fs.len1 * 0.5;
+              phal1.castShadow = true;
+              base.add(phal1);
+
+              var tipPivot = new THREE.Group();
+              tipPivot.position.y = -fs.len1;
+              base.add(tipPivot);
+
+              var midJoint = new THREE.Mesh(new THREE.SphereGeometry(fs.r * 0.92, 8, 8), skinMat);
+              tipPivot.add(midJoint);
+
+              var phal2 = new THREE.Mesh(new THREE.CylinderGeometry(fs.r * 0.88, fs.r * 0.72, fs.len2, 8), skinMat);
+              phal2.position.y = -fs.len2 * 0.5;
+              phal2.castShadow = true;
+              tipPivot.add(phal2);
+
+              var tipCap = new THREE.Mesh(new THREE.SphereGeometry(fs.r * 0.74, 8, 8), skinMat);
+              tipCap.position.y = -fs.len2;
+              tipPivot.add(tipCap);
+
+              fingers.push({ base: base, tip: tipPivot, spread: fs.spread });
+            });
+
+            // Articulated Thumb (2 segments on anterior +Z edge of palm)
+            var thumbBase = new THREE.Group();
+            thumbBase.position.set(-side * 0.008, -0.008, 0.032);
+            palmGroup.add(thumbBase);
+
+            var thumb1 = new THREE.Mesh(new THREE.CylinderGeometry(0.0092, 0.0082, 0.032, 8), skinMat);
+            thumb1.position.y = -0.016;
+            thumbBase.add(thumb1);
+
+            var thumbTip = new THREE.Group();
+            thumbTip.position.y = -0.032;
+            thumbBase.add(thumbTip);
+
+            var thumb2 = new THREE.Mesh(new THREE.CylinderGeometry(0.0082, 0.0068, 0.025, 8), skinMat);
+            thumb2.position.y = -0.0125;
+            thumbTip.add(thumb2);
+
+            var thumbCap = new THREE.Mesh(new THREE.SphereGeometry(0.0070, 8, 8), skinMat);
+            thumbCap.position.y = -0.025;
+            thumbTip.add(thumbCap);
+
+            // Reposition handSocket to center of open palm/fingers for exact ball & crate contact
+            handSocket.position.set(-side * 0.032, -0.055, 0.006);
+
+            return { side: side, fingers: fingers, thumbBase: thumbBase, thumbTip: thumbTip };
+          }
+
+          var leftRig  = buildHand(athlete.joints.leftWrist, athlete.leftHandSocket, -1);
+          var rightRig = buildHand(athlete.joints.rightWrist, athlete.rightHandSocket, 1);
+
+          function applyHandPose(rig, pose) {
+            var s = rig.side; // -1 left, +1 right; inward curl is around Z: left curls +Z, right curls -Z? Let's verify:
+            // Palm inner face is at x = -s * 0.012. Fingers hang along -Y.
+            // Rotating finger around Z by (-s * curl): for right (+1), -curl moves -Y toward -X (inward into palm)!
+            // For left (-1), +curl moves -Y toward +X (inward into palm)!
+            var curl1 = 0.35, curl2 = 0.45, spreadMult = 0.25, thumbX = -0.45, thumbZ = -s * 0.35, thumbTipCurl = -s * 0.25;
+            if (pose === 'spider') {
+              // Wide open spider fingers gently cupped without touching inside ball mesh
+              curl1 = 0.10; curl2 = 0.12; spreadMult = 0.90;
+              thumbX = -0.58; thumbZ = -s * 0.04; thumbTipCurl = -s * 0.08;
+            } else if (pose === 'catch') {
+              // Gently cradled fingers outside the 19cm soft ball + band
+              curl1 = 0.15; curl2 = 0.20; spreadMult = 0.85;
+              thumbX = -0.54; thumbZ = -s * 0.04; thumbTipCurl = -s * 0.08;
+            } else if (pose === 'flat') {
+              // Flat open palm for safe pushing against crate
+              curl1 = 0.03; curl2 = 0.04; spreadMult = 0.22;
+              thumbX = -0.52; thumbZ = -s * 0.08; thumbTipCurl = 0;
+            } else if (pose === 'grip') {
+              // Wrapped cleanly around soft foam ball
+              curl1 = 0.72; curl2 = 0.85; spreadMult = 0.55;
+              thumbX = -0.68; thumbZ = -s * 0.62; thumbTipCurl = -s * 0.48;
+            } else if (pose === 'relaxed') {
+              // Natural semi-closed athletic hand for hopping & dodging
+              curl1 = 0.52; curl2 = 0.65; spreadMult = 0.15;
+              thumbX = -0.35; thumbZ = -s * 0.48; thumbTipCurl = -s * 0.32;
+            } else if (pose === 'stiff') {
+              // Rigid straight fingers for error demonstrations
+              curl1 = -0.05; curl2 = 0.0; spreadMult = 0.05;
+              thumbX = -0.20; thumbZ = 0; thumbTipCurl = 0;
+            }
+            for (var i = 0; i < rig.fingers.length; i++) {
+              var f = rig.fingers[i];
+              f.base.rotation.set(f.spread * spreadMult, 0, -s * curl1);
+              f.tip.rotation.set(0, 0, -s * curl2);
+            }
+            rig.thumbBase.rotation.set(thumbX, 0, thumbZ);
+            rig.thumbTip.rotation.set(0, 0, thumbTipCurl);
+          }
+
+          return {
+            setPose: function (leftPose, rightPose) {
+              applyHandPose(leftRig, leftPose);
+              applyHandPose(rightRig, rightPose || leftPose);
+            }
+          };
+        }
+        var handsAPI = upgradeDetailedHands();
+
+        /* ---- UPGRADE 2: Exact Ground Contact Solver (ZERO Shoe Sinking EVER!) ---- */
+        var footProbes = [];
+        [athlete.joints.leftAnkle, athlete.joints.rightAnkle].forEach(function (ankle) {
+          var heelP = new THREE.Object3D(); heelP.position.set(0, -0.072, -0.044); ankle.add(heelP);
+          var ballP = new THREE.Object3D(); ballP.position.set(0, -0.071,  0.088); ankle.add(ballP);
+          var toeP  = new THREE.Object3D(); toeP.position.set(0, -0.068,  0.132); ankle.add(toeP);
+          footProbes.push(heelP, ballP, toeP);
+        });
+        var probeWorld = new THREE.Vector3();
+
+        function solveGroundContact(floorY, airborneLift) {
+          athlete.root.position.y = 0;
+          athlete.root.updateMatrixWorld(true);
+          var minY = Infinity;
+          for (var i = 0; i < footProbes.length; i++) {
+            footProbes[i].getWorldPosition(probeWorld);
+            if (probeWorld.y < minY) minY = probeWorld.y;
+          }
+          // Shift character root so lowest shoe sole point sits EXACTLY on floorY + airborneLift!
+          athlete.root.position.y = (floorY - minY) + (airborneLift || 0);
+          athlete.root.updateMatrixWorld(true);
+        }
+
+        /* ---- Perceptual-Motor Overlays: Space Bubble & 3 Level Rings ---- */
+        var spaceOverlayGroup = new THREE.Group(); spaceOverlayGroup.visible = false;
+        var bubbleMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.96, 26, 18),
+          new THREE.MeshBasicMaterial({ color: '#38BDF8', transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide })
+        );
+        bubbleMesh.position.y = 0.82; spaceOverlayGroup.add(bubbleMesh);
+        var bubbleWire = new THREE.Mesh(
+          new THREE.SphereGeometry(0.965, 16, 12),
+          new THREE.MeshBasicMaterial({ color: '#0284C7', transparent: true, opacity: 0.16, wireframe: true })
+        );
+        bubbleWire.position.y = 0.82; spaceOverlayGroup.add(bubbleWire);
+        var levelRingsInst = new THREE.InstancedMesh(
+          new THREE.RingGeometry(0.98, 1.03, 44),
+          new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.55, side: THREE.DoubleSide }),
+          3
+        );
+        levelRingsInst.frustumCulled = false;
+        [{ y: 0.36, color: '#16B364' }, { y: 0.86, color: '#F59E0B' }, { y: 1.44, color: '#4F46E5' }].forEach(function (ls, ri) {
+          _dummy.position.set(0, ls.y, 0); _dummy.rotation.set(-Math.PI / 2, 0, 0); _dummy.scale.set(1, 1, 1); _dummy.updateMatrix();
+          levelRingsInst.setMatrixAt(ri, _dummy.matrix);
+          levelRingsInst.setColorAt(ri, _tmpC.set(ls.color));
+        });
+        levelRingsInst.instanceMatrix.needsUpdate = true;
+        if (levelRingsInst.instanceColor) levelRingsInst.instanceColor.needsUpdate = true;
+        spaceOverlayGroup.add(levelRingsInst);
+        scene.add(spaceOverlayGroup);
+
+        /* ---- Force Arrows & Laser Guides ---- */
+        var vectorsGroup = new THREE.Group();
+        var forceArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0.2, 0), 0.75, 0x16B364, 0.18, 0.11);
+        var laserArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0.06, 0), 1.25, 0x0EA5E9, 0.19, 0.10);
+        var warnRing = new THREE.Mesh(new THREE.RingGeometry(0.11, 0.16, 28), new THREE.MeshBasicMaterial({ color: '#EF4444', transparent: true, opacity: 0.88, side: THREE.DoubleSide }));
+        warnRing.visible = false;
+        vectorsGroup.add(forceArrow, laserArrow, warnRing);
+        scene.add(vectorsGroup);
+
+        /* ---- Skill Props ---- */
+        // 1. Hopping: Linear 4-Pad Colored Track (top surface at y = 0.018)
+        var HOP_PAD_Z = [-0.96, -0.32, 0.32, 0.96];
+        var hopProps = new THREE.Group();
+        var hopStrip = new THREE.Mesh(
+          new THREE.BoxGeometry(0.09, 0.004, 2.24),
+          new THREE.MeshStandardMaterial({ color: '#DBEAFE', roughness: 0.65 })
+        );
+        hopStrip.position.set(0, 0.002, 0); hopStrip.receiveShadow = true; hopProps.add(hopStrip);
+
+        var hopOuterInst = new THREE.InstancedMesh(
+          new THREE.CylinderGeometry(0.28, 0.30, 0.018, 32),
+          new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.45 }),
+          4
+        );
+        var hopInnerInst = new THREE.InstancedMesh(
+          new THREE.CylinderGeometry(0.18, 0.18, 0.002, 28),
+          new THREE.MeshStandardMaterial({ color: '#F0F9FF', roughness: 0.50 }),
+          4
+        );
+        hopOuterInst.receiveShadow = true; hopInnerInst.receiveShadow = true;
+        hopOuterInst.frustumCulled = false; hopInnerInst.frustumCulled = false;
+        var hopPadColors = ['#FF7A1A', '#0EA5E9', '#16B364', '#1D6FE8'];
+        for (var hp = 0; hp < 4; hp++) {
+          _dummy.position.set(0, 0.009, HOP_PAD_Z[hp]); _dummy.rotation.set(0, 0, 0); _dummy.scale.set(1, 1, 1); _dummy.updateMatrix();
+          hopOuterInst.setMatrixAt(hp, _dummy.matrix);
+          hopOuterInst.setColorAt(hp, _tmpC.set(hopPadColors[hp]));
+          _dummy.position.set(0, 0.0172, HOP_PAD_Z[hp]); _dummy.updateMatrix();
+          hopInnerInst.setMatrixAt(hp, _dummy.matrix);
+        }
+        hopOuterInst.instanceMatrix.needsUpdate = true;
+        if (hopOuterInst.instanceColor) hopOuterInst.instanceColor.needsUpdate = true;
+        hopInnerInst.instanceMatrix.needsUpdate = true;
+        hopProps.add(hopOuterInst, hopInnerInst);
+        scene.add(hopProps);
+
+        // 2. Pushing: Non-slip mat track + Training Crate with CoM badge aligned with open palms
+        var pushProps = new THREE.Group(); pushProps.visible = false;
+        var pushMatTrack = new THREE.Mesh(new THREE.BoxGeometry(1.20, 0.018, 3.6), new THREE.MeshStandardMaterial({ color: '#0F766E', roughness: 0.92 }));
+        pushMatTrack.position.set(0, 0.009, 0.35); pushMatTrack.receiveShadow = true; pushProps.add(pushMatTrack);
+
+        var crateGroup = new THREE.Group();
+        var crateBody = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.90, 0.72), new THREE.MeshStandardMaterial({ color: '#F59E0B', roughness: 0.46 }));
+        crateBody.position.y = 0.45; crateBody.castShadow = true; crateBody.receiveShadow = true; crateGroup.add(crateBody);
+        var crateStripe = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.14, 0.74), new THREE.MeshStandardMaterial({ color: '#1D6FE8', roughness: 0.4 }));
+        crateStripe.position.y = 0.68; crateGroup.add(crateStripe);
+        var comDot = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.02, 20), new THREE.MeshBasicMaterial({ color: '#FFFFFF' }));
+        comDot.rotation.x = Math.PI / 2; comDot.position.set(0, 0.68, -0.375); crateGroup.add(comDot);
+        crateGroup.position.set(0, 0.018, 0.85);
+        pushProps.add(crateGroup);
+        scene.add(pushProps);
+
+        // 3. Dodging: Central Tall Obstacle Cone + Defender Pole + Start/Exit Cones + Floor Approach/Cut Lanes
+        var dodgeProps = new THREE.Group(); dodgeProps.visible = false;
+        var coneSpecs = [
+          { x:  0.48, z:  0.24, col: '#FF6B1A', scale: 1.25 }, // Main obstacle at dodge point!
+          { x: -1.12, z: -0.62, col: '#0EA5E9', scale: 0.95 }, // Start gate
+          { x: -1.12, z:  1.12, col: '#16B364', scale: 0.95 }  // Exit gate
+        ];
+        var coneBaseInst = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 0.03, 0.28), new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.5 }), 3);
+        var coneBodyInst = new THREE.InstancedMesh(new THREE.ConeGeometry(0.11, 0.36, 16), new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.42 }), 3);
+        var coneStripeInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.068, 0.088, 0.07, 16), new THREE.MeshBasicMaterial({ color: '#FFFFFF' }), 3);
+        coneBodyInst.castShadow = true;
+        coneBaseInst.frustumCulled = false; coneBodyInst.frustumCulled = false; coneStripeInst.frustumCulled = false;
+        coneSpecs.forEach(function (cs, ci) {
+          _tmpC.set(cs.col);
+          _dummy.rotation.set(0, 0, 0); _dummy.scale.set(cs.scale, cs.scale, cs.scale);
+          _dummy.position.set(cs.x, 0.015 * cs.scale, cs.z); _dummy.updateMatrix();
+          coneBaseInst.setMatrixAt(ci, _dummy.matrix); coneBaseInst.setColorAt(ci, _tmpC);
+          _dummy.position.set(cs.x, 0.20 * cs.scale, cs.z); _dummy.updateMatrix();
+          coneBodyInst.setMatrixAt(ci, _dummy.matrix); coneBodyInst.setColorAt(ci, _tmpC);
+          _dummy.position.set(cs.x, 0.21 * cs.scale, cs.z); _dummy.updateMatrix();
+          coneStripeInst.setMatrixAt(ci, _dummy.matrix);
+        });
+        coneBaseInst.instanceMatrix.needsUpdate = true; coneBodyInst.instanceMatrix.needsUpdate = true; coneStripeInst.instanceMatrix.needsUpdate = true;
+        if (coneBaseInst.instanceColor) coneBaseInst.instanceColor.needsUpdate = true;
+        if (coneBodyInst.instanceColor) coneBodyInst.instanceColor.needsUpdate = true;
+
+        // Tall obstacle pole rising from main orange cone so the dodge target is unmistakable from every camera angle
+        var obstaclePole = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.024, 0.024, 1.15, 12),
+          new THREE.MeshStandardMaterial({ color: '#FF7A1A', roughness: 0.42 })
+        );
+        obstaclePole.position.set(0.48, 0.60, 0.24);
+        obstaclePole.castShadow = true;
+
+        // 2 flat floor guide strips showing the Approach (-0.95,-0.60 -> 0.05,0.16) and Sharp Cut Exit (0.05,0.16 -> -0.95,1.00)
+        var dodgeLaneInst = new THREE.InstancedMesh(
+          new THREE.BoxGeometry(0.11, 0.004, 1.0),
+          new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.65 }),
+          2
+        );
+        dodgeLaneInst.receiveShadow = true; dodgeLaneInst.frustumCulled = false;
+        _dummy.position.set(-0.45, 0.003, -0.22); _dummy.rotation.set(0, Math.atan2(1.00, 0.76), 0); _dummy.scale.set(1, 1, 1.26); _dummy.updateMatrix();
+        dodgeLaneInst.setMatrixAt(0, _dummy.matrix); dodgeLaneInst.setColorAt(0, _tmpC.set('#38BDF8'));
+        _dummy.position.set(-0.45, 0.003, 0.58); _dummy.rotation.set(0, Math.atan2(-1.00, 0.84), 0); _dummy.scale.set(1, 1, 1.31); _dummy.updateMatrix();
+        dodgeLaneInst.setMatrixAt(1, _dummy.matrix); dodgeLaneInst.setColorAt(1, _tmpC.set('#16B364'));
+        dodgeLaneInst.instanceMatrix.needsUpdate = true;
+        if (dodgeLaneInst.instanceColor) dodgeLaneInst.instanceColor.needsUpdate = true;
+
+        dodgeProps.add(coneBaseInst, coneBodyInst, coneStripeInst, obstaclePole, dodgeLaneInst);
+        scene.add(dodgeProps);
+
+        // 4. Ball & Bullseye Target (bullseye face oriented -Z toward the thrower!)
+        var ballProps = new THREE.Group(); ballProps.visible = false;
+        var softBall = new THREE.Mesh(new THREE.SphereGeometry(0.095, 24, 20), new THREE.MeshStandardMaterial({ color: '#FF5A1F', roughness: 0.50 }));
+        softBall.castShadow = true;
+        var ballBand = new THREE.Mesh(new THREE.TorusGeometry(0.093, 0.010, 10, 28), new THREE.MeshBasicMaterial({ color: '#FDE047' }));
+        softBall.add(ballBand); ballProps.add(softBall);
+
+        var targetGroup = new THREE.Group();
+        function buildTargetTex() {
+          var tc = document.createElement('canvas'); tc.width = 256; tc.height = 256;
+          var ctx = tc.getContext('2d');
+          ctx.fillStyle = '#EF4444'; ctx.fillRect(0, 0, 256, 256);
+          [['#EF4444', 124], ['#FFFFFF', 90], ['#1D6FE8', 56], ['#FDE047', 27]].forEach(function (r) {
+            ctx.fillStyle = r[0]; ctx.beginPath(); ctx.arc(128, 128, r[1], 0, Math.PI * 2); ctx.fill();
+          });
+          var tex = new THREE.CanvasTexture(tc); tex.encoding = THREE.sRGBEncoding; return tex;
+        }
+        var targetDisc = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.56, 0.56, 0.035, 36),
+          [
+            new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.5 }),
+            new THREE.MeshStandardMaterial({ map: buildTargetTex(), roughness: 0.45 }),
+            new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.5 })
+          ]
+        );
+        // -PI/2 puts local +Y cap (material[1] bullseye texture) facing -Z toward athlete!
+        targetDisc.rotation.x = -Math.PI / 2; targetGroup.add(targetDisc);
+        var tStand = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 1.25, 12), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.5 }));
+        tStand.position.set(0, -0.625, 0.04); targetGroup.add(tStand);
+        targetGroup.position.set(0, 1.25, 2.55); ballProps.add(targetGroup);
+
+        var TRAIL_COUNT = 12;
+        var trailInst = new THREE.InstancedMesh(
+          new THREE.SphereGeometry(0.024, 10, 8),
+          new THREE.MeshBasicMaterial({ color: '#38BDF8', transparent: true, opacity: 0.55 }),
+          TRAIL_COUNT
+        );
+        trailInst.count = 0; trailInst.frustumCulled = false;
+        ballProps.add(trailInst);
+        scene.add(ballProps);
+
+        /* ---- Pooled Impact Rings & Instanced Sparks (zero runtime GC!) ---- */
+        var fxRings = [];
+        var ringGeo = new THREE.RingGeometry(0.08, 0.14, 30);
+        for (var ri = 0; ri < 4; ri++) {
+          var rMat = new THREE.MeshBasicMaterial({ color: '#16B364', transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+          var rMesh = new THREE.Mesh(ringGeo, rMat);
+          rMesh.rotation.x = -Math.PI / 2; rMesh.visible = false;
+          scene.add(rMesh);
+          fxRings.push({ mesh: rMesh, mat: rMat, active: false, age: 0, maxAge: 0.50 });
+        }
+        function spawnFloorWave(x, z, colorHex, yFloor) {
+          var slot = fxRings[0];
+          for (var i = 0; i < fxRings.length; i++) {
+            if (!fxRings[i].active) { slot = fxRings[i]; break; }
+            if (fxRings[i].age > slot.age) slot = fxRings[i];
+          }
+          slot.active = true; slot.age = 0;
+          slot.mat.color.set(colorHex); slot.mat.opacity = 0.85;
+          slot.mesh.position.set(x, (yFloor || 0) + 0.008, z);
+          slot.mesh.scale.set(1, 1, 1);
+          slot.mesh.visible = true;
+        }
+
+        var SPARK_POOL = 24;
+        var sparkInst = new THREE.InstancedMesh(
+          new THREE.SphereGeometry(0.024, 8, 8),
+          new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.92 }),
+          SPARK_POOL
+        );
+        sparkInst.count = 0; sparkInst.frustumCulled = false;
+        scene.add(sparkInst);
+        var sparkPool = [];
+        for (var si = 0; si < SPARK_POOL; si++) {
+          sparkPool.push({ active: false, pos: new THREE.Vector3(), vel: new THREE.Vector3(), color: new THREE.Color('#16B364'), age: 0, maxAge: 0.48 });
+        }
+        function spawnSparks(pos, colorHex, count) {
+          var total = count || 8;
+          _tmpC.set(colorHex);
+          for (var i = 0; i < total; i++) {
+            var slot = sparkPool[0];
+            for (var j = 0; j < SPARK_POOL; j++) {
+              if (!sparkPool[j].active) { slot = sparkPool[j]; break; }
+              if (sparkPool[j].age > slot.age) slot = sparkPool[j];
+            }
+            slot.active = true; slot.age = 0;
+            slot.pos.copy(pos); slot.color.copy(_tmpC);
+            var ang = (i / total) * Math.PI * 2 + Math.random() * 0.4;
+            var spd = 0.7 + Math.random() * 1.2;
+            slot.vel.set(Math.cos(ang) * spd, 0.8 + Math.random() * 1.1, Math.sin(ang) * spd);
+          }
+        }
+
+        /* ---- Overlay Toggles ---- */
+        document.getElementById('toggleVectorsBtn').addEventListener('click', function () {
+          showVectors = !showVectors; vectorsGroup.visible = showVectors; this.classList.toggle('active-chip', showVectors);
+        });
+        document.getElementById('toggleSpaceBtn').addEventListener('click', function () {
+          showSpace = !showSpace; spaceOverlayGroup.visible = showSpace; this.classList.toggle('active-chip', showSpace);
+        });
+        document.getElementById('toggleJointsBtn').addEventListener('click', function () {
+          showJoints = !showJoints; athlete.setJointHighlights(showJoints); this.classList.toggle('active-chip', showJoints);
+        });
+
+        /* ---- Animation State & Helpers ---- */
+        var simTime = 0, lastEventKey = '', shakeAmount = 0;
+        var phaseBadgeEl = document.getElementById('simPhaseBadge');
+        function setPhaseLabel(txt) { if (phaseBadgeEl && phaseBadgeEl.textContent !== txt) phaseBadgeEl.textContent = txt; }
+        function lerp(a, b, t) { return a + (b - a) * t; }
+        function smoothstep(e0, e1, x) { var t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); }
+
+        function resetAllJointsClean() {
+          athlete.resetPose();
+          athlete.joints.pelvis.position.set(0, 0.745, 0);
+          athlete.joints.pelvis.rotation.set(0, 0, 0);
+          athlete.joints.leftWrist.rotation.set(0, 0, 0);
+          athlete.joints.rightWrist.rotation.set(0, 0, 0);
+        }
+
+        function updatePropsVisibility() {
+          hopProps.visible = (activeSkill === 'hop');
+          pushProps.visible = (activeSkill === 'push');
+          dodgeProps.visible = (activeSkill === 'dodge');
+          ballProps.visible = (activeSkill === 'throw' || activeSkill === 'catch');
+          targetGroup.visible = (activeSkill === 'throw');
+          softBall.scale.set(1, 1, 1);
+          warnRing.visible = false;
+          trailInst.count = 0;
+          simTime = 0; lastEventKey = '';
+          cachedThrowKey = ''; cachedCatchKey = '';
+          resetAllJointsClean();
+          camFollowEnabled = true;
+        }
+        onSimStateChange = updatePropsVisibility;
+        updatePropsVisibility();
+
+        /* ================= 5 Natural, Ground-Locked Biomechanical Animations ================= */
+        function animateHop(t, isErr) {
+          resetAllJointsClean();
+          var J = athlete.joints;
+          var floorY = 0.0182; // Exact top surface of colored agility pads
+          var beatTime = t * 1.12;
+          var totalPhase = beatTime % 8.0;
+          var beatIdx = Math.floor(totalPhase);
+          var p = totalPhase - beatIdx;
+
+          var isReturn = (beatIdx >= 4);
+          var isTurn = (beatIdx === 3 || beatIdx === 7);
+          var zStart, zEnd, baseYaw;
+          if (beatIdx === 0) { zStart = HOP_PAD_Z[0]; zEnd = HOP_PAD_Z[1]; baseYaw = 0; }
+          else if (beatIdx === 1) { zStart = HOP_PAD_Z[1]; zEnd = HOP_PAD_Z[2]; baseYaw = 0; }
+          else if (beatIdx === 2) { zStart = HOP_PAD_Z[2]; zEnd = HOP_PAD_Z[3]; baseYaw = 0; }
+          else if (beatIdx === 3) { zStart = HOP_PAD_Z[3]; zEnd = HOP_PAD_Z[3]; baseYaw = 0; }
+          else if (beatIdx === 4) { zStart = HOP_PAD_Z[3]; zEnd = HOP_PAD_Z[2]; baseYaw = Math.PI; }
+          else if (beatIdx === 5) { zStart = HOP_PAD_Z[2]; zEnd = HOP_PAD_Z[1]; baseYaw = Math.PI; }
+          else if (beatIdx === 6) { zStart = HOP_PAD_Z[1]; zEnd = HOP_PAD_Z[0]; baseYaw = Math.PI; }
+          else { zStart = HOP_PAD_Z[0]; zEnd = HOP_PAD_Z[0]; baseYaw = Math.PI; }
+
+          var isAir = (p > 0.22 && p < 0.72);
+          var u = isAir ? ((p - 0.22) / 0.50) : (p <= 0.22 ? 0 : 1);
+          var air = isAir ? Math.sin(u * Math.PI) : 0;
+          var crouch = (p <= 0.22)
+            ? Math.cos((p / 0.22) * (Math.PI * 0.5)) * 0.62
+            : (p >= 0.72 ? Math.sin(((p - 0.72) / 0.28) * (Math.PI * 0.5)) * 0.62 : 0);
+
+          var zPos = isTurn ? zStart : lerp(zStart, zEnd, lerp(u, smoothstep(0, 1, u), 0.25));
+          var yaw = isTurn ? (baseYaw + smoothstep(0.06, 0.94, u) * Math.PI) : baseYaw;
+          var xErrWobble = isErr ? Math.sin(t * 6.5) * 0.032 : 0;
+
+          athlete.root.position.set(xErrWobble, 0, zPos);
+          athlete.root.rotation.set(0, yaw, 0);
+
+          var fwdX = Math.sin(yaw);
+          var fwdZ = Math.cos(yaw);
+
+          if (!isErr) {
+            handsAPI.setPose('relaxed');
+            J.torso.rotation.set(0.09 + crouch * 0.14, 0, 0);
+            J.neck.rotation.set(-0.09, 0, 0); // Eyes straight ahead along track
+
+            // Right support leg: smooth triple flexion on absorption/takeoff, soft forefoot landing
+            J.rightHip.rotation.set(-0.14 - crouch * 0.52 + air * 0.08, 0, 0);
+            J.rightKnee.rotation.set(0.18 + crouch * 0.92 - air * 0.08, 0, 0);
+            J.rightAnkle.rotation.set(air * 0.36 - crouch * 0.32, 0, 0);
+
+            // Left free leg: bent behind support line, smooth pendulum swing
+            var pend = Math.sin((p - 0.14) * Math.PI * 2);
+            J.leftHip.rotation.set(-0.04 - pend * 0.32, 0, 0);
+            J.leftKnee.rotation.set(1.42 - pend * 0.16, 0, 0);
+            J.leftAnkle.rotation.set(0.24, 0, 0);
+
+            // Bent elbows pumping upward synchronously
+            var pump = Math.sin((p - 0.10) * Math.PI * 2);
+            J.leftShoulder.rotation.set(-0.28 - pump * 0.42, 0, -0.14);
+            J.rightShoulder.rotation.set(-0.28 - pump * 0.42, 0, 0.14);
+            J.leftElbow.rotation.set(-1.35, 0, 0);
+            J.rightElbow.rotation.set(-1.35, 0, 0);
+            athlete.setExpression(air > 0.4 ? 'happy' : 'neutral');
+
+            var lift = air * (isTurn ? 0.13 : 0.24);
+            solveGroundContact(floorY, lift);
+            athlete.rightFootSocket.getWorldPosition(_vP1);
+
+            if (isTurn) {
+              setPhaseLabel((p < 0.22 || p >= 0.72) ? 'مرحله ۴: فرود نرم روی پد و حفظ تعادل' : 'چرخش نرم روی پد برای برگشت');
+            } else if (p < 0.22) {
+              setPhaseLabel('مرحله ۱: آماده شدن و فشار از جلوی پا');
+            } else if (p < 0.46) {
+              setPhaseLabel('مرحله ۲: جدا شدن با تاب خوردن پای آزاد');
+            } else if (p < 0.72) {
+              setPhaseLabel(isReturn ? 'مرحله ۳: لی‌لی پیوسته در مسیر برگشت' : 'مرحله ۳: پرش رو به جلو روی پد بعدی');
+            } else {
+              setPhaseLabel('مرحله ۴: فرود نرم روی پنجه و خم کردن زانو');
+            }
+
+            forceArrow.visible = true;
+            forceArrow.position.set(_vP1.x, floorY + 0.05, _vP1.z);
+            forceArrow.setDirection(_vDir.set(fwdX * 0.18, air > 0.05 ? 1 : -1, fwdZ * 0.18).normalize());
+            forceArrow.setLength(0.45 + air * 0.42 + crouch * 0.35, 0.16, 0.10);
+            forceArrow.setColor(air > 0.05 ? _cGreen : _cBlue);
+
+            laserArrow.visible = true;
+            laserArrow.position.set(_vP1.x + fwdX * 0.10, floorY + 0.06, _vP1.z + fwdZ * 0.10);
+            laserArrow.setDirection(_vDir.set(fwdX, 0, fwdZ).normalize());
+            laserArrow.setLength(0.95, 0.18, 0.09);
+            laserArrow.setColor(_cGreen);
+
+            var okKey = 'hop_ok_' + beatIdx;
+            if (p >= 0.72 && lastEventKey !== okKey) {
+              lastEventKey = okKey;
+              spawnFloorWave(_vP1.x, _vP1.z, '#16B364', floorY);
+              _vSpark.set(_vP1.x, floorY + 0.04, _vP1.z);
+              spawnSparks(_vSpark, '#16B364', 7);
+              playCueSound('ok');
+            } else if (p < 0.30) {
+              lastEventKey = '';
+            }
+          } else {
+            handsAPI.setPose('stiff');
+            J.torso.rotation.set(0.24, 0, Math.sin(t * 7) * 0.07);
+            J.neck.rotation.set(0.42, 0, 0); // Looking down
+
+            // Stiff support leg (no shock absorption)
+            J.rightHip.rotation.set(-0.04, 0, 0);
+            J.rightKnee.rotation.set(0.05, 0, 0);
+            J.rightAnkle.rotation.set(-0.14, 0, 0); // Flat heel landing
+
+            // Free leg stuck forward/crossed
+            J.leftHip.rotation.set(-0.52, 0, 0.22);
+            J.leftKnee.rotation.set(0.95, 0, 0);
+
+            J.leftShoulder.rotation.set(0.06, 0, -0.62 - Math.sin(t * 8) * 0.18);
+            J.rightShoulder.rotation.set(0.06, 0, 0.62 + Math.sin(t * 8) * 0.18);
+            J.leftElbow.rotation.set(-0.12, 0, 0);
+            J.rightElbow.rotation.set(-0.12, 0, 0);
+            athlete.setExpression('error');
+
+            var liftE = air * (isTurn ? 0.07 : 0.11);
+            solveGroundContact(floorY, liftE);
+            athlete.rightFootSocket.getWorldPosition(_vP1);
+            setPhaseLabel('اشتباه رایج: فرود سفت با کل کف پا و پای آزاد بی‌حرکت');
+
+            forceArrow.visible = true;
+            forceArrow.position.set(_vP1.x, floorY + 0.06, _vP1.z);
+            forceArrow.setDirection(_vDir.set(0, 1, 0));
+            forceArrow.setLength(0.68, 0.16, 0.10);
+            forceArrow.setColor(_cRed);
+
+            laserArrow.visible = true;
+            laserArrow.position.set(_vP1.x + fwdX * 0.08, floorY + 0.06, _vP1.z + fwdZ * 0.08);
+            laserArrow.setDirection(_vDir.set(fwdX * 0.94 + 0.32 * fwdZ, 0, fwdZ * 0.94 - 0.32 * fwdX).normalize());
+            laserArrow.setLength(0.90, 0.16, 0.09);
+            laserArrow.setColor(_cRed);
+
+            var errKey = 'hop_err_' + beatIdx;
+            if (p >= 0.72 && lastEventKey !== errKey) {
+              lastEventKey = errKey;
+              spawnFloorWave(_vP1.x, _vP1.z, '#EF4444', floorY);
+              shakeAmount = 0.026;
+              playCueSound('error');
+            } else if (p < 0.30) {
+              lastEventKey = '';
+            }
+          }
+          return floorY;
+        }
+
+        function evalPushStance(u, out) {
+          if (u < 0.5) {
+            var s1 = u * 2;
+            out.h = lerp(-0.66, -0.18, s1);
+            out.k = lerp(0.98, 0.88, s1);
+            out.a = lerp(-0.32, -0.58, s1);
+          } else {
+            var s2 = (u - 0.5) * 2;
+            out.h = lerp(-0.18, 0.30, s2);
+            out.k = lerp(0.88, 0.54, s2);
+            out.a = lerp(-0.58, -0.49, s2);
+          }
+        }
+        function evalPushSwing(u, out) {
+          var sm = smoothstep(0, 1, u);
+          var arc = Math.sin(u * Math.PI);
+          out.h = lerp(0.30, -0.66, sm);
+          out.k = lerp(0.54, 0.98, sm) + arc * 0.52;
+          out.a = lerp(-0.49, -0.32, sm) - arc * 0.16;
+        }
+        var _legStance = { h: 0, k: 0, a: 0 };
+        var _legSwing  = { h: 0, k: 0, a: 0 };
+
+        function animatePush(t, isErr) {
+          resetAllJointsClean();
+          var J = athlete.joints;
+          var floorY = 0.018;
+          var cycle = (t * 0.22) % 1.0;
+          var uFwd = smoothstep(0.06, 0.70, cycle);
+          var uRet = smoothstep(0.75, 0.97, cycle);
+          var drive = (cycle < 0.73) ? uFwd : (1 - uRet);
+          var zPos = lerp(-0.62, 0.58, drive);
+
+          athlete.root.position.set(0, 0, zPos);
+          athlete.root.rotation.set(0, 0, 0);
+
+          if (!isErr) {
+            handsAPI.setPose('flat'); // Open 5-finger palms pressed flat!
+
+            // 4 alternating controlled forward steps (0 -> 2.0 gait cycles), smooth alternating return
+            var stepCycle = (cycle < 0.73) ? (uFwd * 2.0) : ((1 - uRet) * 2.0);
+            var stepPhase = stepCycle % 1.0;
+            var swap = (stepPhase >= 0.5);
+            var s = swap ? (stepPhase - 0.5) * 2.0 : stepPhase * 2.0;
+
+            evalPushStance(s, _legStance);
+            evalPushSwing(s, _legSwing);
+            var L = swap ? _legSwing : _legStance;
+            var R = swap ? _legStance : _legSwing;
+
+            J.leftHip.rotation.set(L.h, 0, 0);
+            J.leftKnee.rotation.set(L.k, 0, 0);
+            J.leftAnkle.rotation.set(L.a, 0, 0);
+
+            J.rightHip.rotation.set(R.h, 0, 0);
+            J.rightKnee.rotation.set(R.k, 0, 0);
+            J.rightAnkle.rotation.set(R.a, 0, 0);
+
+            // Low CoG, braced neutral straight spine, eyes forward
+            J.torso.rotation.set(0.50, 0, 0);
+            J.neck.rotation.set(-0.36, 0, 0);
+
+            // Open 5-finger palms aligned flush at crate Center of Mass height (~0.66m)
+            J.leftShoulder.rotation.set(-0.46, 0, -0.05);
+            J.rightShoulder.rotation.set(-0.46, 0, 0.05);
+            J.leftElbow.rotation.set(-0.88, 0, 0);
+            J.rightElbow.rotation.set(-0.88, 0, 0);
+            J.leftWrist.rotation.set(0.84, Math.PI / 2, Math.PI);
+            J.rightWrist.rotation.set(0.84, -Math.PI / 2, -Math.PI);
+            athlete.setExpression('effort');
+
+            solveGroundContact(floorY, 0);
+
+            // Glue crate back face flush to open 5-finger palms with zero gap or clipping
+            athlete.leftHandSocket.getWorldPosition(_vP1);
+            athlete.rightHandSocket.getWorldPosition(_vP2);
+            var handZ = Math.max(_vP1.z, _vP2.z);
+            crateGroup.position.set(0, floorY, handZ + 0.358);
+
+            if (cycle < 0.14) setPhaseLabel('مرحله ۱: ایستادن یک‌پا جلو و یک‌پا عقب و خم کردن زانو');
+            else if (cycle < 0.40) setPhaseLabel('مرحله ۲: کمر صاف و گذاشتن کف دو دست وسط جعبه');
+            else if (cycle < 0.73) setPhaseLabel('مرحله ۳: گام‌های کوتاه و هل دادن از پنجه پای عقب');
+            else setPhaseLabel('مرحله ۴: برگشت آرام به جای اول با گام‌های منظم');
+
+            forceArrow.visible = true;
+            forceArrow.position.set(0, floorY + 0.68, zPos + 0.22);
+            forceArrow.setDirection(_vDir.set(0, 0, 1));
+            forceArrow.setLength(1.10, 0.19, 0.11);
+            forceArrow.setColor(_cGreen);
+            laserArrow.visible = true;
+            laserArrow.position.set(0, floorY + 0.05, zPos - 0.15);
+            laserArrow.setDirection(_vDir.set(0, 0, 1));
+            laserArrow.setLength(1.35, 0.17, 0.09);
+            laserArrow.setColor(_cBlue);
+            warnRing.visible = false;
+          } else {
+            // Common Error: feet planted together (weak force), lumbar arch, stiff palms pushing HIGH above CoM!
+            var errDrive = cycle < 0.73 ? smoothstep(0.08, 0.68, cycle) : 1 - smoothstep(0.75, 0.96, cycle);
+            var errZ = lerp(-0.28, 0.08, errDrive); // Barely budges crate because feet are together!
+            var strainShudder = (cycle > 0.12 && cycle < 0.70) ? Math.sin(t * 14) * 0.014 : 0;
+            var shuf = Math.sin(errDrive * Math.PI * 4) * 0.05;
+            athlete.root.position.set(0, 0, errZ);
+
+            handsAPI.setPose('stiff');
+            J.torso.rotation.set(-0.18 + strainShudder, 0, 0); // Lumbar hyperextension (back arched!)
+            J.neck.rotation.set(0.22, 0, 0);
+
+            // Feet side-by-side together, stiff knees, slight awkward heel-lift strain
+            J.leftHip.rotation.set(-0.08 + shuf, 0, 0.02);
+            J.leftKnee.rotation.set(0.06, 0, 0);
+            J.leftAnkle.rotation.set(0.02, 0, 0);
+            J.rightHip.rotation.set(-0.08 - shuf, 0, -0.02);
+            J.rightKnee.rotation.set(0.06, 0, 0);
+            J.rightAnkle.rotation.set(0.02, 0, 0);
+
+            // Shoulders raised, elbows flared, wrists angled so stiff palms press HIGH on crate upper face (y~0.84m, no gap!)
+            J.leftShoulder.rotation.set(-0.22, 0, -0.22);
+            J.rightShoulder.rotation.set(-0.22, 0, 0.22);
+            J.leftElbow.rotation.set(-0.62, 0, 0);
+            J.rightElbow.rotation.set(-0.62, 0, 0);
+            J.leftWrist.rotation.set(1.02, Math.PI / 2, Math.PI);
+            J.rightWrist.rotation.set(1.02, -Math.PI / 2, -Math.PI);
+            athlete.setExpression('error');
+
+            solveGroundContact(floorY, 0);
+            athlete.leftHandSocket.getWorldPosition(_vP1);
+            athlete.rightHandSocket.getWorldPosition(_vP2);
+            var errHandZ = Math.max(_vP1.z, _vP2.z);
+            crateGroup.position.set(0, floorY, errHandZ + 0.352);
+
+            setPhaseLabel('اشتباه رایج: پاهای کنار هم، گودی کمر و هل دادن از لبه بالا');
+            forceArrow.visible = true;
+            forceArrow.position.set(0, floorY + 0.86, errZ + 0.14);
+            forceArrow.setDirection(_vDir.set(0, 0.48, 0.88).normalize());
+            forceArrow.setLength(0.75, 0.17, 0.10);
+            forceArrow.setColor(_cRed);
+            warnRing.visible = true;
+            warnRing.position.set(0, floorY + 0.84, errZ - 0.12);
+            warnRing.lookAt(camera.position);
+            laserArrow.visible = false;
+          }
+          return floorY;
+        }
+
+        function animateDodge(t, isErr) {
+          resetAllJointsClean();
+          var J = athlete.joints;
+          var floorY = 0.002;
+          var cycle = (t * 0.22) % 1.0;
+
+          var xPos, zPos, yaw;
+          var yawApp = Math.atan2(1.00, 0.76);
+          var yawCut = Math.atan2(-1.00, 0.84);
+          var speedMult = 1.0;
+
+          if (cycle < 0.30) {
+            var u1 = cycle / 0.30;
+            // Approach sprint toward orange obstacle, braking smoothly just before cut (u1 > 0.75)
+            var s1 = (!isErr && u1 > 0.75) ? (u1 - (u1 - 0.75) * 0.35) : u1;
+            xPos = lerp(-0.95, 0.05, s1 / (isErr ? 1 : 0.9125));
+            zPos = lerp(-0.60, 0.16, s1 / (isErr ? 1 : 0.9125));
+            if (!isErr) {
+              var uBrake = u1 < 0.72 ? u1 : lerp(0.72, 1.0, smoothstep(0.72, 1.0, u1));
+              xPos = lerp(-0.95, 0.05, uBrake);
+              zPos = lerp(-0.60, 0.16, uBrake);
+              speedMult = u1 > 0.72 ? 0.55 : 1.1;
+            }
+            yaw = yawApp;
+          } else if (cycle < 0.50) {
+            var u2 = (cycle - 0.30) / 0.20;
+            var arc = Math.sin(u2 * Math.PI);
+            xPos = 0.05 + arc * 0.07;
+            zPos = 0.16 + arc * 0.04;
+            yaw = lerp(yawApp, yawCut, smoothstep(0.10, 0.90, u2));
+            speedMult = 0.25;
+          } else if (cycle < 0.72) {
+            var u3 = (cycle - 0.50) / 0.22;
+            xPos = lerp(0.05, -0.95, u3);
+            zPos = lerp(0.16, 1.00, u3);
+            yaw = yawCut;
+            speedMult = 1.25;
+          } else {
+            var u4 = (cycle - 0.72) / 0.28;
+            var s4 = smoothstep(0, 1, u4);
+            var om = 1 - s4;
+            xPos = om * om * (-0.95) + 2 * om * s4 * (-1.75) + s4 * s4 * (-0.95);
+            zPos = om * om * (1.00)  + 2 * om * s4 * (0.20)  + s4 * s4 * (-0.60);
+            yaw = lerp(yawCut, yawApp - Math.PI * 2, s4);
+            speedMult = 1.0;
+          }
+
+          athlete.root.position.set(xPos, 0, zPos);
+          athlete.root.rotation.set(0, yaw, 0);
+          var runSwing = Math.sin(t * 13 * speedMult);
+          var isPlant = (cycle >= 0.28 && cycle <= 0.51);
+
+          if (!isErr) {
+            handsAPI.setPose('relaxed');
+            if (isPlant) {
+              var pd = Math.sin(((cycle - 0.28) / 0.23) * Math.PI);
+              // Low CoG, >=30 deg forward trunk lean, outer RIGHT leg planted firmly with knee over toe!
+              J.torso.rotation.set(0.54 * pd + 0.10, -0.22 * pd, 0);
+              J.neck.rotation.set(-0.28 * pd, -0.38 * pd, 0);
+              J.rightHip.rotation.set(-0.62 * pd, 0, 0.16 * pd);
+              J.rightKnee.rotation.set(0.86 * pd, 0, 0);
+              J.rightAnkle.rotation.set(-0.22 * pd, 0, 0);
+              J.leftHip.rotation.set(-0.34 * pd, 0, -0.18 * pd);
+              J.leftKnee.rotation.set(0.56 * pd, 0, 0);
+              J.leftAnkle.rotation.set(-0.14 * pd, 0, 0);
+              J.leftShoulder.rotation.set(-0.45, 0, -0.28);
+              J.rightShoulder.rotation.set(0.32, 0, 0.24);
+              J.leftElbow.rotation.set(-1.35, 0, 0); J.rightElbow.rotation.set(-1.35, 0, 0);
+              athlete.setExpression('effort');
+              setPhaseLabel(cycle < 0.39 ? 'مرحله ۱: کم کردن سرعت جلو مانع و پایین آوردن بدن' : 'مرحله ۲: گذاشتن محکم پای بیرونی با زانوی هم‌جهت پنجه');
+              if (cycle > 0.37 && lastEventKey !== 'dodge_ok') {
+                lastEventKey = 'dodge_ok';
+                spawnFloorWave(xPos, zPos, '#16B364', floorY);
+                _vSpark.set(xPos, 0.05, zPos);
+                spawnSparks(_vSpark, '#16B364', 8);
+                playCueSound('ok');
+              }
+            } else {
+              lastEventKey = '';
+              J.torso.rotation.set(0.18, 0, 0); J.neck.rotation.set(-0.08, 0, 0);
+              J.leftHip.rotation.set(runSwing * 0.56, 0, 0); J.rightHip.rotation.set(-runSwing * 0.56, 0, 0);
+              J.leftKnee.rotation.set(Math.max(0.08, -runSwing * 0.85), 0, 0); J.rightKnee.rotation.set(Math.max(0.08, runSwing * 0.85), 0, 0);
+              J.leftShoulder.rotation.set(-runSwing * 0.65, 0, -0.14); J.rightShoulder.rotation.set(runSwing * 0.65, 0, 0.14);
+              J.leftElbow.rotation.set(-1.35, 0, 0); J.rightElbow.rotation.set(-1.35, 0, 0);
+              athlete.setExpression('happy');
+              if (cycle < 0.28) setPhaseLabel('مرحله ۱: دویدن به سمت مانع پیش از کم کردن سرعت');
+              else if (cycle < 0.72) setPhaseLabel('مرحله ۳: چرخش سریع و حرکت در مسیر سبز');
+              else setPhaseLabel('برگشت آرام به نقطه شروع');
+            }
+            solveGroundContact(floorY, isPlant ? 0 : Math.abs(runSwing) * 0.04);
+
+            laserArrow.visible = true;
+            laserArrow.position.set(xPos, 0.08, zPos);
+            laserArrow.setDirection(_vDir.set(Math.sin(yaw), 0, Math.cos(yaw)).normalize());
+            laserArrow.setLength(1.15, 0.19, 0.09);
+            laserArrow.setColor(_cGreen);
+            forceArrow.visible = isPlant;
+            forceArrow.position.set(xPos, 0.20, zPos);
+            forceArrow.setDirection(_vDir.set(-0.75, 0.35, 0.55).normalize());
+            forceArrow.setLength(0.92, 0.18, 0.10);
+            forceArrow.setColor(_cBlue);
+            warnRing.visible = false;
+          } else {
+            handsAPI.setPose('stiff');
+            var ep = isPlant ? Math.sin(((cycle - 0.28) / 0.23) * Math.PI) : 0;
+            if (isPlant) {
+              // Unmistakable error: upright stiff torso tilting sideways + outer RIGHT knee collapses inward (valgus)!
+              J.torso.rotation.set(0.03, 0, 0.34 * ep);
+              J.neck.rotation.set(0.06, 0, -0.22 * ep);
+              J.rightHip.rotation.set(-0.22 * ep, 0.48 * ep, -0.32 * ep); // Medial knee collapse!
+              J.rightKnee.rotation.set(0.30 * ep, 0, 0);
+              J.leftHip.rotation.set(0.10 * ep, 0, -0.14 * ep);
+              J.leftKnee.rotation.set(0.22 * ep, 0, 0);
+              J.leftShoulder.rotation.set(0.08, 0, -0.58 * ep - 0.18);
+              J.rightShoulder.rotation.set(0.08, 0, 0.58 * ep + 0.18);
+              J.leftElbow.rotation.set(-0.25, 0, 0); J.rightElbow.rotation.set(-0.25, 0, 0);
+              athlete.setExpression('error');
+              solveGroundContact(floorY, 0);
+
+              setPhaseLabel('اشتباه رایج: ترمز نکردن و خم شدن زانو به سمت داخل');
+              warnRing.visible = true;
+              warnRing.position.set(xPos + 0.06, 0.38, zPos + 0.02);
+              warnRing.lookAt(camera.position);
+              if (cycle > 0.37 && lastEventKey !== 'dodge_err') {
+                lastEventKey = 'dodge_err';
+                spawnFloorWave(xPos, zPos, '#EF4444', floorY);
+                _vSpark.set(xPos, 0.36, zPos);
+                spawnSparks(_vSpark, '#EF4444', 8);
+                shakeAmount = 0.030; playCueSound('error');
+              }
+            } else {
+              lastEventKey = ''; warnRing.visible = false;
+              J.torso.rotation.set(0.06, 0, 0); J.neck.rotation.set(0.05, 0, 0);
+              J.leftHip.rotation.set(runSwing * 0.40, 0, 0); J.rightHip.rotation.set(-runSwing * 0.40, 0, 0);
+              J.leftKnee.rotation.set(Math.max(0.06, -runSwing * 0.45), 0, 0); J.rightKnee.rotation.set(Math.max(0.06, runSwing * 0.45), 0, 0);
+              J.leftShoulder.rotation.set(-runSwing * 0.35, 0, -0.22); J.rightShoulder.rotation.set(runSwing * 0.35, 0, 0.22);
+              J.leftElbow.rotation.set(-0.45, 0, 0); J.rightElbow.rotation.set(-0.45, 0, 0);
+              athlete.setExpression('error');
+              solveGroundContact(floorY, Math.abs(runSwing) * 0.02);
+              setPhaseLabel('اشتباه رایج: دویدن تند با کمر صاف پیش از تغییر جهت');
+            }
+            forceArrow.visible = false;
+            laserArrow.visible = true;
+            laserArrow.position.set(xPos, 0.08, zPos);
+            laserArrow.setDirection(_vDir.set(Math.sin(yaw), 0, Math.cos(yaw)).normalize());
+            laserArrow.setLength(0.95, 0.17, 0.09);
+            laserArrow.setColor(_cRed);
+          }
+          return floorY;
+        }
+
+        var cachedThrowKey = '';
+        var THROW_RELEASE_OK = 0.64;
+        var THROW_RELEASE_ERR = 0.52;
+
+        function applyThrowPose(cycle, isErr, floorY) {
+          resetAllJointsClean();
+          var J = athlete.joints;
+          athlete.root.position.set(0, 0, -0.65);
+          athlete.root.rotation.set(0, 0, 0);
+
+          if (!isErr) {
+            var p1 = smoothstep(0.00, 0.22, cycle);
+            var p2 = smoothstep(0.22, 0.44, cycle);
+            var p3 = smoothstep(0.44, 0.54, cycle);
+            var p4 = smoothstep(0.54, THROW_RELEASE_OK, cycle);
+            var p5 = smoothstep(THROW_RELEASE_OK, 0.84, cycle);
+            var pR = smoothstep(0.84, 1.00, cycle);
+            var fade = 1 - pR;
+
+            // +yaw turns LEFT (non-throwing) shoulder toward +Z target & RIGHT (throwing) arm back!
+            var pelvisYaw = (lerp(0, 1.10, p1) + lerp(0, -0.88, p3) + lerp(0, -0.28, p4)) * fade;
+            var torsoYaw  = (lerp(0, 0.22, p1) + lerp(0, 0.34, p3) + lerp(0, -0.92, p4) + lerp(0, -0.35, p5)) * fade;
+
+            J.pelvis.position.set(0, 0.745, p2 * 0.24 * fade);
+            J.pelvis.rotation.set(0, pelvisYaw, 0);
+            J.torso.rotation.set((-0.06 * p3 + 0.26 * p4 + 0.14 * p5) * fade, torsoYaw, 0);
+            J.neck.rotation.set(0.03 * fade, -(pelvisYaw + torsoYaw) * 0.85, 0);
+
+            J.leftHip.rotation.set(-0.54 * p2 * fade, 0, -0.06 * p2 * fade);
+            J.leftKnee.rotation.set(0.44 * p2 * fade, 0, 0);
+            J.rightHip.rotation.set((0.36 * p2 - 0.18 * p5) * fade, 0, 0.08 * p2 * fade);
+            J.rightKnee.rotation.set(0.30 * p2 * fade, 0, 0);
+
+            // Anatomical circular windup -> overhead L-cock -> whip to high forward release -> across-body follow-through
+            var rShX, rShY, rShZ, rElbX;
+            if (cycle < 0.22) {
+              rShX = lerp(0.06, 0.72, p1); rShY = 0; rShZ = lerp(0.09, 0.55, p1); rElbX = lerp(-0.22, -0.45, p1);
+            } else if (cycle < 0.44) {
+              var s2 = smoothstep(0.22, 0.44, cycle);
+              rShX = lerp(0.72, 0.25, s2); rShY = lerp(0, -0.35, s2); rShZ = lerp(0.55, 1.56, s2); rElbX = lerp(-0.45, -1.55, s2);
+            } else if (cycle < 0.54) {
+              var s3 = smoothstep(0.44, 0.54, cycle);
+              rShX = lerp(0.25, 0.45, s3); rShY = lerp(-0.35, -0.42, s3); rShZ = lerp(1.56, 1.50, s3); rElbX = lerp(-1.55, -1.65, s3);
+            } else if (cycle < THROW_RELEASE_OK) {
+              var s4 = smoothstep(0.54, THROW_RELEASE_OK, cycle);
+              rShX = lerp(0.45, -2.02, s4); rShY = lerp(-0.42, 0.08, s4); rShZ = lerp(1.50, 0.35, s4); rElbX = lerp(-1.65, -0.25, s4);
+            } else if (cycle < 0.84) {
+              var s5 = smoothstep(THROW_RELEASE_OK, 0.84, cycle);
+              rShX = lerp(-2.02, -0.52, s5); rShY = lerp(0.08, 0.35, s5); rShZ = lerp(0.35, -0.55, s5); rElbX = lerp(-0.25, -0.85, s5);
+            } else {
+              var s6 = smoothstep(0.84, 1.00, cycle);
+              rShX = lerp(-0.52, 0.06, s6); rShY = lerp(0.35, 0, s6); rShZ = lerp(-0.55, 0.09, s6); rElbX = lerp(-0.85, -0.22, s6);
+            }
+            J.rightShoulder.rotation.set(rShX, rShY, rShZ);
+            J.rightElbow.rotation.set(rElbX, 0, 0);
+            J.rightWrist.rotation.set((-0.30 * p3 + 0.45 * p4) * fade, 0, 0);
+
+            J.leftShoulder.rotation.set((-0.95 * p2 + 0.78 * p4) * fade + 0.06 * pR, 0, (-0.40 * p2 + 0.30 * p4) * fade - 0.09 * pR);
+            J.leftElbow.rotation.set((-0.35 - 1.05 * p4) * fade - 0.22 * pR, 0, 0);
+
+            handsAPI.setPose('relaxed', cycle < THROW_RELEASE_OK ? 'grip' : 'spider');
+            athlete.setExpression(cycle > 0.52 && cycle < 0.74 ? 'effort' : 'happy');
+          } else {
+            var pPrep = smoothstep(0.00, 0.22, cycle);
+            var pe = smoothstep(0.22, THROW_RELEASE_ERR, cycle);
+            var peBack = smoothstep(THROW_RELEASE_ERR, 0.86, cycle);
+            var pRe = smoothstep(0.86, 1.00, cycle);
+            var fe = 1 - pRe;
+            J.torso.rotation.set(0.15 * pe * fe, 0, 0);
+            J.leftKnee.rotation.set(0.04, 0, 0); J.rightKnee.rotation.set(0.04, 0, 0);
+            J.rightShoulder.rotation.set(lerp(0.06, lerp(0.06, -0.55, pPrep) + (-0.70 * pe) + peBack * 0.65, fe), 0, lerp(0.09, 0.16, pPrep * fe));
+            J.rightElbow.rotation.set(lerp(-0.22, lerp(-0.22, -1.50, pPrep) + (1.25 * pe) - peBack * 1.05, fe), 0, 0);
+            handsAPI.setPose('stiff', cycle < THROW_RELEASE_ERR ? 'grip' : 'stiff');
+            athlete.setExpression('error');
+          }
+          solveGroundContact(floorY, 0);
+        }
+
+        function animateThrow(t, isErr) {
+          var floorY = 0.002;
+          var cycle = (t * 0.34) % 1.0;
+
+          // Cache EXACT rightHandSocket release world coordinates so ball detaches seamlessly with zero pop!
+          var releaseKey = isErr ? 'err' : 'ok';
+          if (cachedThrowKey !== releaseKey) {
+            cachedThrowKey = releaseKey;
+            applyThrowPose(isErr ? THROW_RELEASE_ERR : THROW_RELEASE_OK, isErr, floorY);
+            athlete.rightHandSocket.getWorldPosition(_vThrowS);
+          }
+
+          applyThrowPose(cycle, isErr, floorY);
+
+          if (!isErr) {
+            var p4 = smoothstep(0.54, THROW_RELEASE_OK, cycle);
+            if (cycle < 0.22) setPhaseLabel('مرحله ۱: بردن دست به پایین و عقب مثل کمان');
+            else if (cycle < 0.44) setPhaseLabel('مرحله ۲: پهلو به هدف و گام با پای مخالف');
+            else if (cycle < 0.54) setPhaseLabel('مرحله ۳: چرخش اول کمر و بعد شانه + بالا آوردن توپ');
+            else if (cycle < THROW_RELEASE_OK) setPhaseLabel('مرحله ۴: رها کردن پرقدرت توپ از بالای شانه');
+            else setPhaseLabel('مرحله ۵: پرواز توپ تا سیبل و ادامه دست تا ران مخالف');
+
+            if (cycle < THROW_RELEASE_OK) {
+              athlete.rightHandSocket.getWorldPosition(_vP1);
+              softBall.position.copy(_vP1);
+              var appearS = cycle < 0.06 ? smoothstep(0.0, 0.06, cycle) : (cycle > 0.94 ? 1 : 1);
+              softBall.scale.set(appearS, appearS, appearS);
+              trailInst.count = 0;
+              lastEventKey = '';
+            } else if (cycle < 0.88) {
+              var fT = Math.min(1, (cycle - THROW_RELEASE_OK) / 0.22);
+              _vThrowE.set(0.0, 1.25, 2.435); // Exact front face of targetDisc!
+              softBall.position.lerpVectors(_vThrowS, _vThrowE, fT);
+              softBall.position.y += Math.sin(fT * Math.PI) * 0.34;
+              softBall.rotation.x += 0.24;
+              softBall.scale.set(1, 1, 1);
+              trailInst.count = TRAIL_COUNT;
+              for (var i = 0; i < TRAIL_COUNT; i++) {
+                var u = (i / (TRAIL_COUNT - 1)) * fT;
+                _dummy.position.lerpVectors(_vThrowS, _vThrowE, u);
+                _dummy.position.y += Math.sin(u * Math.PI) * 0.34;
+                _dummy.rotation.set(0, 0, 0);
+                _dummy.scale.set(1, 1, 1);
+                _dummy.updateMatrix();
+                trailInst.setMatrixAt(i, _dummy.matrix);
+              }
+              trailInst.instanceMatrix.needsUpdate = true;
+              if (fT >= 0.96 && lastEventKey !== 'throw_hit') {
+                lastEventKey = 'throw_hit';
+                _vSpark.set(0, 1.25, 2.42);
+                spawnSparks(_vSpark, '#FDE047', 12);
+                playCueSound('hit');
+              }
+            } else {
+              // Smooth fade-out after impact, then appear cleanly in hand
+              trailInst.count = 0;
+              if (cycle < 0.94) {
+                var fadeOut = 1 - smoothstep(0.88, 0.94, cycle);
+                softBall.position.set(0.0, 1.25, 2.435);
+                softBall.scale.set(fadeOut, fadeOut, fadeOut);
+              } else {
+                var fadeIn = smoothstep(0.94, 1.00, cycle);
+                athlete.rightHandSocket.getWorldPosition(_vP1);
+                softBall.position.copy(_vP1);
+                softBall.scale.set(fadeIn, fadeIn, fadeIn);
+              }
+            }
+            forceArrow.visible = true;
+            forceArrow.position.set(0.18, 1.18, -0.35);
+            forceArrow.setDirection(_vDir.set(0, 0.14, 1).normalize());
+            forceArrow.setLength(0.65 + p4 * 0.80, 0.19, 0.10);
+            forceArrow.setColor(_cGreen);
+            laserArrow.visible = true;
+            laserArrow.position.set(-0.12, 0.06, -0.55);
+            laserArrow.setDirection(_vDir.set(0, 0, 1));
+            laserArrow.setLength(1.40, 0.18, 0.09);
+            laserArrow.setColor(_cBlue);
+          } else {
+            setPhaseLabel('اشتباه رایج: پرتاب فقط با دست، بدون گام و چرخش بدن');
+            trailInst.count = 0;
+            if (cycle < THROW_RELEASE_ERR) {
+              athlete.rightHandSocket.getWorldPosition(_vP1);
+              softBall.position.copy(_vP1);
+              softBall.scale.set(1, 1, 1);
+              lastEventKey = '';
+            } else if (cycle < 0.88) {
+              var fTe = Math.min(1, (cycle - THROW_RELEASE_ERR) / 0.34);
+              _vThrowE.set(0.18, 0.10, 1.15);
+              softBall.position.lerpVectors(_vThrowS, _vThrowE, fTe);
+              softBall.position.y += Math.sin(fTe * Math.PI) * 0.20;
+              softBall.scale.set(1, 1, 1);
+              if (fTe >= 0.96 && lastEventKey !== 'throw_err') {
+                lastEventKey = 'throw_err';
+                spawnFloorWave(0.18, 1.15, '#EF4444', floorY);
+                playCueSound('error');
+              }
+            } else {
+              var fadeE = cycle < 0.94 ? (1 - smoothstep(0.88, 0.94, cycle)) : smoothstep(0.94, 1.00, cycle);
+              if (cycle < 0.94) softBall.position.set(0.18, 0.10, 1.15);
+              else { athlete.rightHandSocket.getWorldPosition(_vP1); softBall.position.copy(_vP1); }
+              softBall.scale.set(fadeE, fadeE, fadeE);
+            }
+            forceArrow.visible = true;
+            forceArrow.position.set(0.22, 1.02, -0.40);
+            forceArrow.setDirection(_vDir.set(0, -0.15, 0.98).normalize());
+            forceArrow.setLength(0.52, 0.16, 0.09);
+            forceArrow.setColor(_cRed);
+            laserArrow.visible = false;
+          }
+          return floorY;
+        }
+
+        var cachedCatchKey = '';
+        var CATCH_TIME = 0.58;
+
+        function applyCatchPose(cycle, isErr, isHigh, floorY) {
+          resetAllJointsClean();
+          var J = athlete.joints;
+          athlete.root.position.set(0, 0, -0.35);
+          athlete.root.rotation.set(0, 0, 0);
+
+          if (!isErr) {
+            var reach = smoothstep(0.12, CATCH_TIME, cycle);
+            var give  = smoothstep(CATCH_TIME, 0.78, cycle);
+            var ret   = smoothstep(0.88, 1.00, cycle);
+            var fade  = 1 - ret;
+
+            J.torso.rotation.set((0.08 + (isHigh ? 0 : 0.18) - give * 0.04) * fade + 0.08 * ret, 0, 0);
+            J.neck.rotation.set((isHigh ? -0.10 : 0.22) * fade, 0, 0);
+
+            J.leftHip.rotation.set((-0.22 - give * 0.16) * fade - 0.22 * ret, 0, -0.08);
+            J.rightHip.rotation.set((-0.22 - give * 0.16) * fade - 0.22 * ret, 0, 0.08);
+            J.leftKnee.rotation.set((0.32 + give * 0.26) * fade + 0.32 * ret, 0, 0);
+            J.rightKnee.rotation.set((0.32 + give * 0.26) * fade + 0.32 * ret, 0, 0);
+
+            // Cup hands slightly wider outside the 19cm soft ball (plus 1.5cm forward pocket) so fingers never clip inside
+            var shZVal = isHigh ? 0.032 : 0.044;
+            var baseShX = isHigh ? -1.32 : -0.76;
+            var shX = lerp(baseShX - reach * 0.22 + give * 0.45, baseShX, ret);
+            var elbX = lerp(lerp(-0.85, -0.30, reach) - give * 0.92, -0.85, ret);
+
+            J.leftShoulder.rotation.set(shX, 0.10, shZVal);
+            J.rightShoulder.rotation.set(shX, -0.10, -shZVal);
+            J.leftElbow.rotation.set(elbX, 0, 0);
+            J.rightElbow.rotation.set(elbX, 0, 0);
+
+            if (isHigh) {
+              J.leftWrist.rotation.set(-0.35, -0.25, 0.12);
+              J.rightWrist.rotation.set(-0.35, 0.25, -0.12);
+            } else {
+              J.leftWrist.rotation.set(0.35, 0.25, -0.12);
+              J.rightWrist.rotation.set(0.35, -0.25, 0.12);
+            }
+            handsAPI.setPose((cycle >= CATCH_TIME && cycle < 0.88) ? 'catch' : 'spider');
+            athlete.setExpression(cycle > CATCH_TIME ? 'happy' : 'neutral');
+          } else {
+            // Clear, unmistakable catch error: child flinches backward, turns head away in fear, locks stiff elbows!
+            var flinch = smoothstep(0.32, CATCH_TIME, cycle);
+            var recoil = smoothstep(CATCH_TIME, 0.76, cycle);
+            var retE   = smoothstep(0.84, 1.00, cycle);
+            var fe     = 1 - retE;
+
+            J.torso.rotation.set((-0.26 * flinch - 0.08 * recoil) * fe, 0, 0);
+            J.neck.rotation.set((-0.20 * flinch) * fe, (0.88 * flinch) * fe, (0.14 * flinch) * fe);
+            J.leftKnee.rotation.set(0.04, 0, 0); J.rightKnee.rotation.set(0.04, 0, 0);
+
+            J.leftShoulder.rotation.set(-1.26, 0.08, 0.04);
+            J.rightShoulder.rotation.set(-1.26, -0.08, -0.04);
+            J.leftElbow.rotation.set(-0.04, 0, 0);
+            J.rightElbow.rotation.set(-0.04, 0, 0);
+            J.leftWrist.rotation.set(0.25, -0.35, 0);
+            J.rightWrist.rotation.set(0.25, 0.35, 0);
+            handsAPI.setPose('stiff');
+            athlete.setExpression('error');
+          }
+          solveGroundContact(floorY, 0);
+        }
+
+        function animateCatch(t, isErr) {
+          var floorY = 0.002;
+          var cycle = (t * 0.38) % 1.0;
+          var isHigh = (catchHeight === 'high');
+
+          // Cache EXACT midpoint of palms at CATCH_TIME so incoming ball contacts hands with zero gap!
+          var catchKey = (isErr ? 'err_' : 'ok_') + (isHigh ? 'h' : 'l');
+          if (cachedCatchKey !== catchKey) {
+            cachedCatchKey = catchKey;
+            applyCatchPose(CATCH_TIME, isErr, isHigh, floorY);
+            athlete.leftHandSocket.getWorldPosition(_vP1);
+            athlete.rightHandSocket.getWorldPosition(_vP2);
+            _vCatchC.lerpVectors(_vP1, _vP2, 0.5);
+            _vCatchC.z += 0.015;
+          }
+
+          applyCatchPose(cycle, isErr, isHigh, floorY);
+          _vCatchS.set(0, isHigh ? 1.42 : 0.92, 2.55);
+
+          if (!isErr) {
+            var give = smoothstep(CATCH_TIME, 0.78, cycle);
+            if (cycle < 0.32) setPhaseLabel('مرحله ۱: آماده باش با تعادل و نگاه مداوم به توپ');
+            else if (cycle < CATCH_TIME) setPhaseLabel(isHigh ? 'مرحله ۲: دست‌های باز و آماده (شست‌ها کنار هم)' : 'مرحله ۲: دست‌های باز و آماده (انگشت‌های کوچک کنار هم)');
+            else setPhaseLabel('مرحله ۳: گرفتن توپ با انگشت‌ها و خم کردن نرم آرنج');
+
+            if (cycle < CATCH_TIME) {
+              var u = cycle / CATCH_TIME;
+              softBall.position.lerpVectors(_vCatchS, _vCatchC, u);
+              softBall.position.y += Math.sin(u * Math.PI) * 0.34;
+              var sIn = cycle < 0.06 ? smoothstep(0, 0.06, cycle) : 1;
+              softBall.scale.set(sIn, sIn, sIn);
+              trailInst.count = TRAIL_COUNT;
+              for (var i = 0; i < TRAIL_COUNT; i++) {
+                var tu = (i / (TRAIL_COUNT - 1)) * u;
+                _dummy.position.lerpVectors(_vCatchS, _vCatchC, tu);
+                _dummy.position.y += Math.sin(tu * Math.PI) * 0.34;
+                _dummy.rotation.set(0, 0, 0);
+                _dummy.scale.set(1, 1, 1);
+                _dummy.updateMatrix();
+                trailInst.setMatrixAt(i, _dummy.matrix);
+              }
+              trailInst.instanceMatrix.needsUpdate = true;
+              lastEventKey = '';
+            } else {
+              athlete.leftHandSocket.getWorldPosition(_vP1);
+              athlete.rightHandSocket.getWorldPosition(_vP2);
+              softBall.position.lerpVectors(_vP1, _vP2, 0.5);
+              softBall.position.z += 0.015;
+              var sOut = cycle > 0.88 ? (1 - smoothstep(0.88, 0.96, cycle)) : 1;
+              softBall.scale.set(sOut, sOut, sOut);
+              trailInst.count = 0;
+              if (lastEventKey !== 'catch_ok') {
+                lastEventKey = 'catch_ok';
+                spawnSparks(softBall.position, '#16B364', 9);
+                playCueSound('hit');
+              }
+            }
+            forceArrow.visible = cycle >= 0.50;
+            forceArrow.position.set(0, _vCatchC.y, _vCatchC.z + 0.16);
+            forceArrow.setDirection(_vDir.set(0, 0, -1));
+            forceArrow.setLength(0.55 + give * 0.32, 0.16, 0.10);
+            forceArrow.setColor(_cGreen);
+            laserArrow.visible = false;
+            warnRing.visible = false;
+          } else {
+            trailInst.count = 0;
+            setPhaseLabel('اشتباه رایج: ترس، برگرداندن سر و گرفتن سفت توپ با آرنج قفل');
+            if (cycle < CATCH_TIME) {
+              var ue = cycle / CATCH_TIME;
+              softBall.position.lerpVectors(_vCatchS, _vCatchC, ue);
+              softBall.position.y += Math.sin(ue * Math.PI) * 0.34;
+              var sInE = cycle < 0.06 ? smoothstep(0, 0.06, cycle) : 1;
+              softBall.scale.set(sInE, sInE, sInE);
+              warnRing.visible = cycle > 0.36;
+              warnRing.position.set(0, _vCatchC.y, _vCatchC.z + 0.04);
+              warnRing.lookAt(camera.position);
+              lastEventKey = '';
+            } else if (cycle < 0.80) {
+              // Bounce off rigid palms down onto floor at (0.28, 0.095, 0.95)
+              var be1 = (cycle - CATCH_TIME) / (0.80 - CATCH_TIME);
+              _vP2.set(0.28, 0.095, 0.95);
+              softBall.position.lerpVectors(_vCatchC, _vP2, be1);
+              softBall.position.y += Math.sin(be1 * Math.PI) * 0.18;
+              softBall.scale.set(1, 1, 1);
+              warnRing.visible = true;
+              warnRing.position.copy(_vCatchC);
+              warnRing.lookAt(camera.position);
+              if (lastEventKey !== 'catch_err') {
+                lastEventKey = 'catch_err';
+                spawnSparks(_vCatchC, '#EF4444', 10);
+                shakeAmount = 0.025; playCueSound('error');
+              }
+            } else {
+              // Second smaller bounce on floor & fade out before next throw
+              var be2 = Math.min(1, (cycle - 0.80) / 0.16);
+              _vP1.set(0.28, 0.095, 0.95);
+              _vP2.set(0.46, 0.095, 1.45);
+              softBall.position.lerpVectors(_vP1, _vP2, be2);
+              softBall.position.y += Math.sin(be2 * Math.PI) * 0.15;
+              var sOutE = cycle > 0.90 ? (1 - smoothstep(0.90, 0.98, cycle)) : 1;
+              softBall.scale.set(sOutE, sOutE, sOutE);
+              warnRing.visible = false;
+            }
+            forceArrow.visible = cycle >= 0.55;
+            forceArrow.position.set(0, _vCatchC.y, _vCatchC.z + 0.14);
+            forceArrow.setDirection(_vDir.set(0.32, -0.45, 0.83).normalize());
+            forceArrow.setLength(0.72, 0.17, 0.10);
+            forceArrow.setColor(_cRed);
+            laserArrow.visible = false;
+          }
+          return floorY;
+        }
+
+        function handleResize() {
+          var w = wrap.clientWidth || 640, h = wrap.clientHeight || 440;
+          if (w <= 0 || h <= 0) return;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          camera.aspect = w / h; camera.updateProjectionMatrix();
+          renderer.setSize(Math.min(w, 1600), Math.min(h, 1000), false);
+        }
+        window.__resizeSim3D = handleResize;
+        handleResize();
+        window.addEventListener('resize', function () {
+          if (isSimTabActive && !document.hidden) handleResize();
+        });
+
+        var lastNow = performance.now();
+        function animate(now) {
+          if (document.hidden || !isSimTabActive || contextLost) {
+            rafId = 0;
+            return;
+          }
+          rafId = requestAnimationFrame(animate);
+          var dt = Math.min((now - lastNow) / 1000, 0.05);
+          lastNow = now;
+          if (simPlaying) simTime += dt * simSpeed;
+
+          bgColorCurrent.lerp(bgColorGoal, dt * 3.5);
+          scene.fog.color.lerp(fogColorGoal, dt * 3.5);
+          hemiLight.color.lerp(hemiSkyGoal, dt * 3.5);
+          hemiLight.groundColor.lerp(hemiGroundGoal, dt * 3.5);
+          sunLight.color.lerp(sunColorGoal, dt * 3.5);
+
+          var isErr = (activeMode === 'error');
+          var activeFloorY = 0;
+          if (activeSkill === 'hop') activeFloorY = animateHop(simTime, isErr);
+          else if (activeSkill === 'push') activeFloorY = animatePush(simTime, isErr);
+          else if (activeSkill === 'dodge') activeFloorY = animateDodge(simTime, isErr);
+          else if (activeSkill === 'throw') activeFloorY = animateThrow(simTime, isErr);
+          else activeFloorY = animateCatch(simTime, isErr);
+
+          spaceOverlayGroup.position.set(athlete.root.position.x, 0, athlete.root.position.z);
+          athlete.update(dt, { breathing: !simPlaying, blinking: true, floorY: activeFloorY });
+
+          // Smoothly follow athlete along linear hop/push/dodge paths (and keep throw target unobstructed in front preset)
+          var preset = CAM_PRESETS[activeCamKey] || CAM_PRESETS.free;
+          var followW = (activeSkill === 'hop') ? 0.90 : ((activeSkill === 'push') ? 0.80 : ((activeSkill === 'dodge') ? 0.65 : 0.60));
+          var fx = athlete.root.position.x * followW;
+          var fz = athlete.root.position.z * followW;
+          var offX = preset.offset.x, offY = preset.offset.y, offZ = preset.offset.z;
+          if (activeSkill === 'throw' && activeCamKey === 'front') {
+            offX = 0.55; offY = 1.24; offZ = 2.45;
+          }
+          if (camFollowEnabled) {
+            var camAlpha = 1 - Math.exp(-dt * 5.2);
+            camGoalPos.set(offX + fx, offY, offZ + fz);
+            camGoalTarget.set(preset.targetOffset.x + fx, preset.targetOffset.y, preset.targetOffset.z + fz);
+            camera.position.lerp(camGoalPos, camAlpha);
+            controls.target.lerp(camGoalTarget, camAlpha);
+          }
+
+          if (shakeAmount > 0.001) {
+            camera.position.x += (Math.random() - 0.5) * shakeAmount;
+            camera.position.y += (Math.random() - 0.5) * shakeAmount;
+            shakeAmount *= 0.85;
+          }
+
+          for (var r = 0; r < fxRings.length; r++) {
+            var ring = fxRings[r];
+            if (!ring.active) continue;
+            ring.age += dt;
+            var u = ring.age / ring.maxAge;
+            if (u >= 1) { ring.active = false; ring.mesh.visible = false; }
+            else { var sc = 1 + u * 3.5; ring.mesh.scale.set(sc, sc, 1); ring.mat.opacity = (1 - u) * 0.8; }
+          }
+          var activeSparks = 0;
+          for (var sp = 0; sp < SPARK_POOL; sp++) {
+            var s = sparkPool[sp];
+            if (!s.active) continue;
+            s.age += dt;
+            var su = s.age / s.maxAge;
+            if (su >= 1) { s.active = false; continue; }
+            s.vel.y -= 4.2 * dt;
+            s.pos.addScaledVector(s.vel, dt);
+            var sScale = Math.max(0.05, 1.15 * (1 - su));
+            _dummy.position.copy(s.pos);
+            _dummy.rotation.set(0, 0, 0);
+            _dummy.scale.set(sScale, sScale, sScale);
+            _dummy.updateMatrix();
+            sparkInst.setMatrixAt(activeSparks, _dummy.matrix);
+            sparkInst.setColorAt(activeSparks, s.color);
+            activeSparks++;
+          }
+          sparkInst.count = activeSparks;
+          if (activeSparks > 0) {
+            sparkInst.instanceMatrix.needsUpdate = true;
+            if (sparkInst.instanceColor) sparkInst.instanceColor.needsUpdate = true;
+          }
+
+          controls.update();
+          renderer.render(scene, camera);
+        }
+
+        function syncSimLoopState() {
+          if (isSimTabActive && !document.hidden && !contextLost) {
+            handleResize();
+            lastNow = performance.now();
+            if (!rafId) rafId = requestAnimationFrame(animate);
+          } else {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          }
+        }
+        onSimVisibilityChange = syncSimLoopState;
+        document.addEventListener('visibilitychange', syncSimLoopState);
+        syncSimLoopState();
+      }
+
+      bootSimulator();
+    })();
+  </script>
+</body>
+</html>

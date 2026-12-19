@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>الگوی پایه شبیه‌ساز ورزشی سه‌بعدی | دبستان پسرانه شهید حاجتمند</title>
+  <style>
+    /* Vazirmatn: Local ../vendor/ First -> Online CDN Fallback */
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../vendor/fonts/Vazirmatn-Regular.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../vendor/fonts/Vazirmatn-Medium.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2') format('woff2');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../vendor/fonts/Vazirmatn-SemiBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-SemiBold.woff2') format('woff2');
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../vendor/fonts/Vazirmatn-Bold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../vendor/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+      font-weight: 800; font-style: normal; font-display: swap;
+    }
+    :root {
+      --bg-main: #A8CEFA;
+      --surface: rgba(255, 255, 255, 0.50);
+      --surface-soft: rgba(255, 255, 255, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.86);
+      --glass-edge: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(255, 255, 255, 0.36);
+      --primary: #1D6FE8;
+      --primary-dark: #144FB0;
+      --primary-light: rgba(226, 239, 255, 0.74);
+      --accent: #FF7A1A;
+      --accent-dark: #D45B07;
+      --success: #16B364;
+      --success-dark: #0E8549;
+      --success-light: rgba(225, 249, 236, 0.74);
+      --sky: #0EA5E9;
+      --danger: #EF4444;
+      --danger-dark: #B91C1C;
+      --danger-light: rgba(254, 230, 230, 0.74);
+      --ink: #0B1B34;
+      --muted: #3F5573;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow-card: 0 14px 36px rgba(13, 38, 76, 0.10), 0 3px 10px rgba(29, 111, 232, 0.06);
+      --shadow-soft: 0 6px 18px rgba(13, 38, 76, 0.07);
+      --font-stack: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-stack);
+      background: linear-gradient(135deg, #9AC2FA 0%, #B4D7FE 34%, #95DAF7 68%, #BBB9FD 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #bgAmbientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .tabs-shell, .main-content, .site-footer { position: relative; z-index: 1; }
+    .nums { font-variant-numeric: tabular-nums; }
+    .app-container { width: 100%; max-width: 1340px; margin: 0 auto; padding: 0 16px; }
+
+    .site-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.68) 0%, rgba(235, 245, 255, 0.48) 100%);
+      border-bottom: 1.5px solid var(--glass-border);
+      box-shadow: 0 10px 28px rgba(13, 38, 76, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.65);
+      padding: 13px 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+    }
+
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-logo {
+      width: 48px; height: 48px; border-radius: 15px;
+      background: linear-gradient(145deg, #2575FC 0%, #0EA5E9 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.68);
+      border-bottom: 3px solid var(--primary-dark);
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 10px 22px rgba(29, 111, 232, 0.30), inset 0 2px 3px rgba(255, 255, 255, 0.55);
+    }
+    .brand-title { font-size: clamp(1rem, 2.2vw, 1.3rem); font-weight: 800; color: var(--ink); line-height: 1.35; }
+    .brand-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .meta-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255, 255, 255, 0.64);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 8px rgba(15, 37, 71, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      color: var(--muted); font-size: 0.78rem; font-weight: 700; padding: 2px 11px; border-radius: 999px;
+    }
+
+    .tabs-shell { margin: 14px auto 0; width: 100%; max-width: 1340px; padding: 0 16px; }
+    .tabs-bar {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.36) 100%);
+      backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%);
+      padding: 7px; border-radius: 20px; border: 1.5px solid var(--glass-border);
+      box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+    .tab-btn {
+      font-family: var(--font-stack); appearance: none; border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.92rem; padding: 11px 10px; min-height: 48px;
+      border-radius: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .tab-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.56); border-color: rgba(255, 255, 255, 0.78); color: var(--ink); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2176FF 0%, #0EA5E9 100%);
+      border-color: rgba(255, 255, 255, 0.45); color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--primary-dark), 0 10px 22px rgba(29, 111, 232, 0.30), inset 0 1.5px 0 rgba(255, 255, 255, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .main-content { flex: 1; padding: 18px 0 40px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: tabFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes tabFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-block { margin-bottom: 24px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .section-title { font-size: 1.06rem; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 9px; }
+
+    .title-icon-badge {
+      width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0;
+      color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 5px 12px rgba(15, 37, 71, 0.14), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+    }
+    .tib-blue   { background: linear-gradient(145deg, #2575FC, #0EA5E9); }
+    .tib-green  { background: linear-gradient(145deg, #16B364, #06B6D4); }
+    .tib-amber  { background: linear-gradient(145deg, #FF7A1A, #F59E0B); }
+    .tib-indigo { background: linear-gradient(145deg, #4F46E5, #2563EB); }
+    .tib-red    { background: linear-gradient(145deg, #EF4444, #F97316); }
+
+    .section-tag {
+      font-size: 0.75rem; font-weight: 800; padding: 3px 11px; border-radius: 999px;
+      background: rgba(230, 241, 255, 0.74); border: 1px solid rgba(255, 255, 255, 0.85); color: var(--primary-dark);
+    }
+
+    .card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.54) 0%, rgba(242, 249, 255, 0.32) 100%);
+      backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1.5px solid var(--glass-border); border-radius: var(--radius-lg);
+      padding: 18px; box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+    .btn {
+      font-family: var(--font-stack); border: 1px solid transparent; border-radius: 13px; padding: 8px 12px; min-height: 40px;
+      font-size: 0.83rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:active { transform: translateY(2px); }
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.56); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      color: var(--ink); border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 0 rgba(168, 194, 224, 0.65), 0 4px 10px rgba(15, 37, 71, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+    .btn-soft:hover:not(.active-chip):not(.active-success):not(.active-error) { background: rgba(255, 255, 255, 0.78); border-color: #FFFFFF; }
+    .btn-soft.active-chip {
+      background: linear-gradient(145deg, rgba(224, 239, 255, 0.88), rgba(206, 232, 255, 0.72));
+      border-color: rgba(29, 111, 232, 0.72); color: var(--primary-dark);
+      box-shadow: 0 3px 0 rgba(132, 180, 248, 0.78), 0 6px 14px rgba(29, 111, 232, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .btn-soft.active-success {
+      background: linear-gradient(145deg, rgba(224, 250, 236, 0.88), rgba(200, 245, 222, 0.72));
+      border-color: rgba(22, 179, 100, 0.72); color: var(--success-dark);
+      box-shadow: 0 3px 0 rgba(130, 222, 175, 0.8), 0 6px 14px rgba(22, 179, 100, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .btn-soft.active-error {
+      background: linear-gradient(145deg, rgba(254, 232, 232, 0.90), rgba(254, 215, 215, 0.74));
+      border-color: rgba(239, 68, 68, 0.75); color: var(--danger-dark);
+      box-shadow: 0 3px 0 rgba(244, 165, 165, 0.85), 0 6px 14px rgba(239, 68, 68, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .sim-workspace { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(380px, 1fr); gap: 18px; align-items: start; }
+    .sim-stage-card { padding: 13px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 94px; }
+    .sim-canvas-wrap {
+      position: relative; width: 100%; height: clamp(410px, 60vh, 550px);
+      border-radius: 18px; overflow: hidden; background: #DCECFB;
+      border: 1.5px solid rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 8px 20px rgba(15, 37, 71, 0.08);
+      touch-action: none;
+    }
+    #simCanvas { width: 100%; height: 100%; display: block; }
+
+    .sim-overlay-top {
+      position: absolute; top: 12px; right: 12px; left: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; flex-wrap: wrap;
+    }
+    .hud-pill {
+      pointer-events: auto; background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88); border-radius: 999px; padding: 5px 12px;
+      font-size: 0.77rem; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 6px 16px rgba(15, 37, 71, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95); white-space: nowrap;
+    }
+    .sim-status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px rgba(22, 179, 100, 0.65); flex-shrink: 0; }
+
+    .sim-play-fab {
+      position: absolute; bottom: 14px; left: 14px; z-index: 6; width: 44px; height: 44px; border-radius: 50%;
+      appearance: none; border: 1.5px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(232, 243, 255, 0.68));
+      backdrop-filter: blur(14px) saturate(165%); -webkit-backdrop-filter: blur(14px) saturate(165%);
+      color: var(--primary-dark); display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 37, 71, 0.16), inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+      transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .sim-play-fab:hover { transform: translateY(-1px) scale(1.04); }
+    .sim-play-fab.is-paused { background: linear-gradient(135deg, #2176FF 0%, #0EA5E9 100%); color: #FFFFFF; }
+
+    .sim-hint-bottom {
+      position: absolute; bottom: 14px; right: 14px; pointer-events: none;
+      background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85); border-radius: 999px;
+      padding: 4px 11px; font-size: 0.74rem; font-weight: 700; color: var(--muted);
+    }
+
+    .sim-offline-fallback {
+      position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; background: rgba(244, 248, 252, 0.88); backdrop-filter: blur(12px); gap: 10px;
+    }
+
+    .sim-camera-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+
+    .active-lesson-bar {
+      background: linear-gradient(135deg, rgba(232, 242, 255, 0.72) 0%, rgba(255, 255, 255, 0.56) 100%);
+      backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88); border-inline-start: 4px solid var(--primary);
+      border-radius: 15px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      box-shadow: 0 6px 18px rgba(15, 37, 71, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+    .lesson-bar-main { display: flex; align-items: center; gap: 10px; flex: 1 1 280px; }
+    .lesson-bar-icon {
+      width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0;
+      background: linear-gradient(145deg, #2176FF, #0EA5E9); color: #FFFFFF;
+    }
+    .lesson-bar-title { font-size: 0.89rem; font-weight: 800; color: var(--primary-dark); }
+    .lesson-bar-desc { font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+    .active-lesson-bar.is-error { background: linear-gradient(135deg, rgba(254, 228, 228, 0.76), rgba(255, 245, 245, 0.58)); border-inline-start-color: var(--danger); }
+    .active-lesson-bar.is-error .lesson-bar-icon { background: linear-gradient(145deg, #EF4444, #F97316); }
+    .active-lesson-bar.is-error .lesson-bar-title { color: var(--danger-dark); }
+
+    .sim-controls-col { display: flex; flex-direction: column; gap: 9px; }
+    .sim-controls-col .card { padding: 11px 13px; border-radius: 18px; }
+    .sim-controls-col .btn { min-height: 35px; padding: 5px 9px; font-size: 0.79rem; }
+    .sim-controls-col .toggle-btn { padding: 6px 9px; font-size: 0.77rem; }
+    .sim-controls-col .section-title { font-size: 0.96rem; }
+
+    .compact-btn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .compact-btn-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .compact-btn-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+
+    .toggle-btn {
+      font-family: var(--font-stack); background: rgba(255, 255, 255, 0.50);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.84); border-radius: 12px; padding: 8px 10px;
+      font-size: 0.80rem; font-weight: 700; color: var(--muted); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      box-shadow: 0 2px 8px rgba(15, 37, 71, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      transition: all 0.16s ease;
+    }
+    .toggle-btn.on {
+      background: linear-gradient(145deg, rgba(226, 239, 255, 0.86), rgba(208, 233, 255, 0.70));
+      border-color: rgba(29, 111, 232, 0.65); color: var(--primary-dark);
+    }
+    .toggle-indicator { width: 10px; height: 10px; border-radius: 50%; background: rgba(148, 163, 184, 0.65); flex-shrink: 0; }
+    .toggle-btn.on .toggle-indicator { background: var(--success); box-shadow: 0 0 8px rgba(22, 179, 100, 0.7); }
+
+    .dpad-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .dpad-keys { display: inline-flex; gap: 5px; }
+    .dpad-keys .btn { min-width: 36px; min-height: 32px; padding: 4px 8px; font-size: 0.82rem; }
+
+    .rule-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.54) 0%, rgba(244, 250, 255, 0.34) 100%);
+      backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1.5px solid var(--glass-border); border-radius: var(--radius-md); padding: 18px 16px;
+      display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+    .rule-card-danger {
+      background: linear-gradient(145deg, rgba(254, 228, 228, 0.68) 0%, rgba(255, 245, 245, 0.48) 100%);
+      border-color: rgba(250, 187, 187, 0.88);
+    }
+    .icon-box {
+      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 18px rgba(15, 37, 71, 0.08), inset 0 1.5px 1px rgba(255, 255, 255, 0.92);
+    }
+    .rule-title { font-size: 0.95rem; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+    .rule-desc { font-size: 0.85rem; color: var(--muted); font-weight: 500; line-height: 1.6; }
+
+    .calc-box {
+      background: linear-gradient(145deg, rgba(232, 242, 255, 0.66) 0%, rgba(255, 255, 255, 0.46) 100%);
+      backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1.5px solid var(--glass-border); border-radius: var(--radius-md); padding: 18px; margin-top: 14px;
+      box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+    .calc-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: center; }
+    .range-slider { width: 100%; accent-color: var(--primary); height: 8px; cursor: pointer; }
+    .calc-results { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .calc-metric {
+      background: rgba(255, 255, 255, 0.62); border: 1.5px solid rgba(255, 255, 255, 0.86);
+      border-radius: 14px; padding: 12px; text-align: center;
+    }
+    .calc-metric-val { font-size: 1.22rem; font-weight: 800; color: var(--primary); }
+    .calc-metric-lbl { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+
+    .floor-table { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .floor-item { border-radius: 14px; padding: 12px; border: 1.5px solid rgba(255, 255, 255, 0.82); font-size: 0.83rem; font-weight: 700; }
+    .floor-good { background: rgba(220, 249, 234, 0.72); border-color: rgba(145, 226, 185, 0.88); color: #0B6B3B; }
+    .floor-warn { background: rgba(255, 246, 224, 0.74); border-color: rgba(252, 213, 144, 0.88); color: #8A5300; }
+    .floor-bad  { background: rgba(254, 226, 226, 0.72); border-color: rgba(250, 187, 187, 0.88); color: #9F1D1D; }
+
+    .alert-box {
+      background: linear-gradient(145deg, rgba(254, 226, 226, 0.76) 0%, rgba(255, 240, 240, 0.58) 100%);
+      border: 1.5px solid rgba(249, 176, 176, 0.9); border-radius: var(--radius-md); padding: 14px 16px;
+      color: #881818; font-size: 0.88rem; font-weight: 700; display: flex; align-items: flex-start; gap: 10px; margin-top: 12px;
+    }
+
+    .site-footer {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.64) 0%, rgba(238, 246, 255, 0.48) 100%);
+      backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border-top: 1.5px solid var(--glass-border); padding: 16px 0; margin-top: auto;
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+
+    @media (max-width: 1024px) {
+      .sim-workspace, .calc-grid { grid-template-columns: 1fr; }
+      .sim-stage-card { position: static; }
+      .sim-canvas-wrap { height: 430px; }
+    }
+    @media (max-width: 768px) {
+      .site-header { position: static; }
+      .grid-2, .grid-3, .floor-table, .compact-btn-grid-3, .tabs-bar { grid-template-columns: 1fr; }
+      .sim-camera-row, .compact-btn-grid, .compact-btn-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sim-canvas-wrap { height: 360px; }
+      .hud-pill, .sim-hint-bottom { font-size: 0.70rem; padding: 4px 9px; }
+    }
+  </style>
+  <link rel="stylesheet" href="../shared/academy-theme.css">
+  <script src="../shared/academy-theme.js"></script>
+</head>
+<body>
+  <canvas id="bgAmbientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Official Header (School Metadata + Sport Template Title) -->
+  <header class="site-header">
+    <div class="app-container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round">
+            <circle cx="12" cy="6" r="2.8" fill="#FF7A1A"/>
+            <path d="M7 12l5-2 5 2M12 10v6l-3 5M12 16l3 5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">الگوی پایه شبیه‌ساز ورزشی سه‌بعدی | دبستان پسرانه شهید حاجتمند</h1>
+          <div class="brand-meta">
+            <span class="meta-pill">مدیریت: جناب آقای رحمانی</span>
+            <span class="meta-pill">دبیر تربیت بدنی: آقای شریفی‌زاده</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3 Main Tabs -->
+  <nav class="tabs-shell" aria-label="بخش‌های اصلی">
+    <div class="tabs-bar" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="simulator">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 2.5L3 7.2l9 4.7 9-4.7-9-4.7z" fill="currentColor" fill-opacity="0.22"/><path d="M3 16.8l9 4.7 9-4.7"/><path d="M3 12l9 4.7 9-4.7"/></svg>
+        <span>شبیه‌ساز سه‌بعدی و تمرین</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="theory">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" fill="currentColor" fill-opacity="0.18"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" fill="currentColor" fill-opacity="0.18"/></svg>
+        <span>اصول حرکتی و علمی</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="parents">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fill-opacity="0.20"/><path d="M9.5 12l1.8 1.8 3.6-3.8"/></svg>
+        <span>راهنمای مربی، والدین و ایمنی</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="app-container">
+
+      <!-- ==================== TAB 1: شبیه‌ساز سه‌بعدی و تمرین ==================== -->
+      <section id="tab-simulator" class="tab-panel active" role="tabpanel">
+        <div class="sim-workspace">
+
+          <!-- Right Viewport Column -->
+          <div class="card sim-stage-card">
+            <div class="sim-canvas-wrap" id="simCanvasWrap">
+              <canvas id="simCanvas"></canvas>
+              <div class="sim-overlay-top">
+                <div class="hud-pill">
+                  <span class="sim-status-dot" id="simStatusDot"></span>
+                  <span>چرخش دوربین ۳۶۰° | الگو</span>
+                </div>
+                <div class="hud-pill nums" id="simPatternBadge">حالت: آماده ورزشی</div>
+              </div>
+              <button class="sim-play-fab" id="playPauseBtn" type="button" aria-label="توقف موقت" title="توقف موقت">
+                <svg id="playPauseIcon" width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/>
+                </svg>
+              </button>
+              <div class="sim-hint-bottom">کلیدهای جهت‌نما یا لمس کف زمین برای حرکت | Space: اجرای حرکت</div>
+              <div class="sim-offline-fallback" id="simFallback">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1D6FE8" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+                <h3>بارگذاری موتور سه‌بعدی نیازمند فایل‌های local یا اینترنت است</h3>
+                <p style="font-size:0.86rem;color:var(--muted);">مسیر محلی <code>../vendor/</code> یا دسترسی اینترنت را بررسی کنید؛ تب‌های آموزشی و راهنما فعال هستند.</p>
+              </div>
+            </div>
+
+            <div class="sim-camera-row" id="cameraPresets">
+              <button class="btn btn-soft active-chip" data-cam="free">نمای آزاد</button>
+              <button class="btn btn-soft" data-cam="front">روبه‌رو</button>
+              <button class="btn btn-soft" data-cam="feet">نمای نزدیک پاها</button>
+              <button class="btn btn-soft" data-cam="upper">نمای نزدیک دست و بالاتنه</button>
+            </div>
+
+            <div class="active-lesson-bar" id="activeLessonBar">
+              <div class="lesson-bar-main">
+                <span class="lesson-bar-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l2.2 5.4L20 10l-5.8 1.6L12 17l-2.2-5.4L4 10l5.8-1.6L12 3z" fill="currentColor" fill-opacity="0.24"/></svg>
+                </span>
+                <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;flex:1;">
+                  <span class="lesson-bar-title" id="activeLessonTitle">الگوی آماده و استاندارد ورزشی (آماده اتصال به رشته جدید)</span>
+                  <span class="lesson-bar-desc" id="activeLessonDesc">تنفس و پلک‌زدن طبیعی همراه با کنترل کیبورد و لمس زمین و سایه تماسی پویا.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left Controls Column -->
+          <div class="sim-controls-col">
+
+            <!-- ۱. الگوهای پایه حرکت (آماده برای توسعه رشته‌های جدید) -->
+            <div class="card">
+              <div class="section-head" style="margin-bottom:8px;">
+                <h2 class="section-title">
+                  <span class="title-icon-badge tib-indigo" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19h5v-5h5v-5h6"/></svg>
+                  </span>
+                  <span>الگوهای آماده حرکت (دموی پایه)</span>
+                </h2>
+                <span class="section-tag">AthleteRig API</span>
+              </div>
+              <div class="compact-btn-grid" id="actionModeList">
+                <button class="btn btn-soft active-chip" data-action="idle">آماده (تنفس و پلک طبیعی)</button>
+                <button class="btn btn-soft" data-action="run">دویدن نرم (مفاصل ۳ محوره)</button>
+                <button class="btn btn-soft" data-action="strike">ضربه / پرتاب موفق + جرقه</button>
+                <button class="btn btn-soft" data-action="error_landing">خطای فرود سخت + موج شوک</button>
+              </div>
+            </div>
+
+            <!-- ۲. انتخاب محیط ورزشی -->
+            <div class="card">
+              <div class="section-head" style="margin-bottom:7px;">
+                <h2 class="section-title">
+                  <span class="title-icon-badge tib-green" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/></svg>
+                  </span>
+                  <span>تغییر محیط و نورپردازی صحنه</span>
+                </h2>
+              </div>
+              <div class="compact-btn-grid-3" id="envSelector">
+                <button class="btn btn-soft active-chip" data-env="gym">سالن سرپوشیده</button>
+                <button class="btn btn-soft" data-env="field">زمین چمن روباز</button>
+                <button class="btn btn-soft" data-env="minimal">فضای تمرینی ساده</button>
+              </div>
+            </div>
+
+            <!-- ۳. سفارشی‌سازی سریع رنگ لباس -->
+            <div class="card">
+              <div class="section-head" style="margin-bottom:7px;">
+                <h2 class="section-title">
+                  <span class="title-icon-badge tib-amber" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="8" fill="currentColor" fill-opacity="0.2"/></svg>
+                  </span>
+                  <span>رنگ لباس و کفش ورزشی</span>
+                </h2>
+              </div>
+              <div class="compact-btn-grid-4" id="kitSelector">
+                <button class="btn btn-soft active-chip" data-kit="blue">آبی</button>
+                <button class="btn btn-soft" data-kit="red">قرمز</button>
+                <button class="btn btn-soft" data-kit="green">سبز</button>
+                <button class="btn btn-soft" data-kit="gold">طلایی</button>
+              </div>
+            </div>
+
+            <!-- ۴. کنترل حرکت، دوربین و ابزارهای کمکی -->
+            <div class="card">
+              <div class="section-head" style="margin-bottom:8px;">
+                <h2 class="section-title">
+                  <span class="title-icon-badge tib-blue" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  </span>
+                  <span>ابزارهای الگو و کنترل لمسی</span>
+                </h2>
+                <span class="section-tag nums" id="sceneObjectBadge">اشیا: -- / ۲۰۰</span>
+              </div>
+
+              <div class="compact-btn-grid" style="margin-bottom:6px;">
+                <button class="btn btn-soft" id="speedSlowBtn">سرعت آهسته ۰٫۵x</button>
+                <button class="btn btn-soft active-chip" id="speedNormalBtn">سرعت عادی ۱x</button>
+                <button class="toggle-btn" id="toggleJointsBtn">
+                  <span>هایلایت مفاصل</span>
+                  <span class="toggle-indicator"></span>
+                </button>
+                <button class="toggle-btn on" id="toggleFollowBtn">
+                  <span>دنبال‌کردن نرم دوربین</span>
+                  <span class="toggle-indicator"></span>
+                </button>
+                <button class="toggle-btn on" id="toggleVfxBtn">
+                  <span>جرقه برخورد و موج کف</span>
+                  <span class="toggle-indicator"></span>
+                </button>
+                <button class="toggle-btn on" id="toggleAudioBtn">
+                  <span>صدای بازخورد</span>
+                  <span class="toggle-indicator"></span>
+                </button>
+              </div>
+
+              <div class="dpad-bar">
+                <div class="dpad-keys" aria-label="کنترل حرکت لمسی">
+                  <button class="btn btn-soft" id="padUpBtn" title="جلو">▲</button>
+                  <button class="btn btn-soft" id="padDownBtn" title="عقب">▼</button>
+                  <button class="btn btn-soft" id="padLeftBtn" title="چپ">◀</button>
+                  <button class="btn btn-soft" id="padRightBtn" title="راست">▶</button>
+                </div>
+                <button class="btn btn-soft" id="resetPosBtn">بازگشت به مرکز صحنه</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: اصول حرکتی و علمی ==================== -->
+      <section id="tab-theory" class="tab-panel" role="tabpanel">
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">
+              <span class="title-icon-badge tib-amber" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <span>اصول بیومکانیکی مشترک ورزش‌های پایه</span>
+            </h2>
+            <span class="section-tag">قالب قابل توسعه برای هر رشته</span>
+          </div>
+          <div class="grid-4">
+            <article class="rule-card">
+              <h3 class="rule-title">۱. تعادل لگن و ستون فقرات</h3>
+              <p class="rule-desc">ثبات کمر و لگن در مفاصل مرکزی پایه اجرای دقیق ضربه، پرش و دویدن است.</p>
+            </article>
+            <article class="rule-card">
+              <h3 class="rule-title">۲. زانوی نرم هنگام فرود</h3>
+              <p class="rule-desc">خم‌شدن کنترل‌شده زانو و مچ پا ضربه زمین را جذب کرده و از آسیب مفاصل رشد جلوگیری می‌کند.</p>
+            </article>
+            <article class="rule-card">
+              <h3 class="rule-title">۳. هماهنگی چشم، دست و پا</h3>
+              <p class="rule-desc">گردن و شانه‌ها متناسب با مسیر توپ یا وسیله ورزشی با زوایای روان هدایت می‌شوند.</p>
+            </article>
+            <article class="rule-card">
+              <h3 class="rule-title">۴. تنفس و ریتم حرکت</h3>
+              <p class="rule-desc">هماهنگی دم و بازدم با الگوی حرکتی، تمرکز و استقامت دانش‌آموز را پایدار نگه می‌دارد.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: راهنمای مربی، والدین و ایمنی ==================== -->
+      <section id="tab-parents" class="tab-panel" role="tabpanel">
+        <div class="section-block">
+          <div class="section-head">
+            <h2 class="section-title">
+              <span class="title-icon-badge tib-blue" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <span>محاسبه‌گر فضای ایمن تمرین بر اساس قد</span>
+            </h2>
+          </div>
+
+          <div class="calc-box">
+            <div class="calc-grid">
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <label for="heightSlider" style="font-size:0.92rem;font-weight:800;">قد دانش‌آموز (۱۱۵ تا ۱۷۵ سانتی‌متر):</label>
+                  <span class="nums" id="heightValueDisplay" style="font-size:1.05rem;font-weight:800;color:var(--primary);">۱۳۵ سانتی‌متر</span>
+                </div>
+                <input id="heightSlider" class="range-slider" type="range" min="110" max="175" step="1" value="135">
+              </div>
+              <div class="calc-results nums">
+                <div class="calc-metric">
+                  <div class="calc-metric-val" id="safeRadiusOutput">۲۱۰ سانتی‌متر</div>
+                  <div class="calc-metric-lbl">شعاع آزاد پیشنهادی اطراف بدن</div>
+                </div>
+                <div class="calc-metric">
+                  <div class="calc-metric-val" id="ceilingHeightOutput" style="color:var(--success-dark);">۲۲۵ سانتی‌متر</div>
+                  <div class="calc-metric-lbl">حداقل ارتفاع سقف (قد + ۹۰)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="card">
+            <h3 class="rule-title">استاندارد سطح و ایمنی مشترک رشته‌های پایه</h3>
+            <div class="floor-table">
+              <div class="floor-item floor-good">مناسب: پارکت استاندارد، چمن طبیعی/مصنوعی سالم و مت فوم</div>
+              <div class="floor-item floor-warn">محدود: آسفالت صاف فقط با کفش ورزشی ضربه‌گیر</div>
+              <div class="floor-item floor-bad">نامناسب: سطح لغزنده، خیس یا دارای موانع نوک‌تیز</div>
+            </div>
+            <div class="alert-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" style="flex-shrink:0;margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>در صورت بروز درد نقطه‌ای استخوان ساق، درد تیز زانو/مچ یا سرگیجه، تمرین فوراً متوقف شود.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="app-container footer-inner">
+      <span>دبستان پسرانه شهید حاجتمند</span>
+      <span>مدیریت: جناب آقای رحمانی | دبیر تربیت بدنی: آقای شریفی‌زاده</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function toFaDigits(val) {
+        var map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(val).replace(/\d/g, function (d) { return map[Number(d)]; });
+      }
+
+      /* ================= Independent App State & UI Controls ================= */
+      var isSimulatorVisible = true;
+      var resizeSimulator = function () {};
+      var simPlaying = true;
+      var simSpeed = 1.0;
+      var activeAction = 'idle';
+      var activeEnv = 'gym';
+      var followCam = true;
+      var showVfx = true;
+      var audioEnabled = true;
+
+      var ACTION_INFO = {
+        idle: {
+          badge: 'حالت: آماده ورزشی',
+          title: 'الگوی آماده ورزشی (تنفس و پلک طبیعی)',
+          desc: 'ستون فقرات متعادل، تنفس ملایم در حالت توقف/آماده و پاسخ فوری به کلیدهای جهت‌نما و لمس زمین.',
+          isError: false
+        },
+        run: {
+          badge: 'حالت: دویدن نرم',
+          title: 'الگوی دویدن ورزشی (چرخش همزمان مفاصل X/Y/Z)',
+          desc: 'حرکت هماهنگ ران، زانو، مچ پا، تاب مخالف دست‌ها و چرخش نرم کمر همراه با سایه تماسی پویا.',
+          isError: false
+        },
+        strike: {
+          badge: 'حالت: ضربه / حرکت موفق',
+          title: 'الگوی ضربه و پرتاب ورزشی + افکت جرقه برخورد',
+          desc: 'چابکی بالاتنه و پا به همراه ذرات درخشان برخورد موفق و لرزش بسیار خفیف صحنه.',
+          isError: false
+        },
+        error_landing: {
+          badge: 'حالت: خطای فرود سخت',
+          title: 'شبیه‌ساز خطای فرود با زانوی قفل + موج شوک قرمز',
+          desc: 'نمایش حالت چهره اخمو، موج ضربه قرمز روی کف و لرزش کوتاه دوربین برای آموزش پیشگیری از آسیب.',
+          isError: true
+        }
+      };
+
+      var KIT_PRESETS = {
+        blue:  { jerseyColor: '#1D6FE8', jerseySideColor: '#144088', jerseyAccentColor: '#FF7A1A', shortsColor: '#1B2D4E', shortsStripeColor: '#FF7A1A', sockStripeColor1: '#1D6FE8', shoeColor: '#1D6FE8', shoeAccentColor: '#FF7A1A' },
+        red:   { jerseyColor: '#DC2626', jerseySideColor: '#991B1B', jerseyAccentColor: '#FBBF24', shortsColor: '#1F2937', shortsStripeColor: '#FBBF24', sockStripeColor1: '#DC2626', shoeColor: '#DC2626', shoeAccentColor: '#FBBF24' },
+        green: { jerseyColor: '#16A34A', jerseySideColor: '#166534', jerseyAccentColor: '#FACC15', shortsColor: '#0F2937', shortsStripeColor: '#22C55E', sockStripeColor1: '#16A34A', shoeColor: '#15803D', shoeAccentColor: '#FACC15' },
+        gold:  { jerseyColor: '#F59E0B', jerseySideColor: '#B45309', jerseyAccentColor: '#1E293B', shortsColor: '#1E293B', shortsStripeColor: '#F59E0B', sockStripeColor1: '#D97706', shoeColor: '#D97706', shoeAccentColor: '#1E293B' }
+      };
+
+      // Tabs
+      var tabButtons = document.querySelectorAll('.tab-btn');
+      var tabPanels = document.querySelectorAll('.tab-panel');
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.dataset.tab;
+          tabButtons.forEach(function (b) {
+            var active = (b === btn);
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          tabPanels.forEach(function (panel) {
+            panel.classList.toggle('active', panel.id === 'tab-' + target);
+          });
+          isSimulatorVisible = (target === 'simulator');
+          if (isSimulatorVisible) resizeSimulator();
+        });
+      });
+
+      // Parents Safe Space Calculator
+      var heightSlider = document.getElementById('heightSlider');
+      var heightDisplay = document.getElementById('heightValueDisplay');
+      var safeRadiusOutput = document.getElementById('safeRadiusOutput');
+      var ceilingOutput = document.getElementById('ceilingHeightOutput');
+      function updateCalculator() {
+        if (!heightSlider) return;
+        var h = parseInt(heightSlider.value, 10);
+        var radiusCm = Math.round((h + 75) / 5) * 5;
+        var ceilCm = h + 90;
+        if (heightDisplay) heightDisplay.textContent = toFaDigits(h) + ' سانتی‌متر';
+        if (safeRadiusOutput) safeRadiusOutput.textContent = toFaDigits(radiusCm) + ' سانتی‌متر';
+        if (ceilingOutput) ceilingOutput.textContent = toFaDigits(ceilCm) + ' سانتی‌متر';
+      }
+      if (heightSlider) {
+        heightSlider.addEventListener('input', updateCalculator);
+        updateCalculator();
+      }
+
+      // Web Audio feedback
+      var audioCtx = null;
+      function playFeedbackSound(isError) {
+        if (!audioEnabled) return;
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          var now = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = isError ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(isError ? 210 : 520, now);
+          osc.frequency.exponentialRampToValueAtTime(isError ? 95 : 190, now + 0.05);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.055);
+        } catch (e) {}
+      }
+
+      // Action UI sync
+      var patternBadge = document.getElementById('simPatternBadge');
+      var lessonBar = document.getElementById('activeLessonBar');
+      var lessonTitle = document.getElementById('activeLessonTitle');
+      var lessonDesc = document.getElementById('activeLessonDesc');
+      var onActionChange = function () {};
+
+      function selectAction(actionId) {
+        if (!ACTION_INFO[actionId]) return;
+        activeAction = actionId;
+        document.querySelectorAll('#actionModeList .btn').forEach(function (b) {
+          b.classList.remove('active-chip', 'active-error');
+          if (b.dataset.action === actionId) {
+            b.classList.add(ACTION_INFO[actionId].isError ? 'active-error' : 'active-chip');
+          }
+        });
+        var info = ACTION_INFO[actionId];
+        if (patternBadge) patternBadge.textContent = info.badge;
+        if (lessonTitle) lessonTitle.textContent = info.title;
+        if (lessonDesc) lessonDesc.textContent = info.desc;
+        if (lessonBar) lessonBar.classList.toggle('is-error', info.isError);
+        onActionChange(actionId);
+      }
+      document.querySelectorAll('#actionModeList .btn').forEach(function (b) {
+        b.addEventListener('click', function () { selectAction(b.dataset.action); });
+      });
+
+      // Play/Pause floating icon button
+      var playBtn = document.getElementById('playPauseBtn');
+      var playIcon = document.getElementById('playPauseIcon');
+      var statusDot = document.getElementById('simStatusDot');
+      if (playBtn && statusDot) {
+        playBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+        playBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          simPlaying = !simPlaying;
+          var lbl = simPlaying ? 'توقف موقت' : 'ادامه حرکت';
+          playBtn.setAttribute('aria-label', lbl);
+          playBtn.setAttribute('title', lbl);
+          playBtn.classList.toggle('is-paused', !simPlaying);
+          if (playIcon) {
+            playIcon.innerHTML = simPlaying
+              ? '<rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/>'
+              : '<polygon points="8,4.5 20,12 8,19.5"/>';
+          }
+          statusDot.style.background = simPlaying ? '#16B364' : '#FF7A1A';
+        });
+      }
+
+      /* ================= Animated Luminous Backdrop ================= */
+      function initAmbientBackdrop() {
+        var bgCanvas = document.getElementById('bgAmbientCanvas');
+        if (!bgCanvas) return;
+        var ctx = bgCanvas.getContext('2d');
+        if (!ctx) return;
+
+        function makeGlowSprite(size, c0, c1, c2, stop) {
+          var off = document.createElement('canvas');
+          off.width = size; off.height = size;
+          var octx = off.getContext('2d');
+          var half = size * 0.5;
+          var g = octx.createRadialGradient(half, half, 0, half, half, half);
+          g.addColorStop(0, c0); g.addColorStop(stop, c1); g.addColorStop(1, c2);
+          octx.fillStyle = g; octx.fillRect(0, 0, size, size);
+          return off;
+        }
+        var auraSprites = [
+          makeGlowSprite(160, 'rgba(29,111,232,0.52)', 'rgba(29,111,232,0.18)', 'rgba(29,111,232,0)', 0.46),
+          makeGlowSprite(160, 'rgba(6,182,212,0.50)',  'rgba(6,182,212,0.18)',  'rgba(6,182,212,0)',  0.46),
+          makeGlowSprite(160, 'rgba(16,185,129,0.44)', 'rgba(16,185,129,0.15)', 'rgba(16,185,129,0)', 0.46),
+          makeGlowSprite(160, 'rgba(255,122,26,0.42)', 'rgba(255,122,26,0.14)', 'rgba(255,122,26,0)', 0.45)
+        ];
+        var sparkSprites = [
+          makeGlowSprite(56, 'rgba(255,255,255,1)', 'rgba(2,132,199,0.82)',  'rgba(2,132,199,0)',  0.34),
+          makeGlowSprite(56, 'rgba(255,255,255,1)', 'rgba(249,115,22,0.80)', 'rgba(249,115,22,0)', 0.34),
+          makeGlowSprite(56, 'rgba(255,255,255,1)', 'rgba(16,185,129,0.78)', 'rgba(16,185,129,0)', 0.34)
+        ];
+
+        var vw = window.innerWidth, vh = window.innerHeight;
+        function resizeBg() {
+          vw = Math.max(320, window.innerWidth);
+          vh = Math.max(320, window.innerHeight);
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          bgCanvas.width = Math.round(vw * dpr);
+          bgCanvas.height = Math.round(vh * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeBg();
+        window.addEventListener('resize', resizeBg);
+
+        var auras = Array.from({ length: 6 }, function (_, i) {
+          return {
+            x: ((i + 0.5) / 6) * vw, y: ((i * 0.37) % 1) * vh,
+            vx: (i % 2 === 0 ? 1 : -1) * (34 + (i % 3) * 12),
+            vy: (i % 3 === 0 ? -1 : 1) * (22 + (i % 4) * 8),
+            r: 220 + (i % 3) * 55, sprite: auraSprites[i % auraSprites.length], phase: i * 1.1
+          };
+        });
+        var sparks = Array.from({ length: 36 }, function (_, i) {
+          return {
+            x: Math.random() * vw, y: Math.random() * vh,
+            vx: (Math.random() - 0.5) * 48, vy: -(22 + Math.random() * 34),
+            size: 22 + Math.random() * 24, coreR: 2.2 + Math.random() * 2.4,
+            sprite: sparkSprites[i % sparkSprites.length],
+            phase: Math.random() * Math.PI * 2, freq: 1.7 + Math.random() * 1.8, alphaBase: 0.65 + Math.random() * 0.30
+          };
+        });
+
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var lastT = performance.now(), clock = 0;
+        function renderBg(now) {
+          if (!reduceMotion) requestAnimationFrame(renderBg);
+          if (document.hidden) { lastT = now; return; }
+          var dt = Math.min((now - lastT) / 1000, 0.05);
+          lastT = now; clock += dt;
+          ctx.clearRect(0, 0, vw, vh);
+          for (var i = 0; i < auras.length; i++) {
+            var a = auras[i];
+            if (!reduceMotion) {
+              a.x += (a.vx + Math.sin(clock * 0.5 + a.phase) * 16) * dt;
+              a.y += (a.vy + Math.cos(clock * 0.4 + a.phase) * 14) * dt;
+              var pad = a.r * 0.6;
+              if (a.x < -pad) a.x = vw + pad; else if (a.x > vw + pad) a.x = -pad;
+              if (a.y < -pad) a.y = vh + pad; else if (a.y > vh + pad) a.y = -pad;
+            }
+            ctx.drawImage(a.sprite, a.x - a.r, a.y - a.r, a.r * 2, a.r * 2);
+          }
+          for (var sIdx = 0; sIdx < sparks.length; sIdx++) {
+            var s = sparks[sIdx];
+            if (!reduceMotion) {
+              s.x += (s.vx + Math.sin(clock + s.phase) * 14) * dt;
+              s.y += s.vy * dt;
+              if (s.x < -28) s.x = vw + 28; else if (s.x > vw + 28) s.x = -28;
+              if (s.y < -28) { s.y = vh + 28; s.x = Math.random() * vw; }
+            }
+            var pulse = 0.65 + 0.35 * Math.sin(clock * s.freq + s.phase);
+            ctx.globalAlpha = s.alphaBase * pulse;
+            ctx.drawImage(s.sprite, s.x - s.size * 0.5, s.y - s.size * 0.5, s.size, s.size);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.coreR, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(renderBg);
+      }
+      initAmbientBackdrop();
+
+      /* ================= Hybrid Loader (../vendor/ -> Online CDN -> ./athlete-rig.js) ================= */
+      var canvas = document.getElementById('simCanvas');
+      var wrap = document.getElementById('simCanvasWrap');
+      var fallback = document.getElementById('simFallback');
+
+      function showSimFallback() {
+        if (fallback) fallback.style.display = 'flex';
+      }
+
+      function loadScriptSequential(urls, isReady, onSuccess, onFailure) {
+        var idx = 0;
+        function tryNext() {
+          if (isReady()) { onSuccess(); return; }
+          if (idx >= urls.length) { onFailure(); return; }
+          var src = urls[idx++];
+          var isRemote = /^https?:\/\//i.test(src);
+          var script = document.createElement('script');
+          script.src = src;
+          script.async = false;
+          var settled = false;
+          var timer = isRemote ? setTimeout(function () {
+            if (settled) return;
+            settled = true; script.remove(); tryNext();
+          }, 7000) : null;
+          script.onload = function () {
+            if (settled) return;
+            settled = true; if (timer) clearTimeout(timer);
+            if (isReady()) onSuccess(); else { script.remove(); tryNext(); }
+          };
+          script.onerror = function () {
+            if (settled) return;
+            settled = true; if (timer) clearTimeout(timer);
+            script.remove(); tryNext();
+          };
+          document.head.appendChild(script);
+        }
+        tryNext();
+      }
+
+      function bootSimulator() {
+        loadScriptSequential(
+          [
+            '../vendor/three.min.js',
+            'https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js',
+            'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.147.0/three.min.js',
+            'https://unpkg.com/three@0.147.0/three.min.js'
+          ],
+          function () { return typeof window.THREE !== 'undefined'; },
+          function () {
+            loadScriptSequential(
+              [
+                '../vendor/OrbitControls.js',
+                'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js',
+                'https://fastly.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js',
+                'https://unpkg.com/three@0.147.0/examples/js/controls/OrbitControls.js'
+              ],
+              function () { return typeof window.THREE !== 'undefined' && typeof window.THREE.OrbitControls !== 'undefined'; },
+              function () {
+                loadScriptSequential(
+                  ['./athlete-rig.js'],
+                  function () { return typeof window.createAthleteCharacter === 'function'; },
+                  function () {
+                    try { init3DScene(); } catch (err) { console.error('Template 3D init error:', err); showSimFallback(); }
+                  },
+                  showSimFallback
+                );
+              },
+              showSimFallback
+            );
+          },
+          showSimFallback
+        );
+      }
+
+      /* ================= Lightweight Modular 3D Sports Template ================= */
+      function init3DScene() {
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.04;
+
+        var scene = new THREE.Scene();
+        var bgColorCurrent = new THREE.Color('#D5E8F7');
+        var bgColorGoal = new THREE.Color('#D5E8F7');
+        var fogColorGoal = new THREE.Color('#DCE8F2');
+        scene.background = bgColorCurrent;
+        scene.fog = new THREE.Fog('#DCE8F2', 11, 25);
+
+        var camera = new THREE.PerspectiveCamera(42, (wrap.clientWidth || 640) / (wrap.clientHeight || 420), 0.08, 36);
+        var controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.08;
+        controls.enablePan = false;
+        controls.minDistance = 0.85;
+        controls.maxDistance = 6.0;
+        controls.minPolarAngle = 0.14;
+        controls.maxPolarAngle = Math.PI / 2 - 0.04;
+
+        var CAM_PRESETS = {
+          free:  { offset: new THREE.Vector3(1.94, 1.28, 2.52), targetOffset: new THREE.Vector3(0, 0.78, 0) },
+          front: { offset: new THREE.Vector3(0.0,  0.98, 2.58), targetOffset: new THREE.Vector3(0, 0.76, 0) },
+          feet:  { offset: new THREE.Vector3(1.36, 0.34, 0.34), targetOffset: new THREE.Vector3(0, 0.22, 0.03) },
+          upper: { offset: new THREE.Vector3(0.88, 0.94, 0.96), targetOffset: new THREE.Vector3(0, 0.84, 0.05) }
+        };
+        var activePreset = CAM_PRESETS.free;
+        var camTransition = false;
+        var camGoalPos = CAM_PRESETS.free.offset.clone();
+        var camGoalTarget = CAM_PRESETS.free.targetOffset.clone();
+        var camTrackX = 0, camTrackZ = 0;
+        camera.position.copy(camGoalPos);
+        controls.target.copy(camGoalTarget);
+        controls.update();
+
+        controls.addEventListener('start', function () { camTransition = false; });
+
+        // Studio + Cinematic Directional Lighting (Smoothly interpolates per environment)
+        var hemiSkyGoal = new THREE.Color('#DCEEFF');
+        var hemiGroundGoal = new THREE.Color('#BA8852');
+        var sunColorGoal = new THREE.Color('#FFF0D4');
+        var hemiIntensityGoal = 0.56;
+        var sunIntensityGoal = 1.22;
+
+        var hemiLight = new THREE.HemisphereLight('#DCEEFF', '#BA8852', 0.56);
+        scene.add(hemiLight);
+
+        var sunLight = new THREE.DirectionalLight('#FFF0D4', 1.22);
+        sunLight.position.set(4.0, 5.2, 2.8);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.set(1024, 1024);
+        sunLight.shadow.camera.near = 1.2;
+        sunLight.shadow.camera.far = 14;
+        sunLight.shadow.camera.left = -3.4;
+        sunLight.shadow.camera.right = 3.4;
+        sunLight.shadow.camera.top = 3.2;
+        sunLight.shadow.camera.bottom = -2.8;
+        sunLight.shadow.bias = -0.0004;
+        sunLight.shadow.normalBias = 0.015;
+        scene.add(sunLight);
+
+        var fillLight = new THREE.DirectionalLight('#C2DCFA', 0.34);
+        fillLight.position.set(-3.4, 2.8, 2.0);
+        scene.add(fillLight);
+
+        var rimLight = new THREE.DirectionalLight('#FFE5BC', 0.40);
+        rimLight.position.set(-1.2, 3.1, -3.2);
+        scene.add(rimLight);
+
+        /* ================= Switchable Environment Textures & Lightweight Props ================= */
+        function buildFloorTextures(type) {
+          var c = document.createElement('canvas');
+          c.width = 512; c.height = 512;
+          var ctx = c.getContext('2d');
+
+          if (type === 'gym') {
+            var shades = ['#BF8A4E', '#C9965B', '#B37E43', '#D19E63'];
+            for (var r = 0; r < 16; r++) {
+              var y = r * 32;
+              var off = (r % 2) * 64;
+              for (var col = -1; col < 5; col++) {
+                ctx.fillStyle = shades[(r * 3 + col + 4) & 3];
+                ctx.fillRect(col * 128 + off, y, 128, 32);
+                ctx.strokeStyle = 'rgba(72,40,14,0.32)';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(col * 128 + off + 1, y + 1, 126, 30);
+              }
+            }
+          } else if (type === 'field') {
+            for (var band = 0; band < 8; band++) {
+              ctx.fillStyle = (band % 2 === 0) ? '#3A8E46' : '#31803D';
+              ctx.fillRect(0, band * 64, 512, 64);
+            }
+            ctx.fillStyle = 'rgba(255,255,255,0.035)';
+            for (var s = 0; s < 3500; s++) ctx.fillRect((s * 79) % 512, (s * 137) % 512, 2, 2);
+          } else {
+            ctx.fillStyle = '#E6EFF8';
+            ctx.fillRect(0, 0, 512, 512);
+            ctx.strokeStyle = 'rgba(29,111,232,0.09)';
+            ctx.lineWidth = 2;
+            for (var g = 0; g <= 512; g += 64) {
+              ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, 512); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(0, g); ctx.lineTo(512, g); ctx.stroke();
+            }
+          }
+          var tex = new THREE.CanvasTexture(c);
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(5, 5);
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        function buildSkyDomeTex(topHex, midHex, botHex) {
+          var c = document.createElement('canvas');
+          c.width = 32; c.height = 256;
+          var ctx = c.getContext('2d');
+          var g = ctx.createLinearGradient(0, 0, 0, 256);
+          g.addColorStop(0.0, topHex);
+          g.addColorStop(0.55, midHex);
+          g.addColorStop(1.0, botHex);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 32, 256);
+          var t = new THREE.CanvasTexture(c);
+          t.encoding = THREE.sRGBEncoding;
+          return t;
+        }
+
+        var FLOOR_TEXTURES = {
+          gym: buildFloorTextures('gym'),
+          field: buildFloorTextures('field'),
+          minimal: buildFloorTextures('minimal')
+        };
+
+        var floorMat = new THREE.MeshStandardMaterial({ map: FLOOR_TEXTURES.gym, roughness: 0.42, metalness: 0.04 });
+        var floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), floorMat);
+        floorMesh.rotation.x = -Math.PI / 2;
+        floorMesh.receiveShadow = true;
+        scene.add(floorMesh);
+
+        var centerCircleMat = new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.6, side: THREE.DoubleSide });
+        var courtCircle = new THREE.Mesh(new THREE.RingGeometry(1.05, 1.10, 56), centerCircleMat);
+        courtCircle.rotation.x = -Math.PI / 2;
+        courtCircle.position.y = 0.0018;
+        courtCircle.receiveShadow = true;
+        scene.add(courtCircle);
+
+        // Open Sky Dome Backdrop (visible in 'field' & 'minimal' environments -> 1 mesh)
+        var skyTexField = buildSkyDomeTex('#4FA3F7', '#A8D8FC', '#FFF1D0');
+        var skyTexMinimal = buildSkyDomeTex('#A7D2FC', '#D6EBFF', '#F3F8FE');
+        var skyDomeMat = new THREE.MeshBasicMaterial({ map: skyTexField, side: THREE.BackSide, fog: false });
+        var skyDome = new THREE.Mesh(new THREE.SphereGeometry(24, 24, 16), skyDomeMat);
+        skyDome.visible = false;
+        scene.add(skyDome);
+
+        // Compact Gym Environment Group (~26 meshes total)
+        var gymEnvGroup = new THREE.Group();
+        scene.add(gymEnvGroup);
+
+        function buildWainscotTex() {
+          var wc = document.createElement('canvas');
+          wc.width = 128; wc.height = 128;
+          var ctx = wc.getContext('2d');
+          ctx.fillStyle = '#B8834D'; ctx.fillRect(0, 0, 128, 128);
+          for (var x = 0; x < 128; x += 16) {
+            ctx.fillStyle = (x % 32 === 0) ? '#C38F59' : '#AE7944';
+            ctx.fillRect(x, 0, 14, 128);
+          }
+          var t = new THREE.CanvasTexture(wc);
+          t.wrapS = THREE.RepeatWrapping; t.repeat.set(8, 1); t.encoding = THREE.sRGBEncoding;
+          return t;
+        }
+        var upperWallMat = new THREE.MeshStandardMaterial({ color: '#EDF2F7', roughness: 0.88 });
+        var wainscotMat = new THREE.MeshStandardMaterial({ map: buildWainscotTex(), roughness: 0.58 });
+        var trimWoodMat = new THREE.MeshStandardMaterial({ color: '#8F5D32', roughness: 0.55 });
+        var winGlassMat = new THREE.MeshBasicMaterial({ map: buildSkyDomeTex('#6AB2F5', '#A9D7FC', '#FFEBC4') });
+        var winFrameMat = new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.5 });
+
+        [
+          { w: 13, x: 0, z: -4.2, ry: 0 },
+          { w: 13, x: 0, z:  5.4, ry: Math.PI },
+          { w: 9.6, x: -6.2, z: 0.6, ry: Math.PI / 2 },
+          { w: 9.6, x:  6.2, z: 0.6, ry: -Math.PI / 2 }
+        ].forEach(function (cfg) {
+          var wg = new THREE.Group();
+          wg.position.set(cfg.x, 0, cfg.z);
+          wg.rotation.y = cfg.ry;
+          var up = new THREE.Mesh(new THREE.PlaneGeometry(cfg.w, 3.0), upperWallMat); up.position.y = 2.7; up.receiveShadow = true;
+          var lo = new THREE.Mesh(new THREE.PlaneGeometry(cfg.w, 1.2), wainscotMat); lo.position.y = 0.6; lo.receiveShadow = true;
+          var rail = new THREE.Mesh(new THREE.BoxGeometry(cfg.w, 0.05, 0.04), trimWoodMat); rail.position.set(0, 1.2, 0.015);
+          wg.add(up, lo, rail);
+          gymEnvGroup.add(wg);
+        });
+
+        [-3.0, 0, 3.0].forEach(function (wx) {
+          var frame = new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.92, 0.04), winFrameMat);
+          frame.position.set(wx, 3.05, -4.18);
+          var glass = new THREE.Mesh(new THREE.PlaneGeometry(1.70, 0.80), winGlassMat);
+          glass.position.set(wx, 3.05, -4.155);
+          gymEnvGroup.add(frame, glass);
+        });
+
+        function setEnvironment(envKey) {
+          activeEnv = envKey;
+          document.querySelectorAll('#envSelector .btn').forEach(function (b) {
+            b.classList.toggle('active-chip', b.dataset.env === envKey);
+          });
+
+          if (envKey === 'gym') {
+            gymEnvGroup.visible = true;
+            skyDome.visible = false;
+            floorMat.map = FLOOR_TEXTURES.gym;
+            floorMat.roughness = 0.42;
+            bgColorGoal.set('#D5E8F7');
+            fogColorGoal.set('#DCE8F2');
+            hemiSkyGoal.set('#DCEEFF');
+            hemiGroundGoal.set('#BA8852');
+            hemiIntensityGoal = 0.56;
+            sunColorGoal.set('#FFF0D4');
+            sunIntensityGoal = 1.22;
+            scene.fog.near = 11; scene.fog.far = 25;
+          } else if (envKey === 'field') {
+            gymEnvGroup.visible = false;
+            skyDome.visible = true;
+            skyDomeMat.map = skyTexField;
+            skyDomeMat.needsUpdate = true;
+            floorMat.map = FLOOR_TEXTURES.field;
+            floorMat.roughness = 0.88;
+            bgColorGoal.set('#BFE2FF');
+            fogColorGoal.set('#CBE6FA');
+            hemiSkyGoal.set('#D8EEFF');
+            hemiGroundGoal.set('#4D7C46');
+            hemiIntensityGoal = 0.68;
+            sunColorGoal.set('#FFF6DC');
+            sunIntensityGoal = 1.32;
+            scene.fog.near = 13; scene.fog.far = 28;
+          } else {
+            gymEnvGroup.visible = false;
+            skyDome.visible = true;
+            skyDomeMat.map = skyTexMinimal;
+            skyDomeMat.needsUpdate = true;
+            floorMat.map = FLOOR_TEXTURES.minimal;
+            floorMat.roughness = 0.72;
+            bgColorGoal.set('#DCECFB');
+            fogColorGoal.set('#E2EEF9');
+            hemiSkyGoal.set('#E6F2FF');
+            hemiGroundGoal.set('#CBD5E1');
+            hemiIntensityGoal = 0.66;
+            sunColorGoal.set('#FFFFFF');
+            sunIntensityGoal = 1.08;
+            scene.fog.near = 12; scene.fog.far = 26;
+          }
+          floorMat.needsUpdate = true;
+        }
+        document.querySelectorAll('#envSelector .btn').forEach(function (b) {
+          b.addEventListener('click', function () { setEnvironment(b.dataset.env); });
+        });
+
+        /* ================= Create Standardized Athlete Character Rig ================= */
+        var athlete = createAthleteCharacter(THREE, { scene: scene, showJoints: false });
+        scene.add(athlete.root);
+
+        /* ================= VFX: Ground Target Ring, Impact Shock Ring, Sparks, Shake ================= */
+        var tapRingMat = new THREE.MeshBasicMaterial({ color: '#0EA5E9', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+        var tapRing = new THREE.Mesh(new THREE.RingGeometry(0.14, 0.18, 32), tapRingMat);
+        tapRing.rotation.x = -Math.PI / 2;
+        tapRing.position.y = 0.005;
+        tapRing.visible = false;
+        scene.add(tapRing);
+        var tapRingLife = 0;
+
+        var shockRingMat = new THREE.MeshBasicMaterial({ color: '#EF4444', transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+        var shockRing = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.21, 36), shockRingMat);
+        shockRing.rotation.x = -Math.PI / 2;
+        shockRing.position.y = 0.006;
+        shockRing.visible = false;
+        scene.add(shockRing);
+        var shockLife = 0;
+
+        function makeSparkTex() {
+          var c = document.createElement('canvas');
+          c.width = 32; c.height = 32;
+          var ctx = c.getContext('2d');
+          var g = ctx.createRadialGradient(16, 16, 1, 16, 16, 15);
+          g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+          g.addColorStop(0.45, 'rgba(255, 190, 60, 0.85)');
+          g.addColorStop(1, 'rgba(255, 122, 26, 0)');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, 32, 32);
+          return new THREE.CanvasTexture(c);
+        }
+
+        var SPARK_COUNT = 26;
+        var sPositions = new Float32Array(SPARK_COUNT * 3);
+        var sVel = Array.from({ length: SPARK_COUNT }, function () { return new THREE.Vector3(); });
+        var sLife = new Float32Array(SPARK_COUNT);
+        for (var si = 0; si < SPARK_COUNT; si++) sPositions[si * 3 + 1] = -10;
+        var sGeo = new THREE.BufferGeometry();
+        sGeo.setAttribute('position', new THREE.BufferAttribute(sPositions, 3));
+        var sMat = new THREE.PointsMaterial({ size: 0.09, map: makeSparkTex(), transparent: true, opacity: 0.92, depthWrite: false });
+        var sparkPoints = new THREE.Points(sGeo, sMat);
+        scene.add(sparkPoints);
+
+        var camShakeLife = 0;
+        var camShakeAmp = 0.011;
+        var shakeOffset = new THREE.Vector3();
+
+        function triggerImpactShake(amp) {
+          camShakeAmp = amp || 0.010;
+          camShakeLife = 1.0;
+        }
+
+        function spawnSparkBurst(worldPos, colorHex, count) {
+          if (!showVfx) return;
+          sMat.color.set(colorHex || '#FF9E2C');
+          var n = Math.min(SPARK_COUNT, count || SPARK_COUNT);
+          for (var i = 0; i < n; i++) {
+            var a = (i / n) * Math.PI * 2 + Math.random() * 0.3;
+            var spd = 0.55 + Math.random() * 0.85;
+            sPositions[i * 3] = worldPos.x;
+            sPositions[i * 3 + 1] = Math.max(0.05, worldPos.y + 0.05);
+            sPositions[i * 3 + 2] = worldPos.z;
+            sVel[i].set(Math.cos(a) * spd, 0.75 + Math.random() * 0.95, Math.sin(a) * spd);
+            sLife[i] = 1.0;
+          }
+          sGeo.attributes.position.needsUpdate = true;
+        }
+
+        function triggerShockRing(worldPos, colorHex) {
+          if (!showVfx) return;
+          shockRingMat.color.set(colorHex || '#EF4444');
+          shockRing.position.set(worldPos.x, 0.006, worldPos.z);
+          shockRing.scale.set(1, 1, 1);
+          shockRingMat.opacity = 0.86;
+          shockRing.visible = true;
+          shockLife = 1.0;
+        }
+
+        // Report total scene object count (< 200 budget)
+        var objCount = 0;
+        scene.traverse(function () { objCount++; });
+        var countBadge = document.getElementById('sceneObjectBadge');
+        if (countBadge) countBadge.textContent = 'اشیا: ' + toFaDigits(objCount) + ' / ۲۰۰';
+
+        /* ================= Keyboard + Touch/Tap Locomotion & Action Controller ================= */
+        var keysHeld = {};
+        var padHeld = { up: false, down: false, left: false, right: false };
+        var posX = 0, posZ = 0, yaw = 0, velX = 0, velZ = 0;
+        var hasMoveTarget = false;
+        var moveTarget = new THREE.Vector3();
+        var actionClock = 0;
+        var impactTmp = new THREE.Vector3();
+        var didStrikeImpact = false;
+        var didErrorLand = false;
+
+        function triggerActionImpulse(mode) {
+          actionClock = 0;
+          didStrikeImpact = false;
+          didErrorLand = false;
+          if (mode === 'strike') {
+            athlete.setExpression('happy');
+          } else if (mode === 'error_landing') {
+            athlete.setExpression('error');
+          } else {
+            athlete.setExpression('neutral');
+          }
+        }
+        onActionChange = triggerActionImpulse;
+
+        window.addEventListener('keydown', function (e) {
+          if (!isSimulatorVisible) return;
+          if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) >= 0) {
+            e.preventDefault();
+          }
+          keysHeld[e.key] = true;
+          if (e.key === ' ' && !e.repeat) {
+            selectAction('strike');
+          }
+        });
+        window.addEventListener('keyup', function (e) { keysHeld[e.key] = false; });
+
+        function bindPadButton(id, dirKey) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          var setFlag = function (val) { padHeld[dirKey] = val; };
+          el.addEventListener('pointerdown', function (e) { e.preventDefault(); setFlag(true); });
+          el.addEventListener('pointerup', function () { setFlag(false); });
+          el.addEventListener('pointerleave', function () { setFlag(false); });
+          el.addEventListener('pointercancel', function () { setFlag(false); });
+        }
+        bindPadButton('padUpBtn', 'up');
+        bindPadButton('padDownBtn', 'down');
+        bindPadButton('padLeftBtn', 'left');
+        bindPadButton('padRightBtn', 'right');
+
+        // Tap/Click directly on 3D floor to walk/run there (distinguishes tap vs Orbit drag)
+        var raycaster = new THREE.Raycaster();
+        var pointerNDC = new THREE.Vector2();
+        var groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+        var tapDown = { x: 0, y: 0, t: 0 };
+
+        canvas.addEventListener('pointerdown', function (e) {
+          tapDown.x = e.clientX;
+          tapDown.y = e.clientY;
+          tapDown.t = performance.now();
+        });
+        canvas.addEventListener('pointerup', function (e) {
+          var dist = Math.hypot(e.clientX - tapDown.x, e.clientY - tapDown.y);
+          var elapsed = performance.now() - tapDown.t;
+          if (dist < 7 && elapsed < 320) {
+            var rect = canvas.getBoundingClientRect();
+            pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(pointerNDC, camera);
+            if (raycaster.ray.intersectPlane(groundPlane, moveTarget)) {
+              moveTarget.x = THREE.MathUtils.clamp(moveTarget.x, -3.2, 3.2);
+              moveTarget.z = THREE.MathUtils.clamp(moveTarget.z, -3.2, 3.2);
+              hasMoveTarget = true;
+              tapRing.position.set(moveTarget.x, 0.005, moveTarget.z);
+              tapRing.scale.set(1, 1, 1);
+              tapRingMat.opacity = 0.90;
+              tapRing.visible = true;
+              tapRingLife = 1.0;
+              playFeedbackSound(false);
+            }
+          }
+        });
+
+        // Camera preset buttons & tools
+        document.querySelectorAll('#cameraPresets .btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#cameraPresets .btn').forEach(function (b) { b.classList.remove('active-chip'); });
+            btn.classList.add('active-chip');
+            var preset = CAM_PRESETS[btn.dataset.cam];
+            if (preset) {
+              activePreset = preset;
+              camGoalPos.copy(preset.offset).setX(preset.offset.x + posX).setZ(preset.offset.z + posZ);
+              camGoalTarget.copy(preset.targetOffset).setX(preset.targetOffset.x + posX).setZ(preset.targetOffset.z + posZ);
+              camTrackX = posX;
+              camTrackZ = posZ;
+              camTransition = true;
+            }
+          });
+        });
+
+        var slowBtn = document.getElementById('speedSlowBtn');
+        var normBtn = document.getElementById('speedNormalBtn');
+        slowBtn.addEventListener('click', function () { simSpeed = 0.5; slowBtn.classList.add('active-chip'); normBtn.classList.remove('active-chip'); });
+        normBtn.addEventListener('click', function () { simSpeed = 1.0; normBtn.classList.add('active-chip'); slowBtn.classList.remove('active-chip'); });
+
+        document.getElementById('toggleJointsBtn').addEventListener('click', function () {
+          var next = !this.classList.contains('on');
+          this.classList.toggle('on', next);
+          athlete.setJointHighlights(next);
+        });
+        document.getElementById('toggleFollowBtn').addEventListener('click', function () {
+          followCam = !followCam;
+          this.classList.toggle('on', followCam);
+        });
+        document.getElementById('toggleVfxBtn').addEventListener('click', function () {
+          showVfx = !showVfx;
+          this.classList.toggle('on', showVfx);
+          if (!showVfx) { shockRing.visible = false; }
+        });
+        document.getElementById('toggleAudioBtn').addEventListener('click', function () {
+          audioEnabled = !audioEnabled;
+          this.classList.toggle('on', audioEnabled);
+        });
+        document.getElementById('resetPosBtn').addEventListener('click', function () {
+          posX = 0; posZ = 0; velX = 0; velZ = 0; yaw = 0; hasMoveTarget = false;
+          camTrackX = 0; camTrackZ = 0;
+          athlete.resetPose();
+          camGoalPos.copy(activePreset.offset);
+          camGoalTarget.copy(activePreset.targetOffset);
+          camTransition = true;
+        });
+
+        document.querySelectorAll('#kitSelector .btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#kitSelector .btn').forEach(function (b) { b.classList.remove('active-chip'); });
+            btn.classList.add('active-chip');
+            if (KIT_PRESETS[btn.dataset.kit]) athlete.setColors(KIT_PRESETS[btn.dataset.kit]);
+          });
+        });
+
+        /* ================= Animation Loop (Smooth Multi-Axis Kinematics) ================= */
+        var lastTime = performance.now();
+        var stridePhase = 0;
+
+        function animate(now) {
+          requestAnimationFrame(animate);
+          if (!isSimulatorVisible) { lastTime = now; return; }
+
+          var dt = Math.min((now - lastTime) / 1000, 0.05);
+          lastTime = now;
+          var simDt = simPlaying ? dt * simSpeed : 0;
+          actionClock += simDt;
+
+          // Smooth environment light & fog interpolation
+          var envLerp = 1 - Math.exp(-dt * 4.5);
+          bgColorCurrent.lerp(bgColorGoal, envLerp);
+          scene.fog.color.lerp(fogColorGoal, envLerp);
+          hemiLight.color.lerp(hemiSkyGoal, envLerp);
+          hemiLight.groundColor.lerp(hemiGroundGoal, envLerp);
+          hemiLight.intensity += (hemiIntensityGoal - hemiLight.intensity) * envLerp;
+          sunLight.color.lerp(sunColorGoal, envLerp);
+          sunLight.intensity += (sunIntensityGoal - sunLight.intensity) * envLerp;
+
+          var j = athlete.joints;
+
+          // Keyboard + tap locomotion velocity
+          var inX = (keysHeld.ArrowRight || keysHeld.d || keysHeld.D || padHeld.right ? 1 : 0) -
+                    (keysHeld.ArrowLeft  || keysHeld.a || keysHeld.A || padHeld.left  ? 1 : 0);
+          var inZ = (keysHeld.ArrowDown  || keysHeld.s || keysHeld.S || padHeld.down  ? 1 : 0) -
+                    (keysHeld.ArrowUp    || keysHeld.w || keysHeld.W || padHeld.up    ? 1 : 0);
+
+          if (inX !== 0 || inZ !== 0) {
+            hasMoveTarget = false;
+            var mag = Math.hypot(inX, inZ);
+            inX /= mag; inZ /= mag;
+          } else if (hasMoveTarget) {
+            var dx = moveTarget.x - posX;
+            var dz = moveTarget.z - posZ;
+            var dist = Math.hypot(dx, dz);
+            if (dist < 0.08) {
+              hasMoveTarget = false;
+            } else {
+              inX = dx / dist;
+              inZ = dz / dist;
+            }
+          }
+
+          var moveSpeed = 1.65;
+          var moveLerp = 1 - Math.exp(-simDt * 10);
+          velX += (inX * moveSpeed - velX) * moveLerp;
+          velZ += (inZ * moveSpeed - velZ) * moveLerp;
+          posX = THREE.MathUtils.clamp(posX + velX * simDt, -3.2, 3.2);
+          posZ = THREE.MathUtils.clamp(posZ + velZ * simDt, -3.2, 3.2);
+
+          var horizSpeed = Math.hypot(velX, velZ);
+          var isUserMoving = simPlaying && horizSpeed > 0.14;
+
+          if (isUserMoving) {
+            var targetYaw = Math.atan2(velX, velZ);
+            var diff = ((targetYaw - yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+            yaw += diff * (1 - Math.exp(-simDt * 11));
+          }
+
+          var isBreathing = false;
+          var jumpY = 0;
+
+          if (isUserMoving || (simPlaying && activeAction === 'run')) {
+            stridePhase += simDt * (isUserMoving ? (4.5 + horizSpeed * 3.8) : 9.2);
+            var s = Math.sin(stridePhase);
+            var c = Math.cos(stridePhase);
+            jumpY = Math.abs(s) * 0.038;
+
+            j.torso.rotation.set(0.11, -s * 0.09, 0);
+            j.neck.rotation.set(-0.06, s * 0.05, 0);
+            j.leftHip.rotation.set(s * 0.58, 0, -0.02);
+            j.rightHip.rotation.set(-s * 0.58, 0, 0.02);
+            j.leftKnee.rotation.set(Math.max(0.06, -c * 0.72 + 0.30), 0, 0);
+            j.rightKnee.rotation.set(Math.max(0.06, c * 0.72 + 0.30), 0, 0);
+            j.leftAnkle.rotation.set(-s * 0.18, 0, 0);
+            j.rightAnkle.rotation.set(s * 0.18, 0, 0);
+            j.leftShoulder.rotation.set(-s * 0.52 + 0.08, 0, -0.10);
+            j.rightShoulder.rotation.set(s * 0.52 + 0.08, 0,  0.10);
+            j.leftElbow.rotation.set(-0.95 - c * 0.18, 0, 0);
+            j.rightElbow.rotation.set(-0.95 + c * 0.18, 0, 0);
+          } else if (simPlaying && activeAction === 'strike') {
+            var cyc = actionClock % 1.4;
+            var p = THREE.MathUtils.clamp(cyc / 0.75, 0, 1);
+            var wind = Math.sin(p * Math.PI);
+            var follow = p > 0.45 ? Math.sin(Math.min(1, (p - 0.45) / 0.55) * Math.PI) : 0;
+
+            jumpY = Math.sin(p * Math.PI) * 0.045;
+            j.torso.rotation.set(0.08 + follow * 0.12, -wind * 0.32 + follow * 0.48, 0);
+            j.neck.rotation.set(-0.04, wind * 0.18 - follow * 0.24, 0);
+            j.rightShoulder.rotation.set(-wind * 1.15 + follow * 0.35, 0, 0.28);
+            j.rightElbow.rotation.set(-0.75 + follow * 0.35, 0, 0);
+            j.leftShoulder.rotation.set(0.22 + follow * 0.35, 0, -0.22);
+            j.leftElbow.rotation.set(-0.85, 0, 0);
+            j.leftHip.rotation.set(-0.18, 0, -0.04);
+            j.rightHip.rotation.set(-0.14 + follow * 0.48, 0, 0.04);
+            j.leftKnee.rotation.set(0.26, 0, 0);
+            j.rightKnee.rotation.set(0.22, 0, 0);
+
+            if (cyc >= 0.38 && !didStrikeImpact) {
+              didStrikeImpact = true;
+              athlete.rightHandSocket.getWorldPosition(impactTmp);
+              spawnSparkBurst(impactTmp, '#FFB020', 22);
+              triggerImpactShake(0.007);
+              playFeedbackSound(false);
+            }
+            if (cyc < 0.15) didStrikeImpact = false;
+          } else if (simPlaying && activeAction === 'error_landing') {
+            var ec = actionClock % 1.35;
+            var air = THREE.MathUtils.clamp(ec / 0.78, 0, 1);
+            jumpY = air < 1 ? Math.sin(air * Math.PI) * 0.175 : 0;
+            // Stiff locked knees -> dangerous landing error demo
+            j.torso.rotation.set(0.03, 0, 0);
+            j.neck.rotation.set(0.03, 0, 0);
+            j.leftHip.rotation.set(-0.02, 0, 0);
+            j.rightHip.rotation.set(-0.02, 0, 0);
+            j.leftKnee.rotation.set(0.01, 0, 0);
+            j.rightKnee.rotation.set(0.01, 0, 0);
+            j.leftShoulder.rotation.set(0.18, 0, -0.22 - air * 0.15);
+            j.rightShoulder.rotation.set(0.18, 0,  0.22 + air * 0.15);
+            j.leftElbow.rotation.set(-0.45, 0, 0);
+            j.rightElbow.rotation.set(-0.45, 0, 0);
+
+            if (ec >= 0.76 && !didErrorLand) {
+              didErrorLand = true;
+              athlete.footImpactPoint.getWorldPosition(impactTmp);
+              triggerShockRing(impactTmp, '#EF4444');
+              spawnSparkBurst(impactTmp, '#EF4444', 18);
+              triggerImpactShake(0.012);
+              playFeedbackSound(true);
+            }
+            if (ec < 0.2) didErrorLand = false;
+          } else {
+            isBreathing = true;
+            j.torso.rotation.set(0.03, 0, 0);
+            j.neck.rotation.set(0, 0, 0);
+            j.leftHip.rotation.set(0, 0, 0);
+            j.rightHip.rotation.set(0, 0, 0);
+            j.leftKnee.rotation.set(0.06, 0, 0);
+            j.rightKnee.rotation.set(0.06, 0, 0);
+            j.leftAnkle.rotation.set(-0.03, 0, 0);
+            j.rightAnkle.rotation.set(-0.03, 0, 0);
+            j.leftShoulder.rotation.set(0.08, 0, -0.10);
+            j.rightShoulder.rotation.set(0.08, 0,  0.10);
+            j.leftElbow.rotation.set(-0.28, 0, 0);
+            j.rightElbow.rotation.set(-0.28, 0, 0);
+          }
+
+          athlete.root.position.set(posX, jumpY, posZ);
+          athlete.root.rotation.y = yaw;
+          athlete.update(dt, { breathing: isBreathing, blinking: true, floorY: 0 });
+
+          // Update particles & floor rings
+          if (showVfx) {
+            var updSparks = false;
+            for (var pi = 0; pi < SPARK_COUNT; pi++) {
+              if (sLife[pi] > 0) {
+                sLife[pi] = Math.max(0, sLife[pi] - dt * 2.4);
+                sPositions[pi * 3]     += sVel[pi].x * dt;
+                sPositions[pi * 3 + 1]  = Math.max(0.01, sPositions[pi * 3 + 1] + sVel[pi].y * dt);
+                sPositions[pi * 3 + 2] += sVel[pi].z * dt;
+                sVel[pi].y -= 2.4 * dt;
+                if (sLife[pi] === 0) sPositions[pi * 3 + 1] = -10;
+                updSparks = true;
+              }
+            }
+            if (updSparks) sGeo.attributes.position.needsUpdate = true;
+          }
+          if (shockLife > 0) {
+            shockLife = Math.max(0, shockLife - dt * 2.3);
+            var sScale = 1 + (1 - shockLife) * 2.4;
+            shockRing.scale.set(sScale, sScale, 1);
+            shockRingMat.opacity = shockLife * 0.85;
+            if (shockLife === 0) shockRing.visible = false;
+          }
+          if (tapRingLife > 0) {
+            tapRingLife = Math.max(0, tapRingLife - dt * 2.5);
+            var tScale = 1 + (1 - tapRingLife) * 1.4;
+            tapRing.scale.set(tScale, tScale, 1);
+            tapRingMat.opacity = tapRingLife * 0.85;
+            if (tapRingLife === 0) tapRing.visible = false;
+          }
+
+          // Smooth camera transitions & follow-target tracking
+          var camAlpha = 1 - Math.exp(-dt * 6.5);
+          if (camTransition) {
+            camera.position.lerp(camGoalPos, camAlpha);
+            controls.target.lerp(camGoalTarget, camAlpha);
+            camTrackX = posX;
+            camTrackZ = posZ;
+            if (camera.position.distanceTo(camGoalPos) < 0.01 && controls.target.distanceTo(camGoalTarget) < 0.01) {
+              camTransition = false;
+            }
+          } else if (followCam) {
+            var nextTrackX = camTrackX + (posX - camTrackX) * camAlpha;
+            var nextTrackZ = camTrackZ + (posZ - camTrackZ) * camAlpha;
+            var trackDX = nextTrackX - camTrackX;
+            var trackDZ = nextTrackZ - camTrackZ;
+            controls.target.x += trackDX;
+            controls.target.z += trackDZ;
+            camera.position.x += trackDX;
+            camera.position.z += trackDZ;
+            camTrackX = nextTrackX;
+            camTrackZ = nextTrackZ;
+          } else {
+            camTrackX = posX;
+            camTrackZ = posZ;
+          }
+          controls.update();
+
+          // Non-drifting camera shake
+          var didShake = false;
+          if (camShakeLife > 0) {
+            camShakeLife = Math.max(0, camShakeLife - dt * 5.2);
+            var amp = camShakeAmp * camShakeLife * camShakeLife;
+            shakeOffset.set(Math.sin(now * 0.095) * amp, Math.cos(now * 0.13) * amp * 1.25, 0);
+            camera.position.add(shakeOffset);
+            didShake = true;
+          }
+          renderer.render(scene, camera);
+          if (didShake) camera.position.sub(shakeOffset);
+        }
+
+        resizeSimulator = function () {
+          var rawW = wrap.clientWidth;
+          var rawH = wrap.clientHeight;
+          if (rawW > 0 && rawH > 0) {
+            var w = Math.min(rawW, 1600);
+            var h = Math.min(rawH, 1000);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            camera.aspect = rawW / rawH;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h, false);
+          }
+        };
+        window.addEventListener('resize', function () { if (isSimulatorVisible) resizeSimulator(); });
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(function () { if (isSimulatorVisible) resizeSimulator(); }).observe(wrap);
+        }
+        canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
+
+        setEnvironment('gym');
+        selectAction('idle');
+        resizeSimulator();
+        requestAnimationFrame(animate);
+      }
+
+      bootSimulator();
+    })();
+  </script>
+</body>
+</html>

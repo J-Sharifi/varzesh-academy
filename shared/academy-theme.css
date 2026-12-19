@@ -1,0 +1,855 @@
+/* ==========================================================================
+   آکادمی سه‌بعدی تربیت بدنی — سیستم طراحی Neo-Cyberpunk HUD (نسخه ۲)
+   الهام‌گرفته از قالب‌های حرفه‌ای Cyberpunk / Sci-Fi HUD (دونئونی سیان + مگنتا/بنفش)
+   کنتراست ۱۰۰٪ تضمین‌شده روی تمام دکمه‌ها، تاگل‌ها، جداول و کارت‌های آموزشی
+   ========================================================================== */
+
+/* ---------- پالت نئونی دوگانه هر رشته (رنگ اول + رنگ مکمل سایبری) ---------- */
+:root,
+html[data-accent="cyan"] {
+  --cy-accent: #22D3EE;
+  --cy-accent-2: #EC4899;
+  --cy-accent-3: #8B5CF6;
+  --cy-accent-rgb: 34, 211, 238;
+  --cy-accent2-rgb: 236, 72, 153;
+  --cy-accent-light-mode: #0284C7;
+  --cy-accent-light-rgb: 2, 132, 199;
+}
+html[data-accent="emerald"] {
+  --cy-accent: #34D399;
+  --cy-accent-2: #00D4FF;
+  --cy-accent-3: #8B5CF6;
+  --cy-accent-rgb: 52, 211, 153;
+  --cy-accent2-rgb: 0, 212, 255;
+  --cy-accent-light-mode: #059669;
+  --cy-accent-light-rgb: 5, 150, 105;
+}
+html[data-accent="sky"] {
+  --cy-accent: #38BDF8;
+  --cy-accent-2: #A855F7;
+  --cy-accent-3: #FF2A85;
+  --cy-accent-rgb: 56, 189, 248;
+  --cy-accent2-rgb: 168, 85, 247;
+  --cy-accent-light-mode: #0284C7;
+  --cy-accent-light-rgb: 2, 132, 199;
+}
+html[data-accent="indigo"] {
+  --cy-accent: #7C8CFF;
+  --cy-accent-2: #00F0FF;
+  --cy-accent-3: #FF2A85;
+  --cy-accent-rgb: 124, 140, 255;
+  --cy-accent2-rgb: 0, 240, 255;
+  --cy-accent-light-mode: #4F46E5;
+  --cy-accent-light-rgb: 79, 70, 229;
+}
+html[data-accent="violet"],
+html[data-accent="magenta"] {
+  --cy-accent: #C084FC;
+  --cy-accent-2: #EC4899;
+  --cy-accent-3: #00F0FF;
+  --cy-accent-rgb: 192, 132, 252;
+  --cy-accent2-rgb: 236, 72, 153;
+  --cy-accent-light-mode: #7C3AED;
+  --cy-accent-light-rgb: 124, 58, 237;
+}
+html[data-accent="orange"] {
+  --cy-accent: #FF8A00;
+  --cy-accent-2: #EC4899;
+  --cy-accent-3: #00F0FF;
+  --cy-accent-rgb: 255, 138, 0;
+  --cy-accent2-rgb: 236, 72, 153;
+  --cy-accent-light-mode: #EA580C;
+  --cy-accent-light-rgb: 234, 88, 12;
+}
+html[data-accent="amber"] {
+  --cy-accent: #FFD000;
+  --cy-accent-2: #00F0FF;
+  --cy-accent-3: #FF2A85;
+  --cy-accent-rgb: 255, 208, 0;
+  --cy-accent2-rgb: 0, 240, 255;
+  --cy-accent-light-mode: #D97706;
+  --cy-accent-light-rgb: 217, 119, 6;
+}
+
+/* حذف کامل ذرات متحرک قدیمی پس‌زمینه */
+#bgAmbientCanvas {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+.academy-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.portal-header-actions {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+}
+
+/* دکمه آیکونی خالص خورشید / ماه */
+.academy-theme-toggle {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+.academy-theme-toggle:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+.academy-theme-toggle:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   حالت ۱: NEO-CYBERPUNK HUD (پیش‌فرض — پرانرژی، نئونی، پخ‌دار و فوق‌العاده خوانا)
+   ========================================================================== */
+html[data-theme="cyber-dark"] {
+  color-scheme: dark;
+
+  --bg-page: #060612;
+  --bg-tint: #0D0B24;
+  --bg-main: #060612;
+  --surface: rgba(14, 15, 36, 0.90);
+  --surface-soft: rgba(20, 20, 48, 0.86);
+  --surface-muted: rgba(16, 17, 40, 0.92);
+  --glass-strong: rgba(18, 19, 44, 0.95);
+  --glass-border: rgba(var(--cy-accent-rgb), 0.36);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(var(--cy-accent2-rgb), 0.22);
+  --border: rgba(var(--cy-accent-rgb), 0.26);
+  --border-strong: rgba(var(--cy-accent-rgb), 0.52);
+
+  --primary: var(--cy-accent);
+  --primary-dark: var(--cy-accent);
+  --primary-light: rgba(var(--cy-accent-rgb), 0.16);
+  --blue: #00E5FF;
+  --blue-dark: #7CEEFF;
+  --teal: #00FFA3;
+  --teal-dark: #6EFFCA;
+  --accent: #FF8A00;
+  --accent-dark: #FFC266;
+  --accent-light: rgba(255, 138, 0, 0.18);
+  --success: #00FFA3;
+  --success-dark: #7AFFCC;
+  --success-light: rgba(0, 255, 163, 0.15);
+  --danger: #FF3B6B;
+  --danger-dark: #FF8CA8;
+  --danger-light: rgba(255, 59, 107, 0.16);
+  --emerald: #00FFA3;
+  --emerald-dark: #00D68F;
+  --emerald-soft: rgba(0, 255, 163, 0.14);
+  --emerald-border: rgba(0, 255, 163, 0.42);
+
+  --ink: #F8FAFC;
+  --muted: #B8C4E0;
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.62), 0 0 24px rgba(var(--cy-accent-rgb), 0.10);
+  --shadow-hover: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 32px rgba(var(--cy-accent-rgb), 0.24);
+  --shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.48);
+}
+
+/* پس‌زمینه فضایی-سایبرپانک با شفق نئونی دوگانه + شبکه HUD */
+html[data-theme="cyber-dark"] body {
+  background-color: #050510 !important;
+  background-image:
+    radial-gradient(ellipse 68% 38% at 15% 0%, rgba(var(--cy-accent-rgb), 0.13), transparent 62%),
+    radial-gradient(ellipse 58% 36% at 88% 8%, rgba(var(--cy-accent2-rgb), 0.11), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(139, 92, 246, 0.18), transparent 65%),
+    linear-gradient(rgba(var(--cy-accent-rgb), 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--cy-accent-rgb), 0.04) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px !important;
+  background-attachment: fixed !important;
+  color: #F8FAFC !important;
+}
+
+/* دکمه خورشید/ماه در حالت سایبری */
+html[data-theme="cyber-dark"] .academy-theme-toggle {
+  background: linear-gradient(135deg, rgba(var(--cy-accent-rgb), 0.18), rgba(var(--cy-accent2-rgb), 0.18));
+  color: #FFD000;
+  border: 1.5px solid rgba(var(--cy-accent-rgb), 0.62);
+  box-shadow: 0 0 16px rgba(var(--cy-accent-rgb), 0.30), inset 0 0 10px rgba(255, 208, 0, 0.12);
+}
+html[data-theme="cyber-dark"] .academy-theme-toggle:hover {
+  background: linear-gradient(135deg, rgba(var(--cy-accent-rgb), 0.30), rgba(var(--cy-accent2-rgb), 0.28));
+  border-color: #FFD000;
+  box-shadow: 0 0 24px rgba(255, 208, 0, 0.45), 0 0 18px rgba(var(--cy-accent-rgb), 0.35);
+}
+
+/* ---------- هدر پرتال و ماژول‌ها با نوار لیزری دوگانه ---------- */
+html[data-theme="cyber-dark"] .portal-header,
+html[data-theme="cyber-dark"] .site-header {
+  background: linear-gradient(120deg, rgba(9, 8, 28, 0.94) 0%, rgba(16, 13, 44, 0.92) 52%, rgba(9, 20, 40, 0.95) 100%) !important;
+  border-bottom: 1.5px solid rgba(var(--cy-accent-rgb), 0.55) !important;
+  box-shadow:
+    0 12px 38px rgba(0, 0, 0, 0.65),
+    0 2px 26px rgba(var(--cy-accent-rgb), 0.22),
+    0 1px 16px rgba(var(--cy-accent2-rgb), 0.16) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  position: relative;
+}
+html[data-theme="cyber-dark"] .site-header {
+  position: sticky !important;
+}
+html[data-theme="cyber-dark"] .portal-header::after,
+html[data-theme="cyber-dark"] .site-header::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2px;
+  height: 2.5px;
+  background: linear-gradient(90deg, transparent 2%, var(--cy-accent-2) 25%, var(--cy-accent) 55%, #A855F7 82%, transparent 98%);
+  box-shadow: 0 0 10px rgba(var(--cy-accent-rgb), 0.42);
+  pointer-events: none;
+}
+
+html[data-theme="cyber-dark"] .brand-emblem,
+html[data-theme="cyber-dark"] .brand-logo {
+  background: linear-gradient(135deg, rgba(var(--cy-accent-rgb), 0.28), rgba(var(--cy-accent2-rgb), 0.28)) !important;
+  border: 1.5px solid var(--cy-accent) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 22px rgba(var(--cy-accent-rgb), 0.45), inset 0 0 12px rgba(var(--cy-accent2-rgb), 0.25) !important;
+  border-radius: 14px !important;
+}
+html[data-theme="cyber-dark"] .portal-title,
+html[data-theme="cyber-dark"] .brand-title {
+  color: #FFFFFF !important;
+  text-shadow: 0 0 22px rgba(var(--cy-accent-rgb), 0.38);
+}
+html[data-theme="cyber-dark"] .portal-subtitle {
+  color: #C7D2FE !important;
+}
+html[data-theme="cyber-dark"] .identity-bar,
+html[data-theme="cyber-dark"] .meta-pill {
+  background: linear-gradient(90deg, rgba(var(--cy-accent-rgb), 0.14), rgba(var(--cy-accent2-rgb), 0.10)) !important;
+  border: 1px solid rgba(var(--cy-accent-rgb), 0.36) !important;
+  color: #E2E8F0 !important;
+}
+
+/* ---------- صفحه اصلی: نوار فیلتر و کارت‌های ماژول سایبرپانک ---------- */
+html[data-theme="cyber-dark"] .filter-bar {
+  background: linear-gradient(135deg, rgba(14, 15, 38, 0.92), rgba(20, 14, 44, 0.90)) !important;
+  border: 1px solid rgba(var(--cy-accent-rgb), 0.36) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 22px rgba(var(--cy-accent-rgb), 0.12) !important;
+  border-radius: 16px !important;
+}
+html[data-theme="cyber-dark"] .filter-label,
+html[data-theme="cyber-dark"] .filter-count {
+  color: #D8E2FF !important;
+}
+html[data-theme="cyber-dark"] .filter-btn {
+  background: rgba(24, 25, 56, 0.85) !important;
+  color: #E2E8F0 !important;
+  border: 1px solid rgba(168, 85, 247, 0.32) !important;
+}
+html[data-theme="cyber-dark"] .filter-btn:hover {
+  border-color: var(--cy-accent) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 14px rgba(var(--cy-accent-rgb), 0.28) !important;
+}
+html[data-theme="cyber-dark"] .filter-btn.is-selected {
+  background: linear-gradient(135deg, rgba(var(--cy-accent-rgb), 0.32), rgba(var(--cy-accent2-rgb), 0.32)) !important;
+  color: #FFFFFF !important;
+  border-color: var(--cy-accent) !important;
+  box-shadow: 0 0 22px rgba(var(--cy-accent-rgb), 0.42), inset 0 0 12px rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-theme="cyber-dark"] .module-card {
+  background: linear-gradient(155deg, rgba(17, 18, 44, 0.94) 0%, rgba(10, 11, 28, 0.97) 100%) !important;
+  border: 1.5px solid rgba(var(--cy-accent-rgb), 0.28) !important;
+  border-radius: 18px 4px 18px 4px !important;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease !important;
+}
+html[data-theme="cyber-dark"] .module-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cy-accent-2), var(--cy-accent), #8B5CF6);
+  opacity: 0.85;
+}
+html[data-theme="cyber-dark"] .module-card[data-mod-code]::after {
+  content: attr(data-mod-code);
+  position: absolute;
+  bottom: 52px;
+  inset-inline-end: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(var(--cy-accent-rgb), 0.52);
+  pointer-events: none;
+  direction: ltr;
+}
+html[data-theme="cyber-dark"] .module-card:hover {
+  transform: translateY(-5px) !important;
+  border-color: var(--cy-accent) !important;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.68),
+    0 0 28px rgba(var(--cy-accent-rgb), 0.30),
+    0 0 16px rgba(var(--cy-accent2-rgb), 0.20) !important;
+}
+html[data-theme="cyber-dark"] .module-card .card-icon {
+  background: linear-gradient(135deg, rgba(var(--cy-accent-rgb), 0.22), rgba(var(--cy-accent2-rgb), 0.18)) !important;
+  border: 1.5px solid rgba(var(--cy-accent-rgb), 0.55) !important;
+  color: var(--cy-accent) !important;
+  box-shadow: 0 0 18px rgba(var(--cy-accent-rgb), 0.28) !important;
+  border-radius: 12px 4px 12px 4px !important;
+}
+html[data-theme="cyber-dark"] .module-card .module-title { color: #FFFFFF !important; }
+html[data-theme="cyber-dark"] .module-card .module-desc { color: #B8C4E0 !important; }
+html[data-theme="cyber-dark"] .module-card .grade-chip {
+  background: rgba(139, 92, 246, 0.20) !important;
+  color: #DDD6FE !important;
+  border: 1px solid rgba(167, 139, 250, 0.45) !important;
+}
+html[data-theme="cyber-dark"] .module-card .status-chip {
+  background: rgba(0, 255, 163, 0.16) !important;
+  color: #7AFFCC !important;
+  border: 1px solid rgba(0, 255, 163, 0.50) !important;
+}
+html[data-theme="cyber-dark"] .module-card.is-upcoming .status-chip {
+  background: rgba(255, 208, 0, 0.16) !important;
+  color: #FFE97D !important;
+  border: 1px solid rgba(255, 208, 0, 0.48) !important;
+}
+html[data-theme="cyber-dark"] .module-card .card-footer {
+  border-top: 1px solid rgba(var(--cy-accent-rgb), 0.18) !important;
+}
+html[data-theme="cyber-dark"] .module-card .state-label { color: #B8C4E0 !important; }
+html[data-theme="cyber-dark"] .module-card .action-cue {
+  color: var(--cy-accent) !important;
+  text-shadow: 0 0 12px rgba(var(--cy-accent-rgb), 0.45);
+}
+
+/* ---------- تب‌های اصلی ماژول‌ها ---------- */
+html[data-theme="cyber-dark"] .tabs-bar {
+  background: linear-gradient(135deg, rgba(13, 14, 34, 0.94), rgba(20, 14, 42, 0.92)) !important;
+  border: 1.5px solid rgba(var(--cy-accent-rgb), 0.34) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(var(--cy-accent-rgb), 0.12) !important;
+  border-radius: 16px 4px 16px 4px !important;
+}
+html[data-theme="cyber-dark"] .tab-btn {
+  color: #C7D2FE !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px 4px 12px 4px !important;
+}
+html[data-theme="cyber-dark"] .tab-btn:hover:not(.active) {
+  color: #FFFFFF !important;
+  background: rgba(var(--cy-accent-rgb), 0.12) !important;
+  border-color: rgba(var(--cy-accent-rgb), 0.32) !important;
+}
+html[data-theme="cyber-dark"] .tab-btn.active,
+html[data-theme="cyber-dark"] .tab-btn[aria-selected="true"] {
+  background: linear-gradient(135deg, rgba(var(--cy-accent-rgb), 0.32) 0%, rgba(139, 92, 246, 0.36) 55%, rgba(var(--cy-accent2-rgb), 0.28) 100%) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid var(--cy-accent) !important;
+  box-shadow: 0 0 14px rgba(var(--cy-accent-rgb), 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  text-shadow: 0 0 12px rgba(var(--cy-accent-rgb), 0.55);
+}
+
+/* ---------- پنل‌های HUD اصلی با گوشه‌های سایبری و هاله نئون ---------- */
+html[data-theme="cyber-dark"] .card,
+html[data-theme="cyber-dark"] .glass,
+html[data-theme="cyber-dark"] .sim-stage-card {
+  background: linear-gradient(160deg, rgba(16, 17, 42, 0.94) 0%, rgba(9, 10, 26, 0.97) 100%) !important;
+  border: 1.5px solid rgba(var(--cy-accent-rgb), 0.30) !important;
+  border-radius: 18px 4px 18px 4px !important;
+  box-shadow:
+    0 20px 46px rgba(0, 0, 0, 0.60),
+    0 0 24px rgba(var(--cy-accent-rgb), 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+  color: #F8FAFC !important;
+  position: relative;
+}
+html[data-theme="cyber-dark"] .card::before,
+html[data-theme="cyber-dark"] .sim-stage-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  inset-inline: 16px;
+  height: 2.5px;
+  background: linear-gradient(90deg, transparent, var(--cy-accent-2) 22%, var(--cy-accent) 55%, #8B5CF6 82%, transparent);
+  box-shadow: 0 0 12px rgba(var(--cy-accent-rgb), 0.65);
+  pointer-events: none;
+}
+
+/* قاب هولوگرافیک صحنه سه‌بعدی */
+html[data-theme="cyber-dark"] .sim-stage-card {
+  border-color: rgba(var(--cy-accent-rgb), 0.52) !important;
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.68),
+    0 0 34px rgba(var(--cy-accent-rgb), 0.18),
+    0 0 20px rgba(var(--cy-accent2-rgb), 0.12) !important;
+}
+html[data-theme="cyber-dark"] .sim-canvas-wrap {
+  border: 2px solid rgba(var(--cy-accent-rgb), 0.48) !important;
+  box-shadow: 0 0 26px rgba(var(--cy-accent-rgb), 0.18), inset 0 0 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* برچسب‌های شناور HUD روی صحنه سه‌بعدی */
+html[data-theme="cyber-dark"] .hud-pill {
+  background: rgba(7, 8, 22, 0.86) !important;
+  border: 1.5px solid rgba(var(--cy-accent-rgb), 0.55) !important;
+  color: #FFFFFF !important;
+  backdrop-filter: blur(10px) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 14px rgba(var(--cy-accent-rgb), 0.22) !important;
+}
+html[data-theme="cyber-dark"] .hud-pill.is-error-pill {
+  background: rgba(120, 12, 42, 0.90) !important;
+  border-color: #FF3B6B !important;
+  color: #FFE4EC !important;
+  box-shadow: 0 0 18px rgba(255, 59, 107, 0.42) !important;
+}
+html[data-theme="cyber-dark"] .hud-pill.is-warm-pill {
+  background: rgba(110, 56, 8, 0.90) !important;
+  border-color: #FFD000 !important;
+  color: #FFF7D6 !important;
+}
+html[data-theme="cyber-dark"] .sim-play-fab {
+  background: linear-gradient(135deg, var(--cy-accent), #7C3AED) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 0 26px rgba(var(--cy-accent-rgb), 0.55) !important;
+}
+
+/* ---------- کارت‌های داخلی آموزشی، قوانین و ماشین‌حساب‌ها ---------- */
+html[data-theme="cyber-dark"] .sub-card,
+html[data-theme="cyber-dark"] .rule-card,
+html[data-theme="cyber-dark"] .step-item,
+html[data-theme="cyber-dark"] .myth-card,
+html[data-theme="cyber-dark"] .calc-box,
+html[data-theme="cyber-dark"] .calc-panel,
+html[data-theme="cyber-dark"] .calc-input-card,
+html[data-theme="cyber-dark"] .calc-metric,
+html[data-theme="cyber-dark"] .effort-result-box,
+html[data-theme="cyber-dark"] .court-diagram-box,
+html[data-theme="cyber-dark"] .field-map-card,
+html[data-theme="cyber-dark"] .game-ladder-card,
+html[data-theme="cyber-dark"] .react-chart,
+html[data-theme="cyber-dark"] .extra-action-box,
+html[data-theme="cyber-dark"] .floor-item {
+  background: linear-gradient(155deg, rgba(24, 25, 58, 0.88), rgba(14, 15, 36, 0.94)) !important;
+  border: 1px solid rgba(var(--cy-accent-rgb), 0.28) !important;
+  border-inline-start: 3.5px solid var(--cy-accent) !important;
+  border-radius: 14px 4px 14px 4px !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38) !important;
+  color: #F1F5F9 !important;
+}
+html[data-theme="cyber-dark"] .sub-card:hover,
+html[data-theme="cyber-dark"] .rule-card:hover,
+html[data-theme="cyber-dark"] .step-item:hover:not(.active) {
+  border-color: rgba(var(--cy-accent-rgb), 0.68) !important;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48), 0 0 18px rgba(var(--cy-accent-rgb), 0.18) !important;
+}
+html[data-theme="cyber-dark"] .step-item.active {
+  background: linear-gradient(135deg, rgba(var(--cy-accent-rgb), 0.24), rgba(139, 92, 246, 0.24)) !important;
+  border-color: var(--cy-accent) !important;
+  box-shadow: 0 0 20px rgba(var(--cy-accent-rgb), 0.26) !important;
+}
+
+/* آیکون‌باکس‌های داخل کارت‌ها (حذف پس‌زمینه‌های پاستلی روشن قدیمی!) */
+html[data-theme="cyber-dark"] .icon-box,
+html[data-theme="cyber-dark"] .title-icon-badge,
+html[data-theme="cyber-dark"] .lesson-bar-icon {
+  background: linear-gradient(135deg, rgba(var(--cy-accent-rgb), 0.22), rgba(139, 92, 246, 0.26)) !important;
+  border: 1.5px solid rgba(var(--cy-accent-rgb), 0.55) !important;
+  color: var(--cy-accent) !important;
+  box-shadow: 0 0 16px rgba(var(--cy-accent-rgb), 0.25) !important;
+}
+html[data-theme="cyber-dark"] .tib-amber {
+  border-color: rgba(255, 208, 0, 0.65) !important;
+  color: #FFD000 !important;
+  background: linear-gradient(135deg, rgba(255, 208, 0, 0.22), rgba(255, 138, 0, 0.22)) !important;
+}
+html[data-theme="cyber-dark"] .tib-green {
+  border-color: rgba(0, 255, 163, 0.65) !important;
+  color: #00FFA3 !important;
+  background: linear-gradient(135deg, rgba(0, 255, 163, 0.20), rgba(0, 212, 255, 0.18)) !important;
+}
+html[data-theme="cyber-dark"] .tib-red {
+  border-color: rgba(255, 59, 107, 0.65) !important;
+  color: #FF5C87 !important;
+  background: linear-gradient(135deg, rgba(255, 59, 107, 0.22), rgba(139, 92, 246, 0.18)) !important;
+}
+
+/* کادرهای هشدار و خطا */
+html[data-theme="cyber-dark"] .warn-card,
+html[data-theme="cyber-dark"] .alert-box,
+html[data-theme="cyber-dark"] .rule-card-danger,
+html[data-theme="cyber-dark"] .floor-bad,
+html[data-theme="cyber-dark"] .lesson-bar.is-error,
+html[data-theme="cyber-dark"] .active-lesson-bar.is-error {
+  background: linear-gradient(145deg, rgba(78, 12, 34, 0.88), rgba(40, 10, 26, 0.94)) !important;
+  border: 1.5px solid rgba(255, 59, 107, 0.58) !important;
+  border-inline-start: 4px solid #FF3B6B !important;
+  color: #FFE4EC !important;
+  box-shadow: 0 0 22px rgba(255, 59, 107, 0.18) !important;
+}
+html[data-theme="cyber-dark"] .floor-good {
+  background: linear-gradient(145deg, rgba(8, 56, 44, 0.88), rgba(10, 34, 34, 0.94)) !important;
+  border: 1.5px solid rgba(0, 255, 163, 0.52) !important;
+  border-inline-start: 4px solid #00FFA3 !important;
+  color: #D1FAE5 !important;
+}
+html[data-theme="cyber-dark"] .floor-warn {
+  background: linear-gradient(145deg, rgba(72, 46, 8, 0.88), rgba(38, 24, 8, 0.94)) !important;
+  border: 1.5px solid rgba(255, 208, 0, 0.52) !important;
+  border-inline-start: 4px solid #FFD000 !important;
+  color: #FEF3C7 !important;
+}
+html[data-theme="cyber-dark"] .warn-num {
+  background: rgba(255, 59, 107, 0.25) !important;
+  color: #FF8CA8 !important;
+  border: 1px solid rgba(255, 59, 107, 0.58) !important;
+}
+
+/* کادر نکات آموزشی و ماموریت دانش‌آموز */
+html[data-theme="cyber-dark"] .lesson-bar,
+html[data-theme="cyber-dark"] .active-lesson-bar,
+html[data-theme="cyber-dark"] .kid-cue-box {
+  background: linear-gradient(135deg, rgba(var(--cy-accent-rgb), 0.16), rgba(20, 18, 48, 0.94)) !important;
+  border: 1.5px solid rgba(var(--cy-accent-rgb), 0.45) !important;
+  border-inline-start: 4px solid var(--cy-accent) !important;
+  border-radius: 14px 4px 14px 4px !important;
+  color: #F8FAFC !important;
+}
+
+/* خوانایی تضمینی تمام متون و تیترها */
+html[data-theme="cyber-dark"] .lesson-title,
+html[data-theme="cyber-dark"] .lesson-bar-title,
+html[data-theme="cyber-dark"] .section-title,
+html[data-theme="cyber-dark"] .rule-title,
+html[data-theme="cyber-dark"] .react-chart-title,
+html[data-theme="cyber-dark"] .calc-metric-val,
+html[data-theme="cyber-dark"] .calc-group-title,
+html[data-theme="cyber-dark"] h1,
+html[data-theme="cyber-dark"] h2,
+html[data-theme="cyber-dark"] h3,
+html[data-theme="cyber-dark"] h4 {
+  color: #FFFFFF !important;
+}
+html[data-theme="cyber-dark"] .lesson-desc,
+html[data-theme="cyber-dark"] .lesson-bar-desc,
+html[data-theme="cyber-dark"] .rule-desc,
+html[data-theme="cyber-dark"] .step-desc,
+html[data-theme="cyber-dark"] .calc-metric-lbl,
+html[data-theme="cyber-dark"] .control-label,
+html[data-theme="cyber-dark"] .points-list li,
+html[data-theme="cyber-dark"] p,
+html[data-theme="cyber-dark"] li {
+  color: #DCE4F7 !important;
+}
+html[data-theme="cyber-dark"] .points-list li {
+  background: rgba(18, 20, 46, 0.72) !important;
+  border-color: rgba(var(--cy-accent-rgb), 0.18) !important;
+}
+html[data-theme="cyber-dark"] .disclaimer-note {
+  background: rgba(14, 15, 36, 0.85) !important;
+  border: 1px solid rgba(var(--cy-accent-rgb), 0.24) !important;
+  color: #B8C4E0 !important;
+}
+
+/* ---------- رفع ۱۰۰٪ مشکل خوانایی دکمه‌ها و تاگل‌ها (.toggle-btn / .btn-soft / .skill-btn) ---------- */
+html[data-theme="cyber-dark"] .btn-soft,
+html[data-theme="cyber-dark"] .toggle-btn,
+html[data-theme="cyber-dark"] .skill-btn,
+html[data-theme="cyber-dark"] .subtab-btn,
+html[data-theme="cyber-dark"] .seg-btn {
+  background: linear-gradient(145deg, rgba(24, 26, 58, 0.92), rgba(15, 17, 40, 0.96)) !important;
+  color: #F1F5F9 !important;
+  border: 1.5px solid rgba(148, 163, 184, 0.30) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32) !important;
+}
+html[data-theme="cyber-dark"] .btn-soft:hover,
+html[data-theme="cyber-dark"] .toggle-btn:hover:not(.on),
+html[data-theme="cyber-dark"] .skill-btn:hover,
+html[data-theme="cyber-dark"] .subtab-btn:hover:not(.active),
+html[data-theme="cyber-dark"] .seg-btn:hover:not(.active-chip) {
+  background: linear-gradient(135deg, rgba(var(--cy-accent-rgb), 0.20), rgba(139, 92, 246, 0.20)) !important;
+  border-color: var(--cy-accent) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 16px rgba(var(--cy-accent-rgb), 0.28) !important;
+}
+
+/* حالت فعال دکمه‌ها و تاگل‌ها (.toggle-btn.on و غیره — خوانایی فوق‌العاده!) */
+html[data-theme="cyber-dark"] .toggle-btn.on,
+html[data-theme="cyber-dark"] .btn.active,
+html[data-theme="cyber-dark"] .btn-soft.active-chip,
+html[data-theme="cyber-dark"] .skill-btn.active,
+html[data-theme="cyber-dark"] .subtab-btn.active,
+html[data-theme="cyber-dark"] .seg-btn.active,
+html[data-theme="cyber-dark"] .seg-btn.active-chip,
+html[data-theme="cyber-dark"] .btn-primary {
+  background: linear-gradient(135deg, rgba(var(--cy-accent-rgb), 0.34), rgba(139, 92, 246, 0.42)) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid var(--cy-accent) !important;
+  box-shadow: 0 0 14px rgba(var(--cy-accent-rgb), 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55) !important;
+}
+html[data-theme="cyber-dark"] .btn.active-success,
+html[data-theme="cyber-dark"] .btn-soft.active-success {
+  background: linear-gradient(135deg, rgba(0, 255, 163, 0.26), rgba(0, 180, 130, 0.34)) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #00FFA3 !important;
+  box-shadow: 0 0 22px rgba(0, 255, 163, 0.36) !important;
+}
+html[data-theme="cyber-dark"] .btn.active-error,
+html[data-theme="cyber-dark"] .btn-soft.active-error {
+  background: linear-gradient(135deg, rgba(255, 59, 107, 0.32), rgba(190, 24, 93, 0.38)) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #FF3B6B !important;
+  box-shadow: 0 0 22px rgba(255, 59, 107, 0.42) !important;
+}
+html[data-theme="cyber-dark"] .btn.active-amber,
+html[data-theme="cyber-dark"] .btn-soft.active-amber {
+  background: linear-gradient(135deg, rgba(255, 208, 0, 0.28), rgba(245, 158, 11, 0.34)) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #FFD000 !important;
+  box-shadow: 0 0 20px rgba(255, 208, 0, 0.35) !important;
+}
+
+html[data-theme="cyber-dark"] .subtabs-bar,
+html[data-theme="cyber-dark"] .seg-group {
+  background: rgba(8, 9, 24, 0.90) !important;
+  border: 1px solid rgba(var(--cy-accent-rgb), 0.24) !important;
+}
+
+/* ---------- رفع ۱۰۰٪ مشکل خوانایی جداول (همه جداول، از جمله .glass-table و table عادی) ---------- */
+html[data-theme="cyber-dark"] .table-wrap,
+html[data-theme="cyber-dark"] .glass-table-wrap,
+html[data-theme="cyber-dark"] .floor-table {
+  background: rgba(10, 11, 28, 0.94) !important;
+  border: 1.5px solid rgba(var(--cy-accent-rgb), 0.38) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(var(--cy-accent-rgb), 0.12) !important;
+  overflow-x: auto;
+}
+html[data-theme="cyber-dark"] table,
+html[data-theme="cyber-dark"] .glass-table {
+  background: transparent !important;
+  color: #F1F5F9 !important;
+}
+html[data-theme="cyber-dark"] table thead,
+html[data-theme="cyber-dark"] table th,
+html[data-theme="cyber-dark"] .glass-table th {
+  background: linear-gradient(90deg, rgba(var(--cy-accent-rgb), 0.24), rgba(139, 92, 246, 0.28)) !important;
+  color: #FFFFFF !important;
+  border-bottom: 1.5px solid rgba(var(--cy-accent-rgb), 0.50) !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 10px rgba(var(--cy-accent-rgb), 0.35);
+}
+html[data-theme="cyber-dark"] table td,
+html[data-theme="cyber-dark"] .glass-table td {
+  background: rgba(14, 16, 38, 0.88) !important;
+  color: #F1F5F9 !important;
+  border-bottom: 1px solid rgba(var(--cy-accent-rgb), 0.14) !important;
+}
+html[data-theme="cyber-dark"] table tbody tr:nth-child(even) td,
+html[data-theme="cyber-dark"] .glass-table tbody tr:nth-child(even) td {
+  background: rgba(22, 24, 54, 0.88) !important;
+}
+html[data-theme="cyber-dark"] table tbody tr:hover td,
+html[data-theme="cyber-dark"] .glass-table tbody tr:hover td {
+  background: rgba(var(--cy-accent-rgb), 0.12) !important;
+}
+
+/* بج‌ها، تگ‌ها و پیل‌های داخل جداول (از جمله .load-pill) */
+html[data-theme="cyber-dark"] .num-chip,
+html[data-theme="cyber-dark"] .rule-num,
+html[data-theme="cyber-dark"] .step-num,
+html[data-theme="cyber-dark"] .game-num,
+html[data-theme="cyber-dark"] .section-tag,
+html[data-theme="cyber-dark"] .skill-cat-pill,
+html[data-theme="cyber-dark"] .kid-badge,
+html[data-theme="cyber-dark"] .mini-chip,
+html[data-theme="cyber-dark"] .game-step-pill,
+html[data-theme="cyber-dark"] .gym-step-pill,
+html[data-theme="cyber-dark"] .age-badge-big,
+html[data-theme="cyber-dark"] .height-val-badge {
+  background: linear-gradient(135deg, rgba(var(--cy-accent-rgb), 0.20), rgba(139, 92, 246, 0.22)) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(var(--cy-accent-rgb), 0.55) !important;
+  box-shadow: 0 0 12px rgba(var(--cy-accent-rgb), 0.18) !important;
+}
+html[data-theme="cyber-dark"] .load-pill {
+  font-weight: 800 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+}
+html[data-theme="cyber-dark"] .myth-badge {
+  background: rgba(255, 59, 107, 0.24) !important;
+  color: #FFD1DC !important;
+  border: 1px solid #FF3B6B !important;
+}
+html[data-theme="cyber-dark"] .truth-badge {
+  background: rgba(0, 255, 163, 0.22) !important;
+  color: #B8FFE4 !important;
+  border: 1px solid #00FFA3 !important;
+}
+
+/* نمودارها و ورودی‌ها */
+html[data-theme="cyber-dark"] .react-track {
+  background: rgba(148, 163, 184, 0.20) !important;
+}
+html[data-theme="cyber-dark"] .react-fill {
+  box-shadow: 0 0 14px rgba(var(--cy-accent-rgb), 0.55);
+}
+html[data-theme="cyber-dark"] input,
+html[data-theme="cyber-dark"] select,
+html[data-theme="cyber-dark"] textarea {
+  background: rgba(9, 10, 26, 0.94) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(var(--cy-accent-rgb), 0.44) !important;
+}
+
+/* فوتر */
+html[data-theme="cyber-dark"] .portal-footer,
+html[data-theme="cyber-dark"] .site-footer {
+  background: rgba(6, 7, 18, 0.96) !important;
+  border-top: 1.5px solid rgba(var(--cy-accent-rgb), 0.32) !important;
+  color: #B8C4E0 !important;
+}
+html[data-theme="cyber-dark"] .site-footer strong,
+html[data-theme="cyber-dark"] .portal-footer strong {
+  color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   حالت ۲: DAYLIGHT SCI-FI (حالت روز — شفاف، مدرن و مناسب کلاس)
+   ========================================================================== */
+html[data-theme="cyber-light"] {
+  color-scheme: light;
+  --primary: var(--cy-accent-light-mode);
+  --primary-dark: var(--cy-accent-light-mode);
+  --ink: #0F172A;
+  --muted: #475569;
+  --border: rgba(15, 41, 74, 0.14);
+}
+
+html[data-theme="cyber-light"] body {
+  background-color: #EEF3FA !important;
+  background-image:
+    radial-gradient(ellipse 72% 40% at 15% 0%, rgba(var(--cy-accent-light-rgb), 0.13), transparent 62%),
+    radial-gradient(ellipse 55% 35% at 88% 8%, rgba(139, 92, 246, 0.10), transparent 60%),
+    linear-gradient(rgba(15, 41, 74, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 41, 74, 0.04) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px !important;
+  background-attachment: fixed !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="cyber-light"] .academy-theme-toggle {
+  background: rgba(15, 41, 74, 0.08);
+  color: #1E293B;
+  border: 1.5px solid rgba(15, 41, 74, 0.22);
+}
+html[data-theme="cyber-light"] .portal-header .academy-theme-toggle {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.38);
+}
+html[data-theme="cyber-light"] .academy-theme-toggle:hover {
+  background: rgba(var(--cy-accent-light-rgb), 0.16);
+  border-color: var(--cy-accent-light-mode);
+  color: var(--cy-accent-light-mode);
+}
+
+html[data-theme="cyber-light"] .portal-header {
+  background: linear-gradient(135deg, #0D1B36 0%, #1E2952 60%, #153660 100%) !important;
+  border-bottom: 3px solid var(--cy-accent-light-mode) !important;
+}
+
+html[data-theme="cyber-light"] .site-header {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-bottom: 2px solid rgba(var(--cy-accent-light-rgb), 0.35) !important;
+  box-shadow: 0 8px 24px rgba(15, 41, 74, 0.07) !important;
+}
+
+html[data-theme="cyber-light"] .card,
+html[data-theme="cyber-light"] .glass,
+html[data-theme="cyber-light"] .sim-stage-card,
+html[data-theme="cyber-light"] .module-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 41, 74, 0.12) !important;
+  border-radius: 18px 4px 18px 4px !important;
+  box-shadow: 0 10px 28px rgba(15, 41, 74, 0.07) !important;
+  position: relative;
+}
+html[data-theme="cyber-light"] .card::before,
+html[data-theme="cyber-light"] .sim-stage-card::before,
+html[data-theme="cyber-light"] .module-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 16px;
+  height: 2.5px;
+  background: linear-gradient(90deg, transparent, var(--cy-accent-light-mode), #8B5CF6, transparent);
+  opacity: 0.78;
+  pointer-events: none;
+}
+html[data-theme="cyber-light"] .module-card[data-mod-code]::after {
+  content: attr(data-mod-code);
+  position: absolute;
+  bottom: 52px;
+  inset-inline-end: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(var(--cy-accent-light-rgb), 0.55);
+  pointer-events: none;
+  direction: ltr;
+}
+
+html[data-theme="cyber-light"] .sub-card,
+html[data-theme="cyber-light"] .rule-card,
+html[data-theme="cyber-light"] .step-item {
+  background: #F8FAFD !important;
+  border: 1px solid rgba(15, 41, 74, 0.11) !important;
+  border-inline-start: 3.5px solid var(--cy-accent-light-mode) !important;
+  border-radius: 12px 4px 12px 4px !important;
+}
+
+html[data-theme="cyber-light"] .warn-card,
+html[data-theme="cyber-light"] .alert-box {
+  background: #FEF2F2 !important;
+  border: 1px solid #FECACA !important;
+  border-inline-start: 4px solid #DC2626 !important;
+}
+
+html[data-theme="cyber-light"] .lesson-bar,
+html[data-theme="cyber-light"] .active-lesson-bar,
+html[data-theme="cyber-light"] .kid-cue-box {
+  background: linear-gradient(135deg, rgba(var(--cy-accent-light-rgb), 0.08), #FFFFFF) !important;
+  border: 1px solid rgba(var(--cy-accent-light-rgb), 0.28) !important;
+  border-inline-start: 4px solid var(--cy-accent-light-mode) !important;
+}
+
+html[data-theme="cyber-light"] .tabs-bar {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 41, 74, 0.12) !important;
+  box-shadow: 0 6px 18px rgba(15, 41, 74, 0.06) !important;
+}
+
+@media (max-width: 640px) {
+  .portal-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: 8px;
+  }
+}

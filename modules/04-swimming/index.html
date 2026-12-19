@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>آموزش سه‌بعدی شنا — آشنایی با آب و کرال سینه (طرح سباح) | دبستان پسرانه شهید حاجت‌مند</title>
+  <style>
+    /* Vazirmatn: Local ../../vendor/ First -> Online CDN Fallback */
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Regular.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Medium.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2') format('woff2');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-SemiBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-SemiBold.woff2') format('woff2');
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Bold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+      font-weight: 800; font-style: normal; font-display: swap;
+    }
+
+    :root {
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-edge: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(255, 255, 255, 0.36);
+      --primary: #0284C7;
+      --primary-dark: #0369A1;
+      --accent: #FF7A1A;
+      --accent-dark: #D45B07;
+      --success: #16B364;
+      --success-dark: #0E8549;
+      --sky: #06B6D4;
+      --indigo: #2563EB;
+      --danger: #EF4444;
+      --danger-dark: #B91C1C;
+      --ink: #0B1B34;
+      --muted: #3A506E;
+      --radius-lg: 22px;
+      --shadow-card: 0 14px 36px rgba(13, 38, 76, 0.09), 0 3px 10px rgba(2, 132, 199, 0.06);
+      --font-stack: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-stack);
+      background: linear-gradient(135deg, #8CD2FA 0%, #B2E4FF 38%, #85E3F2 72%, #B4D7FE 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #bgAmbientCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; display: block;
+    }
+
+    .tabs-shell, .main-content, .site-footer { position: relative; z-index: 1; }
+    .nums { font-variant-numeric: tabular-nums; }
+    .app-container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(226, 246, 255, 0.58) 100%);
+      border-bottom: 1.5px solid var(--glass-border);
+      box-shadow: 0 10px 28px rgba(13, 38, 76, 0.08);
+      padding: 12px 0;
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px) saturate(165%); -webkit-backdrop-filter: blur(12px) saturate(165%);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(145deg, #06B6D4 0%, #0284C7 55%, #1D4ED8 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.72); border-bottom: 3px solid var(--primary-dark);
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28);
+    }
+    .brand-title { font-size: clamp(0.95rem, 2vw, 1.22rem); font-weight: 800; color: var(--ink); line-height: 1.35; }
+    .brand-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 3px; }
+    .meta-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255, 255, 255, 0.74); border: 1.5px solid rgba(255, 255, 255, 0.90);
+      color: var(--muted); font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+    }
+
+    /* Main 3-Tab Bar */
+    .tabs-shell { margin: 14px auto 0; width: 100%; max-width: 1320px; padding: 0 16px; }
+    .tabs-bar {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.42) 100%);
+      backdrop-filter: blur(12px) saturate(165%); -webkit-backdrop-filter: blur(12px) saturate(165%);
+      padding: 6px; border-radius: 19px; border: 1.5px solid var(--glass-border);
+      box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+    .tab-btn {
+      font-family: var(--font-stack); appearance: none; border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.90rem; padding: 10px 10px; min-height: 46px;
+      border-radius: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.64); color: var(--ink); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284C7 0%, #06B6D4 100%); color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--primary-dark), 0 10px 20px rgba(2, 132, 199, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* Sub-Tabs */
+    .subtabs-bar {
+      display: inline-flex; flex-wrap: wrap; gap: 6px;
+      background: rgba(255, 255, 255, 0.58); padding: 5px; border-radius: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.88); margin-bottom: 16px;
+    }
+    .subtab-btn {
+      font-family: var(--font-stack); border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-weight: 800; font-size: 0.82rem; padding: 8px 14px; border-radius: 11px;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .subtab-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.76); color: var(--ink); }
+    .subtab-btn.active {
+      background: linear-gradient(135deg, #0284C7, #06B6D4); color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.24);
+    }
+    .subtab-panel { display: none; }
+    .subtab-panel.active { display: block; animation: tabFadeIn 0.2s ease; }
+
+    .main-content { flex: 1; padding: 18px 0 40px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: tabFadeIn 0.22s ease; }
+    @keyframes tabFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-block { margin-bottom: 22px; }
+    .section-tag {
+      font-size: 0.74rem; font-weight: 800; padding: 3px 11px; border-radius: 999px;
+      background: rgba(224, 242, 254, 0.85); border: 1px solid rgba(255, 255, 255, 0.90); color: var(--primary-dark);
+    }
+
+    .card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.64) 0%, rgba(238, 249, 255, 0.44) 100%);
+      backdrop-filter: blur(12px) saturate(165%); -webkit-backdrop-filter: blur(12px) saturate(165%);
+      border: 1.5px solid var(--glass-border); border-radius: var(--radius-lg);
+      padding: 18px; box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+    .sub-card {
+      background: rgba(255, 255, 255, 0.74); border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 16px; padding: 15px 16px; box-shadow: 0 4px 14px rgba(15, 37, 71, 0.04);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-stack); border: 1px solid transparent; border-radius: 12px; padding: 7px 12px; min-height: 38px;
+      font-size: 0.81rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.68); color: var(--ink); border: 1.5px solid rgba(255, 255, 255, 0.90);
+      box-shadow: 0 3px 0 rgba(168, 194, 224, 0.60), 0 4px 10px rgba(15, 37, 71, 0.04);
+    }
+    .btn-soft:hover:not(.active-chip):not(.active-success):not(.active-error):not(.active-amber) { background: rgba(255, 255, 255, 0.90); }
+    .btn-soft.active-chip {
+      background: linear-gradient(145deg, rgba(224, 242, 254, 0.96), rgba(186, 230, 253, 0.86));
+      border-color: rgba(2, 132, 199, 0.78); color: var(--primary-dark);
+      box-shadow: 0 3px 0 rgba(125, 211, 252, 0.85);
+    }
+    .btn-soft.active-success {
+      background: linear-gradient(145deg, rgba(220, 250, 234, 0.95), rgba(196, 245, 220, 0.84));
+      border-color: rgba(22, 179, 100, 0.78); color: var(--success-dark);
+      box-shadow: 0 3px 0 rgba(130, 222, 175, 0.85);
+    }
+    .btn-soft.active-error {
+      background: linear-gradient(145deg, rgba(254, 230, 230, 0.95), rgba(254, 212, 212, 0.84));
+      border-color: rgba(239, 68, 68, 0.78); color: var(--danger-dark);
+      box-shadow: 0 3px 0 rgba(244, 165, 165, 0.88);
+    }
+    .btn-soft.active-amber {
+      background: linear-gradient(145deg, rgba(255, 237, 213, 0.96), rgba(254, 215, 170, 0.88));
+      border-color: rgba(234, 88, 12, 0.72); color: #9A3412;
+      box-shadow: 0 3px 0 rgba(251, 146, 60, 0.55);
+    }
+
+    /* 3D Simulator Workspace */
+    .sim-workspace { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(355px, 1fr); gap: 18px; align-items: start; }
+    .sim-stage-card { padding: 13px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 88px; }
+    .sim-canvas-wrap {
+      position: relative; width: 100%; height: clamp(430px, 60vh, 560px);
+      border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #CBE8FF 0%, #E0F5FF 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.90);
+      box-shadow: 0 10px 24px rgba(15, 37, 71, 0.10);
+      touch-action: none;
+    }
+    #simCanvas { width: 100%; height: 100%; display: block; }
+
+    .sim-overlay-top {
+      position: absolute; top: 10px; right: 10px; left: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; pointer-events: none; flex-wrap: wrap; z-index: 5;
+    }
+    .sim-overlay-bottom {
+      position: absolute; bottom: 12px; right: 12px; left: 62px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; pointer-events: none; z-index: 5;
+    }
+    .hud-pill {
+      pointer-events: auto; background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.90); border-radius: 999px; padding: 4px 11px;
+      font-size: 0.73rem; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 3px 10px rgba(15, 37, 71, 0.08); white-space: nowrap; max-width: 100%;
+    }
+    .hud-pill.is-phase { background: rgba(11, 27, 52, 0.76); color: #F8FAFC; border-color: rgba(255, 255, 255, 0.22); white-space: normal; line-height: 1.4; }
+    .hud-pill.is-error-pill { background: rgba(239, 68, 68, 0.92); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.45); }
+    .hud-pill.is-warm-pill { background: rgba(255, 243, 224, 0.92); color: #9A3412; border-color: rgba(251, 146, 60, 0.65); }
+    .sim-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+
+    .sim-play-fab {
+      position: absolute; bottom: 12px; left: 12px; z-index: 6; width: 40px; height: 40px; border-radius: 50%;
+      appearance: none; border: 1.5px solid rgba(255, 255, 255, 0.94);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.90), rgba(232, 243, 255, 0.78));
+      color: var(--primary-dark); display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 6px 14px rgba(15, 37, 71, 0.16); transition: transform 0.14s ease;
+    }
+    .sim-play-fab:hover { transform: scale(1.05); }
+    .sim-play-fab.is-paused { background: linear-gradient(135deg, #0284C7 0%, #06B6D4 100%); color: #FFFFFF; }
+
+    .sim-fallback {
+      position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; background: rgba(240, 247, 255, 0.95); z-index: 10; gap: 8px;
+    }
+
+    /* Clean Segmented Stage Controls (Decluttered) */
+    .cam-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .cam-strip .btn { min-height: 35px; padding: 5px 8px; font-size: 0.78rem; }
+    .util-strip {
+      display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: space-between;
+      padding-top: 2px;
+    }
+    .seg-group {
+      display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.56); border: 1px solid rgba(255, 255, 255, 0.88);
+      padding: 3px; border-radius: 13px;
+    }
+    .seg-btn {
+      font-family: var(--font-stack); appearance: none; border: none; background: transparent;
+      color: var(--muted); font-size: 0.75rem; font-weight: 700; padding: 5px 10px; min-height: 29px;
+      border-radius: 9px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .seg-btn:hover:not(.active-chip) { background: rgba(255, 255, 255, 0.65); color: var(--ink); }
+    .seg-btn.active-chip {
+      background: #FFFFFF; color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(15, 37, 71, 0.10);
+    }
+
+    /* Control Panel */
+    .control-stack { display: flex; flex-direction: column; gap: 14px; }
+    .control-label {
+      font-size: 0.78rem; font-weight: 800; color: var(--muted); margin-bottom: 7px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .skill-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .skill-btn { justify-content: space-between; padding: 8px 10px; min-height: 42px; text-align: right; }
+    .skill-cat-pill {
+      font-size: 0.66rem; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+      background: rgba(2, 132, 199, 0.13); color: var(--primary-dark); white-space: nowrap;
+    }
+    .skill-cat-pill.cyan { background: rgba(6, 182, 212, 0.16); color: #0E7490; }
+
+    .mode-switch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .extra-action-box {
+      margin-top: 9px; padding: 9px 11px; border-radius: 13px;
+      background: rgba(224, 242, 254, 0.78); border: 1.5px solid rgba(14, 165, 233, 0.35);
+      display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .extra-action-box.is-visible { display: flex; }
+
+    .lesson-bar {
+      background: linear-gradient(145deg, rgba(225, 249, 236, 0.82), rgba(240, 253, 244, 0.74));
+      border: 1.5px solid rgba(22, 179, 100, 0.44);
+      border-radius: 16px; padding: 13px 15px; transition: all 0.2s ease;
+    }
+    .lesson-bar.is-error {
+      background: linear-gradient(145deg, rgba(254, 226, 226, 0.86), rgba(255, 241, 242, 0.76));
+      border-color: rgba(239, 68, 68, 0.48);
+    }
+    .lesson-title { font-size: 0.92rem; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .lesson-desc { font-size: 0.81rem; color: #1E3350; line-height: 1.65; }
+    .kid-cue-box {
+      margin-top: 9px; padding: 8px 11px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.80); border: 1px dashed rgba(2, 132, 199, 0.45);
+      font-size: 0.78rem; font-weight: 700; color: var(--primary-dark);
+    }
+
+    .points-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .points-list li {
+      font-size: 0.80rem; padding: 7px 10px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(255, 255, 255, 0.90);
+      display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
+    }
+    .dot-ok { width: 8px; height: 8px; border-radius: 50%; background: var(--success); margin-top: 7px; flex-shrink: 0; }
+    .dot-err { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); margin-top: 7px; flex-shrink: 0; }
+
+    /* Tables & Badges */
+    .table-wrap { overflow-x: auto; border-radius: 15px; border: 1.5px solid rgba(255, 255, 255, 0.90); background: rgba(255, 255, 255, 0.68); }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 0.82rem; }
+    th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid rgba(15, 37, 71, 0.08); }
+    th { background: rgba(2, 132, 199, 0.12); font-weight: 800; color: var(--ink); }
+    tr:last-child td { border-bottom: none; }
+
+    .kid-badge {
+      font-size: 0.71rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: rgba(255, 122, 26, 0.14); color: var(--accent-dark); white-space: nowrap;
+    }
+    .myth-badge {
+      display: inline-block; font-size: 0.71rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.14); color: var(--danger-dark); margin-bottom: 5px;
+    }
+    .truth-badge {
+      display: inline-block; font-size: 0.71rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: rgba(22, 179, 100, 0.16); color: var(--success-dark); margin: 8px 0 5px;
+    }
+    .num-chip {
+      width: 26px; height: 26px; border-radius: 8px; display: inline-grid; place-items: center;
+      background: linear-gradient(135deg, #0284C7, #06B6D4); color: #FFFFFF; font-weight: 800; font-size: 0.80rem; flex-shrink: 0;
+    }
+    .warn-card {
+      background: linear-gradient(145deg, rgba(254, 242, 242, 0.86), rgba(255, 247, 237, 0.78));
+      border: 1.5px solid rgba(239, 68, 68, 0.35); border-radius: 18px; padding: 16px;
+    }
+    .warn-num {
+      width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #EF4444, #F97316); color: #FFFFFF; font-weight: 800; font-size: 0.80rem; flex-shrink: 0;
+    }
+    .disclaimer-note {
+      margin-top: 12px; font-size: 0.79rem; color: var(--muted);
+      background: rgba(255, 255, 255, 0.74); padding: 10px 13px; border-radius: 11px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: rgba(255, 255, 255, 0.56); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--glass-border); padding: 13px 0; font-size: 0.81rem; color: var(--muted);
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-weight: 700; }
+
+    @media (max-width: 1040px) {
+      .sim-workspace { grid-template-columns: 1fr; }
+      .sim-stage-card { position: static; }
+      .grid-3, .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 > :last-child:nth-child(odd) { grid-column: span 2; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .grid-5, .tabs-bar, .skill-pills { grid-template-columns: 1fr; }
+      .cam-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 > :last-child:nth-child(odd) { grid-column: auto; }
+      .sim-canvas-wrap { height: 390px; }
+      .hud-pill { white-space: normal; font-size: 0.70rem; padding: 4px 10px; line-height: 1.4; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../shared/academy-theme.css">
+  <script src="../../shared/academy-theme.js"></script>
+</head>
+<body>
+  <canvas id="bgAmbientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="app-container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 16c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-2 4 0"/>
+            <path d="M3 20c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-2 4 0"/>
+            <circle cx="15" cy="7.5" r="2.2" fill="#FDE047" stroke="#FFFFFF"/>
+            <path d="M6 12l5-3 4 3"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">آشنایی با آب و کرال سینه (طرح ملی سباح) <span data-school-name>دبستان پسرانه شهید حاجت‌مند</span></h1>
+          <div class="brand-meta">
+            <span class="meta-pill">مدیریت: <span data-principal-name>جناب آقای رحمانی</span></span>
+            <span class="meta-pill">دبیر تربیت بدنی: <span data-teacher-name>آقای شریفی‌زاده</span></span>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn-soft" href="../../index.html" style="text-decoration:none;white-space:nowrap;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+        <span>بازگشت به پرتال اصلی</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 3-Tab Navigation -->
+  <nav class="tabs-shell" aria-label="بخش‌های آموزشی ماژول چهارم">
+    <div class="tabs-bar" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-sim">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 16c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-2 4 0"/><circle cx="15" cy="7" r="2"/><path d="M6 12l5-3 4 3"/></svg>
+        <span>شبیه‌ساز سه‌بعدی استخر (طرح سباح)</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-theory">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>رازهای علمی آب، شناوری و تنفس</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-parents">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>راهنمای والدین، وسایل و ایمنی آب</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="app-container">
+
+      <!-- ==================== TAB 1: 3D POOL SIMULATOR ==================== -->
+      <section id="tab-sim" class="tab-panel active" role="tabpanel">
+        <div class="section-block">
+          <div class="sim-workspace">
+            <!-- Sticky 3D Pool Viewport -->
+            <div class="card sim-stage-card">
+              <div class="sim-canvas-wrap" id="simCanvasWrap">
+                <canvas id="simCanvas"></canvas>
+
+                <div class="sim-overlay-top">
+                  <div class="hud-pill" id="simStatusPill">
+                    <span class="sim-status-dot" id="simStatusDot"></span>
+                    <span id="simPatternBadge">شناور ماندن و بازگشت ایمن — روش درست</span>
+                  </div>
+                  <div class="hud-pill nums" id="simMetricBadge">تراز بدن: شناور و آرام ✓</div>
+                </div>
+
+                <div class="sim-overlay-bottom">
+                  <div class="hud-pill is-phase nums" id="simPhaseBadge">مرحله ۱: دراز کشیدن آرام و رها روی سطح آب</div>
+                </div>
+
+                <button type="button" class="sim-play-fab" id="playPauseBtn" aria-label="توقف موقت" title="توقف موقت (کلید فاصله)">
+                  <svg id="playPauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/>
+                  </svg>
+                </button>
+
+                <div class="sim-fallback" id="simFallback">
+                  <h3 style="font-size:1rem;font-weight:800;">بارگذاری نمای سه‌بعدی انجام نشد</h3>
+                  <p style="font-size:0.83rem;color:var(--muted);max-width:400px;">پوشه‌های جانبی کنار پروژه یا اتصال اینترنت را بررسی کنید؛ بخش‌های آموزشی و راهنمای والدین فعال هستند.</p>
+                </div>
+              </div>
+
+              <!-- Clean Camera Strip -->
+              <div class="cam-strip" id="cameraBar">
+                <button type="button" class="btn btn-soft active-chip" data-cam="free">نمای آزاد</button>
+                <button type="button" class="btn btn-soft" data-cam="side">نمای بغل</button>
+                <button type="button" class="btn btn-soft" data-cam="underwater">نمای زیر آب</button>
+                <button type="button" class="btn btn-soft" data-cam="front">روبه‌رو (عینک)</button>
+              </div>
+
+              <!-- Compact Segmented Utility Strip -->
+              <div class="util-strip">
+                <div class="seg-group nums" id="speedBar" aria-label="سرعت نمایش">
+                  <button type="button" class="seg-btn" data-speed="0.45">آهسته ۰٫۵×</button>
+                  <button type="button" class="seg-btn active-chip" data-speed="1">عادی ۱×</button>
+                </div>
+                <div class="seg-group" aria-label="ابزار نمایش">
+                  <button type="button" class="seg-btn active-chip" id="toggleGuidesBtn">راهنما</button>
+                  <button type="button" class="seg-btn" id="toggleJointsBtn">مفاصل</button>
+                  <button type="button" class="seg-btn active-chip" id="toggleAudioBtn">صدا: روشن</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls & Coaching Column -->
+            <div class="control-stack">
+              <div class="card">
+                <div class="control-label">
+                  <span>۱. گام‌های آشنایی با آب و کرال سینه</span>
+                  <span class="section-tag">پایه اول تا سوم (۸ تا ۹ سال)</span>
+                </div>
+
+                <div class="skill-pills" id="skillSelectorWater" style="margin-bottom:9px;">
+                  <button type="button" class="btn btn-soft skill-btn active-chip" data-skill="float_recover">
+                    <span>۱. شناوری و ایستادن ایمن</span><span class="skill-cat-pill cyan">آشنایی با آب</span>
+                  </button>
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="glide">
+                    <span>۲. موشک آبی (سر خوردن)</span><span class="skill-cat-pill cyan">آشنایی با آب</span>
+                  </button>
+                </div>
+
+                <div class="control-label" style="margin-bottom:6px;">
+                  <span>۲. آموزش مرحله‌به‌مرحله کرال سینه:</span>
+                </div>
+                <div class="skill-pills" id="skillSelectorCrawl">
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="kick">
+                    <span>۳. ضربه پای شلاقی</span><span class="skill-cat-pill">با تخته شنا</span>
+                  </button>
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="arm">
+                    <span>۴. کشش دست و آرنج بالا</span><span class="skill-cat-pill nums">۹۰ تا ۱۰۵ درجه</span>
+                  </button>
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="breath">
+                    <span>۵. چرخش سر و نفس‌گیری</span><span class="skill-cat-pill">یک عینک در آب</span>
+                  </button>
+                  <button type="button" class="btn btn-soft skill-btn" data-skill="full">
+                    <span>۶. شنای کامل کرال سینه</span><span class="skill-cat-pill">هماهنگی کامل</span>
+                  </button>
+                </div>
+
+                <!-- Mode Switch -->
+                <div style="margin-top:12px;">
+                  <div class="control-label">
+                    <span>۳. مقایسه روش درست و اشتباه رایج</span>
+                  </div>
+                  <div class="mode-switch-row" id="modeSwitch">
+                    <button type="button" class="btn btn-soft active-success" data-mode="correct">روش درست و ایمن</button>
+                    <button type="button" class="btn btn-soft" data-mode="error">اشتباه رایج و خطرناک</button>
+                  </div>
+
+                  <!-- Contextual Controls for Float & Recover -->
+                  <div class="extra-action-box is-visible" id="floatCtrlBox">
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                      <button type="button" class="btn btn-soft active-chip" data-float-side="prone" style="min-height:30px;padding:3px 9px;font-size:0.75rem;">روی سینه</button>
+                      <button type="button" class="btn btn-soft" data-float-side="supine" style="min-height:30px;padding:3px 9px;font-size:0.75rem;">روی پشت</button>
+                    </div>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                      <button type="button" class="btn btn-soft active-success" data-lung="full" style="min-height:30px;padding:3px 9px;font-size:0.75rem;">ریه پر از هوا</button>
+                      <button type="button" class="btn btn-soft" data-lung="empty" style="min-height:30px;padding:3px 9px;font-size:0.75rem;">بازدم کامل</button>
+                    </div>
+                  </div>
+
+                  <!-- Contextual Controls for Full Crawl Rhythm -->
+                  <div class="extra-action-box" id="crawlCoordBox">
+                    <span style="font-size:0.77rem;font-weight:800;color:var(--primary-dark);">ریتم دست‌ها:</span>
+                    <div style="display:flex;gap:5px;">
+                      <button type="button" class="btn btn-soft active-chip" data-coord="catchup" style="min-height:30px;padding:3px 9px;font-size:0.75rem;">آموزشی (تعقیب دست)</button>
+                      <button type="button" class="btn btn-soft" data-coord="opposition" style="min-height:30px;padding:3px 9px;font-size:0.75rem;">نوبتی پیوسته</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Coaching Card -->
+              <div class="card">
+                <div class="lesson-bar" id="activeLessonBar">
+                  <div class="lesson-title" id="activeLessonTitle"></div>
+                  <div class="lesson-desc" id="activeLessonDesc"></div>
+                  <div class="kid-cue-box" id="activeKidCue"></div>
+                </div>
+                <div style="margin-top:12px;">
+                  <div class="control-label" style="margin-bottom:4px;">
+                    <span id="pointsHeading">۴ نکته طلایی اجرای درست</span>
+                    <span class="section-tag" id="skillWindowBadge"></span>
+                  </div>
+                  <ul class="points-list" id="activePointsList"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reference Box under Simulator -->
+        <div class="card">
+          <div class="subtabs-bar" data-subtab-group="sim-ref">
+            <button type="button" class="subtab-btn active" data-subtab="ref-games">بازی‌های اعتمادسازی با آب (طرح سباح)</button>
+            <button type="button" class="subtab-btn" data-subtab="ref-5skills">۵ مهارت پایان ایمنی در آب</button>
+          </div>
+
+          <div id="ref-games" class="subtab-panel active" data-subtab-group="sim-ref">
+            <div class="grid-3">
+              <div class="sub-card">
+                <strong style="font-size:0.86rem;color:var(--primary-dark);">۱. دوستی با آب در قسمت کم‌عمق</strong>
+                <p style="font-size:0.80rem;color:var(--muted);margin-top:4px;">نشستن کنار لبه استخر و پا زدن در آب، راه رفتن در قسمت کم‌عمق با گرفتن میله یا دست دوست و پایین بردن شانه‌ها داخل آب.</p>
+              </div>
+              <div class="sub-card">
+                <strong style="font-size:0.86rem;color:var(--success-dark);">۲. فوت کردن و بازی با چشم باز</strong>
+                <p style="font-size:0.80rem;color:var(--muted);margin-top:4px;">فوت کردن توپ سبک پینگ‌پنگ روی سطح آب، ساختن حباب زیر آب، جمع کردن اشیای رنگی کف استخر و شمردن انگشتان دوست با چشم باز زیر آب.</p>
+              </div>
+              <div class="sub-card">
+                <strong style="font-size:0.86rem;color:var(--accent-dark);">۳. فرق «پای دوچرخه» با «پای کرال»</strong>
+                <p style="font-size:0.80rem;color:var(--muted);margin-top:4px;">در طرح سباح «پای دوچرخه» فقط برای ایستادن و شناور ماندن در آب عمیق آموزش داده می‌شود و هرگز نباید با ضربه پای شلاقی و کشیده کرال سینه اشتباه گرفته شود.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="ref-5skills" class="subtab-panel" data-subtab-group="sim-ref">
+            <p style="font-size:0.81rem;color:var(--muted);margin-bottom:11px;">هدف نهایی آموزش ایمنی شنا این است که کودک بتواند این ۵ مهارت پیاپی را بدون کمک انجام دهد (هرچند حتی با بلد بودن آن‌ها، نظارت بزرگسال همچنان ضروری است):</p>
+            <div class="grid-5">
+              <div class="sub-card"><span class="num-chip">۱</span><p style="font-size:0.79rem;margin-top:6px;">پریدن یا وارد شدن ایمن به آب عمیق‌تر از قد و بالا آمدن به سطح آب</p></div>
+              <div class="sub-card"><span class="num-chip">۲</span><p class="nums" style="font-size:0.79rem;margin-top:6px;">شناور ماندن یا پا زدن درجا دست‌کم به مدت ۱ دقیقه برای استراحت و نفس گرفتن</p></div>
+              <div class="sub-card"><span class="num-chip">۳</span><p class="nums" style="font-size:0.79rem;margin-top:6px;">چرخش کامل ۳۶۰ درجه در آب و پیدا کردن نزدیک‌ترین راه خروج</p></div>
+              <div class="sub-card"><span class="num-chip">۴</span><p class="nums" style="font-size:0.79rem;margin-top:6px;">شنا کردن حدود ۲۳ متر با نفس‌گیری منظم و کنترل‌شده</p></div>
+              <div class="sub-card"><span class="num-chip">۵</span><p style="font-size:0.79rem;margin-top:6px;">خروج ایمن از لبه استخر حتی در جایی که نردبان وجود ندارد</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: KID-FRIENDLY WATER SCIENCE ==================== -->
+      <section id="tab-theory" class="tab-panel" role="tabpanel">
+        <div class="card">
+          <div class="subtabs-bar" data-subtab-group="theory-sec">
+            <button type="button" class="subtab-btn active" data-subtab="th-buoyancy">راز شناوری: جلیقه ریه و الاکلنگ آب</button>
+            <button type="button" class="subtab-btn" data-subtab="th-breathing">نفس کشیدن در آب و فشار روی سینه</button>
+            <button type="button" class="subtab-btn" data-subtab="th-benefits">چرا شنا برای کودک فوق‌العاده است؟</button>
+          </div>
+
+          <!-- Subtab 2.1 -->
+          <div id="th-buoyancy" class="subtab-panel active" data-subtab-group="theory-sec">
+            <div class="grid-3">
+              <div class="sub-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+                  <strong>ریه‌های پر = جلیقه نجات طبیعی!</strong><span class="kid-badge">راز شناوری</span>
+                </div>
+                <p style="font-size:0.81rem;color:var(--muted);">عضله و استخوان کمی سنگین‌تر از آب هستند، اما هوای داخل ریه‌ها بدن را سبک و شناور می‌کند. وقتی یک کودک ۲۸ کیلویی نفس عمیق می‌کشد و بدنش را شل نگه می‌دارد، مثل یک قایق روی آب می‌ماند؛ اما وقتی تمام هوا را خالی کند یا از ترس عضلاتش را سفت و مشت کند، آرام‌آرام پایین می‌رود.</p>
+              </div>
+              <div class="sub-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+                  <strong>قانون الاکلنگ در آب</strong><span class="kid-badge">تراز بدن</span>
+                </div>
+                <p style="font-size:0.81rem;color:var(--muted);">قفسه سینه به‌خاطر هوا سبک‌تر و پاها به‌خاطر استخوان‌ها سنگین‌ترند؛ پس بدن در آب مثل یک الاکلنگ است. اگر سرت را بالا بیاوری، همان لحظه پاهایت به سمت کف استخر می‌افتند! اما اگر صورت داخل آب باشد و دست‌ها در موشک آبی به جلو کشیده شوند، بدن صاف و افقی می‌ماند.</p>
+              </div>
+              <div class="sub-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+                  <strong>چرا سر بالا سرعت را ۵ تا ۱۰ برابر کم می‌کند؟</strong><span class="kid-badge">مقاومت آب</span>
+                </div>
+                <p class="nums" style="font-size:0.81rem;color:var(--muted);">وقتی بدن صاف و خطی روی آب می‌لغزد، آب خیلی راحت از کنار بدن رد می‌شود؛ اما به محض بالا آوردن سر و افتادن پاها، بدن مثل یک دیوار در برابر آب قرار می‌گیرد و مقاومت آب <strong>۵ تا ۱۰ برابر بیشتر</strong> می‌شود و کودک خیلی زود خسته می‌شود.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab 2.2 -->
+          <div id="th-breathing" class="subtab-panel" data-subtab-group="theory-sec">
+            <div class="grid-2">
+              <div class="sub-card">
+                <h4 style="font-size:0.90rem;font-weight:800;color:var(--primary-dark);margin-bottom:6px;">۱. چرا نفس کشیدن داخل آب حس متفاوتی دارد؟</h4>
+                <p class="nums" style="font-size:0.81rem;color:var(--muted);">وقتی در استخر تا گردن داخل آب می‌ایستی یا روی آب دراز می‌کشی، آب به‌صورت یکنواخت به قفسه سینه فشار ملایم می‌آورد. به همین خاطر عضله‌های تنفسی هنگام دم باید کمی بیشتر کار کنند و در اثر شنا کردن منظم، شش‌ها قوی‌تر و انعطاف‌پذیرتر می‌شوند.</p>
+              </div>
+              <div class="sub-card">
+                <h4 style="font-size:0.90rem;font-weight:800;color:var(--success-dark);margin-bottom:6px;">۲. راز طلایی: هرگز زیر آب نفست را حبس نکن!</h4>
+                <p style="font-size:0.81rem;color:var(--muted);">اگر زیر آب نفس را نگه داری، هوای کهنه در ریه جمع می‌شود و حس تنگی نفس و عجله ایجاد می‌کند؛ آن‌وقت کودک مجبور می‌شود سرش را بالا بکشد و هم‌زمان نفس بدهد و بگیرد که باعث قورت دادن آب می‌شود. پس به محض رفتن صورت در آب، آرام از بینی و دهان <strong>حباب بساز</strong> تا هنگام چرخش سر فقط یک نفس راحت بکشی!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab 2.3 -->
+          <div id="th-benefits" class="subtab-panel" data-subtab-group="theory-sec">
+            <div class="grid-3">
+              <div class="sub-card">
+                <strong style="font-size:0.86rem;color:var(--primary-dark);">قلب قوی و مناسب حتی برای آسم</strong>
+                <p style="font-size:0.80rem;color:var(--muted);margin-top:4px;">شنا یکی از کامل‌ترین ورزش‌هاست که تقریباً همه عضلات بدن را هم‌زمان درگیر می‌کند و هوای مرطوب استخر به تقویت تنفس حتی در بسیاری از کودکان دارای آسم کمک می‌کند.</p>
+              </div>
+              <div class="sub-card">
+                <strong style="font-size:0.86rem;color:var(--success-dark);">مراقبت از مفاصل و صفحه‌های رشد</strong>
+                <p style="font-size:0.80rem;color:var(--muted);margin-top:4px;">آب وزن بدن را روی دوش خود می‌گیرد؛ بنابراین بدون فشار و کوبش روی زانو و ستون فقرات، هر دو طرف بدن به‌صورت متقارن قوی و خوش‌فرم می‌شوند.</p>
+              </div>
+              <div class="sub-card">
+                <strong style="font-size:0.86rem;color:var(--indigo);">آرامش، خواب خوب و هدف طرح سباح</strong>
+                <p class="nums" style="font-size:0.80rem;color:var(--muted);margin-top:4px;">طرح ملی سباح برای آموزش گام‌به‌گام شنا به بچه‌های پایه سوم در ۱۲ جلسه طراحی شده و به افزایش اعتمادبه‌نفس و نشاط کمک می‌کند؛ اما یادمان باشد هیچ کلاسی جای مراقبت دائم در کنار آب را نمی‌گیرد.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PARENTS GUIDE, GEAR & WATER SAFETY ==================== -->
+      <section id="tab-parents" class="tab-panel" role="tabpanel">
+        <div class="card">
+          <div class="subtabs-bar" data-subtab-group="parent-sec">
+            <button type="button" class="subtab-btn active" data-subtab="pr-hygiene">سلامت و بهداشت استخر</button>
+            <button type="button" class="subtab-btn" data-subtab="pr-gear">انتخاب عینک، کلاه و تخته کودک</button>
+            <button type="button" class="subtab-btn" data-subtab="pr-layers">قوانین «ناظر آب» و ایمنی استخر</button>
+            <button type="button" class="subtab-btn" data-subtab="pr-drown">شناخت غرق‌شدگی خاموش و امداد درست</button>
+          </div>
+
+          <!-- Subtab 3.1: Pool Hygiene -->
+          <div id="pr-hygiene" class="subtab-panel active" data-subtab-group="parent-sec">
+            <div class="grid-3" style="margin-bottom:14px;">
+              <div class="sub-card">
+                <strong style="font-size:0.86rem;color:var(--primary-dark);">شفافیت کامل و دمای ۲۵ تا ۲۸ درجه</strong>
+                <p class="nums" style="font-size:0.80rem;color:var(--muted);margin-top:4px;">کف استخر باید از بیرون آب کاملاً واضح دیده شود تا ناجی غریق دید کامل داشته باشد. دمای مناسب استخر کودکان ۲۵ تا ۲۸ درجه است و ورود کودکان زیر ۵ سال به جکوزی داغ ممنوع است.</p>
+              </div>
+              <div class="sub-card">
+                <strong style="font-size:0.86rem;color:var(--accent-dark);">چرا چشم‌ها در استخر قرمز می‌شوند؟</strong>
+                <p class="nums" style="font-size:0.80rem;color:var(--muted);margin-top:4px;">بوی تند شیمیایی و سوزش چشم معمولاً نشانه زیاد بودن کلر نیست، بلکه حاصل ترکیب شدن کلر با عرق بدن، چربی پوست و ادرار است! پس دوش گرفتن ۱ دقیقه‌ای پیش از آب خیلی مهم است. (میزان کلر مجاز ۱ تا ۳ واحد و تعادل آب ۷٫۲ تا ۸ است.)</p>
+              </div>
+              <div class="sub-card">
+                <strong style="font-size:0.86rem;color:var(--success-dark);">قانون اسهال و وسایل شخصی</strong>
+                <p class="nums" style="font-size:0.80rem;color:var(--muted);margin-top:4px;">مایو، کلاه، حوله و دمپایی باید کاملاً شخصی باشند. اگر کودک دچار اسهال است (و تا ۲ هفته پس از بهبودی) نباید وارد استخر شود، چون برخی انگل‌های گوارشی تا چند روز در آب کلردار زنده می‌مانند.</p>
+              </div>
+            </div>
+            <div class="sub-card" style="background:rgba(224,242,254,0.80);">
+              <strong style="font-size:0.86rem;">۴ عادت طلایی بعد از خروج از آب (برگرفته از طرح سباح):</strong>
+              <p style="font-size:0.81rem;color:var(--muted);margin-top:4px;">۱. چشم‌ها را با دست نمالید و با پلک زدن طبیعی شفاف کنید • ۲. آب استخر را ننوشید • ۳. گوش‌ها را کامل با حوله خشک کنید • ۴. بعد از استخر دوش بگیرید و مو و بدن را بشویید.</p>
+            </div>
+          </div>
+
+          <!-- Subtab 3.2: Interactive Gear Selector -->
+          <div id="pr-gear" class="subtab-panel" data-subtab-group="parent-sec">
+            <div class="sub-card" style="margin-bottom:14px;">
+              <strong style="font-size:0.92rem;">انتخاب وسایل استاندارد شنا بر اساس سن کودک:</strong>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px;" id="gearAgeSelector">
+                <button type="button" class="btn btn-soft" data-gear-age="3-6">خردسالان (۳ تا ۶ سال)</button>
+                <button type="button" class="btn btn-soft active-chip" data-gear-age="7-10">دبستان (۷ تا ۱۰ سال — ویژه طرح سباح)</button>
+              </div>
+              <div class="grid-3">
+                <div class="sub-card" style="background:#FFFFFF;">
+                  <strong style="font-size:0.85rem;color:var(--primary-dark);">عینک شنای ایمن</strong>
+                  <p id="gearGogglesOut" style="font-size:0.80rem;color:var(--muted);margin-top:5px;"></p>
+                </div>
+                <div class="sub-card" style="background:#FFFFFF;">
+                  <strong style="font-size:0.85rem;color:var(--success-dark);">کلاه شنای راحت</strong>
+                  <p id="gearCapOut" style="font-size:0.80rem;color:var(--muted);margin-top:5px;"></p>
+                </div>
+                <div class="sub-card" style="background:#FFFFFF;">
+                  <strong style="font-size:0.85rem;color:var(--accent-dark);">تخته شنای اندازه کودک</strong>
+                  <p id="gearBoardOut" class="nums" style="font-size:0.80rem;color:var(--muted);margin-top:5px;"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab 3.3: Layers of Protection & Water Watcher -->
+          <div id="pr-layers" class="subtab-panel" data-subtab-group="parent-sec">
+            <div class="grid-2">
+              <div class="sub-card">
+                <h4 style="font-size:0.90rem;font-weight:800;color:var(--primary-dark);margin-bottom:6px;">قانون «ناظر آب» و نظارت در فاصله دسترس</h4>
+                <p class="nums" style="font-size:0.81rem;color:var(--muted);">هیچ کلاس شنایی کودک را ضدغرق نمی‌کند! برای مبتدی‌ها و خردسالان بزرگسال باید در فاصله دسترس باشد. در مهمانی و استخر، یک بزرگسال به‌عنوان <strong>«ناظر آب»</strong> در نوبت‌های ۱۰ تا ۱۵ دقیقه‌ای بدون موبایل، مطالعه یا حواس‌پرتی فقط چشم به آب بدوزد و هنگام پایان نوبت، مسئولیت را صریح به نفر بعد تحویل دهد.</p>
+              </div>
+              <div class="sub-card">
+                <h4 style="font-size:0.90rem;font-weight:800;color:var(--danger-dark);margin-bottom:6px;">خطر آب کم‌عمق ۵ سانتی‌متری و قوانین خانه</h4>
+                <p class="nums" style="font-size:0.81rem;color:var(--muted);">کودکان خردسال به‌خاطر سنگینی نسبی سر ممکن است حتی در <strong>۵ سانتی‌متر آب</strong> دچار حادثه شوند! استخرهای بادی را فوراً پس از بازی خالی و برگردانید، استخر خانگی باید حصار چهارطرفه حداقل ۱۲۰ سانتی‌متری با درِ قفل‌شونده خودکار داشته باشد، و اگر کودکی گم شد <strong>اولین جا استخر و آب را بگردید</strong>.</p>
+              </div>
+              <div class="sub-card">
+                <h4 style="font-size:0.90rem;font-weight:800;color:var(--accent-dark);margin-bottom:6px;">بازوبند بادی وسیله نجات نیست!</h4>
+                <p style="font-size:0.81rem;color:var(--muted);">بازوبندها و تیوب‌های بادی اسباب‌بازی هستند و ممکن است سوراخ شوند یا از دست دربروند؛ در قایقرانی و آب‌های آزاد فقط از جلیقه نجات استاندارد متناسب با وزن کودک استفاده کنید.</p>
+              </div>
+              <div class="sub-card">
+                <h4 style="font-size:0.90rem;font-weight:800;color:var(--success-dark);margin-bottom:6px;">قوانین کف استخر، آب طبیعی و رعدوبرق</h4>
+                <p class="nums" style="font-size:0.81rem;color:var(--muted);">دویدن روی کاشی‌های خیس ممنوع است. در رودخانه و دریای ناشناخته همیشه اول با پا وارد شوید و در صورت شنیدن صدای رعدوبرق، تا ۳۰ دقیقه پس از آخرین صدا در جای سرپوشیده بمانید.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab 3.4: Silent Drowning & First Aid -->
+          <div id="pr-drown" class="subtab-panel" data-subtab-group="parent-sec">
+            <div class="warn-card" style="margin-bottom:14px;">
+              <p style="font-size:0.88rem;color:#7F1D1D;font-weight:800;margin-bottom:8px;">
+                غرق‌شدگی واقعی مثل فیلم‌ها با فریاد و تکان دادن دست نیست؛ کاملاً بی‌صداست و تنها ۲۰ تا ۶۰ ثانیه فرصت دارید!
+              </p>
+              <div class="grid-2" style="gap:9px;">
+                <div class="sub-card" style="display:flex;gap:9px;align-items:flex-start;font-size:0.80rem;">
+                  <span class="warn-num">۱</span>
+                  <div><strong>ناتوانی در فریاد زدن:</strong> دهان خیلی کوتاه روی آب می‌آید و بدن فقط دنبال نفس گرفتن است، پس صدایی شنیده نمی‌شود.</div>
+                </div>
+                <div class="sub-card" style="display:flex;gap:9px;align-items:flex-start;font-size:0.80rem;">
+                  <span class="warn-num">۲</span>
+                  <div><strong>بازوهای باز روی سطح آب:</strong> دست‌ها به طرفین آب را پایین فشار می‌دهند؛ فرد نمی‌تواند دست تکان دهد یا طوق نجات را بگیرد.</div>
+                </div>
+                <div class="sub-card" style="display:flex;gap:9px;align-items:flex-start;font-size:0.80rem;">
+                  <span class="warn-num">۳</span>
+                  <div><strong>بدن عمودی بدون پا زدن:</strong> وضعیت کاملاً ایستاده و راکد بدون ضربه پای حمایتی؛ سر کج به عقب با چشم‌های بی‌تمرکز یا بسته و مو روی پیشانی.</div>
+                </div>
+                <div class="sub-card" style="display:flex;gap:9px;align-items:flex-start;font-size:0.80rem;">
+                  <span class="warn-num">۴</span>
+                  <div><strong>بی‌حرکت بودن روی آب = بازی نیست!</strong> اگر کودکی را بی‌صدا و رو به کف آب بی‌حرکت دیدید، در لحظه واکنش نشان دهید.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="sub-card">
+                <h4 style="font-size:0.88rem;font-weight:800;color:var(--primary-dark);margin-bottom:5px;">قانون امداد و کمک‌های اولیه صحیح</h4>
+                <p class="nums" style="font-size:0.80rem;color:var(--muted);">افراد آموزش‌ندیده باید اصل <strong>«برسان یا پرتاب کن، خودت نپر!»</strong> را اجرا کنند. پس از بیرون آوردن کودک، اگر پاسخ نداد و تا ۱۰ ثانیه تنفس عادی نداشت، فوری با اورژانس تماس بگیرید و احیا را با <strong>۵ نفس نجات‌بخش اولیه</strong> و سپس ۳۰ فشار سینه و ۲ نفس آغاز کنید. <strong>هرگز کودک را وارونه نکنید و برای تخلیه آب به شکم یا پشتش ضربه نزنید</strong> (موجب استفراغ و ورود به ریه می‌شود). اگر نفس می‌کشد، به پهلو بخوابانید.</p>
+              </div>
+              <div class="sub-card">
+                <h4 style="font-size:0.88rem;font-weight:800;color:var(--success-dark);margin-bottom:5px;">حقیقت درباره باور «غرق‌شدگی تأخیری بعد از روزها»</h4>
+                <p class="nums" style="font-size:0.80rem;color:var(--muted);">اگر کودک چند جرعه آب بلعید، کمی سرفه کرد و بعد کاملاً سرحال نفس می‌کشد و بازی می‌کند، روزها یا هفته‌ها بعد ناگهان دچار حادثه نمی‌شود؛ عوارض واقعی تنفسی پس از حوادث آبی در <strong>۴ تا ۸ ساعت اول</strong> ظاهر می‌شوند. با این حال با دیدن سرفه مداوم، تنفس تند و فرورفتن بین دنده‌ها، خس‌خس، کبودی لب، استفراغ مکرر یا خواب‌آلودگی غیرعادی، کودک را فوری به اورژانس ببرید.</p>
+              </div>
+            </div>
+            <p class="disclaimer-note">این مطالب صرفاً جنبه آموزشی و اطلاع‌رسانی دارد و جایگزین آموزش رسمی نجات غریق یا مشاوره و اقدام پزشکی اورژانسی نیست.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="app-container footer-inner">
+      <span data-school-name>دبستان پسرانه شهید حاجت‌مند</span>
+      <span>مدیریت: <span data-principal-name>جناب آقای رحمانی</span> | دبیر تربیت بدنی: <span data-teacher-name>آقای شریفی‌زاده</span></span>
+    </div>
+  </footer>
+
+  <script src="../../school-config.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= Main Tabs & Subtabs ================= */
+      var isSimTabActive = true;
+      var onSimVisibilityChange = function () {};
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(function (b) {
+            var active = (b === btn);
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('.tab-panel').forEach(function (p) {
+            p.classList.toggle('active', p.id === targetId);
+          });
+          isSimTabActive = (targetId === 'tab-sim');
+          onSimVisibilityChange();
+          if (isSimTabActive && typeof window.__resizeSim3D === 'function') {
+            setTimeout(window.__resizeSim3D, 40);
+          }
+        });
+      });
+
+      document.querySelectorAll('.subtabs-bar').forEach(function (bar) {
+        var group = bar.dataset.subtabGroup;
+        bar.querySelectorAll('.subtab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.dataset.subtab;
+            bar.querySelectorAll('.subtab-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            document.querySelectorAll('.subtab-panel[data-subtab-group="' + group + '"]').forEach(function (p) {
+              p.classList.toggle('active', p.id === id);
+            });
+          });
+        });
+      });
+
+      /* ================= Tab 3 Gear Selector ================= */
+      var GEAR_DATA = {
+        '3-6': {
+          goggles: 'عینک کودکانه کوچک با لنز نشکن و ضدمه، بند نرم قابل تنظیم و محافظ آفتاب برای استخر روباز (همراه با تمرین باز کردن چشم بدون عینک در آب کم‌عمق).',
+          cap: 'کلاه پارچه‌ای نرم و کشسان؛ چون موهای ظریف خردسال را نمی‌کشد و در برابر کلر مقاوم است، بهترین انتخاب برای شروع است.',
+          board: 'تخته فوم سبک کوچک مخصوص خردسال (حدود ۳۱ × ۲۲ × ۲ سانتی‌متر)؛ همیشه هنگام پا زدن صورت داخل آب بماند تا کمر و پاها پایین نیفتند.'
+        },
+        '7-10': {
+          goggles: 'عینک استاندارد رده ۷ سال به بالا با طلق نشکن، ضدمه، واشر نرم دور چشم و محافظت ۱۰۰٪ نور خورشید در فضای باز؛ از لنز شیشه‌ای پرهیز کنید.',
+          cap: 'کلاه پارچه‌ای نرم برای راحتی بیشتر یا کلاه سیلیکونی برای عایق بهتر و دوام طولانی؛ از کلاه‌های کشی حساسیت‌زا پرهیز کنید.',
+          board: 'تخته فوم فشرده سبک کودک (حدود ۳۵ × ۲۵ × ۳ سانتی‌متر با جای دست راحت)؛ از تخته بزرگسال (۴۶ سانتی) استفاده نکنید و صورت را داخل آب نگه دارید.'
+        }
+      };
+      function updateGearUI(ageKey) {
+        var g = GEAR_DATA[ageKey] || GEAR_DATA['7-10'];
+        document.getElementById('gearGogglesOut').textContent = g.goggles;
+        document.getElementById('gearCapOut').textContent = g.cap;
+        document.getElementById('gearBoardOut').textContent = g.board;
+        document.querySelectorAll('#gearAgeSelector .btn').forEach(function (b) {
+          b.classList.toggle('active-chip', b.dataset.gearAge === ageKey);
+        });
+      }
+      document.querySelectorAll('#gearAgeSelector .btn').forEach(function (b) {
+        b.addEventListener('click', function () { updateGearUI(b.dataset.gearAge); });
+      });
+      updateGearUI('7-10');
+
+      /* ================= 6-Mode Coaching Content (100% Kid-Friendly Persian) ================= */
+      var SKILLS_DATA = {
+        float_recover: {
+          name: 'شناوری و بازگشت ایمن', category: 'آشنایی با آب', window: 'گام اول طرح سباح',
+          correctTitle: 'شناوری آرام و بازگشت مطمئن به حالت ایستاده (روش درست)',
+          correctDesc: 'ابتدا بدن با ریه‌های پر از هوا کاملاً شل و رها روی سطح آب شناور می‌ماند؛ سپس برای ایستادن: هر دو دست آب را به پایین فشار می‌دهند، زانوها به سینه جمع می‌شوند و پاها محکم روی کف استخر قرار می‌گیرند.',
+          errorTitle: 'بدن سفت، دست‌های مشت‌شده و ترس (اشتباه رایج)',
+          errorDesc: 'مشت کردن دست‌ها، منقبض شدن عضله‌ها و بالا نگه داشتن سر از ترس، وزن ظاهری بدن را بیشتر کرده و باعث افتادن سریع پاها به سمت کف و دست‌وپا زدن بی‌ثمر می‌شود.',
+          kidCueOk: 'نکته ساده: «بدنت را مثل ستاره دریایی شل کن؛ برای ایستادن اول دست‌ها را به کف فشار بده و زانوهایت را جمع کن!»',
+          kidCueErr: 'اصلاح فوری: دست‌ها را مشت نکن و به بالا نکش؛ نفست را حبس نکن و به آرامی روی آب رها شو.',
+          criteria: [
+            'آرامش کامل عضلات (در حالت سینه: پیشانی داخل آب و بازوها کشیده)',
+            'در حالت پشت: گوش‌ها داخل آب، چانه کمی بالا و دست‌ها باز برای تکیه بیشتر',
+            'برای ایستادن: فشار هم‌زمان دو دست به پایین و جمع کردن زانو به سینه',
+            'گذاشتن کف هر دو پا روی کف استخر و بالا آوردن آرام سر'
+          ],
+          errors: [
+            'مشت کردن دست‌ها و سفت کردن کل بدن در آب',
+            'بالا نگه داشتن سر هنگام شناوری که بلافاصله پاها را پایین می‌اندازد',
+            'تلاش برای ایستادن بدون جمع کردن زانوها به سمت سینه',
+            'خالی کردن تمام هوای ریه از ترس و حبس نفس'
+          ]
+        },
+        glide: {
+          name: 'موشک آبی (سر خوردن)', category: 'آشنایی با آب', window: 'حداقل ۵ ثانیه / ۵ متر',
+          correctTitle: 'سر خوردن صاف و خطی مثل موشک آبی (روش درست)',
+          correctDesc: 'پاها به دیواره استخر تکیه می‌کنند، یک دست روی دست دیگر قفل شده و بازوها کنار گوش‌ها کشیده می‌شوند؛ سپس با فشار قوی به دیوار و خروج حباب از دهان، بدن صاف و بی‌حرکت روی آب سر می‌خورد.',
+          errorTitle: 'بالا آوردن سر و باز شدن دست‌ها وسط سر خوردن (اشتباه رایج)',
+          errorDesc: 'به محض جدا شدن از دیوار، کودک سرش را بالا می‌آورد و دست‌ها را از هم باز می‌کند؛ در نتیجه بدن مثل دیوار جلو آب را می‌گیرد، سرعت از بین می‌رود و پاها پایین می‌افتند.',
+          kidCueOk: 'نکته ساده: «بازوها را محکم به گوش‌هایت بچسبان، بینداز روی هم و مثل موشک صاف با حباب‌های آرام سر بخور!»',
+          kidCueErr: 'اصلاح فوری: تا وقتی سر خوردنت تمام نشده سرت را بالا نیاور و دست‌ها را کنار گوش نگه دار.',
+          criteria: [
+            'قفل کردن یک دست روی دست دیگر و چسباندن بازوها به گوش‌ها',
+            'نگاه مستقیم به کف استخر (خط آب روی بالای پیشانی)',
+            'فشار هم‌زمان دو پا به دیواره استخر و کشیدگی کامل پنجه‌ها',
+            'خروج آرام و پیوسته حباب از دهان و بینی هنگام سر خوردن'
+          ],
+          errors: [
+            'بالا آوردن سر برای نگاه کردن به جلو بلافاصله پس از هل دادن دیوار',
+            'باز کردن دست‌ها به طرفین هنگام سر خوردن',
+            'خم نگه داشتن زانوها یا قوس دادن زیاد به کمر',
+            'نگه داشتن نفس و قفل کردن دهان زیر آب'
+          ]
+        },
+        kick: {
+          name: 'ضربه پای شلاقی', category: 'کرال سینه — گام ۱', window: 'شروع از مفصل ران',
+          correctTitle: 'ضربه پای کشیده و شلاقی از لگن با تخته شنا (روش درست)',
+          correctDesc: 'حرکت از مفصل ران شروع می‌شود و مثل موج شلاقی به ساق و پنجه‌های کشیده و رها می‌رسد؛ زانوها خیلی کم خم می‌شوند، شست‌های پا نزدیک هم می‌مانند و پاشنه‌ها به سطح آب می‌رسند.',
+          errorTitle: 'دوچرخه‌ای زدن پا از زانو (اشتباه بسیار رایج)',
+          errorDesc: 'خم کردن زیاد زانو و ران به سمت شکم و کوبیدن ساق به آب؛ این کار جلوی ساق را مثل دیوار ترمز می‌کند و خیلی زود عضلات جلوی ران را خسته می‌سازد.',
+          kidCueOk: 'نکته ساده: «پاهایت را بلند و رها نگه دار؛ ضربه را از باسن و ران بزن، نه از زانو!»',
+          kidCueErr: 'اصلاح فوری: مثل دوچرخه زانوهایت را به شکم جمع نکن؛ پنجه‌ها را مثل باله ماهی بکش.',
+          criteria: [
+            'شروع موج حرکت از لگن و ران، با زانوهای تقریباً کشیده و نرم',
+            'پنجه‌های کشیده و مچ پای آزاد مثل باله ماهی (بدون قفل مچ)',
+            'فاصله کم و کنترل‌شده بین دو پا همراه با پاشش ملایم سطح آب',
+            'نگه داشتن صورت داخل آب هنگام تخته زدن برای صاف ماندن کمر و لگن'
+          ],
+          errors: [
+            'دوچرخه‌ای زدن و خم کردن بیش‌ازحد زانو به زیر شکم',
+            'سفت کردن مچ پا (خم رو به بالا مثل ایستادن) که ترمز ایجاد می‌کند',
+            'باز کردن زیاد پاها به شکل قیچی بزرگ و پاشیدن بیش از حد آب',
+            'بالا نگه داشتن سر روی تخته شنا که باعث افتادن لگن می‌شود'
+          ]
+        },
+        arm: {
+          name: 'کشش دست و آرنج بالا', category: 'کرال سینه — گام ۲', window: 'خمیدگی ۹۰ تا ۱۰۵ درجه',
+          correctTitle: 'گرفتن آب با آرنج بالا و کشش کامل تا ران (روش درست)',
+          correctDesc: 'دست هم‌راستای شانه با نوک انگشتان وارد آب می‌شود؛ سپس آرنج نزدیک سطح آب بالا می‌ماند و ساعد با خمیدگی ۹۰ تا ۱۰۵ درجه مثل عبور از روی یک بشکه آب را مستقیم تا کنار ران به عقب هل می‌دهد و با آرنج بالا برمی‌گردد.',
+          errorTitle: 'کشش با آرنج صاف یا آویزان و عبور از خط وسط (اشتباه رایج)',
+          errorDesc: 'کشیدن دستِ کاملاً صاف آب را به جای عقب به پایین فشار می‌دهد، و افتادن آرنج دست را از آب سر می‌خوراند؛ رد کردن دست از خط وسط بدن نیز به شانه فشار می‌آورد.',
+          kidCueOk: 'نکته ساده: «زیر آب دستت را دور یک بشکه فرضی حلقه کن و تا کنار ران به عقب هل بده؛ بیرون آب هم آرنجت را بالا ببر!»',
+          kidCueErr: 'اصلاح فوری: دستت را صاف مثل پاروی سفت نکش و اجازه نده آرنج زیر دستت آویزان بماند.',
+          criteria: [
+            'ورود آرام انگشتان پیش از مچ و آرنج در راستای شانه (نه جلوی سر)',
+            'آرنج بالا و خم شدن ساعد به ۹۰ تا ۱۰۵ درجه برای هل دادن آب به عقب',
+            'ادامه فشار دست زیر آب تا کنار ران پیش از خروج آرام',
+            'بازگشت هوایی با آرنج بالا و ساعد رها نزدیک به تنه'
+          ],
+          errors: [
+            'صاف و سفت کشیدن کل بازو زیر آب (بالا پریدن سینه به جای جلو رفتن)',
+            'افتادن آرنج پایین‌تر از مچ هنگام کشش و هدر رفتن نیرو',
+            'رد کردن دست از خط وسط بدن به سمت دیگر',
+            'کوبیدن کف دست روی سطح آب هنگام ورود'
+          ]
+        },
+        breath: {
+          name: 'چرخش تنه و نفس‌گیری', category: 'کرال سینه — گام ۳', window: 'قانون یک عینک در آب',
+          correctTitle: 'چرخش هماهنگ تنه با یک عینک در آب و یک عینک بیرون (روش درست)',
+          correctDesc: 'برای نفس گرفتن، سر به بالا کشیده نمی‌شود؛ بلکه همراه با چرخش طولی شانه‌ها و لگن به پهلو می‌چرخد طوری که یک شیشه عینک داخل آب بماند، دم سریع انجام شود و بلافاصله زیر آب حباب‌سازی ادامه یابد.',
+          errorTitle: 'بالا آوردن کامل سر و حبس نفس زیر آب (اشتباه رایج)',
+          errorDesc: 'بیرون کشیدن کامل هر دو شیشه عینک و سر از آب مثل الاکلنگ لگن را پایین می‌اندازد و مقاومت آب را ۵ تا ۱۰ برابر زیاد می‌کند؛ حبس نفس نیز اضطراب و بلع آب می‌آورد.',
+          kidCueOk: 'نکته ساده: «فقط یک گوش‌ت را روی آب بچرخان تا یک عینک بیرون بیاید؛ زیر آب همیشه آرام حباب بساز!»',
+          kidCueErr: 'اصلاح فوری: هیچ‌وقت سرت را رو به جلو از آب بیرون نکش؛ چشم به کف استخر و حباب پیوسته.',
+          criteria: [
+            'نگاه آرام به کف استخر با خط آب روی پیشانی در حالت غیرتنفسی',
+            'چرخش هم‌واحد شانه و لگن به پهلو به جای پیچاندن تنها گردن',
+            'باقی ماندن یک شیشه عینک در آب و شیشه دیگر بیرون هنگام نفس‌گیری',
+            'بازدم پیوسته و آرام (حباب‌سازی) بلافاصله پس از برگشت صورت در آب'
+          ],
+          errors: [
+            'بالا آوردن کامل سر رو به جلو برای نفس کشیدن',
+            'بیرون آوردن هر دو شیشه عینک از آب و فشار به گردن',
+            'حبس نفس زیر آب و تلاش برای هم بازدم و هم دم در هوای بیرون',
+            'توقف کامل پا زدن در لحظه چرخش برای نفس گرفتن'
+          ]
+        },
+        full: {
+          name: 'شنای کامل کرال سینه', category: 'کرال سینه — هماهنگی', window: 'الگوی نهایی طرح سباح',
+          correctTitle: 'هماهنگی کامل دست، پا و تنفس در کرال سینه (روش درست)',
+          correctDesc: 'ترکیب زیبای ضربه پای کشیده از ران، کشش آرنج بالا در آب، چرخش متوازن تنه و نفس‌گیری پهلو؛ در الگوی مبتدی یک دست جلو کمی منتظر رسیدن دست دیگر می‌ماند و در الگوی پیوسته دست‌ها نوبتی و مداوم حرکت می‌کنند.',
+          errorTitle: 'دست‌وپا زدن عجولانه و ناهماهنگ (اشتباه رایج)',
+          errorDesc: 'شتاب‌زدگی با سر بالا، پای دوچرخه‌ای، آرنج افتاده و نفس‌گیری نامنظم که کل راستای افقی بدن را به هم می‌زند و کودک را در چند متر خسته می‌کند.',
+          kidCueOk: 'نکته ساده: «بدن صاف و کشیده، پای نرم و تند، دست مثل چرخ منظم و حباب زیر آب!»',
+          kidCueErr: 'اصلاح فوری: عجله نکن! ریتم دست‌ها و پای کشیده را با آرامش هماهنگ کن.',
+          criteria: [
+            'حفظ خط مستقیم و افقی بدن با تراز سر، لگن و پاها',
+            'ضربه‌های مداوم و نرم پا برای نگه داشتن تعادل افقی هنگام کشش دست',
+            'هماهنگی روان دست‌ها (ابتدا الگوی تعقیب دست و سپس نوبتی پیوسته)',
+            'ریتم منظم حباب زیر آب و چرخش کوتاه سر برای دم'
+          ],
+          errors: [
+            'توقف پاها یا دوچرخه‌ای زدن هم‌زمان با حرکت تند دست‌ها',
+            'کوبیدن دست‌ها به آب با آرنج افتاده و عجله بدون کشش کامل',
+            'تکان خوردن بدن به چپ و راست به‌جای چرخش طولی منظم',
+            'بالا نگه داشتن سر و خسته شدن زودهنگام'
+          ]
+        }
+      };
+
+      /* ================= State & Web Audio ================= */
+      var activeSkill = 'float_recover';
+      var activeMode = 'correct';
+      var floatSide = 'prone';
+      var lungState = 'full';
+      var crawlCoord = 'catchup';
+      var simSpeed = 1.0;
+      var simPlaying = true;
+      var audioEnabled = true;
+      var showGuides = true;
+      var showJoints = false;
+
+      var audioCtx = null;
+      var waterNoiseBuf = null;
+      var lastSoundTimeMap = {};
+      function ensureAudioCtx() {
+        if (!audioEnabled) return null;
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          if (!waterNoiseBuf && audioCtx) {
+            var len = Math.floor(audioCtx.sampleRate * 1.5);
+            waterNoiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+            var ch = waterNoiseBuf.getChannelData(0);
+            var prevN = 0;
+            for (var i = 0; i < len; i++) {
+              prevN = prevN * 0.54 + (Math.random() * 2 - 1) * 0.46;
+              ch[i] = prevN;
+            }
+          }
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+      function unlockAudioOnce() {
+        ensureAudioCtx();
+      }
+      document.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
+      document.addEventListener('keydown', unlockAudioOnce, { passive: true });
+
+      function playWaterSound(kind, volScale, chanKey) {
+        if (!audioEnabled || !simPlaying) return;
+        var ctx = ensureAudioCtx();
+        if (!ctx || ctx.state !== 'running' || !waterNoiseBuf) return;
+        try {
+          var now = ctx.currentTime;
+          var key = chanKey || kind;
+          var minGap = (kind === 'kick') ? 0.11 : ((kind === 'push' || kind === 'sweep') ? 0.40 : 0.16);
+          if (lastSoundTimeMap[key] !== undefined && (now - lastSoundTimeMap[key]) < minGap) return;
+          lastSoundTimeMap[key] = now;
+
+          var vs = Math.max(0.2, Math.min(1.3, volScale || 1));
+          var pv = (Math.random() - 0.5) * 2;
+          var offset = Math.random() * 0.95;
+
+          var src = ctx.createBufferSource();
+          src.buffer = waterNoiseBuf;
+          var flt = ctx.createBiquadFilter();
+          var gSp = ctx.createGain();
+          var dur = 0.16;
+
+          if (kind === 'kick') {
+            dur = 0.095;
+            flt.type = 'bandpass';
+            flt.Q.value = 0.95;
+            flt.frequency.setValueAtTime(1480 + pv * 220, now);
+            flt.frequency.exponentialRampToValueAtTime(520 + pv * 70, now + 0.075);
+            gSp.gain.setValueAtTime(0.001, now);
+            gSp.gain.linearRampToValueAtTime(0.048 * vs, now + 0.005);
+            gSp.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          } else if (kind === 'push') {
+            dur = 0.27;
+            flt.type = 'lowpass';
+            flt.Q.value = 0.85;
+            flt.frequency.setValueAtTime(480 + pv * 40, now);
+            flt.frequency.exponentialRampToValueAtTime(135, now + 0.24);
+            gSp.gain.setValueAtTime(0.001, now);
+            gSp.gain.linearRampToValueAtTime(0.088 * vs, now + 0.022);
+            gSp.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          } else if (kind === 'sweep') {
+            dur = 0.23;
+            flt.type = 'bandpass';
+            flt.Q.value = 1.0;
+            flt.frequency.setValueAtTime(420, now);
+            flt.frequency.exponentialRampToValueAtTime(175, now + 0.20);
+            gSp.gain.setValueAtTime(0.001, now);
+            gSp.gain.linearRampToValueAtTime(0.052 * vs, now + 0.028);
+            gSp.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          } else if (kind === 'slap') {
+            dur = 0.20;
+            flt.type = 'bandpass';
+            flt.Q.value = 0.65;
+            flt.frequency.setValueAtTime(1300 + pv * 140, now);
+            flt.frequency.exponentialRampToValueAtTime(300, now + 0.17);
+            gSp.gain.setValueAtTime(0.001, now);
+            gSp.gain.linearRampToValueAtTime(0.088 * vs, now + 0.004);
+            gSp.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          } else {
+            // 'entry': smooth arm plunge into water
+            dur = 0.17;
+            flt.type = 'bandpass';
+            flt.Q.value = 1.15;
+            flt.frequency.setValueAtTime(860 + pv * 90, now);
+            flt.frequency.exponentialRampToValueAtTime(225, now + 0.15);
+            gSp.gain.setValueAtTime(0.001, now);
+            gSp.gain.linearRampToValueAtTime(0.075 * vs, now + 0.008);
+            gSp.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          }
+
+          src.connect(flt); flt.connect(gSp); gSp.connect(ctx.destination);
+          src.start(now, offset, dur + 0.02);
+
+          if (kind === 'entry' || kind === 'slap') {
+            var osc = ctx.createOscillator();
+            var gPl = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(kind === 'entry' ? (148 + pv * 14) : 112, now);
+            osc.frequency.exponentialRampToValueAtTime(kind === 'entry' ? 62 : 48, now + 0.07);
+            gPl.gain.setValueAtTime(0.001, now);
+            gPl.gain.linearRampToValueAtTime((kind === 'entry' ? 0.036 : 0.044) * vs, now + 0.005);
+            gPl.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+            osc.connect(gPl); gPl.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.085);
+          }
+        } catch (e) {}
+      }
+
+      var onSimStateChange = function () {};
+      function syncSkillUI() {
+        var d = SKILLS_DATA[activeSkill];
+        var isErr = (activeMode === 'error');
+        document.getElementById('simPatternBadge').textContent = d.name + ' — ' + (isErr ? 'اشتباه رایج' : 'روش درست');
+        var dot = document.getElementById('simStatusDot');
+        if (dot) dot.style.background = isErr ? '#EF4444' : (simPlaying ? '#16B364' : '#FF7A1A');
+
+        document.getElementById('skillWindowBadge').textContent = d.window;
+
+        var bar = document.getElementById('activeLessonBar');
+        bar.classList.toggle('is-error', isErr);
+        document.getElementById('activeLessonTitle').textContent = isErr ? d.errorTitle : d.correctTitle;
+        document.getElementById('activeLessonDesc').textContent = isErr ? d.errorDesc : d.correctDesc;
+        document.getElementById('activeKidCue').textContent = isErr ? d.kidCueErr : d.kidCueOk;
+
+        document.getElementById('pointsHeading').textContent = isErr ? '۴ اشتباه رایج در این مرحله' : '۴ نکته طلایی اجرای درست';
+        var items = isErr ? d.errors : d.criteria;
+        var dotCls = isErr ? 'dot-err' : 'dot-ok';
+        document.getElementById('activePointsList').innerHTML = items.map(function (it) {
+          return '<li><span class="' + dotCls + '"></span><span>' + it + '</span></li>';
+        }).join('');
+
+        document.getElementById('floatCtrlBox').classList.toggle('is-visible', activeSkill === 'float_recover' && !isErr);
+        document.getElementById('crawlCoordBox').classList.toggle('is-visible', activeSkill === 'full' && !isErr);
+
+        document.querySelectorAll('.skill-btn').forEach(function (b) {
+          b.classList.toggle('active-chip', b.dataset.skill === activeSkill);
+        });
+        document.querySelectorAll('#modeSwitch .btn').forEach(function (b) {
+          b.classList.remove('active-success', 'active-error');
+          if (b.dataset.mode === activeMode) b.classList.add(isErr ? 'active-error' : 'active-success');
+        });
+        onSimStateChange();
+      }
+
+      document.querySelectorAll('.skill-btn').forEach(function (b) {
+        b.addEventListener('click', function () { activeSkill = b.dataset.skill; syncSkillUI(); });
+      });
+      document.querySelectorAll('#modeSwitch .btn').forEach(function (b) {
+        b.addEventListener('click', function () { activeMode = b.dataset.mode; syncSkillUI(); });
+      });
+      document.querySelectorAll('[data-float-side]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          floatSide = b.dataset.floatSide;
+          document.querySelectorAll('[data-float-side]').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          onSimStateChange();
+        });
+      });
+      document.querySelectorAll('[data-lung]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          lungState = b.dataset.lung;
+          document.querySelectorAll('[data-lung]').forEach(function (x) {
+            x.classList.remove('active-success', 'active-amber');
+            if (x === b) x.classList.add(lungState === 'full' ? 'active-success' : 'active-amber');
+          });
+          onSimStateChange();
+        });
+      });
+      document.querySelectorAll('[data-coord]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          crawlCoord = b.dataset.coord;
+          document.querySelectorAll('[data-coord]').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          onSimStateChange();
+        });
+      });
+      document.querySelectorAll('#speedBar .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          simSpeed = parseFloat(b.dataset.speed) || 1;
+          document.querySelectorAll('#speedBar .seg-btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+        });
+      });
+
+      var playBtn = document.getElementById('playPauseBtn');
+      var playIcon = document.getElementById('playPauseIcon');
+      function togglePlayPause() {
+        simPlaying = !simPlaying;
+        playBtn.classList.toggle('is-paused', !simPlaying);
+        playIcon.innerHTML = simPlaying
+          ? '<rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/>'
+          : '<polygon points="8,4.5 20,12 8,19.5"/>';
+        var dot = document.getElementById('simStatusDot');
+        if (dot && activeMode !== 'error') dot.style.background = simPlaying ? '#16B364' : '#FF7A1A';
+      }
+      playBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+      playBtn.addEventListener('click', function (e) { e.stopPropagation(); togglePlayPause(); });
+      window.addEventListener('keydown', function (e) {
+        if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'BUTTON') {
+          e.preventDefault(); togglePlayPause();
+        }
+      });
+      document.getElementById('toggleAudioBtn').addEventListener('click', function () {
+        audioEnabled = !audioEnabled;
+        this.textContent = audioEnabled ? 'صدا: روشن' : 'صدا: خاموش';
+        this.classList.toggle('active-chip', audioEnabled);
+      });
+      syncSkillUI();
+
+      /* ================= Ambient Backdrop ================= */
+      (function initAmbientBackdrop() {
+        var bgCanvas = document.getElementById('bgAmbientCanvas');
+        if (!bgCanvas) return;
+        var ctx = bgCanvas.getContext('2d');
+        if (!ctx) return;
+        function makeGlow(size, c0, c1) {
+          var off = document.createElement('canvas'); off.width = size; off.height = size;
+          var octx = off.getContext('2d');
+          var g = octx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+          g.addColorStop(0, c0); g.addColorStop(0.5, c1); g.addColorStop(1, 'rgba(255,255,255,0)');
+          octx.fillStyle = g; octx.fillRect(0, 0, size, size);
+          return off;
+        }
+        var sprites = [
+          makeGlow(160, 'rgba(6,182,212,0.44)', 'rgba(6,182,212,0.12)'),
+          makeGlow(160, 'rgba(2,132,199,0.42)', 'rgba(2,132,199,0.12)'),
+          makeGlow(160, 'rgba(56,189,248,0.40)', 'rgba(56,189,248,0.10)')
+        ];
+        var vw = window.innerWidth, vh = window.innerHeight;
+        function resizeBg() {
+          vw = Math.max(320, window.innerWidth); vh = Math.max(320, window.innerHeight);
+          bgCanvas.width = vw; bgCanvas.height = vh;
+        }
+        resizeBg(); window.addEventListener('resize', resizeBg);
+        var auras = Array.from({ length: 5 }, function (_, i) {
+          return { x: (i + 0.5) / 5 * vw, y: (i * 0.37 % 1) * vh, vx: (i % 2 ? 1 : -1) * 26, vy: (i % 3 ? -1 : 1) * 18, r: 240, sp: sprites[i % sprites.length] };
+        });
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var lastT = performance.now(), renderedOnce = false;
+        function loop(now) {
+          if (!reduceMotion) requestAnimationFrame(loop);
+          if (document.hidden && renderedOnce) { lastT = now; return; }
+          if (renderedOnce && now - lastT < 40) return;
+          var dt = renderedOnce ? Math.min((now - lastT) / 1000, 0.08) : 0.016;
+          lastT = now; renderedOnce = true;
+          ctx.clearRect(0, 0, vw, vh);
+          for (var i = 0; i < auras.length; i++) {
+            var a = auras[i];
+            if (!reduceMotion) {
+              a.x += a.vx * dt; a.y += a.vy * dt;
+              if (a.x < -a.r) a.x = vw + a.r; else if (a.x > vw + a.r) a.x = -a.r;
+              if (a.y < -a.r) a.y = vh + a.r; else if (a.y > vh + a.r) a.y = -a.r;
+            }
+            ctx.drawImage(a.sp, a.x - a.r, a.y - a.r, a.r * 2, a.r * 2);
+          }
+        }
+        requestAnimationFrame(loop);
+      })();
+
+      /* ================= Hybrid Loader ================= */
+      var canvas = document.getElementById('simCanvas');
+      var wrap = document.getElementById('simCanvasWrap');
+      var fallback = document.getElementById('simFallback');
+      function showSimFallback() { if (fallback) fallback.style.display = 'flex'; }
+
+      function loadScriptSequential(urls, isReady, onSuccess, onFailure) {
+        var idx = 0;
+        function tryNext() {
+          if (isReady()) { onSuccess(); return; }
+          if (idx >= urls.length) { onFailure(); return; }
+          var src = urls[idx++], s = document.createElement('script');
+          s.src = src; s.async = false;
+          var done = false;
+          var timer = /^https?:\/\//i.test(src) ? setTimeout(function () { if (!done) { done = true; s.remove(); tryNext(); } }, 7000) : null;
+          s.onload = function () { if (!done) { done = true; if (timer) clearTimeout(timer); if (isReady()) onSuccess(); else { s.remove(); tryNext(); } } };
+          s.onerror = function () { if (!done) { done = true; if (timer) clearTimeout(timer); s.remove(); tryNext(); } };
+          document.head.appendChild(s);
+        }
+        tryNext();
+      }
+
+      function bootSimulator() {
+        loadScriptSequential(
+          ['../../vendor/three.min.js', 'https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js'],
+          function () { return typeof window.THREE !== 'undefined'; },
+          function () {
+            loadScriptSequential(
+              ['../../vendor/OrbitControls.js', 'https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js'],
+              function () { return typeof window.THREE !== 'undefined' && typeof window.THREE.OrbitControls !== 'undefined'; },
+              function () {
+                loadScriptSequential(
+                  ['../../athlete-template/athlete-rig.js'],
+                  function () { return typeof window.createAthleteCharacter === 'function'; },
+                  function () { try { init3DScene(); } catch (err) { console.error(err); showSimFallback(); } },
+                  showSimFallback
+                );
+              },
+              showSimFallback
+            );
+          },
+          showSimFallback
+        );
+      }
+
+      /* ================= 3D Swimming Pool Scene ================= */
+      function init3DScene() {
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.06;
+
+        var contextLost = false;
+        var rafId = 0;
+        canvas.addEventListener('webglcontextlost', function (ev) {
+          ev.preventDefault(); contextLost = true;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        }, false);
+        canvas.addEventListener('webglcontextrestored', function () {
+          contextLost = false;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+          renderer.outputEncoding = THREE.sRGBEncoding;
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.06;
+          handleResize(); syncSimLoopState();
+        }, false);
+        window.addEventListener('pagehide', function () {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          try { if (controls && controls.dispose) controls.dispose(); } catch (e) {}
+          try { if (athlete && athlete.dispose) athlete.dispose(); } catch (e) {}
+          try {
+            scene.traverse(function (obj) {
+              if (obj.geometry && obj.geometry.dispose) obj.geometry.dispose();
+              if (obj.material) {
+                if (Array.isArray(obj.material)) obj.material.forEach(function (m) { if (m && m.dispose) m.dispose(); });
+                else if (obj.material.dispose) obj.material.dispose();
+              }
+            });
+          } catch (e) {}
+          try { renderer.dispose(); } catch (e) {}
+        });
+
+        var _cGreen = new THREE.Color('#16B364');
+        var _cBlue  = new THREE.Color('#0284C7');
+        var _cRed   = new THREE.Color('#EF4444');
+        var _vDir   = new THREE.Vector3();
+        var _vP1    = new THREE.Vector3();
+        var _tmpC   = new THREE.Color();
+        var _dummy  = new THREE.Object3D();
+
+        var scene = new THREE.Scene();
+        scene.background = new THREE.Color('#CBEBFC');
+        scene.fog = new THREE.Fog('#D3EEFE', 12, 27);
+
+        var camera = new THREE.PerspectiveCamera(40, (wrap.clientWidth || 640) / (wrap.clientHeight || 440), 0.08, 42);
+        var controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true; controls.dampingFactor = 0.075;
+        controls.enablePan = false;
+        controls.minDistance = 0.9; controls.maxDistance = 7.4;
+        controls.minPolarAngle = 0.12; controls.maxPolarAngle = Math.PI - 0.35; // Allows peering below water surface!
+
+        var WATER_Y = 0.86;
+
+        // Camera presets including crystal-clear underwater side view!
+        var CAM_PRESETS = {
+          free:       { offset: new THREE.Vector3(2.25, 1.85, 2.55), targetOffset: new THREE.Vector3(0, 0.78, 0.08) },
+          side:       { offset: new THREE.Vector3(3.10, 1.35, 0.12), targetOffset: new THREE.Vector3(0, 0.80, 0.05) },
+          underwater: { offset: new THREE.Vector3(2.55, 0.56, 0.22), targetOffset: new THREE.Vector3(0, 0.68, 0.05) },
+          front:      { offset: new THREE.Vector3(0.06, 0.96, 2.25), targetOffset: new THREE.Vector3(0, 0.84, 0.48) }
+        };
+        var activeCamKey = 'free';
+        var camFollowEnabled = true;
+        var camGoalPos = CAM_PRESETS.free.offset.clone();
+        var camGoalTarget = CAM_PRESETS.free.targetOffset.clone();
+        camera.position.copy(camGoalPos);
+        controls.target.copy(camGoalTarget);
+        controls.update();
+        controls.addEventListener('start', function () { camFollowEnabled = false; });
+
+        function applyCamPreset(key) {
+          if (!CAM_PRESETS[key]) return;
+          activeCamKey = key; camFollowEnabled = true;
+          document.querySelectorAll('#cameraBar .btn').forEach(function (b) {
+            b.classList.toggle('active-chip', b.dataset.cam === key);
+          });
+        }
+        document.querySelectorAll('#cameraBar .btn').forEach(function (b) {
+          b.addEventListener('click', function () { applyCamPreset(b.dataset.cam); });
+        });
+
+        /* ---- Lighting (Bright Cheerful Indoor Natatorium Daylight) ---- */
+        var hemiLight = new THREE.HemisphereLight('#E6F5FF', '#38BDF8', 0.82);
+        scene.add(hemiLight);
+
+        var sunLight = new THREE.DirectionalLight('#FFF9EB', 1.24);
+        sunLight.position.set(4.0, 6.4, 3.2);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.set(1024, 1024);
+        sunLight.shadow.camera.near = 1.0; sunLight.shadow.camera.far = 18;
+        sunLight.shadow.camera.left = -4.6; sunLight.shadow.camera.right = 5.4;
+        sunLight.shadow.camera.top = 5.5; sunLight.shadow.camera.bottom = -4.2;
+        sunLight.shadow.bias = -0.0004; sunLight.shadow.normalBias = 0.015;
+        scene.add(sunLight);
+
+        var fillLight = new THREE.DirectionalLight('#A5F3FC', 0.46);
+        fillLight.position.set(-3.6, 2.8, 2.0); scene.add(fillLight);
+
+        /* ---- Indoor Swimming Pool Hall Architecture ---- */
+        function buildPoolTileTex(isFloor) {
+          var c = document.createElement('canvas'); c.width = 512; c.height = 512;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = isFloor ? '#7DD3FC' : '#BAE6FD';
+          ctx.fillRect(0, 0, 512, 512);
+          for (var y = 0; y < 512; y += 64) {
+            for (var x = 0; x < 512; x += 64) {
+              var tint = ((x + y) / 64) % 2 === 0 ? 'rgba(255,255,255,0.20)' : 'rgba(14,165,233,0.13)';
+              ctx.fillStyle = tint; ctx.fillRect(x + 2, y + 2, 60, 60);
+              ctx.strokeStyle = 'rgba(255,255,255,0.48)'; ctx.lineWidth = 2;
+              ctx.strokeRect(x, y, 64, 64);
+            }
+          }
+          if (isFloor) {
+            ctx.fillStyle = '#0F294A';
+            ctx.fillRect(240, 0, 32, 512);
+          }
+          var tex = new THREE.CanvasTexture(c);
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(isFloor ? 1 : 3, isFloor ? 2 : 1);
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        function buildDeckTileTex() {
+          var c = document.createElement('canvas'); c.width = 256; c.height = 256;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#EDF4FA'; ctx.fillRect(0, 0, 256, 256);
+          for (var y = 0; y < 256; y += 64) {
+            for (var x = 0; x < 256; x += 64) {
+              ctx.fillStyle = ((x + y) / 64) % 2 === 0 ? 'rgba(255,255,255,0.40)' : 'rgba(203,213,225,0.22)';
+              ctx.fillRect(x + 2, y + 2, 60, 60);
+              ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 2;
+              ctx.strokeRect(x, y, 64, 64);
+            }
+          }
+          var tex = new THREE.CanvasTexture(c);
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(4, 3);
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        function buildWaterSurfaceTex() {
+          var wc = document.createElement('canvas'); wc.width = 256; wc.height = 256;
+          var ctx = wc.getContext('2d');
+          ctx.fillStyle = '#38BDF8'; ctx.fillRect(0, 0, 256, 256);
+          ctx.strokeStyle = 'rgba(255,255,255,0.30)'; ctx.lineWidth = 3;
+          for (var y = 16; y < 256; y += 32) {
+            ctx.beginPath();
+            for (var x = 0; x <= 256; x += 16) {
+              var yy = y + Math.sin(x * 0.05 + y) * 5;
+              if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+            }
+            ctx.stroke();
+          }
+          var tex = new THREE.CanvasTexture(wc);
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 4); tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        function buildCausticTex() {
+          var cc = document.createElement('canvas'); cc.width = 256; cc.height = 256;
+          var ctx = cc.getContext('2d');
+          ctx.clearRect(0, 0, 256, 256);
+          ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+          ctx.lineWidth = 3.5;
+          for (var r = 18; r < 256; r += 44) {
+            ctx.beginPath();
+            for (var x = 0; x <= 256; x += 16) {
+              var yy = r + Math.sin(x * 0.075 + r * 0.4) * 9;
+              if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+            }
+            ctx.stroke();
+          }
+          for (var cX = 24; cX < 256; cX += 52) {
+            ctx.beginPath();
+            for (var y = 0; y <= 256; y += 16) {
+              var xx = cX + Math.cos(y * 0.07 + cX * 0.3) * 8;
+              if (y === 0) ctx.moveTo(xx, y); else ctx.lineTo(xx, y);
+            }
+            ctx.stroke();
+          }
+          var tex = new THREE.CanvasTexture(cc);
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(2, 3); tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        var poolFloorTex = buildPoolTileTex(true);
+        poolFloorTex.repeat.set(1, 2.5);
+        var poolFloorMat = new THREE.MeshStandardMaterial({ map: poolFloorTex, roughness: 0.35 });
+        var poolFloor = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 7.6), poolFloorMat);
+        poolFloor.rotation.x = -Math.PI / 2; poolFloor.position.set(0, 0, 0.95); poolFloor.receiveShadow = true;
+        scene.add(poolFloor);
+
+        var causticsTex = buildCausticTex();
+        causticsTex.repeat.set(2, 3.6);
+        var causticsPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(4.15, 7.52),
+          new THREE.MeshBasicMaterial({ map: causticsTex, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        causticsPlane.rotation.x = -Math.PI / 2; causticsPlane.position.set(0, 0.004, 0.95);
+        scene.add(causticsPlane);
+
+        // Pool End Wall (Push-off wall at z = -1.75 for Streamline Glide) + Waterline Trim + Coping
+        var wallTileMat = new THREE.MeshStandardMaterial({ map: buildPoolTileTex(false), roughness: 0.38 });
+        var pushWall = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.15, 0.28), wallTileMat);
+        pushWall.position.set(0, 0.575, -1.89); pushWall.receiveShadow = true; pushWall.castShadow = true;
+        scene.add(pushWall);
+
+        var trimBlueMat = new THREE.MeshStandardMaterial({ color: '#0369A1', roughness: 0.35 });
+        var trimBack = new THREE.Mesh(new THREE.BoxGeometry(4.18, 0.075, 0.015), trimBlueMat);
+        trimBack.position.set(0, WATER_Y + 0.03, -1.745);
+        var trimLeft = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.075, 6.55), trimBlueMat);
+        trimLeft.position.set(-2.092, WATER_Y + 0.03, 1.50);
+        scene.add(trimBack, trimLeft);
+
+        var copingMat = new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.45 });
+        var copingBack = new THREE.Mesh(new THREE.BoxGeometry(4.42, 0.06, 0.16), copingMat);
+        copingBack.position.set(-0.08, 1.16, -1.79); copingBack.receiveShadow = true;
+        var copingLeft = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.06, 6.66), copingMat);
+        copingLeft.position.set(-2.17, 1.16, 1.48); copingLeft.receiveShadow = true;
+        scene.add(copingBack, copingLeft);
+
+        // Continuous Tiled Indoor Pool Deck Surround (back & left side; +X kept open for glass side/underwater views)
+        var deckTileMat = new THREE.MeshStandardMaterial({ map: buildDeckTileTex(), roughness: 0.70 });
+        var pushDeck = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.10, 3.0), deckTileMat);
+        pushDeck.position.set(-1.5, 1.10, -3.25); pushDeck.receiveShadow = true;
+        var leftDeck = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.10, 6.70), deckTileMat);
+        leftDeck.position.set(-3.8, 1.10, 1.52); leftDeck.receiveShadow = true;
+        scene.add(pushDeck, leftDeck);
+
+        // Pool Starting Block centered behind push-off wall
+        var metalMat = new THREE.MeshStandardMaterial({ color: '#CBD5E1', roughness: 0.25, metalness: 0.75 });
+        var startBlockBase = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.24, 0.40), metalMat);
+        startBlockBase.position.set(0, 1.24, -2.06); startBlockBase.castShadow = true;
+        var startBlockTop = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.055, 0.48), new THREE.MeshStandardMaterial({ color: '#0284C7', roughness: 0.48 }));
+        startBlockTop.position.set(0, 1.38, -2.02); startBlockTop.rotation.x = 0.09; startBlockTop.castShadow = true;
+        scene.add(startBlockBase, startBlockTop);
+
+        // Stainless Pool Ladder on -X Left Wall (clear of swimmer lane)
+        var ladderGroup = new THREE.Group();
+        [-0.22, 0.22].forEach(function (dz) {
+          var railV = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.25, 10), metalMat);
+          railV.position.set(-2.02, 0.72, -1.05 + dz);
+          var railTop = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.34, 10), metalMat);
+          railTop.rotation.z = Math.PI / 2; railTop.position.set(-2.18, 1.34, -1.05 + dz);
+          var railBack = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.24, 10), metalMat);
+          railBack.position.set(-2.34, 1.23, -1.05 + dz);
+          ladderGroup.add(railV, railTop, railBack);
+        });
+        var stepMat = new THREE.MeshStandardMaterial({ color: '#FACC15', roughness: 0.45 });
+        [0.34, 0.58, 0.82].forEach(function (sy) {
+          var step = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.025, 0.42), stepMat);
+          step.position.set(-2.02, sy, -1.05);
+          ladderGroup.add(step);
+        });
+        scene.add(ladderGroup);
+
+        // Semi-transparent glass cutout on +X side so side & underwater cameras stay crystal clear
+        var glassSideMat = new THREE.MeshStandardMaterial({ color: '#BAE6FD', transparent: true, opacity: 0.16, roughness: 0.12, side: THREE.DoubleSide });
+        var poolSideL = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 1.15), wallTileMat);
+        poolSideL.position.set(-2.1, 0.575, 0.95); poolSideL.rotation.y = Math.PI / 2; poolSideL.receiveShadow = true;
+        var poolSideR = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 1.15), glassSideMat);
+        poolSideR.position.set(2.1, 0.575, 0.95); poolSideR.rotation.y = -Math.PI / 2;
+        scene.add(poolSideL, poolSideR);
+
+        // Static Stationary Lane Divider Ropes & Floats along the extended indoor pool
+        var laneRopeGeo = new THREE.CylinderGeometry(0.0045, 0.0045, 6.35, 6);
+        laneRopeGeo.rotateX(Math.PI / 2);
+        var laneRopeMat = new THREE.MeshStandardMaterial({ color: '#E0F2FE', roughness: 0.5 });
+        [-1.48, 1.48].forEach(function (rx) {
+          var rope = new THREE.Mesh(laneRopeGeo, laneRopeMat);
+          rope.position.set(rx, WATER_Y, 1.42);
+          scene.add(rope);
+        });
+
+        var laneFloatGeo = new THREE.CylinderGeometry(0.024, 0.024, 0.055, 10);
+        laneFloatGeo.rotateX(Math.PI / 2);
+        var laneFloatsInst = new THREE.InstancedMesh(laneFloatGeo, new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.4 }), 30);
+        laneFloatsInst.frustumCulled = false;
+        var lfIdx = 0;
+        for (var sideSign = -1; sideSign <= 1; sideSign += 2) {
+          for (var fi = 0; fi < 15; fi++) {
+            _dummy.position.set(sideSign * 1.48, WATER_Y, -1.45 + fi * 0.42);
+            _dummy.rotation.set(0, 0, 0); _dummy.scale.set(1, 1, 1); _dummy.updateMatrix();
+            laneFloatsInst.setMatrixAt(lfIdx, _dummy.matrix);
+            laneFloatsInst.setColorAt(lfIdx++, _tmpC.set(fi % 2 === 0 ? '#0EA5E9' : '#FFFFFF'));
+          }
+        }
+        laneFloatsInst.instanceMatrix.needsUpdate = true;
+        if (laneFloatsInst.instanceColor) laneFloatsInst.instanceColor.needsUpdate = true;
+        scene.add(laneFloatsInst);
+
+        // Animated Translucent Water Surface (extended along pool lane)
+        var waterTex = buildWaterSurfaceTex();
+        waterTex.repeat.set(3, 5);
+        var waterSurfMat = new THREE.MeshStandardMaterial({
+          map: waterTex, color: '#38BDF8', transparent: true, opacity: 0.36,
+          roughness: 0.14, metalness: 0.05, side: THREE.DoubleSide, depthWrite: false
+        });
+        var waterSurface = new THREE.Mesh(new THREE.PlaneGeometry(4.16, 7.56), waterSurfMat);
+        waterSurface.rotation.x = -Math.PI / 2; waterSurface.position.set(0, WATER_Y, 0.95);
+        scene.add(waterSurface);
+
+        // Rich Indoor Natatorium Hall (architectural walls, frosted windows, ceiling trusses & pennant flags)
+        var indoorHallGroup = new THREE.Group();
+        var hallWallMat = new THREE.MeshStandardMaterial({ color: '#DFEFFB', roughness: 0.85 });
+        var hallBack = new THREE.Mesh(new THREE.PlaneGeometry(14, 5.2), hallWallMat);
+        hallBack.position.set(-1.0, 3.3, -4.7);
+        var hallLeft = new THREE.Mesh(new THREE.PlaneGeometry(14.5, 5.2), hallWallMat);
+        hallLeft.position.set(-5.4, 3.3, 1.4); hallLeft.rotation.y = Math.PI / 2;
+        indoorHallGroup.add(hallBack, hallLeft);
+
+        var beamMat = new THREE.MeshStandardMaterial({ color: '#BAE6FD', roughness: 0.55 });
+        [-4.2, -2.0, 0.2, 2.4].forEach(function (bx) {
+          var pillar = new THREE.Mesh(new THREE.BoxGeometry(0.24, 4.4, 0.22), beamMat);
+          pillar.position.set(bx, 2.8, -4.62);
+          indoorHallGroup.add(pillar);
+        });
+        [-3.4, -1.2, 1.0, 3.2].forEach(function (bz) {
+          var roofBeam = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.16, 0.22), beamMat);
+          roofBeam.position.set(-0.8, 4.75, bz);
+          indoorHallGroup.add(roofBeam);
+        });
+
+        // Cheerful warm frosted hall daylight windows on back wall
+        var windowInst = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.6, 1.55), new THREE.MeshBasicMaterial({ color: '#FFFBEB' }), 3);
+        windowInst.frustumCulled = false;
+        [-3.1, -0.9, 1.3].forEach(function (sx, si) {
+          _dummy.position.set(sx, 3.05, -4.66); _dummy.rotation.set(0, 0, 0); _dummy.scale.set(1, 1, 1); _dummy.updateMatrix();
+          windowInst.setMatrixAt(si, _dummy.matrix);
+        });
+        windowInst.instanceMatrix.needsUpdate = true;
+        indoorHallGroup.add(windowInst);
+
+        // Overhead Backstroke Turn Pennants hung high above pool end wall
+        var flagRope = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 4.5, 6), metalMat);
+        flagRope.rotation.z = Math.PI / 2; flagRope.position.set(0, 2.58, -1.48);
+        var flagPoleL = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.025, 1.60, 8), metalMat);
+        flagPoleL.position.set(-2.22, 1.88, -1.48);
+        var flagGeo = new THREE.ConeGeometry(0.085, 0.17, 3);
+        flagGeo.rotateX(Math.PI);
+        var flagColors = ['#0EA5E9', '#FFFFFF', '#FF7A1A', '#38BDF8'];
+        var flagsInst = new THREE.InstancedMesh(flagGeo, new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.65 }), 11);
+        flagsInst.frustumCulled = false;
+        for (var fli = 0; fli < 11; fli++) {
+          _dummy.position.set(-1.75 + fli * 0.35, 2.49, -1.48);
+          _dummy.rotation.set(0, 0, 0); _dummy.scale.set(1, 1, 1); _dummy.updateMatrix();
+          flagsInst.setMatrixAt(fli, _dummy.matrix);
+          flagsInst.setColorAt(fli, _tmpC.set(flagColors[fli % flagColors.length]));
+        }
+        flagsInst.instanceMatrix.needsUpdate = true;
+        if (flagsInst.instanceColor) flagsInst.instanceColor.needsUpdate = true;
+        indoorHallGroup.add(flagRope, flagPoleL, flagsInst);
+
+        scene.add(indoorHallGroup);
+
+        /* ---- Swimmer Character + swimPivot + Goggles + Child Kickboard ---- */
+        var athlete = window.createAthleteCharacter(THREE, {
+          scene: scene, showJoints: false, castShadow: true, enableContactShadows: false,
+          jerseyColor: '#0284C7', jerseySideColor: '#0369A1', jerseyStripeColor: '#FFFFFF', jerseyAccentColor: '#FDE047',
+          shortsColor: '#0F172A', shortsStripeColor: '#38BDF8', shoeColor: '#0EA5E9', shoeAccentColor: '#FF7A1A'
+        });
+        var swimPivot = new THREE.Group();
+        swimPivot.add(athlete.root);
+        athlete.root.position.set(0, -0.745, 0);
+        scene.add(swimPivot);
+
+        // Foot Probes for exact push-off wall contact (zero shoe sinking into pool wall!)
+        var footProbes = [];
+        [athlete.joints.leftAnkle, athlete.joints.rightAnkle].forEach(function (ankle) {
+          var hP = new THREE.Object3D(); hP.position.set(0, -0.072, -0.044); ankle.add(hP);
+          var bP = new THREE.Object3D(); bP.position.set(0, -0.071,  0.088); ankle.add(bP);
+          var tP = new THREE.Object3D(); tP.position.set(0, -0.068,  0.132); ankle.add(tP);
+          footProbes.push(hP, bP, tP);
+        });
+        var probeWorld = new THREE.Vector3();
+        function getMinFootZ() {
+          swimPivot.updateMatrixWorld(true);
+          var minZ = Infinity;
+          for (var i = 0; i < footProbes.length; i++) {
+            footProbes[i].getWorldPosition(probeWorld);
+            if (probeWorld.z < minZ) minZ = probeWorld.z;
+          }
+          return minZ;
+        }
+        var WALL_CONTACT_Z = -1.735; // pushWall front face is -1.75m (1.5cm safety buffer)
+
+        // Swimming Goggles mounted cleanly on head (demonstrates "1 lens in water, 1 lens out"!)
+        var gogglesGroup = new THREE.Group();
+        var goggleRimMat = new THREE.MeshStandardMaterial({ color: '#FF7A1A', roughness: 0.35 });
+        var goggleLensMat = new THREE.MeshStandardMaterial({ color: '#38BDF8', transparent: true, opacity: 0.52, roughness: 0.12, metalness: 0.1 });
+        var goggleStrapMat = new THREE.MeshStandardMaterial({ color: '#0F172A', roughness: 0.7 });
+        [-1, 1].forEach(function (side) {
+          var cup = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.024, 0.014, 16), goggleRimMat);
+          cup.rotation.x = Math.PI / 2; cup.position.set(side * 0.034, 0.002, 0.104);
+          var lens = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.015, 16), goggleLensMat);
+          lens.rotation.x = Math.PI / 2; lens.position.set(side * 0.034, 0.002, 0.105);
+          gogglesGroup.add(cup, lens);
+        });
+        var noseBridge = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.006, 0.006), goggleRimMat);
+        noseBridge.position.set(0, 0.002, 0.111);
+        var goggleStrap = new THREE.Mesh(new THREE.CylinderGeometry(0.111, 0.111, 0.013, 24, 1, true), goggleStrapMat);
+        goggleStrap.scale.set(0.95, 1.0, 1.02); goggleStrap.position.set(0, 0.003, -0.002);
+        gogglesGroup.add(noseBridge, goggleStrap);
+        athlete.joints.head.add(gogglesGroup);
+
+        // Articulated 5-Finger Hands
+        function upgradeDetailedHands() {
+          var skinMat = new THREE.MeshStandardMaterial({ color: '#E6AE86', roughness: 0.60 });
+          function buildHand(wristGroup, side) {
+            var toRemove = [];
+            wristGroup.children.forEach(function (ch) { if (ch.isMesh) toRemove.push(ch); });
+            toRemove.forEach(function (m) { wristGroup.remove(m); });
+
+            var palmGroup = new THREE.Group(); palmGroup.position.set(0, -0.038, 0.004); wristGroup.add(palmGroup);
+            var palmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.064, 0.060), skinMat);
+            palmMesh.castShadow = true; palmGroup.add(palmMesh);
+
+            var fingerSpecs = [
+              { z: 0.021, len1: 0.030, len2: 0.024, r: 0.0066 },
+              { z: 0.007, len1: 0.034, len2: 0.027, r: 0.0068 },
+              { z: -0.007, len1: 0.031, len2: 0.024, r: 0.0064 },
+              { z: -0.021, len1: 0.025, len2: 0.020, r: 0.0056 }
+            ];
+            var fingers = [];
+            fingerSpecs.forEach(function (fs) {
+              var base = new THREE.Group(); base.position.set(0, -0.032, fs.z); palmGroup.add(base);
+              var ph1 = new THREE.Mesh(new THREE.CylinderGeometry(fs.r, fs.r * 0.88, fs.len1, 8), skinMat);
+              ph1.position.y = -fs.len1 * 0.5; base.add(ph1);
+              var tip = new THREE.Group(); tip.position.y = -fs.len1; base.add(tip);
+              var ph2 = new THREE.Mesh(new THREE.CylinderGeometry(fs.r * 0.86, fs.r * 0.70, fs.len2, 8), skinMat);
+              ph2.position.y = -fs.len2 * 0.5; tip.add(ph2);
+              fingers.push({ base: base, tip: tip });
+            });
+            var thumbBase = new THREE.Group(); thumbBase.position.set(-side * 0.008, -0.008, 0.030); palmGroup.add(thumbBase);
+            var th1 = new THREE.Mesh(new THREE.CylinderGeometry(0.0086, 0.0072, 0.042, 8), skinMat);
+            th1.position.y = -0.021; thumbBase.add(th1);
+            return { side: side, fingers: fingers, thumbBase: thumbBase };
+          }
+          var leftRig = buildHand(athlete.joints.leftWrist, -1);
+          var rightRig = buildHand(athlete.joints.rightWrist, 1);
+
+          function applyPose(rig, mode) {
+            var s = rig.side;
+            var c1 = 0.08, c2 = 0.10, tz = -s * 0.14;
+            if (mode === 'fist') { c1 = 1.25; c2 = 1.35; tz = -s * 0.85; }
+            else if (mode === 'relaxed') { c1 = 0.25; c2 = 0.30; tz = -s * 0.22; }
+            for (var i = 0; i < rig.fingers.length; i++) {
+              rig.fingers[i].base.rotation.set(0, 0, -s * c1);
+              rig.fingers[i].tip.rotation.set(0, 0, -s * c2);
+            }
+            rig.thumbBase.rotation.set(-0.35, 0, tz);
+          }
+          return { setPose: function (p) { applyPose(leftRig, p); applyPose(rightRig, p); } };
+        }
+        var handsAPI = upgradeDetailedHands();
+
+        // Child Ergonomic Kickboard (35 x 25 x 3 cm)
+        var kickboardGroup = new THREE.Group(); kickboardGroup.visible = false;
+        var kbBody = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.030, 0.35), new THREE.MeshStandardMaterial({ color: '#FF7A1A', roughness: 0.55 }));
+        kbBody.castShadow = true;
+        var kbGrip = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.033, 0.08), new THREE.MeshStandardMaterial({ color: '#FDE047', roughness: 0.45 }));
+        kbGrip.position.set(0, 0.001, -0.09);
+        kickboardGroup.add(kbBody, kbGrip);
+        scene.add(kickboardGroup);
+
+        /* ---- Visual Bio-Guides: Waterline Arrow, Barrel Ring, Bubbles & Splash Pools ---- */
+        var guidesGroup = new THREE.Group();
+        var alignArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, WATER_Y + 0.25, 0), 1.15, 0x16B364, 0.18, 0.10);
+        var barrelRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.18, 0.012, 8, 28),
+          new THREE.MeshBasicMaterial({ color: '#0EA5E9', transparent: true, opacity: 0.65 })
+        );
+        barrelRing.rotation.y = Math.PI / 2; barrelRing.visible = false;
+        var warnRing = new THREE.Mesh(new THREE.RingGeometry(0.12, 0.17, 28), new THREE.MeshBasicMaterial({ color: '#EF4444', transparent: true, opacity: 0.88, side: THREE.DoubleSide }));
+        warnRing.visible = false;
+        guidesGroup.add(alignArrow, barrelRing, warnRing);
+        scene.add(guidesGroup);
+
+        // Pooled Air Bubbles (underwater exhale!) + Water Splash Droplets
+        var BUBBLE_POOL = 28;
+        var bubbleInst = new THREE.InstancedMesh(
+          new THREE.SphereGeometry(0.018, 8, 8),
+          new THREE.MeshBasicMaterial({ color: '#E0F7FF', transparent: true, opacity: 0.82 }),
+          BUBBLE_POOL
+        );
+        bubbleInst.count = 0; bubbleInst.frustumCulled = false; scene.add(bubbleInst);
+        var bubbles = [];
+        for (var bi = 0; bi < BUBBLE_POOL; bi++) bubbles.push({ active: false, pos: new THREE.Vector3(), vel: new THREE.Vector3(), age: 0, maxAge: 0.85, scale: 1 });
+
+        function emitBubble(wx, wy, wz) {
+          var slot = bubbles[0];
+          for (var i = 0; i < BUBBLE_POOL; i++) {
+            if (!bubbles[i].active) { slot = bubbles[i]; break; }
+            if (bubbles[i].age > slot.age) slot = bubbles[i];
+          }
+          slot.active = true; slot.age = 0;
+          slot.scale = 0.65 + Math.random() * 0.75;
+          slot.pos.set(wx + (Math.random() - 0.5) * 0.05, wy, wz + (Math.random() - 0.5) * 0.05);
+          slot.vel.set((Math.random() - 0.5) * 0.08, 0.42 + Math.random() * 0.25, (Math.random() - 0.5) * 0.08);
+        }
+
+        var SPLASH_POOL = 26;
+        var splashInst = new THREE.InstancedMesh(
+          new THREE.SphereGeometry(0.020, 7, 7),
+          new THREE.MeshBasicMaterial({ color: '#FFFFFF', transparent: true, opacity: 0.88 }),
+          SPLASH_POOL
+        );
+        splashInst.count = 0; splashInst.frustumCulled = false; scene.add(splashInst);
+        var splashes = [];
+        for (var si = 0; si < SPLASH_POOL; si++) splashes.push({ active: false, pos: new THREE.Vector3(), vel: new THREE.Vector3(), age: 0, maxAge: 0.45 });
+
+        function emitSplash(wx, wz, count) {
+          var n = count || 5;
+          for (var i = 0; i < n; i++) {
+            var slot = splashes[0];
+            for (var j = 0; j < SPLASH_POOL; j++) {
+              if (!splashes[j].active) { slot = splashes[j]; break; }
+              if (splashes[j].age > slot.age) slot = splashes[j];
+            }
+            slot.active = true; slot.age = 0;
+            slot.pos.set(wx + (Math.random() - 0.5) * 0.14, WATER_Y + 0.02, wz + (Math.random() - 0.5) * 0.14);
+            var ang = Math.random() * Math.PI * 2, spd = 0.4 + Math.random() * 0.7;
+            slot.vel.set(Math.cos(ang) * spd, 0.75 + Math.random() * 0.85, Math.sin(ang) * spd);
+          }
+        }
+
+        /* ---- Toggles ---- */
+        document.getElementById('toggleGuidesBtn').addEventListener('click', function () {
+          showGuides = !showGuides; guidesGroup.visible = showGuides; this.classList.toggle('active-chip', showGuides);
+        });
+        document.getElementById('toggleJointsBtn').addEventListener('click', function () {
+          showJoints = !showJoints; athlete.setJointHighlights(showJoints); this.classList.toggle('active-chip', showJoints);
+        });
+
+        /* ---- Animation State & Helpers ---- */
+        var simTime = 0, lastEventKey = '', bubbleClock = 0, prevGlideErrCyc = 0;
+        var prevTrackZ = 0;
+        var limbPrev = { valid: false, modeKey: '', lHy: WATER_Y, rHy: WATER_Y, lAy: WATER_Y, rAy: WATER_Y, lAvy: 0, rAvy: 0 };
+        var _wLH = new THREE.Vector3(), _wRH = new THREE.Vector3(), _wLA = new THREE.Vector3(), _wRA = new THREE.Vector3();
+        var phaseBadgeEl = document.getElementById('simPhaseBadge');
+        var metricBadgeEl = document.getElementById('simMetricBadge');
+        function setPhaseLabel(txt) { if (phaseBadgeEl && phaseBadgeEl.textContent !== txt) phaseBadgeEl.textContent = txt; }
+        function setMetricLabel(txt, modeType) {
+          if (!metricBadgeEl) return;
+          if (metricBadgeEl.textContent !== txt) metricBadgeEl.textContent = txt;
+          metricBadgeEl.classList.toggle('is-error-pill', modeType === 'error');
+          metricBadgeEl.classList.toggle('is-warm-pill', modeType === 'warm');
+        }
+        function lerp(a, b, t) { return a + (b - a) * t; }
+        function smoothstep(e0, e1, x) { var t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); }
+
+        function resetJointsClean() {
+          athlete.resetPose();
+          athlete.root.position.set(0, -0.745, 0);
+          athlete.root.rotation.set(0, 0, 0);
+          athlete.joints.pelvis.position.set(0, 0.745, 0);
+          athlete.joints.pelvis.rotation.set(0, 0, 0);
+          athlete.joints.leftWrist.rotation.set(0, 0, 0);
+          athlete.joints.rightWrist.rotation.set(0, 0, 0);
+          swimPivot.position.set(0, WATER_Y, 0);
+          swimPivot.rotation.set(0, 0, 0);
+        }
+
+        function updatePropsVisibility() {
+          kickboardGroup.visible = (activeSkill === 'kick');
+          barrelRing.visible = false; warnRing.visible = false;
+          simTime = 0; lastEventKey = ''; bubbleClock = 0; prevGlideErrCyc = 0;
+          prevTrackZ = (activeSkill === 'float_recover') ? 0 : ((activeSkill === 'glide') ? -0.75 : -0.85);
+          limbPrev.valid = false;
+          resetJointsClean();
+          camFollowEnabled = true;
+        }
+        onSimStateChange = updatePropsVisibility;
+        updatePropsVisibility();
+
+        // Shared Freestyle Whip Kick Helper (from HIP joint, relaxed ankles!)
+        function applyFlutterKick(J, t, freq, isErrorBicycle) {
+          var s = Math.sin(t * freq);
+          if (!isErrorBicycle) {
+            J.leftHip.rotation.set(s * 0.25, 0, -0.02);
+            J.rightHip.rotation.set(-s * 0.25, 0, 0.02);
+            J.leftKnee.rotation.set(Math.max(0.02, -s * 0.22 + 0.08), 0, 0);
+            J.rightKnee.rotation.set(Math.max(0.02, s * 0.22 + 0.08), 0, 0);
+            // Relaxed plantarflexed ankles (~171 deg -> +0.58 rad pointing toes!)
+            J.leftAnkle.rotation.set(0.58, 0, -0.08);
+            J.rightAnkle.rotation.set(0.58, 0, 0.08);
+          } else {
+            // Bicycle kick error: large hip flexion & sharp knee bending toward belly!
+            var c = Math.cos(t * freq * 0.85);
+            J.leftHip.rotation.set(-0.48 + s * 0.48, 0, -0.05);
+            J.rightHip.rotation.set(-0.48 - s * 0.48, 0, 0.05);
+            J.leftKnee.rotation.set(0.85 - c * 0.55, 0, 0);
+            J.rightKnee.rotation.set(0.85 + c * 0.55, 0, 0);
+            J.leftAnkle.rotation.set(-0.18, 0, 0); // Dorsiflexed brake foot!
+            J.rightAnkle.rotation.set(-0.18, 0, 0);
+          }
+        }
+
+        // Verified Freestyle Arm Trajectory Helper (EVF 90-105 deg underwater + high-elbow recovery)
+        function applyFreestyleArm(sh, el, side, u, isErrorStraightElbow) {
+          var pull = u < 0.56;
+          var sx, sy, sz, ex;
+          if (pull) {
+            var k = u / 0.56;
+            var bend = Math.sin(k * Math.PI);
+            if (!isErrorStraightElbow) {
+              sx = -2.92 + k * 2.92;
+              sz = side * (0.16 + bend * 0.36);
+              sy = side * (-bend * 0.78);
+              ex = -0.15 - bend * 1.45; // 90-105 degree high-elbow underwater pull!
+            } else {
+              // Error: stiff straight arm pushing water DOWN instead of back!
+              sx = -2.92 + k * 2.92;
+              sz = side * 0.14;
+              sy = 0;
+              ex = -0.05;
+            }
+          } else {
+            var kR = (u - 0.56) / 0.44;
+            var lift = Math.sin(kR * Math.PI);
+            sx = kR * Math.PI;
+            sz = side * (0.16 + lift * (isErrorStraightElbow ? 0.95 : 0.72));
+            sy = side * (isErrorStraightElbow ? 0 : lift * 0.55);
+            ex = isErrorStraightElbow ? -0.10 : (-0.15 - Math.sin(Math.pow(kR, 0.75) * Math.PI) * 1.45);
+          }
+          sh.rotation.set(sx, sy, sz);
+          el.rotation.set(ex, 0, 0);
+        }
+
+        function maybeEmitHeadBubbles(dtSim) {
+          bubbleClock += dtSim;
+          if (bubbleClock > 0.14) {
+            bubbleClock = 0;
+            athlete.joints.head.getWorldPosition(_vP1);
+            emitBubble(_vP1.x, _vP1.y - 0.04, _vP1.z + 0.03);
+          }
+        }
+
+        // Tracks real 3D hand & ankle world positions so water splashes and audio match limb physics frame-for-frame
+        function syncLimbWaterAudio(dtSim, opts) {
+          if (dtSim <= 0) return;
+          swimPivot.updateMatrixWorld(true);
+          athlete.joints.leftWrist.getWorldPosition(_wLH);
+          athlete.joints.rightWrist.getWorldPosition(_wRH);
+          athlete.joints.leftAnkle.getWorldPosition(_wLA);
+          athlete.joints.rightAnkle.getWorldPosition(_wRA);
+
+          var modeKey = activeSkill + ':' + (opts.err ? 'e' : 'c') + ':' + crawlCoord + ':' + floatSide;
+          if (!limbPrev.valid || limbPrev.modeKey !== modeKey) {
+            limbPrev.valid = true;
+            limbPrev.modeKey = modeKey;
+            limbPrev.lHy = _wLH.y; limbPrev.rHy = _wRH.y;
+            limbPrev.lAy = _wLA.y; limbPrev.rAy = _wRA.y;
+            limbPrev.lAvy = 0; limbPrev.rAvy = 0;
+            return;
+          }
+
+          var dtSafe = Math.max(dtSim, 0.004);
+          var lHvy = (_wLH.y - limbPrev.lHy) / dtSafe;
+          var rHvy = (_wRH.y - limbPrev.rHy) / dtSafe;
+          var lAvy = (_wLA.y - limbPrev.lAy) / dtSafe;
+          var rAvy = (_wRA.y - limbPrev.rAy) / dtSafe;
+
+          if (opts.hands) {
+            var hSurf = WATER_Y + 0.015;
+            if (limbPrev.lHy > hSurf && _wLH.y <= hSurf && lHvy < -0.18) {
+              emitSplash(_wLH.x, _wLH.z, opts.err ? 6 : 5);
+              playWaterSound(opts.err ? 'slap' : 'entry', opts.handVol || 1.0, 'hL');
+            }
+            if (limbPrev.rHy > hSurf && _wRH.y <= hSurf && rHvy < -0.18) {
+              emitSplash(_wRH.x, _wRH.z, opts.err ? 6 : 5);
+              playWaterSound(opts.err ? 'slap' : 'entry', opts.handVol || 1.0, 'hR');
+            }
+          }
+
+          if (opts.kicks) {
+            var fSurf = WATER_Y - 0.015;
+            var lBreak = (limbPrev.lAy < fSurf && _wLA.y >= fSurf && lAvy > 0.14);
+            var rBreak = (limbPrev.rAy < fSurf && _wRA.y >= fSurf && rAvy > 0.14);
+            var lChurn = opts.err && opts.errChurn && (limbPrev.lAvy > 0.45 && lAvy <= 0.45 && _wLA.y < WATER_Y);
+            var rChurn = opts.err && opts.errChurn && (limbPrev.rAvy > 0.45 && rAvy <= 0.45 && _wRA.y < WATER_Y);
+
+            if (lBreak || lChurn) {
+              emitSplash(_wLA.x, _wLA.z, lChurn ? 5 : 3);
+              playWaterSound(opts.err ? 'slap' : 'kick', opts.kickVol || 1.0, 'kL');
+            }
+            if (rBreak || rChurn) {
+              emitSplash(_wRA.x, _wRA.z, rChurn ? 5 : 3);
+              playWaterSound(opts.err ? 'slap' : 'kick', opts.kickVol || 1.0, 'kR');
+            }
+          }
+
+          limbPrev.lHy = _wLH.y; limbPrev.rHy = _wRH.y;
+          limbPrev.lAy = _wLA.y; limbPrev.rAy = _wRA.y;
+          limbPrev.lAvy = lAvy; limbPrev.rAvy = rAvy;
+        }
+
+        /* ================= 6 Pool Animations ================= */
+        // 1. Float & Safe Recovery to Standing (Prone / Supine + Full/Empty Lungs)
+        function animateFloatRecover(t, dtSim, isErr) {
+          resetJointsClean();
+          var J = athlete.joints;
+          var isSupine = (floatSide === 'supine') && !isErr;
+          var isEmptyLung = (lungState === 'empty') && !isErr;
+
+          if (!isErr) {
+            var cyc = (t * 0.12) % 1.0; // ~8.3s cycle: 0..0.50 float -> 0.50..0.78 stand recovery -> 0.78..1.00 return
+            var standP = cyc < 0.50 ? 0 : (cyc < 0.78 ? smoothstep(0.50, 0.78, cyc) : (cyc < 0.90 ? 1 : (1 - smoothstep(0.90, 1.00, cyc))));
+            var bob = Math.sin(t * 2.1) * 0.018 * (1 - standP);
+            var lungSink = isEmptyLung ? 0.14 * (1 - standP) : 0;
+
+            athlete.root.rotation.y = isSupine ? Math.PI : 0;
+            swimPivot.rotation.set(lerp(Math.PI / 2 - (isEmptyLung ? 0.16 : 0), 0, standP), 0, 0);
+            swimPivot.position.set(0, lerp(WATER_Y - lungSink, 0.745, standP) + bob, 0);
+
+            if (standP < 0.05) {
+              handsAPI.setPose('relaxed');
+              J.leftShoulder.rotation.set(-2.65, 0, isSupine ? -0.65 : -0.35);
+              J.rightShoulder.rotation.set(-2.65, 0, isSupine ? 0.65 : 0.35);
+              J.leftElbow.rotation.set(-0.18, 0, 0); J.rightElbow.rotation.set(-0.18, 0, 0);
+              J.leftHip.rotation.set(0, 0, -0.14); J.rightHip.rotation.set(0, 0, 0.14);
+              J.neck.rotation.set(isSupine ? 0.10 : 0.04, 0, 0);
+              athlete.setExpression('happy');
+              if (!isSupine && !isEmptyLung) maybeEmitHeadBubbles(dtSim);
+              if (cyc < 0.45 && lastEventKey !== 'float_calm') lastEventKey = 'float_calm';
+
+              setPhaseLabel(isSupine
+                ? 'مرحله ۱: شناوری رها روی پشت (گوش‌ها داخل آب و دست‌ها باز)'
+                : (isEmptyLung ? 'تست ریه خالی: با بیرون دادن تمام هوا بدن آرام پایین می‌رود' : 'مرحله ۱: شناوری آرام روی سینه با ریه‌های پر از هوا'));
+              setMetricLabel(isEmptyLung ? 'ریه خالی از هوا: ته‌نشینی آرام' : 'ریه پر از هوا: شناور و پایدار ✓', isEmptyLung ? 'warm' : 'ok');
+            } else {
+              var tuck = Math.sin(Math.min(1, (standP * 1.15)) * Math.PI);
+              handsAPI.setPose('open');
+              J.leftShoulder.rotation.set(-0.35 - tuck * 1.1, 0, -0.25);
+              J.rightShoulder.rotation.set(-0.35 - tuck * 1.1, 0, 0.25);
+              J.leftElbow.rotation.set(-0.45, 0, 0); J.rightElbow.rotation.set(-0.45, 0, 0);
+              J.leftHip.rotation.set(-1.15 * tuck, 0, -0.06); J.rightHip.rotation.set(-1.15 * tuck, 0, 0.06);
+              J.leftKnee.rotation.set(1.45 * tuck + 0.04, 0, 0); J.rightKnee.rotation.set(1.45 * tuck + 0.04, 0, 0);
+              J.torso.rotation.set(0.25 * tuck, 0, 0);
+              athlete.setExpression('happy');
+              if (dtSim > 0 && standP >= 0.12 && standP <= 0.65 && lastEventKey !== 'float_press') {
+                lastEventKey = 'float_press';
+                playWaterSound('sweep', 0.9, 'sweep');
+              }
+              setPhaseLabel(standP > 0.80 ? 'مرحله ۳: ایستادن مطمئن با کف پا روی کف استخر ✓' : 'مرحله ۲: فشار دست‌ها به آب و جمع کردن زانو به سینه');
+              setMetricLabel('بازگشت ایمن به حالت ایستاده ✓', 'ok');
+            }
+            syncLimbWaterAudio(dtSim, { hands: false, kicks: false, err: false });
+            alignArrow.visible = true; alignArrow.position.set(0, WATER_Y + 0.24, 0.15);
+            alignArrow.setDirection(_vDir.set(0, standP > 0.3 ? 1 : (isEmptyLung ? -1 : 1), 0));
+            alignArrow.setLength(0.45, 0.14, 0.08); alignArrow.setColor(isEmptyLung ? _cBlue : _cGreen);
+            warnRing.visible = false;
+          } else {
+            // Error: tense clenched fists, head lifted up, legs sinking steep toward bottom!
+            handsAPI.setPose('fist');
+            var panic = Math.sin(t * 9.0);
+            swimPivot.rotation.set(Math.PI / 2 - 0.56, 0, 0);
+            swimPivot.position.set(0, WATER_Y - 0.16, 0);
+            J.neck.rotation.set(-0.42, 0, 0);
+            J.leftShoulder.rotation.set(-1.45 + panic * 0.45, 0, -0.65);
+            J.rightShoulder.rotation.set(-1.45 - panic * 0.45, 0, 0.65);
+            J.leftElbow.rotation.set(-0.95, 0, 0); J.rightElbow.rotation.set(-0.95, 0, 0);
+            J.leftHip.rotation.set(panic * 0.32, 0, -0.05); J.rightHip.rotation.set(-panic * 0.32, 0, 0.05);
+            athlete.setExpression('error');
+            syncLimbWaterAudio(dtSim, { hands: true, kicks: true, handVol: 0.95, kickVol: 0.75, err: true, errChurn: true });
+            setPhaseLabel('اشتباه رایج: منقبض شدن، مشت کردن دست و بالا نگه داشتن سر');
+            setMetricLabel('لگن و پاها مثل الاکلنگ به کف می‌افتند!', 'error');
+            warnRing.visible = true; warnRing.position.set(0, WATER_Y - 0.22, -0.25); warnRing.lookAt(camera.position);
+            alignArrow.visible = false;
+          }
+        }
+
+        // 2. Streamline Glide ("موشک آبی" push off wall — wall contact clamped strictly to WALL_CONTACT_Z)
+        function animateGlide(t, dtSim, isErr) {
+          resetJointsClean();
+          var J = athlete.joints;
+          var cyc = (t * 0.15) % 1.0;
+
+          if (!isErr) {
+            handsAPI.setPose('open');
+            swimPivot.rotation.set(Math.PI / 2, 0, 0);
+
+            if (cyc < 0.22) {
+              // Phase 1: Ready tuck with soles planted flush against the wall (no wall penetration)
+              J.leftHip.rotation.set(-1.25, 0, -0.04); J.rightHip.rotation.set(-1.25, 0, 0.04);
+              J.leftKnee.rotation.set(1.65, 0, 0); J.rightKnee.rotation.set(1.65, 0, 0);
+              J.leftAnkle.rotation.set(-0.15, 0, 0); J.rightAnkle.rotation.set(-0.15, 0, 0);
+              J.leftShoulder.rotation.set(-3.05, 0, -0.04); J.rightShoulder.rotation.set(-3.05, 0, 0.04);
+              J.leftElbow.rotation.set(-0.08, 0, 0); J.rightElbow.rotation.set(-0.08, 0, 0);
+
+              swimPivot.position.set(0, WATER_Y - 0.04, 0);
+              swimPivot.updateMatrixWorld(true);
+              swimPivot.position.z = WALL_CONTACT_Z - getMinFootZ();
+
+              if (lastEventKey !== 'glide_tuck') lastEventKey = 'glide_tuck';
+              setPhaseLabel('مرحله ۱: تکیه پاها به دیواره و قفل کردن دست‌ها کنار گوش‌ها');
+              setMetricLabel('آماده فشار به دیواره استخر', 'warm');
+            } else if (cyc < 0.36) {
+              // Phase 2: Explosive push-off — feet stay anchored on wall while body extends forward!
+              var pPush = smoothstep(0.22, 0.36, cyc);
+              J.leftHip.rotation.set(lerp(-1.25, 0, pPush), 0, lerp(-0.04, -0.02, pPush));
+              J.rightHip.rotation.set(lerp(-1.25, 0, pPush), 0, lerp(0.04, 0.02, pPush));
+              J.leftKnee.rotation.set(lerp(1.65, 0.02, pPush), 0, 0);
+              J.rightKnee.rotation.set(lerp(1.65, 0.02, pPush), 0, 0);
+              J.leftAnkle.rotation.set(lerp(-0.15, 0.58, pPush), 0, 0);
+              J.rightAnkle.rotation.set(lerp(-0.15, 0.58, pPush), 0, 0);
+              J.leftShoulder.rotation.set(lerp(-3.05, -3.10, pPush), 0, lerp(-0.04, 0.04, pPush));
+              J.rightShoulder.rotation.set(lerp(-3.05, -3.10, pPush), 0, lerp(0.04, -0.04, pPush));
+              J.leftElbow.rotation.set(-0.04, 0, 0); J.rightElbow.rotation.set(-0.04, 0, 0);
+
+              swimPivot.position.set(0, WATER_Y - 0.04, 0);
+              swimPivot.updateMatrixWorld(true);
+              swimPivot.position.z = WALL_CONTACT_Z - getMinFootZ();
+
+              if (dtSim > 0 && lastEventKey !== 'glide_push') {
+                lastEventKey = 'glide_push';
+                emitSplash(0, -1.60, 5);
+                playWaterSound('push', 1.0, 'push');
+              }
+              setPhaseLabel('مرحله ۲: فشار قوی پا به دیواره و پرتاب به جلو ✓');
+              setMetricLabel('پرتاب موشکی از دیواره استخر ✓', 'ok');
+            } else if (cyc < 0.88) {
+              // Phase 3: Clean streamlined underwater glide forward
+              var uG = (cyc - 0.36) / 0.52;
+              J.leftHip.rotation.set(0, 0, -0.02); J.rightHip.rotation.set(0, 0, 0.02);
+              J.leftKnee.rotation.set(0.02, 0, 0); J.rightKnee.rotation.set(0.02, 0, 0);
+              J.leftAnkle.rotation.set(0.58, 0, 0); J.rightAnkle.rotation.set(0.58, 0, 0);
+              J.leftShoulder.rotation.set(-3.10, 0, 0.04);
+              J.rightShoulder.rotation.set(-3.10, 0, -0.04);
+              J.leftElbow.rotation.set(-0.04, 0, 0); J.rightElbow.rotation.set(-0.04, 0, 0);
+
+              swimPivot.position.set(0, WATER_Y - 0.04, 0);
+              swimPivot.updateMatrixWorld(true);
+              var wallZ0 = WALL_CONTACT_Z - getMinFootZ();
+              var dist = (1 - Math.pow(1 - uG, 1.8)) * 1.64;
+              swimPivot.position.z = wallZ0 + dist;
+
+              maybeEmitHeadBubbles(dtSim);
+              setPhaseLabel('مرحله ۳: سر خوردن کشیده مثل موشک آبی با حباب آرام ✓');
+              setMetricLabel('تراز موشک آبی: مقاومت آب حداقل (۱×) ✓', 'ok');
+            } else {
+              // Phase 4: Smooth return back to tucked position at wall
+              var sFade = smoothstep(0, 1, (cyc - 0.88) / 0.12);
+              J.leftHip.rotation.set(lerp(0, -1.25, sFade), 0, lerp(-0.02, -0.04, sFade));
+              J.rightHip.rotation.set(lerp(0, -1.25, sFade), 0, lerp(0.02, 0.04, sFade));
+              J.leftKnee.rotation.set(lerp(0.02, 1.65, sFade), 0, 0);
+              J.rightKnee.rotation.set(lerp(0.02, 1.65, sFade), 0, 0);
+              J.leftAnkle.rotation.set(lerp(0.58, -0.15, sFade), 0, 0);
+              J.rightAnkle.rotation.set(lerp(0.58, -0.15, sFade), 0, 0);
+              J.leftShoulder.rotation.set(lerp(-3.10, -3.05, sFade), 0, lerp(0.04, -0.04, sFade));
+              J.rightShoulder.rotation.set(lerp(-3.10, -3.05, sFade), 0, lerp(-0.04, 0.04, sFade));
+              J.leftElbow.rotation.set(lerp(-0.04, -0.08, sFade), 0, 0);
+              J.rightElbow.rotation.set(lerp(-0.04, -0.08, sFade), 0, 0);
+
+              swimPivot.position.set(0, WATER_Y - 0.04, 0);
+              swimPivot.updateMatrixWorld(true);
+              swimPivot.position.z = (WALL_CONTACT_Z - getMinFootZ()) + (1 - sFade) * 1.64;
+              setPhaseLabel('بازگشت آرام به دیواره برای تکرار تمرین');
+              setMetricLabel('آماده‌سازی پرتاب بعدی', 'warm');
+            }
+            syncLimbWaterAudio(dtSim, { hands: false, kicks: false, err: false });
+            athlete.setExpression('happy');
+            alignArrow.visible = true; alignArrow.position.set(0, WATER_Y + 0.18, swimPivot.position.z + 0.2);
+            alignArrow.setDirection(_vDir.set(0, 0, 1)); alignArrow.setLength(1.15, 0.18, 0.09); alignArrow.setColor(_cGreen);
+            warnRing.visible = false;
+          } else {
+            // Error: pushes off cleanly without wall clipping, then lifts head and spreads arms early -> stops & sinks!
+            if (cyc < prevGlideErrCyc) limbPrev.valid = false;
+            prevGlideErrCyc = cyc;
+
+            var uE = Math.min(1, cyc / 0.72);
+            var distE = (1 - Math.pow(1 - uE, 2)) * 0.72;
+            var fail = smoothstep(0.16, 0.52, uE);
+
+            J.leftHip.rotation.set(0, 0, -0.05); J.rightHip.rotation.set(0, 0, 0.05);
+            J.leftKnee.rotation.set(0.18 * fail, 0, 0); J.rightKnee.rotation.set(0.18 * fail, 0, 0);
+            J.leftAnkle.rotation.set(lerp(0.45, 0.12, fail), 0, 0); J.rightAnkle.rotation.set(lerp(0.45, 0.12, fail), 0, 0);
+            J.neck.rotation.set(-0.48 * fail, 0, 0);
+            J.leftShoulder.rotation.set(-3.05 + fail * 1.1, 0, -0.10 - fail * 0.85);
+            J.rightShoulder.rotation.set(-3.05 + fail * 1.1, 0, 0.10 + fail * 0.85);
+
+            swimPivot.position.set(0, WATER_Y - 0.06 - fail * 0.14, 0);
+            swimPivot.rotation.set(Math.PI / 2 - fail * 0.52, 0, 0);
+            swimPivot.updateMatrixWorld(true);
+            swimPivot.position.z = (WALL_CONTACT_Z - getMinFootZ()) + 0.05 + distE;
+
+            handsAPI.setPose('fist'); athlete.setExpression('error');
+            if (dtSim > 0) {
+              if (uE < 0.16 && lastEventKey !== 'glide_err_push') {
+                lastEventKey = 'glide_err_push';
+                emitSplash(0, -1.55, 5);
+                playWaterSound('push', 0.8, 'push');
+              } else if (fail > 0.30 && lastEventKey !== 'glide_err_fail') {
+                lastEventKey = 'glide_err_fail';
+                emitSplash(-0.28, swimPivot.position.z + 0.30, 5);
+                emitSplash(0.28, swimPivot.position.z + 0.30, 5);
+                playWaterSound('slap', 0.95, 'slap');
+              }
+            }
+            syncLimbWaterAudio(dtSim, { hands: false, kicks: false, err: true });
+            setPhaseLabel('اشتباه رایج: بالا آوردن سر و باز کردن دست‌ها وسط سر خوردن');
+            setMetricLabel('مقاومت آب تا ۱۰ برابر شد! توقف زودرس', 'error');
+            warnRing.visible = fail > 0.4; warnRing.position.set(0, WATER_Y - 0.12, swimPivot.position.z); warnRing.lookAt(camera.position);
+            alignArrow.visible = false;
+          }
+        }
+
+        // 3. Flutter Kick with Child Kickboard (Swims down the static indoor pool!)
+        function animateKick(t, dtSim, isErr) {
+          resetJointsClean();
+          var J = athlete.joints;
+          var cycLap = (t * 0.095) % 1.0;
+          var startZ = -0.85;
+          var returning = cycLap >= 0.82;
+
+          if (!isErr) {
+            if (!returning) {
+              var u = cycLap / 0.82;
+              var swimZ = startZ + 3.05 * u + 0.008 * Math.sin(t * 21);
+              swimPivot.position.set(0, WATER_Y - 0.04, swimZ);
+              swimPivot.rotation.set(Math.PI / 2, 0, 0);
+              J.leftShoulder.rotation.set(-2.98, 0, -0.06);
+              J.rightShoulder.rotation.set(-2.98, 0, 0.06);
+              J.leftElbow.rotation.set(-0.08, 0, 0); J.rightElbow.rotation.set(-0.08, 0, 0);
+              handsAPI.setPose('open');
+              applyFlutterKick(J, t, 10.5, false);
+              athlete.setExpression('happy');
+              maybeEmitHeadBubbles(dtSim);
+
+              kickboardGroup.position.set(0, WATER_Y + 0.015, swimZ + 0.84);
+              kickboardGroup.rotation.set(-0.05, 0, 0);
+              syncLimbWaterAudio(dtSim, { hands: false, kicks: true, kickVol: 1.0, err: false });
+
+              setPhaseLabel('ضربه پای کشیده از لگن (زانو نرم، شست‌ها نزدیک و پنجه کشیده)');
+              setMetricLabel('پیشروی روان در طول استخر ✓', 'ok');
+              alignArrow.visible = true; alignArrow.position.set(0, WATER_Y + 0.22, swimZ - 0.08);
+              alignArrow.setDirection(_vDir.set(0, 0, 1)); alignArrow.setLength(1.05, 0.18, 0.09); alignArrow.setColor(_cGreen);
+            } else {
+              var retU = smoothstep(0.82, 1.00, cycLap);
+              var retZ = lerp(startZ + 3.05, startZ, retU);
+              swimPivot.position.set(0, WATER_Y - 0.04, retZ);
+              swimPivot.rotation.set(Math.PI / 2, 0, 0);
+              J.leftShoulder.rotation.set(-2.98, 0, -0.06);
+              J.rightShoulder.rotation.set(-2.98, 0, 0.06);
+              J.leftElbow.rotation.set(-0.08, 0, 0); J.rightElbow.rotation.set(-0.08, 0, 0);
+              J.leftAnkle.rotation.set(0.50, 0, 0); J.rightAnkle.rotation.set(0.50, 0, 0);
+              handsAPI.setPose('open'); athlete.setExpression('happy');
+              kickboardGroup.position.set(0, WATER_Y + 0.015, retZ + 0.84);
+              kickboardGroup.rotation.set(-0.05, 0, 0);
+              limbPrev.valid = false;
+              alignArrow.visible = false;
+              setPhaseLabel('بازگشت آرام به ابتدای خط برای تکرار تمرین');
+              setMetricLabel('آماده‌سازی دور بعدی', 'warm');
+            }
+            warnRing.visible = false;
+          } else {
+            if (!returning) {
+              var uE = cycLap / 0.82;
+              var errZ = startZ + 0.72 * uE + 0.006 * Math.sin(t * 8.5);
+              swimPivot.position.set(0, WATER_Y - 0.14, errZ);
+              swimPivot.rotation.set(Math.PI / 2 - 0.40, 0, 0);
+              J.neck.rotation.set(-0.45, 0, 0);
+              J.leftShoulder.rotation.set(-2.55, 0, -0.08);
+              J.rightShoulder.rotation.set(-2.55, 0, 0.08);
+              applyFlutterKick(J, t, 8.5, true);
+              athlete.setExpression('error');
+              kickboardGroup.position.set(0, WATER_Y + 0.04, errZ + 0.78);
+              kickboardGroup.rotation.set(-0.22, 0, 0);
+
+              syncLimbWaterAudio(dtSim, { hands: false, kicks: true, kickVol: 0.90, err: true, errChurn: true });
+              setPhaseLabel('اشتباه رایج: دوچرخه‌ای زدن پا از زانو + بالا نگه داشتن سر روی تخته');
+              setMetricLabel('ترمز شدید ساق و پیشروی بسیار کند!', 'error');
+              warnRing.visible = true; warnRing.position.set(0, WATER_Y - 0.25, errZ - 0.33); warnRing.lookAt(camera.position);
+            } else {
+              var retUE = smoothstep(0.82, 1.00, cycLap);
+              var retZE = lerp(startZ + 0.72, startZ, retUE);
+              swimPivot.position.set(0, WATER_Y - 0.06, retZE);
+              swimPivot.rotation.set(Math.PI / 2, 0, 0);
+              J.leftShoulder.rotation.set(-2.85, 0, -0.06); J.rightShoulder.rotation.set(-2.85, 0, 0.06);
+              athlete.setExpression('neutral');
+              kickboardGroup.position.set(0, WATER_Y + 0.02, retZE + 0.82);
+              kickboardGroup.rotation.set(-0.08, 0, 0);
+              limbPrev.valid = false;
+              warnRing.visible = false;
+              setPhaseLabel('بازگشت به ابتدای خط برای تکرار تمرین');
+              setMetricLabel('آماده‌سازی دور بعدی', 'warm');
+            }
+            alignArrow.visible = false;
+          }
+        }
+
+        // 4. Arm Pull & High-Elbow EVF (Swims down the static indoor pool with real pull surge)
+        function animateArmPull(t, dtSim, isErr) {
+          resetJointsClean();
+          var J = athlete.joints;
+          var lapFreq = 0.084; // Exact 1:5 ratio with 0.42 Hz stroke => 4 clean cycles during 0..0.80
+          var cycLap = (t * lapFreq) % 1.0;
+          var cyc = (t * 0.42) % 1.0;
+          var startZ = -0.85;
+          var returning = cycLap >= 0.80;
+
+          if (!returning) {
+            var u = cycLap / 0.80;
+            var swimZ = isErr
+              ? (startZ + 0.78 * u)
+              : (startZ + 3.10 * u + 0.042 * (1 - Math.cos(t * 0.42 * Math.PI * 2)));
+
+            swimPivot.position.set(0, WATER_Y - 0.03, swimZ);
+            swimPivot.rotation.set(Math.PI / 2, 0, 0);
+            athlete.root.rotation.y = Math.sin(cyc * Math.PI * 2) * 0.38;
+
+            J.leftShoulder.rotation.set(-2.95, 0, -0.14);
+            J.leftElbow.rotation.set(-0.10, 0, 0);
+            applyFreestyleArm(J.rightShoulder, J.rightElbow, 1, cyc, isErr);
+            applyFlutterKick(J, t, 8.0, false);
+            handsAPI.setPose(isErr ? 'fist' : 'open');
+
+            if (!isErr) {
+              athlete.setExpression('happy');
+              maybeEmitHeadBubbles(dtSim);
+              var inPull = cyc < 0.56;
+              barrelRing.visible = inPull && showGuides;
+              barrelRing.position.set(0.18, WATER_Y - 0.22, swimZ + 0.36);
+
+              if (cyc < 0.14) setPhaseLabel('فاز ۱: ورود آرام انگشتان هم‌راستای سرشانه به آب');
+              else if (cyc < 0.38) setPhaseLabel('فاز ۲: گرفتن آب با آرنج بالا (خمیدگی ۹۰ تا ۱۰۵ درجه ساعد)');
+              else if (cyc < 0.56) setPhaseLabel('فاز ۳: ادامه فشار دست به عقب تا کنار ران و جهش به جلو');
+              else setPhaseLabel('فاز ۴: بازگشت هوایی با آرنج بالا و ساعد رها');
+
+              setMetricLabel(inPull ? 'کشش زیر آب: آرنج بالا و پیشروی قوی ✓' : 'بازگشت بالای آب: آرنج بالا و رها ✓', 'ok');
+              warnRing.visible = false; alignArrow.visible = true;
+              alignArrow.position.set(0.22, WATER_Y - 0.26, swimZ + 0.35);
+              alignArrow.setDirection(_vDir.set(0, 0, -1)); alignArrow.setLength(0.75, 0.16, 0.09); alignArrow.setColor(_cBlue);
+            } else {
+              barrelRing.visible = false;
+              athlete.setExpression('error');
+              setPhaseLabel('اشتباه رایج: کشش با آرنج کاملاً صاف و فشار دادن آب به پایین');
+              setMetricLabel('آرنج صاف = هدررفت نیرو و حرکت بسیار کند!', 'error');
+              warnRing.visible = true; warnRing.position.set(0.20, WATER_Y - 0.20, swimZ + 0.35); warnRing.lookAt(camera.position);
+              alignArrow.visible = true;
+              alignArrow.position.set(0.22, WATER_Y - 0.22, swimZ + 0.35);
+              alignArrow.setDirection(_vDir.set(0, -1, 0)); alignArrow.setLength(0.55, 0.15, 0.08); alignArrow.setColor(_cRed);
+            }
+            syncLimbWaterAudio(dtSim, { hands: true, kicks: true, handVol: 1.0, kickVol: 0.42, err: isErr, errChurn: false });
+          } else {
+            var retU = smoothstep(0.80, 1.00, cycLap);
+            var endZ = startZ + (isErr ? 0.78 : 3.10);
+            swimPivot.position.set(0, WATER_Y - 0.03, lerp(endZ, startZ, retU));
+            swimPivot.rotation.set(Math.PI / 2, 0, 0);
+            J.leftShoulder.rotation.set(-2.95, 0, -0.06); J.rightShoulder.rotation.set(-2.95, 0, 0.06);
+            J.leftElbow.rotation.set(-0.08, 0, 0); J.rightElbow.rotation.set(-0.08, 0, 0);
+            handsAPI.setPose('open'); athlete.setExpression('happy');
+            barrelRing.visible = false; warnRing.visible = false; alignArrow.visible = false;
+            limbPrev.valid = false;
+            setPhaseLabel('بازگشت آرام به ابتدای خط برای تکرار تمرین');
+            setMetricLabel('آماده‌سازی دور بعدی', 'warm');
+          }
+        }
+
+        // 5. Head Rotation & Breathing ("1 goggle lens in water, 1 out" + swimming down the pool)
+        function animateBreathing(t, dtSim, isErr) {
+          resetJointsClean();
+          var J = athlete.joints;
+          var lapFreq = 0.076; // Exact 1:5 ratio with 0.38 Hz cycle => 4 complete breath cycles
+          var cycLap = (t * lapFreq) % 1.0;
+          var cyc = (t * 0.38) % 1.0;
+          var startZ = -0.85;
+          var returning = cycLap >= 0.80;
+
+          if (!returning) {
+            var u = cycLap / 0.80;
+            if (!isErr) {
+              var roll = cyc < 0.30 ? 0 : (cyc < 0.45 ? smoothstep(0.30, 0.45, cyc) : (cyc < 0.68 ? 1 : (1 - smoothstep(0.68, 0.82, cyc))));
+              var swimZ = startZ + 3.15 * u + 0.022 * (1 - Math.cos(t * 0.38 * Math.PI * 4));
+
+              swimPivot.position.set(0, lerp(WATER_Y - 0.03, WATER_Y + 0.008, roll), swimZ);
+              swimPivot.rotation.set(Math.PI / 2, 0, 0);
+              athlete.root.rotation.y = roll * 1.02;
+              J.neck.rotation.set(0.02, roll * 0.80, 0);
+
+              applyFreestyleArm(J.rightShoulder, J.rightElbow, 1, (cyc + 0.22) % 1.0, false);
+              applyFreestyleArm(J.leftShoulder, J.leftElbow, -1, (cyc + 0.72) % 1.0, false);
+              applyFlutterKick(J, t, 8.5, false);
+              handsAPI.setPose('open');
+              athlete.setExpression('happy');
+
+              if (roll < 0.45) {
+                maybeEmitHeadBubbles(dtSim);
+                setPhaseLabel('فاز ۱: صورت رو به کف استخر + بازدم آرام و حباب‌دار زیر آب');
+                setMetricLabel('پیشروی و بازدم زیر آب: حباب پیوسته ✓', 'ok');
+              } else {
+                setPhaseLabel('فاز ۲: چرخش تنه و سر (یک شیشه عینک در آب، دهان بیرون برای دم)');
+                setMetricLabel('نفس‌گیری پهلو بدون بالا کشیدن سر ✓', 'ok');
+              }
+              syncLimbWaterAudio(dtSim, { hands: true, kicks: true, handVol: 0.95, kickVol: 0.42, err: false });
+              alignArrow.visible = true; alignArrow.position.set(0, WATER_Y + 0.24, swimZ + 0.15);
+              alignArrow.setDirection(_vDir.set(0, 0, 1)); alignArrow.setLength(1.05, 0.17, 0.09); alignArrow.setColor(_cGreen);
+              warnRing.visible = false;
+            } else {
+              var liftHead = Math.sin(cyc * Math.PI);
+              var errZ = startZ + 0.70 * u;
+              swimPivot.position.set(0, WATER_Y - 0.14 - liftHead * 0.06, errZ);
+              swimPivot.rotation.set(Math.PI / 2 - (0.36 + liftHead * 0.30), 0, 0);
+              J.neck.rotation.set(-0.55 * liftHead - 0.20, 0, 0);
+              applyFreestyleArm(J.rightShoulder, J.rightElbow, 1, cyc, true);
+              applyFreestyleArm(J.leftShoulder, J.leftElbow, -1, (cyc + 0.5) % 1.0, true);
+              applyFlutterKick(J, t, 6.5, true);
+              handsAPI.setPose('fist'); athlete.setExpression('error');
+
+              syncLimbWaterAudio(dtSim, { hands: true, kicks: true, handVol: 1.0, kickVol: 0.68, err: true, errChurn: true });
+
+              setPhaseLabel('اشتباه رایج: بالا آوردن کامل سر و حبس نفس زیر آب');
+              setMetricLabel('افت شدید لگن و کندی شدید پیشروی!', 'error');
+              warnRing.visible = true; warnRing.position.set(0, WATER_Y + 0.12, errZ + 0.48); warnRing.lookAt(camera.position);
+              alignArrow.visible = false;
+            }
+          } else {
+            var retU = smoothstep(0.80, 1.00, cycLap);
+            var endZ = startZ + (isErr ? 0.70 : 3.15);
+            swimPivot.position.set(0, WATER_Y - 0.03, lerp(endZ, startZ, retU));
+            swimPivot.rotation.set(Math.PI / 2, 0, 0);
+            J.leftShoulder.rotation.set(-2.95, 0, -0.06); J.rightShoulder.rotation.set(-2.95, 0, 0.06);
+            handsAPI.setPose('open'); athlete.setExpression('happy');
+            warnRing.visible = false; alignArrow.visible = false;
+            limbPrev.valid = false;
+            setPhaseLabel('بازگشت آرام به ابتدای خط برای تکرار تمرین');
+            setMetricLabel('آماده‌سازی دور بعدی', 'warm');
+          }
+        }
+
+        // 6. Full Freestyle Front Crawl (Catch-up vs Opposition + Full Pool Travel)
+        function animateFullCrawl(t, dtSim, isErr) {
+          resetJointsClean();
+          var J = athlete.joints;
+          var lapFreq = 0.088; // Exact 1:5 ratio with 0.44 Hz cycle => 4 complete stroke cycles
+          var cycLap = (t * lapFreq) % 1.0;
+          var cyc = (t * 0.44) % 1.0;
+          var startZ = -0.85;
+          var returning = cycLap >= 0.80;
+
+          if (!returning) {
+            var u = cycLap / 0.80;
+            if (!isErr) {
+              var uR = cyc;
+              var uL;
+              var swimZ;
+              if (crawlCoord === 'catchup') {
+                uR = cyc < 0.50 ? (cyc * 2.0) : 0;
+                uL = cyc >= 0.50 ? ((cyc - 0.50) * 2.0) : 0;
+                swimZ = startZ + 3.15 * u + 0.025 * (1 - Math.cos(t * 0.44 * Math.PI * 4));
+              } else {
+                uL = (cyc + 0.50) % 1.0;
+                swimZ = startZ + 3.30 * u + 0.020 * (1 - Math.cos(t * 0.44 * Math.PI * 4));
+              }
+
+              var breathWindow = smoothstep(0.65, 0.78, cyc) * (1 - smoothstep(0.88, 0.98, cyc));
+              var baseRoll = Math.sin(cyc * Math.PI * 2) * 0.52;
+              var roll = lerp(baseRoll, 1.02, breathWindow);
+
+              swimPivot.position.set(0, lerp(WATER_Y - 0.03, WATER_Y + 0.008, breathWindow), swimZ);
+              swimPivot.rotation.set(Math.PI / 2, 0, 0);
+              athlete.root.rotation.y = roll;
+              J.neck.rotation.set(0.02, lerp(-baseRoll * 0.8, 0.80, breathWindow), 0);
+
+              applyFreestyleArm(J.rightShoulder, J.rightElbow, 1, uR, false);
+              applyFreestyleArm(J.leftShoulder, J.leftElbow, -1, uL, false);
+              applyFlutterKick(J, t, 10.5, false);
+              handsAPI.setPose('open');
+              athlete.setExpression('happy');
+
+              if (breathWindow < 0.35) maybeEmitHeadBubbles(dtSim);
+              syncLimbWaterAudio(dtSim, { hands: true, kicks: true, handVol: 1.0, kickVol: 0.46, err: false });
+
+              setPhaseLabel(crawlCoord === 'catchup'
+                ? 'الگوی آموزشی (تعقیب دست): یک دست جلو صبر می‌کند تا دست دیگر به آن برسد'
+                : 'الگوی نوبتی پیوسته: ورود یک دست هم‌زمان با خروج دست مقابل');
+              setMetricLabel(breathWindow > 0.4 ? 'چرخش تنه و تنفس پهلو ✓' : 'پیشروی سریع در طول استخر + ۶ ضربه پا ✓', 'ok');
+              alignArrow.visible = true; alignArrow.position.set(0, WATER_Y + 0.24, swimZ + 0.15);
+              alignArrow.setDirection(_vDir.set(0, 0, 1)); alignArrow.setLength(1.15, 0.18, 0.09); alignArrow.setColor(_cGreen);
+              warnRing.visible = false;
+            } else {
+              var errZ = startZ + 0.76 * u + Math.sin(t * 7) * 0.010;
+              swimPivot.position.set(0, WATER_Y - 0.15, errZ);
+              swimPivot.rotation.set(Math.PI / 2 - 0.42, 0, Math.sin(t * 6) * 0.12);
+              J.neck.rotation.set(-0.48, 0, 0);
+              applyFreestyleArm(J.rightShoulder, J.rightElbow, 1, (t * 0.65) % 1.0, true);
+              applyFreestyleArm(J.leftShoulder, J.leftElbow, -1, (t * 0.65 + 0.5) % 1.0, true);
+              applyFlutterKick(J, t, 8.0, true);
+              handsAPI.setPose('fist'); athlete.setExpression('error');
+              syncLimbWaterAudio(dtSim, { hands: true, kicks: true, handVol: 1.0, kickVol: 0.72, err: true, errChurn: true });
+              setPhaseLabel('اشتباه رایج: سر بالا، آرنج صاف و پای دوچرخه‌ای هم‌زمان');
+              setMetricLabel('بدن نامتعادل و پیشروی کند در استخر!', 'error');
+              warnRing.visible = true; warnRing.position.set(0, WATER_Y, errZ + 0.25); warnRing.lookAt(camera.position);
+              alignArrow.visible = false;
+            }
+          } else {
+            var retU = smoothstep(0.80, 1.00, cycLap);
+            var endZ = startZ + (isErr ? 0.76 : (crawlCoord === 'catchup' ? 3.15 : 3.30));
+            swimPivot.position.set(0, WATER_Y - 0.03, lerp(endZ, startZ, retU));
+            swimPivot.rotation.set(Math.PI / 2, 0, 0);
+            J.leftShoulder.rotation.set(-2.95, 0, -0.06); J.rightShoulder.rotation.set(-2.95, 0, 0.06);
+            handsAPI.setPose('open'); athlete.setExpression('happy');
+            warnRing.visible = false; alignArrow.visible = false;
+            limbPrev.valid = false;
+            setPhaseLabel('بازگشت آرام به ابتدای خط برای تکرار تمرین');
+            setMetricLabel('آماده‌سازی دور بعدی', 'warm');
+          }
+        }
+
+        function handleResize() {
+          var w = wrap.clientWidth || 640, h = wrap.clientHeight || 440;
+          if (w <= 0 || h <= 0) return;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          camera.aspect = w / h; camera.updateProjectionMatrix();
+          renderer.setSize(Math.min(w, 1600), Math.min(h, 1000), false);
+        }
+        window.__resizeSim3D = handleResize;
+        handleResize();
+        window.addEventListener('resize', function () {
+          if (isSimTabActive && !document.hidden) handleResize();
+        });
+
+        var lastNow = performance.now();
+        function animate(now) {
+          if (document.hidden || !isSimTabActive || contextLost) { rafId = 0; return; }
+          rafId = requestAnimationFrame(animate);
+          var dt = Math.min((now - lastNow) / 1000, 0.05);
+          lastNow = now;
+          var dtSim = simPlaying ? dt * simSpeed : 0;
+          simTime += dtSim;
+
+          // Calm stationary indoor pool surface shimmer (swimmer moves through water, not the pool)
+          waterTex.offset.y = (waterTex.offset.y - dt * 0.025) % 1;
+          waterTex.offset.x = Math.sin(now * 0.0005) * 0.03;
+          causticsTex.offset.y = (causticsTex.offset.y - dt * 0.018) % 1;
+          causticsTex.offset.x = Math.cos(now * 0.0004) * 0.03;
+
+          var isErr = (activeMode === 'error');
+          if (activeSkill === 'float_recover') animateFloatRecover(simTime, dtSim, isErr);
+          else if (activeSkill === 'glide') animateGlide(simTime, dtSim, isErr);
+          else if (activeSkill === 'kick') animateKick(simTime, dtSim, isErr);
+          else if (activeSkill === 'arm') animateArmPull(simTime, dtSim, isErr);
+          else if (activeSkill === 'breath') animateBreathing(simTime, dtSim, isErr);
+          else animateFullCrawl(simTime, dtSim, isErr);
+
+          athlete.update(dt, { breathing: false, blinking: true, floorY: 0 });
+
+          // Smooth camera tracking locked to athlete motion along static pool (preserves manual orbit offset!)
+          var targetTrackZ = (activeSkill === 'float_recover') ? 0 : ((activeSkill === 'glide') ? swimPivot.position.z * 0.65 : swimPivot.position.z);
+          var trackAlpha = 1 - Math.exp(-dt * 7.5);
+          var newTrackZ = lerp(prevTrackZ, targetTrackZ, trackAlpha);
+          var dzCam = newTrackZ - prevTrackZ;
+          prevTrackZ = newTrackZ;
+
+          if (camFollowEnabled) {
+            var preset = CAM_PRESETS[activeCamKey] || CAM_PRESETS.free;
+            var camAlpha = 1 - Math.exp(-dt * 5.5);
+            camGoalPos.set(preset.offset.x, preset.offset.y, preset.offset.z + newTrackZ);
+            camGoalTarget.set(preset.targetOffset.x, preset.targetOffset.y, preset.targetOffset.z + newTrackZ);
+            camera.position.lerp(camGoalPos, camAlpha);
+            controls.target.lerp(camGoalTarget, camAlpha);
+          } else {
+            camera.position.z += dzCam;
+            controls.target.z += dzCam;
+          }
+
+          // Update pooled bubbles
+          var activeBubbles = 0;
+          for (var bIdx = 0; bIdx < BUBBLE_POOL; bIdx++) {
+            var b = bubbles[bIdx];
+            if (!b.active) continue;
+            b.age += dt;
+            if (b.age >= b.maxAge || b.pos.y >= WATER_Y + 0.02) { b.active = false; continue; }
+            b.pos.addScaledVector(b.vel, dt);
+            b.pos.x += Math.sin(now * 0.01 + bIdx) * 0.0015;
+            _dummy.position.copy(b.pos); _dummy.rotation.set(0, 0, 0);
+            var bs = b.scale * (1 - (b.age / b.maxAge) * 0.3);
+            _dummy.scale.set(bs, bs, bs); _dummy.updateMatrix();
+            bubbleInst.setMatrixAt(activeBubbles++, _dummy.matrix);
+          }
+          bubbleInst.count = activeBubbles;
+          if (activeBubbles > 0) bubbleInst.instanceMatrix.needsUpdate = true;
+
+          // Update pooled water splashes
+          var activeSplashes = 0;
+          for (var sIdx = 0; sIdx < SPLASH_POOL; sIdx++) {
+            var sp = splashes[sIdx];
+            if (!sp.active) continue;
+            sp.age += dt;
+            if (sp.age >= sp.maxAge || sp.pos.y < WATER_Y - 0.02) { sp.active = false; continue; }
+            sp.vel.y -= 4.5 * dt;
+            sp.pos.addScaledVector(sp.vel, dt);
+            _dummy.position.copy(sp.pos); _dummy.rotation.set(0, 0, 0);
+            var ss = Math.max(0.1, 1 - sp.age / sp.maxAge);
+            _dummy.scale.set(ss, ss, ss); _dummy.updateMatrix();
+            splashInst.setMatrixAt(activeSplashes++, _dummy.matrix);
+          }
+          splashInst.count = activeSplashes;
+          if (activeSplashes > 0) splashInst.instanceMatrix.needsUpdate = true;
+
+          controls.update();
+          renderer.render(scene, camera);
+        }
+
+        function syncSimLoopState() {
+          if (isSimTabActive && !document.hidden && !contextLost) {
+            handleResize(); lastNow = performance.now();
+            if (!rafId) rafId = requestAnimationFrame(animate);
+          } else {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+          }
+        }
+        onSimVisibilityChange = syncSimLoopState;
+        document.addEventListener('visibilitychange', syncSimLoopState);
+        syncSimLoopState();
+      }
+
+      bootSimulator();
+    })();
+  </script>
+</body>
+</html>

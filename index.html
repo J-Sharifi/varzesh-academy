@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آکادمی سه‌بعدی تربیت بدنی | دبستان پسرانه شهید حاجت‌مند</title>
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('./vendor/fonts/Vazirmatn-Regular.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('./vendor/fonts/Vazirmatn-Medium.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2') format('woff2');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('./vendor/fonts/Vazirmatn-SemiBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-SemiBold.woff2') format('woff2');
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('./vendor/fonts/Vazirmatn-Bold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('./vendor/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+      font-weight: 800; font-style: normal; font-display: swap;
+    }
+
+    :root {
+      --bg-page: #F4F7FB;
+      --bg-tint: #EAF1FA;
+      --surface: #FFFFFF;
+      --surface-muted: #F8FAFC;
+      --navy: #0F294A;
+      --navy-mid: #1D416E;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --ink: #0F172A;
+      --muted: #475569;
+      --border: #DCE5F0;
+      --shadow-card: 0 8px 24px rgba(15, 41, 74, 0.055);
+      --shadow-hover: 0 14px 32px rgba(15, 41, 74, 0.10);
+      --font-stack: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-stack);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(5, 150, 105, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 90% 8%, rgba(15, 41, 74, 0.07) 0%, transparent 46%),
+        var(--bg-page);
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Official Header */
+    .portal-header {
+      background: linear-gradient(135deg, #0F294A 0%, #163B66 100%);
+      color: #FFFFFF;
+      padding: 26px 0 24px;
+      border-bottom: 3px solid var(--emerald);
+      box-shadow: 0 8px 24px rgba(15, 41, 74, 0.14);
+    }
+
+    .header-layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .brand-emblem {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(167, 243, 208, 0.42);
+      display: grid;
+      place-items: center;
+      color: #6EE7B7;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .header-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .portal-title {
+      font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+      font-weight: 800;
+      line-height: 1.45;
+      color: #FFFFFF;
+    }
+
+    .portal-subtitle {
+      margin-top: 5px;
+      font-size: clamp(0.86rem, 1.5vw, 0.96rem);
+      color: #DCE7F3;
+      font-weight: 500;
+    }
+
+    .identity-bar {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 11px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #F1F5F9;
+    }
+
+    /* Main Section */
+    .portal-main {
+      flex: 1;
+      padding: 26px 0 48px;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: var(--font-stack);
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--navy);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 8px 15px;
+      min-height: 40px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .filter-btn:hover:not(.is-selected) {
+      background: #EEF4FB;
+      border-color: #B6C7DC;
+    }
+
+    .filter-btn.is-selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.18);
+    }
+
+    .filter-count {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 12-Module Grid */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .module-card {
+      font-family: var(--font-stack);
+      text-align: right;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .module-card[hidden] {
+      display: none;
+    }
+
+    .module-card.is-active {
+      border-color: var(--emerald);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F6FEF9 100%);
+      box-shadow: 0 10px 28px rgba(5, 150, 105, 0.10);
+    }
+
+    .module-card.is-active:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(5, 150, 105, 0.16);
+      border-color: var(--emerald-dark);
+    }
+
+    .module-card.is-upcoming:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: #B8C8DC;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: #EFF4FA;
+      color: var(--navy);
+      border: 1px solid #DAE4F0;
+    }
+
+    .module-card.is-active .card-icon {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border-color: var(--emerald-border);
+    }
+
+    .card-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .grade-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--navy-mid);
+      border: 1px solid #DCE5F0;
+    }
+
+    .status-chip {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #E2E8F0;
+    }
+
+    .status-chip.is-live {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: var(--emerald);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .module-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.48;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .module-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.65;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid #EEF2F7;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .state-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #64748B;
+    }
+
+    .module-card.is-active .state-label {
+      color: var(--emerald-dark);
+    }
+
+    .state-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94A3B8;
+      flex-shrink: 0;
+    }
+
+    .module-card.is-active .state-dot {
+      background: var(--emerald);
+    }
+
+    .action-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--emerald-dark);
+      font-weight: 800;
+    }
+
+    .module-card.is-upcoming .action-cue {
+      color: #64748B;
+      font-weight: 600;
+    }
+
+    /* Official Footer */
+    .portal-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 0;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .footer-school {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    /* Polite Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid rgba(167, 243, 208, 0.38);
+      box-shadow: 0 14px 32px rgba(15, 41, 74, 0.24);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-banner.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-icon {
+      color: #6EE7B7;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .toast-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .toast-main {
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .toast-sub {
+      font-size: 0.77rem;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .modules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .modules-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-layout {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .filter-toolbar {
+        padding: 12px;
+      }
+      .filter-group {
+        width: 100%;
+      }
+      .filter-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        font-size: 0.82rem;
+        padding: 8px 10px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="./shared/academy-theme.css">
+  <script src="./shared/academy-theme.js"></script>
+</head>
+<body>
+  <!-- Official Header (School, Principal, PE Teacher ONLY here and in Footer) -->
+  <header class="portal-header">
+    <div class="container header-layout">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L3 7l9 5 9-5-9-5z"/>
+          <path d="M3 12l9 5 9-5"/>
+          <path d="M3 17l9 5 9-5"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1 class="portal-title">آکادمی سه‌بعدی تربیت بدنی <span data-school-name>دبستان پسرانه شهید حاجت‌مند</span></h1>
+        <p class="portal-subtitle">سامانه تعاملی آموزش مهارت‌های حرکتی، بیومکانیک و سلامت ویژه دانش‌آموزان و والدین</p>
+        <div class="identity-bar">
+          <span>مدیریت محترم: <span data-principal-name>جناب آقای رحمانی</span> | معلم تربیت بدنی: <span data-teacher-name>آقای شریفی‌زاده</span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <div class="container">
+      <!-- Grade Filter -->
+      <section class="filter-toolbar" aria-label="فیلتر مقطع تحصیلی">
+        <div class="filter-group" role="group" aria-label="انتخاب پایه تحصیلی">
+          <button type="button" class="filter-btn is-selected" data-grade-filter="all" aria-pressed="true">همه پایه‌ها (۱۲ ماژول)</button>
+          <button type="button" class="filter-btn" data-grade-filter="g1-3" aria-pressed="false">پایه اول تا سوم</button>
+          <button type="button" class="filter-btn" data-grade-filter="g4-6" aria-pressed="false">پایه چهارم تا ششم</button>
+        </div>
+        <span class="filter-count" id="visibleCountLabel">نمایش ۱۲ ماژول آموزشی</span>
+      </section>
+
+      <!-- 12 Modules Grid -->
+      <section class="modules-grid" id="modulesGrid" aria-label="فهرست ماژول‌های آموزشی">
+
+        <!-- 1 -->
+        <a class="module-card is-active" href="./modules/01-ergonomics/index.html" data-grade="g1-3">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="5" r="2.2"/>
+                  <path d="M12 9v6l3 5"/>
+                  <path d="M9 13h5"/>
+                  <path d="M8 20h10"/>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="grade-chip">پایه اول تا سوم</span>
+                <span class="status-chip is-live">فعال</span>
+              </div>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2 class="module-title">۱ | وضعیت بدنی صحیح و ارگونومی روزمره</h2>
+              <p class="module-desc">اصول نشستن، ایستادن، حمل کوله و بلند کردن ایمن اجسام</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="state-label"><span class="state-dot"></span>فعال و آماده اجرا</span>
+            <span class="action-cue">
+              <span>ورود به شبیه‌ساز</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 2 -->
+        <a class="module-card is-active" href="./modules/02-fundamental/index.html" data-grade="g1-3">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="14" cy="5" r="2"/>
+                  <path d="M7 17l3-4 3 2 4-4"/>
+                  <path d="M10 13l-2-3 4-1 3 3"/>
+                  <path d="M4 20h16"/>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="grade-chip">پایه اول تا سوم</span>
+                <span class="status-chip is-live">فعال</span>
+              </div>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2 class="module-title">۲ | حرکات بنیادی پایه و مفاهیم فضا و نیرو</h2>
+              <p class="module-desc">الگوی صحیح دویدن، پریدن، تعادل و درک جهت‌ها</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="state-label"><span class="state-dot"></span>فعال و آماده اجرا</span>
+            <span class="action-cue">
+              <span>ورود به شبیه‌ساز</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 3 -->
+        <a class="module-card is-active" href="./modules/03-fitness/index.html" data-grade="all">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.4 4.6a5.4 5.4 0 0 0-7.6 0L12 5.4l-.8-.8a5.4 5.4 0 0 0-7.6 7.6L12 20.6l8.4-8.4a5.4 5.4 0 0 0 0-7.6z"/>
+                  <path d="M7 12h3l1.5-3 2 6 1.5-3H18"/>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="grade-chip">همه پایه‌ها</span>
+                <span class="status-chip is-live">فعال</span>
+              </div>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2 class="module-title">۳ | گرم کردن، سرد کردن و آمادگی جسمانی پایه</h2>
+              <p class="module-desc">آشنایی با ۵ مؤلفه آمادگی جسمانی و تمرینات ایمن</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="state-label"><span class="state-dot"></span>فعال و آماده اجرا</span>
+            <span class="action-cue">
+              <span>ورود به شبیه‌ساز</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 4 -->
+        <a class="module-card is-active" href="./modules/04-swimming/index.html" data-grade="g1-3">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 16c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-2 4 0"/>
+                  <path d="M3 20c2.5-2 4.5-2 7 0s4.5 2 7 0 2.5-2 4 0"/>
+                  <circle cx="15" cy="7.5" r="2"/>
+                  <path d="M6 12l5-3 4 3"/>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="grade-chip">پایه اول تا سوم</span>
+                <span class="status-chip is-live">فعال</span>
+              </div>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2 class="module-title">۴ | آموزش شنا — آشنایی با آب و کرال سینه (طرح سباح)</h2>
+              <p class="module-desc">شبیه‌سازی دست، پا و تنفس در آب ویژه طرح ملی سباح</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="state-label"><span class="state-dot"></span>فعال و آماده اجرا</span>
+            <span class="action-cue">
+              <span>ورود به شبیه‌ساز</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 5 -->
+        <a class="module-card is-active" href="./modules/05-tanab-zani/index.html" data-grade="g4-6">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 18c0-9 14-9 14 0"/>
+                  <path d="M5 15v5M19 15v5"/>
+                  <circle cx="12" cy="7.5" r="2.2"/>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="grade-chip">پایه چهارم تا ششم</span>
+                <span class="status-chip is-live">فعال</span>
+              </div>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2 class="module-title">۵ | طناب‌زنی و هماهنگی ریتمیک</h2>
+              <p class="module-desc">آموزش گام‌به‌گام تکنیک مچ، فرود ایمن و ریتم حرکتی</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="state-label"><span class="state-dot"></span>فعال و آماده اجرا</span>
+            <span class="action-cue">
+              <span>ورود به شبیه‌ساز</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 6 -->
+        <a class="module-card is-active" href="./modules/06-football/index.html" data-grade="g4-6">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polygon points="12 7.5 15.8 10.3 14.3 14.8 9.7 14.8 8.2 10.3"/>
+                  <path d="M12 3v4.5M20.5 9.2l-4.7 1.1M17.3 19.2l-3-4.4M6.7 19.2l3-4.4M3.5 9.2l4.7 1.1"/>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="grade-chip">پایه چهارم تا ششم</span>
+                <span class="status-chip is-live">فعال</span>
+              </div>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2 class="module-title">۶ | فوتبال و فوتسال پایه</h2>
+              <p class="module-desc">آموزش سه‌بعدی پاس بغل پا، کنترل، دریبل، شوت و دروازه‌بانی</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="state-label"><span class="state-dot"></span>فعال و آماده اجرا</span>
+            <span class="action-cue">
+              <span>ورود به شبیه‌ساز</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 7 -->
+        <a class="module-card is-active" href="./modules/07-volleyball/index.html" data-grade="g4-6">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 12c0-4.5 2.8-7.6 5.8-7.6"/>
+                  <path d="M12 12c-3.9 2.2-7.8 1.4-9.2-1.2"/>
+                  <path d="M12 12c3.9 2.2 5.2 6.2 3.4 8.8"/>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="grade-chip">پایه چهارم تا ششم</span>
+                <span class="status-chip">فعال</span>
+              </div>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2 class="module-title">۷ | والیبال پایه (مینی‌والیبال)</h2>
+              <p class="module-desc">گارد آماده‌باش، پاس ساعد، پنجه، سرویس زیر دست و فرود ایمن</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="state-label"><span class="state-dot"></span>فعال و آماده اجرا</span>
+            <span class="action-cue">
+              <span>ورود به شبیه‌ساز</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 8 -->
+        <a class="module-card is-active" href="./modules/08-table-tennis/index.html" data-grade="g4-6">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10.5" cy="9.5" r="6"/>
+                  <path d="M14.8 13.8L19.5 18.5a1.4 1.4 0 0 1-2 2l-4.7-4.7"/>
+                  <circle cx="19" cy="6" r="2"/>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="grade-chip">پایه چهارم تا ششم</span>
+                <span class="status-chip">فعال</span>
+              </div>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2 class="module-title">۸ | تنیس روی میز و بازی‌های راکتی پایه</h2>
+              <p class="module-desc">گرفتن دست‌دادنی راکت، بادکنک، ضربه فورهند، بکهند، نیمکت و سرویس قانونی</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="state-label"><span class="state-dot"></span>فعال و آماده اجرا</span>
+            <span class="action-cue">
+              <span>ورود به شبیه‌ساز</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 9 -->
+        <a class="module-card is-active" href="./modules/09-athletics/index.html" data-grade="g4-6">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19h16"/>
+                  <path d="M5 15c3-5 7-7 14-7"/>
+                  <path d="M15 5l4 3-4 3"/>
+                  <path d="M7 19v-3M12 19v-5"/>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="grade-chip">پایه چهارم تا ششم</span>
+                <span class="status-chip">فعال</span>
+              </div>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2 class="module-title">۹ | دو و میدانی کودکان</h2>
+              <p class="module-desc">دو سرعت و پیستونی، دوی قوس، مانع و امداد، پرش قورباغه و طول، و پرتاب نیزه موشکی</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="state-label"><span class="state-dot"></span>فعال و آماده اجرا</span>
+            <span class="action-cue">
+              <span>ورود به شبیه‌ساز</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 10 -->
+        <a class="module-card is-active" href="./modules/10-gymnastics/index.html" data-grade="g4-6">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19h16"/>
+                  <path d="M7 19v-3M17 19v-3"/>
+                  <circle cx="12" cy="6" r="2"/>
+                  <path d="M6 10h12"/>
+                  <path d="M12 8v8"/>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="grade-chip">پایه چهارم تا ششم</span>
+                <span class="status-chip">فعال</span>
+              </div>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2 class="module-title">۱۰ | ژیمناستیک پایه و تعادل</h2>
+              <p class="module-desc">شکل‌های پایه، چوب موازنه کوتاه، گهواره توپی، فرود موتورسیکلت و غلت جلو و عقب ایمن</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="state-label"><span class="state-dot"></span>فعال و آماده اجرا</span>
+            <span class="action-cue">
+              <span>ورود به شبیه‌ساز</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 11 -->
+        <a class="module-card is-active" href="./modules/11-traditional-games/index.html" data-grade="all">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="5" width="16" height="14" rx="2"/>
+                  <path d="M12 5v14M4 12h16"/>
+                  <circle cx="8" cy="8.5" r="1.2" fill="currentColor"/>
+                  <circle cx="16" cy="15.5" r="1.2" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="grade-chip">همه پایه‌ها</span>
+                <span class="status-chip">فعال</span>
+              </div>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2 class="module-title">۱۱ | بازی‌های بومی-محلی و گروهی</h2>
+              <p class="module-desc">وسطی، وسطی دو توپه، هفت‌سنگ، طناب‌کشی، لی‌لی، گرگ و گله، دُم‌کشی و تک‌حلقه ایمن</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="state-label"><span class="state-dot"></span>فعال و آماده اجرا</span>
+            <span class="action-cue">
+              <span>ورود به شبیه‌ساز</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- 12 -->
+        <button type="button" class="module-card is-upcoming" data-grade="all" data-module-title="۱۲ | آکادمی سلامت، تغذیه، بهداشت و ایمنی ورزشی">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M12 8v6M9 11h6"/>
+                </svg>
+              </div>
+              <div class="card-badges">
+                <span class="grade-chip">همه پایه‌ها</span>
+                <span class="status-chip">به‌زودی</span>
+              </div>
+            </div>
+            <div class="card-body" style="margin-top:14px;">
+              <h2 class="module-title">۱۲ | آکادمی سلامت، تغذیه، بهداشت و ایمنی ورزشی</h2>
+              <p class="module-desc">راهنمای تغذیه سالم، آبرسانی به بدن و پیشگیری از آسیب</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="state-label"><span class="state-dot"></span>در حال آماده‌سازی</span>
+            <span class="action-cue">در دست طراحی</span>
+          </div>
+        </button>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Official Footer -->
+  <footer class="portal-footer">
+    <div class="container footer-inner">
+      <span class="footer-school" data-school-name>دبستان پسرانه شهید حاجت‌مند</span>
+      <span>مدیریت محترم: <span data-principal-name>جناب آقای رحمانی</span> | معلم تربیت بدنی: <span data-teacher-name>آقای شریفی‌زاده</span></span>
+    </div>
+  </footer>
+
+  <!-- Polite In-Page Toast for Upcoming Modules -->
+  <div class="toast-banner" id="portalToast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 8v4m0 4h.01"/>
+      </svg>
+    </span>
+    <div class="toast-text">
+      <span class="toast-main">این ماژول آموزشی در حال آماده‌سازی است</span>
+      <span class="toast-sub" id="toastModuleName"></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var filterButtons = document.querySelectorAll('[data-grade-filter]');
+      var moduleCards = document.querySelectorAll('#modulesGrid .module-card');
+      var visibleCountLabel = document.getElementById('visibleCountLabel');
+      var toast = document.getElementById('portalToast');
+      var toastModuleName = document.getElementById('toastModuleName');
+      var toastTimer = null;
+
+      function toFaDigits(num) {
+        var map = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(num).replace(/\d/g, function (d) { return map[Number(d)]; });
+      }
+
+      function applyGradeFilter(selected) {
+        var visibleCount = 0;
+
+        filterButtons.forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-grade-filter') === selected;
+          btn.classList.toggle('is-selected', isSelected);
+          btn.setAttribute('aria-pressed', String(isSelected));
+        });
+
+        moduleCards.forEach(function (card) {
+          var cardGrade = card.getAttribute('data-grade');
+          var shouldShow = (selected === 'all') || (cardGrade === 'all') || (cardGrade === selected);
+          card.hidden = !shouldShow;
+          if (shouldShow) visibleCount += 1;
+        });
+
+        if (visibleCountLabel) {
+          visibleCountLabel.textContent = 'نمایش ' + toFaDigits(visibleCount) + ' ماژول آموزشی';
+        }
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyGradeFilter(btn.getAttribute('data-grade-filter'));
+        });
+      });
+
+      function showUpcomingToast(moduleTitle) {
+        if (!toast) return;
+        if (toastModuleName) {
+          toastModuleName.textContent = moduleTitle || '';
+        }
+        toast.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 3200);
+      }
+
+      document.querySelectorAll('.module-card.is-upcoming').forEach(function (card) {
+        card.addEventListener('click', function () {
+          showUpcomingToast(card.getAttribute('data-module-title'));
+        });
+      });
+
+      applyGradeFilter('all');
+    })();
+  </script>
+  <script src="./school-config.js"></script>
+</body>
+</html>
