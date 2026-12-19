@@ -1,12 +1,48 @@
 /* ==========================================================================
    آکادمی سه‌بعدی تربیت بدنی — کنترلر تم دوگانه (نئون سایبرپانک / حالت روز)
-   دکمه آیکونی خورشید/ماه بدون متن | کاملاً غیرمخرب برای Three.js و محتوا
+   دکمه آیکونی خورشید/ماه بدون متن | قفل خودکار دکمه پرتال در لینک‌های تکی ماژول
    ========================================================================== */
 (function () {
   'use strict';
 
   var STORAGE_KEY = 'varzesh_academy_theme_v3';
+  var PORTAL_SESSION_KEY = 'varzesh_from_portal_v1';
   var DEFAULT_THEME = 'cyber-light';
+
+  function isModulePage() {
+    var path = (window.location.pathname || '').toLowerCase();
+    return path.indexOf('/modules/') !== -1 || /\/(0[1-9]|1[0-9])-[a-z0-9-]+\//.test(path);
+  }
+
+  function hasPortalAccess() {
+    try {
+      var params = new URLSearchParams(window.location.search || '');
+      if (params.get('solo') === '1' || params.get('lock') === '1') return false;
+      return window.sessionStorage.getItem(PORTAL_SESSION_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function initPortalAccessGuard() {
+    if (!isModulePage()) {
+      try { window.sessionStorage.setItem(PORTAL_SESSION_KEY, '1'); } catch (e) {}
+      document.documentElement.removeAttribute('data-solo-module');
+      return;
+    }
+
+    if (!hasPortalAccess()) {
+      document.documentElement.setAttribute('data-solo-module', '1');
+      if (!document.getElementById('solo-module-style')) {
+        var st = document.createElement('style');
+        st.id = 'solo-module-style';
+        st.textContent = 'html[data-solo-module="1"] a[href^="../../index.html"]{display:none!important;}';
+        (document.head || document.documentElement).appendChild(st);
+      }
+    } else {
+      document.documentElement.removeAttribute('data-solo-module');
+    }
+  }
 
   function detectAccent() {
     var path = (window.location.pathname || '').toLowerCase();
@@ -82,6 +118,16 @@
   }
 
   function injectUIEnhancements() {
+    var isSolo = isModulePage() && !hasPortalAccess();
+    if (isSolo) {
+      var portalLinks = document.querySelectorAll('a[href^="../../index.html"]');
+      for (var p = 0; p < portalLinks.length; p++) {
+        if (portalLinks[p].parentNode) {
+          portalLinks[p].parentNode.removeChild(portalLinks[p]);
+        }
+      }
+    }
+
     if (document.querySelector('.academy-theme-toggle')) {
       updateToggleButtons(document.documentElement.getAttribute('data-theme'));
       return;
@@ -104,11 +150,11 @@
     } else {
       var headerInner = document.querySelector('.site-header .header-inner');
       if (headerInner) {
-        var backLink = headerInner.querySelector('a[href="../../index.html"]');
+        var backLink = headerInner.querySelector('a[href^="../../index.html"]');
         var actionsWrap = document.createElement('div');
         actionsWrap.className = 'academy-header-actions';
         actionsWrap.appendChild(toggleBtn);
-        if (backLink && backLink.parentNode === headerInner) {
+        if (!isSolo && backLink && backLink.parentNode === headerInner) {
           headerInner.insertBefore(actionsWrap, backLink);
           actionsWrap.appendChild(backLink);
         } else {
@@ -120,6 +166,7 @@
     updateToggleButtons(document.documentElement.getAttribute('data-theme'));
   }
 
+  initPortalAccessGuard();
   applyTheme(getSavedTheme());
 
   if (document.readyState === 'loading') {
