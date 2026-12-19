@@ -11,7 +11,7 @@
       principal: 'جناب آقای رحمانی',
       teacher: 'آقای شریفی‌زاده'
     },
-    'new-school': {
+    'kazemie': {
       school: 'مدرسه کاظمیه',
       principal: 'خانم جهانگیر',
       teacher: 'آقای شریفی‌زاده'
