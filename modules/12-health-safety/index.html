@@ -1,0 +1,3059 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>آکادمی سه‌بعدی سلامت، تغذیه ورزشی، بهداشت و ایمنی | دبستان پسرانه شهید حاجت‌مند</title>
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Regular.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Medium.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Medium.woff2') format('woff2');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-SemiBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-SemiBold.woff2') format('woff2');
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-Bold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../../vendor/fonts/Vazirmatn-ExtraBold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+      font-weight: 800; font-style: normal; font-display: swap;
+    }
+
+    :root {
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-edge: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(255, 255, 255, 0.36);
+      --primary: #0D9488;
+      --primary-dark: #0F766E;
+      --amber: #D97706;
+      --amber-dark: #B45309;
+      --brick: #C2410C;
+      --success: #16B364;
+      --success-dark: #0E8549;
+      --danger: #EF4444;
+      --danger-dark: #B91C1C;
+      --ink: #13222E;
+      --muted: #425466;
+      --radius-lg: 22px;
+      --shadow-card: 0 14px 36px rgba(15, 118, 110, 0.08), 0 3px 10px rgba(217, 119, 6, 0.07);
+      --font-stack: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-stack);
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 45%, #CCFBF1 100%);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.72;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #bgAmbientCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; display: block;
+    }
+
+    .tabs-shell, .main-content, .site-footer { position: relative; z-index: 1; }
+    .nums { font-variant-numeric: tabular-nums; }
+    .app-container { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(240, 253, 250, 0.72) 100%);
+      border-bottom: 1.5px solid var(--glass-border);
+      box-shadow: 0 10px 28px rgba(15, 118, 110, 0.07);
+      padding: 12px 0;
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px) saturate(165%); -webkit-backdrop-filter: blur(12px) saturate(165%);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(145deg, #14B8A6 0%, #0D9488 55%, #D97706 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.78); border-bottom: 3px solid var(--primary-dark);
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.28);
+    }
+    .brand-title { font-size: clamp(0.96rem, 2vw, 1.24rem); font-weight: 800; color: var(--ink); line-height: 1.35; }
+    .brand-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 3px; }
+    .meta-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255, 255, 255, 0.78); border: 1.5px solid rgba(255, 255, 255, 0.94);
+      color: var(--muted); font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+    }
+
+    /* Main 3-Tab Bar */
+    .tabs-shell { margin: 14px auto 0; width: 100%; max-width: 1320px; padding: 0 16px; }
+    .tabs-bar {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.50) 100%);
+      backdrop-filter: blur(12px) saturate(165%); -webkit-backdrop-filter: blur(12px) saturate(165%);
+      padding: 6px; border-radius: 19px; border: 1.5px solid var(--glass-border);
+      box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+    .tab-btn {
+      font-family: var(--font-stack); appearance: none; border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.90rem; padding: 10px; min-height: 46px;
+      border-radius: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.72); color: var(--ink); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%); color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--primary-dark), 0 10px 20px rgba(13, 148, 136, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Sub-Tabs */
+    .subtabs-bar {
+      display: inline-flex; flex-wrap: wrap; gap: 6px;
+      background: rgba(255, 255, 255, 0.66); padding: 5px; border-radius: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.90); margin-bottom: 16px;
+    }
+    .subtab-btn {
+      font-family: var(--font-stack); border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.82rem; padding: 7px 14px; border-radius: 11px; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .subtab-btn.active {
+      background: linear-gradient(135deg, #0D9488 0%, #D97706 100%); color: #FFFFFF;
+      box-shadow: 0 3px 0 var(--primary-dark);
+    }
+    .subtab-panel { display: none; }
+    .subtab-panel.active { display: block; animation: tabFadeIn 0.2s ease; }
+
+    /* Content Shell */
+    .main-content { flex: 1; padding: 18px 0 38px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: tabFadeIn 0.22s ease; }
+    @keyframes tabFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-block { margin-bottom: 24px; }
+    .card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 252, 244, 0.52) 100%);
+      backdrop-filter: blur(12px) saturate(165%); -webkit-backdrop-filter: blur(12px) saturate(165%);
+      border: 1.5px solid var(--glass-border); border-radius: var(--radius-lg); padding: 18px;
+      box-shadow: var(--shadow-card), var(--glass-edge);
+    }
+    .sub-card {
+      background: rgba(255, 255, 255, 0.82); border: 1.5px solid rgba(255, 255, 255, 0.94);
+      border-radius: 16px; padding: 14px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-stack); border: 1px solid transparent; border-radius: 12px; padding: 7px 12px; min-height: 38px;
+      font-size: 0.81rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.80); color: var(--ink); border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 3px 0 rgba(153, 246, 228, 0.72), 0 4px 10px rgba(15, 37, 71, 0.04);
+    }
+    .btn-soft:hover:not(.active-chip):not(.active-success):not(.active-error) { background: rgba(255, 255, 255, 0.98); }
+    .btn-soft.active-chip {
+      background: linear-gradient(145deg, rgba(204, 251, 241, 0.98), rgba(153, 246, 228, 0.88));
+      border-color: rgba(13, 148, 136, 0.78); color: var(--primary-dark);
+      box-shadow: 0 3px 0 rgba(45, 212, 191, 0.82);
+    }
+    .btn-soft.active-success {
+      background: linear-gradient(145deg, rgba(220, 250, 234, 0.95), rgba(196, 245, 220, 0.84));
+      border-color: rgba(22, 179, 100, 0.78); color: var(--success-dark);
+      box-shadow: 0 3px 0 rgba(130, 222, 175, 0.85);
+    }
+    .btn-soft.active-error {
+      background: linear-gradient(145deg, rgba(254, 230, 230, 0.95), rgba(254, 212, 212, 0.84));
+      border-color: rgba(239, 68, 68, 0.78); color: var(--danger-dark);
+      box-shadow: 0 3px 0 rgba(244, 165, 165, 0.88);
+    }
+
+    /* 3D Simulator Workspace */
+    .sim-workspace { display: grid; grid-template-columns: minmax(0, 1.44fr) minmax(355px, 1fr); gap: 18px; align-items: start; }
+    .sim-stage-card { padding: 13px; display: flex; flex-direction: column; gap: 10px; position: sticky; top: 88px; }
+    .sim-canvas-wrap {
+      position: relative; width: 100%; height: clamp(430px, 60vh, 560px);
+      border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #BAE6FD 0%, #FEF3C7 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.12);
+      touch-action: none;
+    }
+    #simCanvas { width: 100%; height: 100%; display: block; }
+
+    .sim-overlay-top {
+      position: absolute; top: 10px; right: 10px; left: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; pointer-events: none; flex-wrap: wrap; z-index: 5;
+    }
+    .sim-overlay-bottom {
+      position: absolute; bottom: 12px; right: 12px; left: 62px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; pointer-events: none; z-index: 5;
+    }
+    .hud-pill {
+      pointer-events: auto; background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.95); border-radius: 999px; padding: 4px 11px;
+      font-size: 0.73rem; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 3px 10px rgba(15, 37, 71, 0.10); white-space: nowrap; max-width: 100%;
+    }
+    .hud-pill.is-phase { background: rgba(15, 23, 42, 0.85); color: #F8FAFC; border-color: rgba(255, 255, 255, 0.24); white-space: normal; line-height: 1.4; }
+    .hud-pill.is-error-pill { background: rgba(239, 68, 68, 0.93); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.45); }
+    .hud-pill.is-warm-pill { background: rgba(254, 243, 199, 0.96); color: #92400E; border-color: rgba(245, 158, 11, 0.65); }
+    .sim-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+
+    .sim-play-fab {
+      position: absolute; bottom: 12px; left: 12px; z-index: 6; width: 40px; height: 40px; border-radius: 50%;
+      appearance: none; border: 1.5px solid rgba(255, 255, 255, 0.94);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(204, 251, 241, 0.90));
+      color: var(--primary-dark); display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.18); transition: transform 0.14s ease;
+    }
+    .sim-play-fab:hover { transform: scale(1.05); }
+    .sim-play-fab.is-paused { background: linear-gradient(135deg, #0D9488 0%, #D97706 100%); color: #FFFFFF; }
+
+    .sim-fallback {
+      position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px; background: rgba(240, 253, 250, 0.96); z-index: 10; gap: 8px;
+    }
+
+    /* Stage Utility & Camera Strip */
+    .cam-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .cam-strip .btn { min-height: 35px; padding: 5px 8px; font-size: 0.77rem; }
+    .util-strip { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; justify-content: space-between; padding-top: 2px; }
+    .seg-group {
+      display: inline-flex; align-items: center; gap: 3px; flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.65); border: 1px solid rgba(255, 255, 255, 0.90);
+      padding: 3px; border-radius: 13px;
+    }
+    .seg-btn {
+      font-family: var(--font-stack); appearance: none; border: none; background: transparent;
+      color: var(--muted); font-size: 0.75rem; font-weight: 700; padding: 5px 10px; min-height: 29px;
+      border-radius: 9px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; white-space: nowrap;
+    }
+    .seg-btn:hover:not(.active-chip) { background: rgba(255, 255, 255, 0.68); color: var(--ink); }
+    .seg-btn.active-chip { background: #FFFFFF; color: var(--primary-dark); box-shadow: 0 2px 6px rgba(15, 118, 110, 0.14); }
+
+    /* Control Panel */
+    .control-stack { display: flex; flex-direction: column; gap: 14px; }
+    .control-label {
+      font-size: 0.78rem; font-weight: 800; color: var(--muted); margin-bottom: 7px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .skill-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .skill-btn { align-items: center; justify-content: center; padding: 8px 10px; min-height: 43px; text-align: center; font-size: 0.79rem; }
+
+    .mode-switch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .extra-action-box {
+      margin-top: 9px; padding: 9px 11px; border-radius: 13px;
+      background: rgba(204, 251, 241, 0.72); border: 1.5px solid rgba(13, 148, 136, 0.30);
+      display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .extra-action-box.is-visible { display: flex; }
+
+    .lesson-bar {
+      background: linear-gradient(145deg, rgba(240, 253, 250, 0.90), rgba(255, 251, 235, 0.84));
+      border: 1.5px solid rgba(13, 148, 136, 0.38);
+      border-radius: 16px; padding: 13px 15px; transition: all 0.2s ease;
+    }
+    .lesson-bar.is-error {
+      background: linear-gradient(145deg, rgba(254, 226, 226, 0.90), rgba(255, 241, 242, 0.80));
+      border-color: rgba(239, 68, 68, 0.48);
+    }
+    .lesson-title { font-size: 0.92rem; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .lesson-desc { font-size: 0.81rem; color: #1E293B; line-height: 1.65; }
+    .kid-cue-box {
+      margin-top: 9px; padding: 8px 11px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.88); border: 1px dashed rgba(13, 148, 136, 0.48);
+      font-size: 0.78rem; font-weight: 700; color: var(--primary-dark);
+    }
+    .meta-spec-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .spec-tag {
+      font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(254, 243, 199, 0.88); color: #92400E; border: 1px solid rgba(217, 119, 6, 0.28);
+    }
+
+    .points-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .points-list li {
+      font-size: 0.80rem; padding: 7px 10px; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.80); border: 1px solid rgba(255, 255, 255, 0.94);
+      display: flex; align-items: flex-start; gap: 8px; line-height: 1.55;
+    }
+    .dot-ok { width: 8px; height: 8px; border-radius: 50%; background: var(--success); margin-top: 7px; flex-shrink: 0; }
+    .dot-err { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); margin-top: 7px; flex-shrink: 0; }
+
+    /* Parent Selector Controls */
+    .calc-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .calc-group-title { font-size: 0.79rem; font-weight: 800; color: var(--muted); margin-bottom: 6px; display: block; }
+    .calc-btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Tables & Badges */
+    .table-wrap { overflow-x: auto; border-radius: 15px; border: 1.5px solid rgba(255, 255, 255, 0.92); background: rgba(255, 255, 255, 0.80); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 0.81rem; }
+    th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid rgba(15, 37, 71, 0.08); vertical-align: top; }
+    th { background: rgba(13, 148, 136, 0.13); font-weight: 800; color: var(--ink); }
+    tr:last-child td { border-bottom: none; }
+
+    .myth-badge {
+      display: inline-block; font-size: 0.71rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: rgba(239, 68, 68, 0.14); color: var(--danger-dark); margin-bottom: 5px;
+    }
+    .truth-badge {
+      display: inline-block; font-size: 0.71rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+      background: rgba(22, 179, 100, 0.16); color: var(--success-dark); margin: 8px 0 5px;
+    }
+    .num-chip {
+      width: 26px; height: 26px; border-radius: 8px; display: inline-grid; place-items: center;
+      background: linear-gradient(135deg, #0D9488, #D97706); color: #FFFFFF; font-weight: 800; font-size: 0.80rem; flex-shrink: 0;
+    }
+    .warn-card {
+      background: linear-gradient(145deg, rgba(254, 242, 242, 0.90), rgba(255, 247, 237, 0.84));
+      border: 1.5px solid rgba(239, 68, 68, 0.36); border-radius: 18px; padding: 16px;
+    }
+
+    /* CSS RTL Comparison Charts & Ladder */
+    .court-diagram-box {
+      background: rgba(255, 255, 255, 0.82); border: 1.5px solid rgba(255, 255, 255, 0.94);
+      border-radius: 16px; padding: 14px; margin-bottom: 14px;
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: center;
+    }
+    .game-ladder-card {
+      background: linear-gradient(145deg, #F0FDFA, #FFFBEB); border: 2px solid #99F6E4;
+      border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .game-ladder-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .game-step-pill {
+      border-radius: 12px; padding: 10px 8px; text-align: center; font-size: 0.76rem; font-weight: 800; line-height: 1.45;
+      border: 1.5px dashed rgba(13, 148, 136, 0.30); background: #FFFFFF; color: var(--ink);
+    }
+
+    .react-chart {
+      background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 14px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .react-chart-title { font-size: 0.84rem; font-weight: 800; color: var(--ink); text-align: center; margin-bottom: 2px; }
+    .react-item { display: flex; flex-direction: column; gap: 5px; }
+    .react-item-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.78rem; font-weight: 800; line-height: 1.45; color: var(--ink);
+    }
+    .react-val { white-space: nowrap; font-size: 0.76rem; font-weight: 800; }
+    .react-track {
+      width: 100%; height: 13px; border-radius: 999px; background: #E2E8F0;
+      overflow: hidden; direction: rtl; display: flex; justify-content: flex-start;
+    }
+    .react-fill { height: 100%; border-radius: 999px; }
+    .disclaimer-note {
+      margin-top: 12px; font-size: 0.79rem; color: var(--muted);
+      background: rgba(255, 255, 255, 0.80); padding: 10px 13px; border-radius: 11px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: rgba(255, 255, 255, 0.64); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--glass-border); padding: 13px 0; font-size: 0.81rem; color: var(--muted);
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-weight: 700; }
+
+    @media (max-width: 1040px) {
+      .sim-workspace, .court-diagram-box { grid-template-columns: 1fr; }
+      .sim-stage-card { position: static; }
+      .grid-3, .grid-4, .calc-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 > :last-child:nth-child(odd) { grid-column: span 2; }
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .grid-4, .tabs-bar, .calc-controls, .skill-pills, .game-ladder-steps { grid-template-columns: 1fr; }
+      .cam-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 > :last-child:nth-child(odd) { grid-column: auto; }
+      .sim-canvas-wrap { height: 390px; }
+      .hud-pill { white-space: normal; font-size: 0.70rem; padding: 4px 10px; line-height: 1.4; }
+    }
+  
+    /* استایل اختصاصی محاسبه‌گر هوشمند آب و پروتئین و کارت هشدار فوری ماژول ۱۲ */
+    .card-head { display:flex; align-items:flex-start; gap:12px; margin-bottom:14px; }
+    .card-head .icon-box { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-size:1.25rem; background:rgba(13,148,136,0.12); flex-shrink:0; }
+    .card-head h2 { font-size:1.05rem; font-weight:800; color:var(--ink); margin-bottom:3px; }
+    .card-head p { font-size:0.82rem; color:var(--muted); }
+    .card-text { font-size:0.86rem; color:var(--muted); line-height:1.85; margin-bottom:10px; }
+    html[data-theme="cyber-dark"] .card-head .icon-box { background:rgba(34,211,238,0.14); border:1px solid rgba(34,211,238,0.28); }
+    html[data-theme="cyber-dark"] .calc-box { background:linear-gradient(135deg, rgba(14,165,233,0.14), rgba(15,23,42,0.82)); border-color:rgba(56,189,248,0.35); }
+    html[data-theme="cyber-dark"] .urine-chip { background:rgba(15,23,42,0.75); border-color:rgba(148,163,184,0.28); color:#E2E8F0; }
+    html[data-theme="cyber-dark"] .disclaimer-note { background:rgba(15,23,42,0.68); border:1px solid rgba(148,163,184,0.20); }
+    .calc-box {
+      background: linear-gradient(135deg, rgba(14,165,233,0.09), rgba(13,148,136,0.08));
+      border: 1.5px solid rgba(14,165,233,0.32);
+      border-radius: 18px;
+      padding: 18px;
+      margin: 14px 0 18px;
+    }
+    .calc-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .calc-field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .calc-field input[type="range"] {
+      width: 100%;
+      accent-color: #0284C7;
+      cursor: pointer;
+    }
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .calc-stat {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(14,165,233,0.24);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    html[data-theme="cyber-dark"] .calc-stat {
+      background: rgba(15,23,42,0.78);
+      border-color: rgba(56,189,248,0.32);
+    }
+    .calc-stat .val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0284C7;
+      margin-bottom: 4px;
+    }
+    html[data-theme="cyber-dark"] .calc-stat .val { color: #38BDF8; }
+    .calc-stat .lbl { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .danger-alert-card {
+      background: linear-gradient(135deg, rgba(239,68,68,0.10), rgba(220,38,38,0.05));
+      border: 1.5px solid rgba(239,68,68,0.38);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .urine-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .urine-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid rgba(15,23,42,0.12);
+    }
+    .urine-dot {
+      width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.18);
+    }
+    .disclaimer-note {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(148,163,184,0.12);
+      font-size: 0.80rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+  </style>
+  <link rel="stylesheet" href="../../shared/academy-theme.css">
+  <script src="../../shared/academy-theme.js"></script>
+  <script src="../../shared/sim-graphics-boost.js"></script>
+</head>
+<body>
+  <canvas id="bgAmbientCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="app-container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12h6M12 9v6"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">تغذیه ورزشی، آبرسانی، بهداشت و ایمنی — <span data-school-name>دبستان پسرانه شهید حاجتمند</span></h1>
+          <div class="brand-meta">
+            <span class="meta-pill">مدیریت: <span data-principal-name>جناب آقای رحمانی</span></span>
+            <span class="meta-pill">دبیر تربیت بدنی: <span data-teacher-name>آقای شریفی‌زاده</span></span>
+          </div>
+        </div>
+      </div>
+
+      <a class="btn btn-soft" href="../../index.html" style="text-decoration:none;white-space:nowrap;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+        <span>بازگشت به پرتال اصلی</span>
+      </a>
+    </div>
+  </header>
+
+  <nav class="tabs-shell" aria-label="بخش‌های آموزشی ماژول دوازدهم">
+    <div class="tabs-bar" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-sim">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6M12 9v6"/></svg>
+        <span>شبیه‌ساز سه‌بعدی سلامت و ایمنی</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-science">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>دانش تغذیه، رشد و باورهای غلط</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-parents">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        <span>راهنمای والدین، محاسبه‌گر آب و کمک‌های اولیه</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="app-container">
+
+    <!-- ================= TAB 1: 3D HEALTH & SAFETY SIMULATOR ================= -->
+    <section class="tab-panel active" id="tab-sim" role="tabpanel">
+      <div class="section-block">
+        <div class="sim-workspace">
+          <!-- ستون نمایشگر سه‌بعدی -->
+        <div class="card sim-stage-card">
+          <div class="sim-canvas-wrap" id="simCanvasWrap">
+            <canvas id="simCanvas"></canvas>
+
+            <div class="sim-overlay-top">
+              <div class="hud-pill" id="simStatusPill">
+                <span class="sim-status-dot" id="simStatusDot"></span>
+                <span id="simPatternBadge">۱. تغذیه و آبرسانی — روش درست</span>
+              </div>
+              <div class="hud-pill nums" id="simMetricBadge">آبرسانی کامل + سوخت‌رسانی متعادل ✓</div>
+            </div>
+
+            <div class="sim-overlay-bottom">
+              <div class="hud-pill is-phase nums" id="simPhaseBadge">وعده کامل پرکربوهیدرات و آب ۲۴۰ تا ۳۰۰ میلی‌لیتر با فرصت هضم کامل ✓</div>
+            </div>
+
+            <button type="button" class="sim-play-fab" id="playPauseBtn" aria-label="توقف یا پخش" title="توقف یا ادامه (کلید فاصله)">
+              <svg id="playPauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/>
+              </svg>
+            </button>
+
+            <div class="sim-fallback" id="simFallback">
+              <h3 style="font-size:1rem;font-weight:800;">بارگذاری نمای سه‌بعدی انجام نشد</h3>
+              <p style="font-size:0.84rem;color:var(--muted);">مرورگر امکان نمایش سه‌بعدی ندارد یا فایل‌های گرافیکی در دسترس نیستند؛ مطالعه سربرگ‌های آموزشی و محاسبه‌گر آب همچنان فعال است.</p>
+            </div>
+          </div>
+
+          <div class="cam-strip" id="camBar">
+            <button type="button" class="btn btn-soft active-chip" data-cam="free">نمای آزاد</button>
+            <button type="button" class="btn btn-soft" data-cam="front">نمای روبه‌رو</button>
+            <button type="button" class="btn btn-soft" data-cam="close">نمای نزدیک</button>
+            <button type="button" class="btn btn-soft" data-cam="side">نمای جانبی</button>
+          </div>
+
+          <div class="util-strip">
+            <div class="seg-group" id="speedGroup">
+              <button type="button" class="seg-btn" data-speed="0.5">آهسته ۰٫۵×</button>
+              <button type="button" class="seg-btn active-chip" data-speed="1">عادی ۱×</button>
+              <button type="button" class="seg-btn" data-speed="1.35">تند ۱٫۳۵×</button>
+            </div>
+            <div class="seg-group">
+              <button type="button" class="seg-btn active-chip" id="toggleGuidesBtn">نشانگرهای راهنما</button>
+              <button type="button" class="seg-btn" id="toggleJointsBtn">مفاصل</button>
+            </div>
+          </div>
+        </div>
+
+          <!-- ستون کنترل‌ها -->
+        <div class="card control-stack">
+          <div>
+            <div class="control-label"><span>انتخاب محور سلامت و ایمنی</span><span>پایه‌های اول تا ششم (۷ تا ۱۲ سال)</span></div>
+            <div class="skill-pills" id="skillList">
+              <button type="button" class="btn btn-soft skill-btn active-chip" data-skill="fuel">۱. خط زمانی تغذیه و آبرسانی</button>
+              <button type="button" class="btn btn-soft skill-btn" data-skill="neck">۲. قانون بیماری (گردن به بالا/پایین)</button>
+              <button type="button" class="btn btn-soft skill-btn" data-skill="injury">۳. نقشه نقاط آسیب کودکان</button>
+              <button type="button" class="btn btn-soft skill-btn" data-skill="safety">۴. پوشاک، اشیای ممنوعه و محیط</button>
+            </div>
+
+            <!-- زیرگزینه‌های محور ۱: خط زمانی تغذیه -->
+            <div class="extra-action-box is-visible" id="fuelSubBox">
+              <span style="font-size:0.78rem;font-weight:800;color:var(--ink);">مرحله روی خط زمانی زنگ ورزش:</span>
+              <div class="seg-group" id="fuelToolGroup" style="flex-wrap:wrap;gap:6px;">
+                <button type="button" class="seg-btn active-chip" data-fuel-tool="pre3h">۳–۴ ساعت قبل</button>
+                <button type="button" class="seg-btn" data-fuel-tool="pre30m">۳۰–۶۰ دقیقه قبل</button>
+                <button type="button" class="seg-btn" data-fuel-tool="during">حین ورزش (هر ۱۵–۲۰ دقیقه)</button>
+                <button type="button" class="seg-btn" data-fuel-tool="post">۱۵–۶۰ دقیقه بعد</button>
+              </div>
+            </div>
+
+            <!-- زیرگزینه‌های محور ۲: قانون بیماری -->
+            <div class="extra-action-box" id="neckSubBox">
+              <span style="font-size:0.78rem;font-weight:800;color:var(--ink);">وضعیت بالینی دانش‌آموز:</span>
+              <div class="seg-group" id="neckToolGroup" style="flex-wrap:wrap;gap:6px;">
+                <button type="button" class="seg-btn active-chip" data-neck-tool="above">بالای گردن (خفیف بدون تب)</button>
+                <button type="button" class="seg-btn" data-neck-tool="below">پایین گردن و تب (&gt;۳۸°)</button>
+                <button type="button" class="seg-btn" data-neck-tool="asthma">تنگی نفس و آسم ورزشی</button>
+              </div>
+            </div>
+
+            <!-- زیرگزینه‌های محور ۳: نقاط آسیب -->
+            <div class="extra-action-box" id="injurySubBox">
+              <span style="font-size:0.78rem;font-weight:800;color:var(--ink);">ناحیه آناتومیک روی بدن:</span>
+              <div class="seg-group" id="injuryToolGroup" style="flex-wrap:wrap;gap:6px;">
+                <button type="button" class="seg-btn active-chip" data-injury-tool="head">سر و چشم</button>
+                <button type="button" class="seg-btn" data-injury-tool="spine">ستون فقرات و شانه</button>
+                <button type="button" class="seg-btn" data-injury-tool="knee">زانو (درد رشد زیر زانو)</button>
+                <button type="button" class="seg-btn" data-injury-tool="heel">پاشنه و مچ (درد رشد پاشنه)</button>
+              </div>
+            </div>
+
+            <!-- زیرگزینه‌های محور ۴: ایمنی و محیط -->
+            <div class="extra-action-box" id="safetySubBox">
+              <span style="font-size:0.78rem;font-weight:800;color:var(--ink);">محدوده بررسی ایمنی:</span>
+              <div class="seg-group" id="safetyToolGroup" style="flex-wrap:wrap;gap:6px;">
+                <button type="button" class="seg-btn active-chip" data-safety-tool="attire">پوشش و اشیای ممنوعه</button>
+                <button type="button" class="seg-btn" data-safety-tool="env">محیط حیاط و وسایل</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="control-label"><span>مقایسه مستقیم روش درست و ایمن با اشتباه رایج</span></div>
+            <div class="mode-switch-row" id="modeSwitch">
+              <button type="button" class="btn btn-soft active-success" data-mode="correct">نمایش روش درست</button>
+              <button type="button" class="btn btn-soft" data-mode="error">نمایش اشتباه رایج</button>
+            </div>
+          </div>
+
+          <div class="lesson-bar" id="lessonBar">
+            <div class="lesson-title" id="activeLessonTitle">تغذیه و آبرسانی ۳ تا ۴ ساعت قبل از ورزش</div>
+            <p class="lesson-desc" id="activeLessonDesc"></p>
+            <div class="meta-spec-row nums" id="activeSpecRow"></div>
+            <div class="kid-cue-box" id="activeKidCue"></div>
+          </div>
+
+          <div>
+            <div class="control-label"><span id="pointsHeading">۴ نکته طلایی اجرای درست</span></div>
+            <ul class="points-list" id="activePointsList"></ul>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: NUTRITION, GROWTH, SEDENTARY EFFECTS & MYTHS ================= -->
+    <section class="tab-panel" id="tab-science" role="tabpanel">
+      <div class="section-block" style="display:flex;flex-direction:column;gap:18px;">
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-box">📚</div>
+            <div>
+              <h2>سرفصل‌های بهداشت، تغذیه ورزشی و ایمنی در دوره ابتدایی (۷ تا ۱۲ سال)</h2>
+              <p>نگاشت شش هدف شناختی برنامه درسی تربیت‌بدنی ایران در تعامل با شش محور بهداشت مدارس</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="glass-table">
+              <thead>
+                <tr>
+                  <th>پایه تحصیلی (سن تقریبی)</th>
+                  <th>سرفصل‌های بهداشت و تغذیه ورزشی</th>
+                  <th>سرفصل‌های ایمنی در زنگ ورزش و نگهداری وسایل</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>پایه اول (۷ سال)</strong></td><td>آشنایی با غذا و حرکت؛ آشنایی با نوشیدنی‌های سالم</td><td>حرکت‌های خطرناک؛ عدم تناسب بین همبازی‌ها؛ مراقبت از اعضای بدن حین بازی؛ وسایل خطرآفرین؛ جمع‌آوری وسایل در جای مناسب</td></tr>
+                <tr><td><strong>پایه دوم (۸ سال)</strong></td><td>آشنایی با زمان نوشیدن آب؛ آشنایی با محاسن وزن مناسب بدن</td><td>کفش و پوشاک مناسب؛ محل‌های خطرناک بازی و ورزش؛ مراقبت از خود و عدم برخورد با دیگران؛ جمع‌آوری و مراقبت از وسایل</td></tr>
+                <tr><td><strong>پایه سوم (۹ سال)</strong></td><td>زمان صرف غذا و فعالیت؛ نحوه نوشیدن آب حین فعالیت؛ مواد سازنده مثل لبنیات؛ معایب اضافه‌وزن و کمبود وزن</td><td>انواع وسایل خطرآفرین؛ آشنایی با بازی و ورزش در زمان بیماری؛ حفظ و نگهداری وسایل و امکانات ورزشی</td></tr>
+                <tr><td><strong>پایه چهارم (۱۰ سال)</strong></td><td>مواد غذایی مورد نیاز بدن؛ آب و تنظیم دمای بدن؛ کنترل وزن با ورزش و رژیم غذایی</td><td>عوامل ایجاد آسیب در اندام‌های بدن؛ توصیه‌های ایمنی در ورزش؛ مراقبت و آسیب نرساندن به وسایل ورزشی</td></tr>
+                <tr><td><strong>پایه پنجم (۱۱ سال)</strong></td><td>مواد غذایی و فعالیت‌های ورزشی؛ نقش آب در فعالیت‌های بدنی؛ اهمیت و تعیین وزن مطلوب</td><td>عوامل ایجاد آسیب در مکان‌های مختلف و رشته‌های ورزشی؛ اصول ایمنی و پیامدهای عدم رعایت آن‌ها؛ نگهداری وسایل</td></tr>
+                <tr><td><strong>پایه ششم (۱۲ سال)</strong></td><td>تغذیه و بهداشت در ورزش، علاقه‌مندی به رعایت اصول تغذیه و ارزشیابی پروژه‌ای</td><td>ایمنی در مهارت‌ها (تشک کوتاه در پرش‌ها، جایگزینی نیزه با ابزار مقوایی و پارچه‌ای)، نظم و مسئولیت‌پذیری در قبال وسایل</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-box">🥗</div>
+            <div>
+              <h2>نیازهای درشت‌مغذی‌ها و ریزمغذی‌های دانش‌آموز فعال (۷ تا ۱۲ سال)</h2>
+              <p>جهش کلسیم در ۹ سالگی (از ۱٬۰۰۰ به ۱٬۳۰۰ میلی‌گرم) و توزیع پروتئین در ۵ وعده روزانه (حدود ۰٫۳ گرم/کیلوگرم در هر وعده)</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="glass-table">
+              <thead>
+                <tr>
+                  <th>ماده مغذی</th>
+                  <th>نیاز روزانه ۷ تا ۸ سال</th>
+                  <th>نیاز روزانه ۹ تا ۱۲ سال</th>
+                  <th>منابع غذایی سالم و در دسترس</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>انرژی (کالری)</strong></td><td>حدود ۲٬۰۰۰ کیلوکالری/روز</td><td>۷–۱۰ سال: ۲٬۰۰۰ | ۱۱–۱۲ سال: ۲٬۲۰۰ (دختران) تا ۲٬۵۰۰ (پسران)</td><td>ترکیب متعادل ۵ گروه غذایی بر پایه میزان تحرک و رشد</td></tr>
+                <tr><td><strong>کربوهیدرات</strong></td><td>۴۵–۶۵٪ کل کالری (۳–۷ گرم/کیلوگرم)</td><td>۴۵–۶۵٪ کل کالری (۳–۷ گرم/کیلوگرم بسته به شدت تحرک)</td><td>نان و پاستای سبوس‌دار، برنج، جو دوسر، سیب‌زمینی، میوه، شیر و ماست</td></tr>
+                <tr><td><strong>پروتئین</strong></td><td>پایه ۱۹ گرم/روز (ورزشکار: ۱٫۲–۱٫۶ گرم/کیلوگرم)</td><td>پایه ۳۴ گرم/روز (ورزشکار: ۱٫۲–۱٫۶ گرم/کیلوگرم در ۵ وعده)</td><td>تخم‌مرغ، مرغ، ماهی، گوشت کم‌چرب، لبنیات، حبوبات، کره بادام‌زمینی و مغزها</td></tr>
+                <tr><td><strong>چربی‌های سالم</strong></td><td>۲۰–۳۵٪ کالری (اشباع و ترانس کمتر از ۱۰٪)</td><td>۲۰–۳۵٪ کالری (اشباع و ترانس کمتر از ۱۰٪)</td><td>مغزهای خام (بادام، گردو)، تخمه کدو/آفتابگردان، ماهی، روغن‌های گیاهی سالم</td></tr>
+                <tr><td><strong>کلسیم</strong></td><td>۱٬۰۰۰ میلی‌گرم/روز (حد مجاز ۲٬۵۰۰)</td><td><strong>۱٬۳۰۰ میلی‌گرم/روز</strong> (حدود ۴ تا ۴٫۵ سهم لبنیات)</td><td>شیر و ماست (۳۰۰ میلی‌گرم در هر لیوان)، پنیر، بروکلی، اسفناج، بادام</td></tr>
+                <tr><td><strong>ویتامین D</strong></td><td>۶۰۰ واحد (۱۵ میکروگرم)</td><td>۶۰۰ واحد (۱۵ میکروگرم)</td><td>مواجهه ایمن با نور خورشید (۱۰–۳۰ دقیقه) و لبنیات غنی‌شده</td></tr>
+                <tr><td><strong>آهن</strong></td><td>۱۰ میلی‌گرم/روز</td><td>۸ میلی‌گرم/روز (در آستانه بلوغ و قاعدگی دختران تا ۱۵–۱۸ میلی‌گرم)</td><td>گوشت قرمز کم‌چرب، مرغ، ماهی، عدس، لوبیا و اسفناج</td></tr>
+                <tr><td><strong>فیبر غذایی</strong></td><td>۲۵ گرم/روز</td><td>۲۶ گرم (دختران) تا ۳۱ گرم (پسران)</td><td>میوه‌های تازه، سبزیجات، حبوبات و غلات کامل</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-box">🦴</div>
+            <div>
+              <h2>اثرات اضافه‌وزن و فقر حرکتی بر ساختار اسکلتی</h2>
+              <p>چرا کم‌تحرکی یک چرخه معیوب حرکتی و اسکلتی می‌سازد؟</p>
+            </div>
+          </div>
+          <p class="card-text">وزن اضافی مرکز ثقل بدن کودک را جابه‌جا می‌کند و باعث شیوع بالاتر <strong>کف پای صاف</strong>، <strong>زانوی ضربدری</strong>، <strong>قوز پشتی (کیفوز)</strong>، <strong>گودی کمر (لوردوز)</strong> و <strong>سر و شانه‌های به جلو</strong> می‌شود. کودک دارای اضافه‌وزن (صدک ۸۵ به بالای شاخص تناسب قد و وزن) همچنین زودتر خسته می‌شود و در معرض درد پاشنه (بیماری سور) و بیماری‌های گرمایی ورزشی قرار دارد.</p>
+          <div class="sub-card">
+            <strong>راهکار شکستن چرخه معیوب:</strong> به‌جای شروع فوری با دویدن و پرش‌های پرفشار، فعالیت را با تمرینات کم‌فشار مانند <strong>شنا، دوچرخه‌سواری یا پیاده‌روی معتدل</strong> آغاز کنید و هم‌زمان برنامه اصلاحی وضعیت بدنی و تقویت عضلات پا را به مدت <strong>۸ تا ۱۲ هفته</strong> زیر نظر مربی یا فیزیوتراپیست دنبال نمایید.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-box">⏱️</div>
+            <div>
+              <h2>خلاصه خط زمانی سوخت‌رسانی و آبرسانی</h2>
+              <p>تناسب هضم معده و دسترسی به قند خون در زنگ ورزش</p>
+            </div>
+          </div>
+          <ul class="points-list">
+            <li><strong>۳–۴ ساعت قبل:</strong> وعده کامل با نسبت حدود ۳ به ۱ کربوهیدرات به پروتئین و چربی/فیبر کم + ۲۴۰ تا ۳۰۰ میلی‌لیتر آب.</li>
+            <li><strong>۳۰–۶۰ دقیقه قبل:</strong> میان‌وعده سبک و زودجذب (موز، سیب، کراکر ساده، نصف نان با عسل) + ۱۲۰ تا ۲۴۰ میلی‌لیتر آب (۱۰–۲۰ دقیقه قبل).</li>
+            <li><strong>حین ورزش (هر ۱۵–۲۰ دقیقه):</strong> ۹۰ تا ۱۵۰ میلی‌لیتر آب ساده (در سنین ۹–۱۲ سال و فعالیت شدید تا ۲۴۰ میلی‌لیتر)؛ زیر ۶۰ دقیقه نیازی به غذا یا نوشیدنی ورزشی نیست.</li>
+            <li><strong>۱۵–۶۰ دقیقه بعد:</strong> میان‌وعده ریکاوری (کربوهیدرات + پروتئین ۳ به ۱ مثل شیر یا ماست و میوه) + ۴۷۰ تا ۵۹۰ میلی‌لیتر آب طی ۲ ساعت.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-box">💡</div>
+            <div>
+              <h2>اصلاح ۵ باور غلط رایج در تغذیه، آبرسانی و مراقبت ورزشی</h2>
+              <p>تفاوت باورهای سنتی با شواهد نوین پزشکی ورزشی کودکان</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="glass-table">
+              <thead>
+                <tr>
+                  <th>باور غلط رایج</th>
+                  <th>واقعیت علمی و مستند</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>نوشیدن آب سرد باعث گرفتگی عضله یا شوک قلبی می‌شود</strong></td><td>گرفتگی عضله ناشی از خستگی عصبی-عضلانی است نه دمای آب. آب <strong>خنک (۱۰ تا ۱۵ درجه)</strong> در هوای گرم نوشیدن کودک را تشویق می‌کند؛ فقط از سرکشیدن ناگهانی آب بسیار یخ (۲ درجه) که ممکن است حرکات معده را موقتاً کند کند پرهیز شود.</td></tr>
+                <tr><td><strong>حین ورزش باید صبر کرد تا تشنه شویم تا پهلودرد نگیریم</strong></td><td>حس تشنگی یعنی کم‌آبی از پیش شروع شده است. عامل پهلودرد هنگام ورزش نوشیدن حجم زیاد آب یک‌باره یا غذای سنگین درست پیش از دویدن است؛ نوشیدن جرعه‌های کوچک هر ۱۵ تا ۲۰ دقیقه کاملاً ایمن و ضروری است.</td></tr>
+                <tr><td><strong>نوشیدنی‌های انرژی‌زا به دانش‌آموز انرژی می‌دهند</strong></td><td>انجمن‌های تخصصی پزشکی کودکان تأکید می‌کنند نوشیدنی‌های انرژی‌زا <strong>هرگز برای کودکان مناسب نیستند</strong> (خطر بی‌نظمی ضربان قلب، اضطراب، بی‌خوابی، دفع کلسیم استخوان‌ها و آسیب شدید به مینای دندان به دلیل اسیدیته بسیار بالا). نوشیدنی ورزشی نیز فقط برای تمرین شدید بالای ۶۰–۹۰ دقیقه در گرما کاربرد دارد.</td></tr>
+                <tr><td><strong>در هر پیچ‌خوردگی باید یخ طولانی گذاشت، مُسکن داد و استراحت مطلق کرد</strong></td><td>التهاب اولیه برای ترمیم بافت ضروری است و سرکوب کامل آن با یخ مداوم و ضدالتهاب‌ها می‌تواند ترمیم را ضعیف کند. در روش علمی جدید، به‌جای استراحت مطلق، از عضو آسیب‌دیده فقط ۱ تا ۳ روز محافظت می‌شود و سپس کودک به‌تدریج به حرکت ایمن برمی‌گردد.</td></tr>
+                <tr><td><strong>جوراب ۱۰۰٪ نخی بهترین گزینه برای ورزش کودک است</strong></td><td>پنبه خالص عرق را حبس می‌کند و دیر خشک می‌شود که محیط مساعدی برای تاول و قارچ پای ورزشکار می‌سازد؛ در ورزش، جوراب‌های <strong>رطوبت‌زدای ترکیبی (پلی‌استر/نایلون یا الیاف بامبو)</strong> گزینه سالم‌تری هستند.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: PARENTS GUIDE, HYDRATION CALCULATOR & FIRST AID ================= -->
+    <section class="tab-panel" id="tab-parents" role="tabpanel">
+      <div class="section-block" style="display:flex;flex-direction:column;gap:18px;">
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-box">💧</div>
+            <div>
+              <h2>محاسبه‌گر هوشمند آب روزانه و پروتئین کودک</h2>
+              <p>وزن کودک و مدت فعالیت ورزشی را تنظیم کنید تا نیاز پایه روزانه، آب حین و پس از ورزش و هدف پروتئین محاسبه شود</p>
+            </div>
+          </div>
+
+          <div class="calc-box">
+            <div class="calc-controls">
+              <div class="calc-field">
+                <label for="weightRange">
+                  <span>وزن کودک (کیلوگرم):</span>
+                  <span id="weightVal" class="nums" style="color:#0284C7;">۳۰ کیلوگرم</span>
+                </label>
+                <input type="range" id="weightRange" min="20" max="55" step="1" value="30">
+              </div>
+              <div class="calc-field">
+                <label for="durationRange">
+                  <span>مدت زنگ ورزش / تمرین (دقیقه):</span>
+                  <span id="durationVal" class="nums" style="color:#0D9488;">۴۵ دقیقه</span>
+                </label>
+                <input type="range" id="durationRange" min="0" max="120" step="15" value="45">
+              </div>
+            </div>
+
+            <div class="calc-results">
+              <div class="calc-stat">
+                <div class="val nums" id="resBaseWater">۱٬۷۰۰ میلی‌لیتر</div>
+                <div class="lbl">نیاز پایه روزانه آب (بر اساس وزن)</div>
+              </div>
+              <div class="calc-stat">
+                <div class="val nums" id="resBaseCups">۷٫۱ لیوان</div>
+                <div class="lbl">معادل لیوان ۲۴۰ میلی‌لیتری</div>
+              </div>
+              <div class="calc-stat">
+                <div class="val nums" id="resExWater">۲۹۳ میلی‌لیتر</div>
+                <div class="lbl">آب مورد نیاز حین ورزش</div>
+              </div>
+              <div class="calc-stat">
+                <div class="val nums" id="resPostWater">۱۲۰ میلی‌لیتر</div>
+                <div class="lbl">آب جبرانی ۱ ساعت پس از ورزش</div>
+              </div>
+              <div class="calc-stat">
+                <div class="val nums" id="resProtein">۳۶ تا ۴۵ گرم</div>
+                <div class="lbl">پروتئین مورد نیاز روزانه کودک ورزشکار</div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;font-size:0.82rem;font-weight:800;color:var(--ink);">راهنمای سریع تشخیص کم‌آبی کودک (بررسی رنگ ادرار در دستشویی):</div>
+            <div class="urine-strip">
+              <span class="urine-chip"><span class="urine-dot" style="background:#FEF9C3;"></span>زرد بسیار کمرنگ (لیموناد رقیق): آبرسانی عالی ✓</span>
+              <span class="urine-chip"><span class="urine-dot" style="background:#FDE047;"></span>زرد متوسط: یک لیوان آب بنوشید</span>
+              <span class="urine-chip"><span class="urine-dot" style="background:#D97706;"></span>زرد تیره + سردرد عصرگاهی: نشانه کم‌آبی!</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="glass-table">
+              <thead>
+                <tr>
+                  <th>گروه سنی</th>
+                  <th>کل آب روزانه از غذا و نوشیدنی (استاندارد اروپایی)</th>
+                  <th>کل آب روزانه از غذا و نوشیدنی (استاندارد بین‌المللی)</th>
+                  <th>مقدار عملی نوشیدنی روزانه (توصیه پزشکان کودکان)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>۴ تا ۸ سال (دختر و پسر)</strong></td><td>۱٬۶۰۰ میلی‌لیتر/روز</td><td>۱٬۷۰۰ میلی‌لیتر/روز</td><td>حدود ۵ لیوان مایعات (آب + ۲–۳ لیوان شیر؛ آبمیوه طبیعی حداکثر نصف تا سه چهارم لیوان)</td></tr>
+                <tr><td><strong>۹ تا ۱۳ سال — پسران</strong></td><td>۲٬۱۰۰ میلی‌لیتر/روز</td><td>۲٬۴۰۰ میلی‌لیتر/روز</td><td>حدود ۷ تا ۸ لیوان (حداقل ۱٬۸۰۰ میلی‌لیتر، عمدتاً آب و شیر، افزایش در ورزش و گرما)</td></tr>
+                <tr><td><strong>۹ تا ۱۳ سال — دختران</strong></td><td>۱٬۹۰۰ میلی‌لیتر/روز</td><td>۲٬۱۰۰ میلی‌لیتر/روز</td><td>حدود ۷ تا ۸ لیوان (عمدتاً آب و شیر؛ آبمیوه طبیعی حداکثر یک لیوان)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-box">🍎</div>
+            <div>
+              <h2>میان‌وعده‌های سالم مدرسه و روز ورزش</h2>
+              <p>جایگزین سالم تنقلات صنعتی پرقند و پرچرب</p>
+            </div>
+          </div>
+          <ul class="points-list">
+            <li><strong>۳۰ تا ۶۰ دقیقه پیش از ورزش (سبک و زودجذب):</strong> یک عدد موز یا سیب تازه، کراکر غلات کامل، نصف نان سبوس‌دار با لایه نازک عسل یا مربای خانگی، یا پوره سیب بدون شکر افزوده.</li>
+            <li><strong>۱۵ تا ۶۰ دقیقه پس از ورزش (ترکیب کربوهیدرات و پروتئین):</strong> شیر کم‌چرب یا شیر کاکائو کم‌شکر، ماست یونانی با میوه و گرانولا، ساندویچ نان سبوس‌دار با پنیر یا مرغ یا کره بادام‌زمینی و سبزیجات، تخم‌مرغ آب‌پز با میوه، حمص با هویج و خیار، یا مغزهای خام و میوه خشک.</li>
+            <li><strong>تشویق به نوشیدن آب:</strong> طعم‌دار کردن آب با برش لیمو یا میوه و گنجاندن میوه‌های آبدار (هندوانه، خربزه، خیار، توت‌فرنگی) در برنامه روزانه.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-box">👟</div>
+            <div>
+              <h2>چک‌لیست ۵مرحله‌ای نگهداری وسایل و بهداشت فردی</h2>
+              <p>مسئولیت‌پذیری ورزشی از پایه اول تا ششم</p>
+            </div>
+          </div>
+          <ul class="points-list">
+            <li><strong>۱. قمقمه شخصی:</strong> تهیه قمقمه قابل تشخیص، شست‌وشوی روزانه و منع کامل اشتراک بطری آب با همکلاسی‌ها.</li>
+            <li><strong>۲. گردش و تعویض کفش:</strong> کفش ورزشی توری و اندازه؛ در صورت امکان جایگزینی یک روز در میان دو جفت کفش برای خشک‌شدن کامل و تعویض هر ۶ تا ۱۲ ماه یا هنگام فرسایش کفی.</li>
+            <li><strong>۳. بهداشت پا و جوراب:</strong> قرار دادن یک جفت جوراب رطوبت‌زدای اضافه در کیف ورزش، خشک‌کردن کامل لای انگشتان پا و کوتاه نگه‌داشتن منظم ناخن‌ها.</li>
+            <li><strong>۴. لباس ایمن و استحمام:</strong> لباس ورزشی تمیز بدون بند کلاه و بدون زیورآلات، تعویض لباس پس از تعریق و عدم اشتراک حوله و لباس.</li>
+            <li><strong>۵. بازرسی و جمع‌آوری وسایل:</strong> بررسی سلامت توپ، طناب و کلاه پیش از بازی، شست‌وشوی دست‌ها پس از بازی و جمع‌آوری منظم وسایل در جای مناسب.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="icon-box">🩹</div>
+            <div>
+              <h2>کمک‌های اولیه ساده و به‌روز برای آسیب‌های خفیف کودکان</h2>
+              <p>مدیریت آسیب‌های خفیف تا متوسط بافت نرم بدون سرکوب روند طبیعی ترمیم</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="glass-table">
+              <thead>
+                <tr>
+                  <th>بخش مراقبت</th>
+                  <th>روش قدیمی (استراحت مطلق و یخ طولانی)</th>
+                  <th>روش علمی جدید (محافظت کوتاه‌مدت و بازگشت تدریجی)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>حرکت و محافظت</strong></td><td>استراحت مطلق طولانی (باعث ضعف عضله و افت کیفیت ترمیم)</td><td><strong>محافظت هوشمندانه:</strong> کاهش فشار روی عضو آسیب‌دیده فقط برای ۱ تا ۳ روز، بدون بی‌حرکتی طولانی</td></tr>
+                <tr><td><strong>کنترل ورم</strong></td><td>بالا نگه‌داشتن عضو و بانداژ فشاری</td><td><strong>بالا نگه‌داشتن و بانداژ ملایم:</strong> قرار دادن عضو بالاتر از سطح قلب و بستن آرام با باند کشی برای کاهش ورم</td></tr>
+                <tr><td><strong>یخ و داروها</strong></td><td>یخ‌گذاری مکرر و مصرف معمول داروهای ضدالتهاب</td><td><strong>پرهیز از سرکوب ترمیم طبیعی:</strong> پرهیز از مصرف خودسرانه داروهای ضدالتهاب و یخ طولانی؛ خنک‌کردن کوتاه‌مدت فقط برای آرام‌کردن درد شدید کودک</td></tr>
+                <tr><td><strong>آموزش و بازگشت فعال</strong></td><td>فاقد برنامه ساختاریافته توانبخشی و روانی</td><td><strong>بازگشت تدریجی و روحیه‌بخش:</strong> آموزش ساده به کودک و والدین، شروع آرام حرکت (در حد درد خفیف)، حفظ روحیه مثبت، فعالیت سبک بدون درد برای گردش خون بهتر و تمرین‌های ساده تعادلی</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="warn-card">
+            <h3 style="color:#DC2626;font-size:1rem;font-weight:800;margin-bottom:10px;">🚨 علائم هشدار و مراجعه فوری به پزشک یا اورژانس (توقف فوری ورزش)</h3>
+            <ul class="points-list">
+              <li><strong>علائم خطر ضربه مغزی:</strong> نابرابری مردمک‌ها یا دوبینی، خواب‌آلودگی پیشرونده، سردرد تشدیدشونده، تهوع/استفراغ مکرر، تشنج، اختلال تکلم یا تعادل، گیجی فزاینده و هرگونه بی‌هوشی حتی کوتاه (بازگشت به بازی در همان روز ممنوع است).</li>
+              <li><strong>علائم خطر قلبی و تنفسی (خطر التهاب عضله قلب):</strong> غش یا سرگیجه شدید، درد یا فشار قفسه سینه، تپش قلب نامنظم، تنگی نفس در استراحت، خستگی شدید غیرمعمول و تب بالای ۳۸ درجه سانتی‌گراد.</li>
+              <li><strong>گرمازدگی حاد ورزشی:</strong> بی‌حالی شدید یا افت هوشیاری در گرما ← تا رسیدن اورژانس، <strong>خنک‌سازی سریع کل بدن به مدت ۱۰ تا ۱۵ دقیقه</strong> (نوشاندن آب فقط در صورت هوشیاری کامل).</li>
+              <li><strong>علائم اسکلتی-عضلانی و عروقی:</strong> شک به شکستگی یا آسیب صفحه رشد، درد غیرقابل‌تحمل، لنگیدن واضح یا راه رفتن روی پنجه برای فرار از درد پاشنه، یا تورم شدید و نامتناسب.</li>
+              <li><strong>مسمومیت با نوشیدنی‌های انرژی‌زا:</strong> تپش قلب، بی‌نظمی ضربان قلب، سرگیجه یا سردرد شدید پس از مصرف نوشیدنی کافئین‌دار.</li>
+            </ul>
+          </div>
+
+          <div class="disclaimer-note">
+            این محتوا صرفاً جهت اطلاع‌رسانی و آگاهی‌بخشی آموزشی در دوره ابتدایی تهیه شده است و جایگزین مشاوره پزشکی یا تشخیص بالینی نیست؛ در هر آسیب جدی، بیماری یا علامت هشدار حتماً با پزشک مشورت کنید.
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="app-container footer-inner">
+      <span>آکادمی سه‌بعدی تغذیه ورزشی، آبرسانی، بهداشت و ایمنی — <span data-school-name>دبستان پسرانه شهید حاجتمند</span></span>
+      <span>طراحی‌شده بر پایه اصول علمی تربیت بدنی ابتدایی، آبرسانی ایمن و پیشگیری از آسیب دانش‌آموزان (۷ تا ۱۲ سال)</span>
+    </div>
+  </footer>
+
+  <footer class="site-footer">
+    <span>آکادمی سه‌بعدی تربیت بدنی — <strong data-school-name>دبستان پسرانه شهید حاجتمند</strong> | ماژول ۱۲: تغذیه ورزشی، آبرسانی، بهداشت و ایمنی</span>
+  </footer>
+
+  <script src="../../school-config.js"></script>
+  <script src="../../vendor/three.min.js"></script>
+  <script src="../../vendor/OrbitControls.js"></script>
+  <script src="../../athlete-template/athlete-rig.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= 0. TAB NAVIGATION & HYDRATION CALCULATOR ================= */
+      var isSimTabActive = true;
+      var onSimVisibilityChange = null;
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(function (b) {
+            var active = (b === btn);
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          document.querySelectorAll('.tab-panel').forEach(function (p) {
+            p.classList.toggle('active', p.id === targetId);
+          });
+          isSimTabActive = (targetId === 'tab-sim');
+          if (onSimVisibilityChange) onSimVisibilityChange();
+        });
+      });
+
+      function updateHydrationCalc() {
+        var wEl = document.getElementById('weightRange');
+        var dEl = document.getElementById('durationRange');
+        if (!wEl || !dEl) return;
+        var w = parseFloat(wEl.value) || 30;
+        var durParsed = parseFloat(dEl.value); var durMin = isNaN(durParsed) ? 45 : durParsed;
+        var baseMl = Math.round(1500 + 20 * Math.max(0, w - 20));
+        var baseCups = (baseMl / 240).toFixed(1).replace('.', '٫');
+        var exMl = Math.round(w * 13 * (durMin / 60));
+        var postMl = durMin > 0 ? Math.round(w * 4) : 0;
+        var protMin = Math.round(w * 1.2);
+        var protMax = Math.round(w * 1.5);
+
+        function faNum(n) {
+          return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬').replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+        }
+        document.getElementById('weightVal').textContent = faNum(w) + ' کیلوگرم';
+        document.getElementById('durationVal').textContent = faNum(durMin) + ' دقیقه';
+        document.getElementById('resBaseWater').textContent = faNum(baseMl) + ' میلی‌لیتر';
+        document.getElementById('resBaseCups').textContent = faNum(baseCups) + ' لیوان';
+        document.getElementById('resExWater').textContent = faNum(exMl) + ' میلی‌لیتر';
+        document.getElementById('resPostWater').textContent = faNum(postMl) + ' میلی‌لیتر';
+        document.getElementById('resProtein').textContent = faNum(protMin) + ' تا ' + faNum(protMax) + ' گرم';
+      }
+      var wr = document.getElementById('weightRange');
+      var dr = document.getElementById('durationRange');
+      if (wr) wr.addEventListener('input', updateHydrationCalc);
+      if (dr) dr.addEventListener('input', updateHydrationCalc);
+      updateHydrationCalc();
+
+      /* ================= 1. EDUCATIONAL DATA (100% GROUNDED IN DOC 12) ================= */
+      var MOD_DATA = {
+        fuel_pre3h: {
+          badge: '۱. تغذیه و آبرسانی (۳ تا ۴ ساعت قبل)',
+          specs: ['وعده کامل پرکربوهیدرات (نسبت ۳ به ۱)', 'چربی و فیبر کم برای هضم راحت', '۲۴۰ تا ۳۰۰ میلی‌لیتر آب'],
+          correctTitle: 'وعده کامل متعادل با فرصت هضم ۳ تا ۴ ساعته پیش از زنگ ورزش',
+          correctDesc: 'وعده پرکربوهیدرات با پروتئین متوسط و چربی کم (مانند مرغ و برنج با سبزی یا ساندویچ نان سبوس‌دار و میوه) ذخیره انرژی عضلات را به‌خوبی پر می‌کند و معده پیش از حرکت کاملاً سبک می‌شود.',
+          errorTitle: 'مصرف غذای سنگین و پرچرب یا نوشیدنی انرژی‌زا نزدیک زنگ ورزش',
+          errorDesc: 'وعده‌های چرب و دیر‌هضم یا نوشیدنی‌های انرژی‌زای کافئین‌دار باعث سنگینی معده، پهلودرد هنگام ورزش، تپش قلب و افت توان حرکتی کودک می‌شوند.',
+          kidCueOk: 'رمز طلایی: «بشقاب متعادل ۳–۴ ساعت قبل + آب کافی تا رنگ ادرار زرد کمرنگ باشد!»',
+          kidCueErr: 'خطا: غذای چرب و فست‌فود یا نوشیدنی انرژی‌زا پیش از ورزش ممنوع است!',
+          criteria: [
+            'رعایت فاصله ۳ تا ۴ ساعته بین وعده اصلی و شروع زنگ ورزش',
+            'الگوی بشقاب متعادل: نصف میوه و سبزی، یک‌چهارم پروتئین، یک‌چهارم کربوهیدرات',
+            'نوشیدن ۲۴۰ تا ۳۰۰ میلی‌لیتر آب در ۲ تا ۳ ساعت پیش از فعالیت',
+            'بررسی زرد کمرنگ بودن رنگ ادرار (نشانه آبرسانی مطلوب)'
+          ],
+          errors: [
+            'خوردن غذای سنگین، سرخ‌کردنی یا پرچرب درست پیش از زنگ ورزش',
+            'شروع فعالیت با معده کاملاً خالی بدون صبحانه یا وعده انرژی‌زا',
+            'مصرف نوشیدنی‌های انرژی‌زا که برای کودکان کاملاً ممنوع است',
+            'بی‌توجهی به آبرسانی پیش از ورزش تا رسیدن به حس تشنگی'
+          ]
+        },
+        fuel_pre30m: {
+          badge: '۱. تغذیه و آبرسانی (۳۰ تا ۶۰ دقیقه قبل)',
+          specs: ['میان‌وعده سبک کربوهیدراتی', 'حداقل چربی و فیبر', '۱۲۰ تا ۲۴۰ میلی‌لیتر آب (۱۰–۲۰ دقیقه قبل)'],
+          correctTitle: 'میان‌وعده سبک و زودجذب ۳۰ تا ۶۰ دقیقه پیش از شروع تحرک',
+          correctDesc: 'خوراکی‌های ساده و زودجذب مثل یک عدد موز، سیب، کراکر ساده یا نصف نان سبوس‌دار با لایه نازک عسل، قند خون سریع فراهم می‌کنند بدون آنکه معده را سنگین کنند.',
+          errorTitle: 'سرکشیدن حجم زیاد آب یا خوردن تنقلات چرب درست پیش از دویدن',
+          errorDesc: 'نوشیدن یک‌باره حجم زیاد آب یا خوردن چیپس و تنقلات چرب درست قبل از دویدن، دیافراگم را تحت فشار گذاشته و عامل اصلی پهلودرد تیز هنگام دویدن است.',
+          kidCueOk: 'رمز طلایی: «یک موز یا سیب نیم‌ساعت قبل + چند جرعه آب آرام!»',
+          kidCueErr: 'خطا: حجم زیاد آب یا خوراکی سنگین درست قبل از دویدن باعث پهلودرد می‌شود!',
+          criteria: [
+            'انتخاب میان‌وعده سبک و زودجذب (موز، سیب، کراکر غلات کامل)',
+            'پرهیز از خوراکی‌های پرچرب و پرفیبر در یک ساعت پایانی',
+            'نوشیدن ۱۲۰ تا ۲۴۰ میلی‌لیتر آب در ۱۰ تا ۲۰ دقیقه مانده به شروع',
+            'گرم‌کردن تدریجی برای آماده‌سازی دستگاه تنفس و دیافراگم'
+          ],
+          errors: [
+            'سرکشیدن ناگهانی بطری آب درست لحظه شروع دویدن',
+            'خوردن تنقلات صنعتی پرقند، چیپس یا ساندویچ چرب در زنگ تفریح قبل از ورزش',
+            'دویدن با سرعت بالا بدون گرم‌کردن که پهلودرد را تشدید می‌کند',
+            'نداشتن قمقمه شخصی و استفاده از بطری دیگران'
+          ]
+        },
+        fuel_during: {
+          badge: '۱. تغذیه و آبرسانی (حین ورزش)',
+          specs: ['وقفه‌های هر ۱۵ تا ۲۰ دقیقه', '۹۰ تا ۱۵۰ میلی‌لیتر آب ساده', 'نیاز نداشتن به غذا زیر ۶۰ دقیقه'],
+          correctTitle: 'وقفه‌های برنامه‌ریزی‌شده آبرسانی هر ۱۵ تا ۲۰ دقیقه حین فعالیت',
+          correctDesc: 'حس تشنگی زمانی فعال می‌شود که کم‌آبی از پیش شروع شده است. نوشیدن ۵ تا ۱۰ جرعه آب خنک (۱۰–۱۵ درجه) هر ۱۵ تا ۲۰ دقیقه دمای بدن و حجم خون را پایدار نگه می‌دارد.',
+          errorTitle: 'صبر کردن تا تشنگی شدید یا مصرف نوشیدنی‌های ورزشی/انرژی‌زا',
+          errorDesc: 'کودکان در صورت جایگزینی ناکافی مایعات سریع دچار کم‌آبی و افت تمرکز می‌شوند. در زنگ ورزش عادی زیر ۶۰ دقیقه، آب ساده بهترین انتخاب است و نوشیدنی انرژی‌زا اکیداً ممنوع است.',
+          kidCueOk: 'رمز طلایی: «منتظر تشنگی نمان! هر ۱۵ دقیقه چند جرعه آب خنک بنوش.»',
+          kidCueErr: 'خطا: بی‌آبی حین بازی باعث سردرد و خستگی و نوشیدنی انرژی‌زا به قلب و دندان آسیب می‌زند!',
+          criteria: [
+            'توقف کوتاه هر ۱۵ تا ۲۰ دقیقه برای نوشیدن ۹۰ تا ۱۵۰ میلی‌لیتر آب',
+            'استفاده از آب ساده و خنک (۱۰ تا ۱۵ درجه) در زنگ ورزش زیر ۶۰ دقیقه',
+            'تنفس شکمی منظم و جلوگیری از سرکشیدن یک‌باره حجم زیاد آب',
+            'پرهیز کامل از اشتراک قمقمه با همکلاسی‌ها'
+          ],
+          errors: [
+            'صبر کردن تا احساس تشنگی شدید یا خشک‌شدن دهان',
+            'مصرف نوشیدنی‌های انرژی‌زا یا نوشابه به جای آب ساده',
+            'نوشیدن یک‌باره حجم زیاد آب بسیار یخ حین دویدن سنگین',
+            'ادامه بازی با وجود سرگیجه، بی‌حالی یا گرمازدگی'
+          ]
+        },
+        fuel_post: {
+          badge: '۱. تغذیه و آبرسانی (۱۵ تا ۶۰ دقیقه بعد)',
+          specs: ['نسبت ۳ به ۱ کربوهیدرات و پروتئین', '۴۷۰ تا ۵۹۰ میلی‌لیتر آب طی ۲ ساعت', 'ترمیم عضلات و بازسازی انرژی'],
+          correctTitle: 'پنجره طلایی ریکاوری ۱۵ تا ۶۰ دقیقه پس از پایان فعالیت',
+          correctDesc: 'مصرف ترکیب کربوهیدرات و پروتئین (مانند شیر کم‌چرب، ماست با میوه یا نان و پنیر و میوه) به همراه جبران کامل آب ازدست‌رفته، ذخیره انرژی عضلات را بازسازی و عضلات را ترمیم می‌کند.',
+          errorTitle: 'جایگزینی آب و پروتئین با تنقلات بی‌ارزش یا حذف کامل میان‌وعده',
+          errorDesc: 'نخوردن میان‌وعده ترمیمی و جبران‌نکردن تعریق پس از زنگ ورزش باعث خستگی عصرگاهی، سردرد، ادرار زرد تیره و کندشدن روند رشد عضلانی و استخوانی می‌شود.',
+          kidCueOk: 'رمز طلایی: «بعد از ورزش: شیر یا نان و پنیر + آب کافی برای ساختن عضلات قوی!»',
+          kidCueErr: 'خطا: بی‌توجهی به آب و میان‌وعده پس از ورزش باعث کم‌آبی و خستگی شدید می‌شود!',
+          criteria: [
+            'مصرف میان‌وعده کربوهیدرات + پروتئین در ۱۵ تا ۶۰ دقیقه پس از بازی',
+            'جبران تدریجی ۴۷۰ تا ۵۹۰ میلی‌لیتر آب در طول ۲ ساعت پس از ورزش',
+            'گنجاندن خوراکی حاوی کمی نمک و میوه آبدار برای تعادل املاح',
+            'بررسی باقی‌مانده آب قمقمه توسط والدین در پایان روز مدرسه'
+          ],
+          errors: [
+            'خوردن پفک، شکلات پرچرب یا نوشابه به‌جای شیر و میوه پس از بازی',
+            'فراموش‌کردن نوشیدن آب پس از اتمام کلاس ورزش',
+            'حذف وعده اصلی متعادل ۲ تا ۳ ساعت بعد از فعالیت',
+            'نپوشیدن لباس خشک و تمیز پس از تعریق شدید'
+          ]
+        },
+        neck_above: {
+          badge: '۲. قانون بیماری — بالای گردن (خفیف بدون تب)',
+          specs: ['آبریزش یا عطسه خفیف', 'بدون تب و بدن‌درد', 'فعالیت سبک با رعایت بهداشت'],
+          correctTitle: 'علائم خفیف بالای گردن بدون تب: فعالیت سبک در صورت تمایل کودک',
+          correctDesc: 'در علائم بسیار خفیف محدود به بالای گردن (مانند آبریزش ملایم بینی یا عطسه) بدون تب و بدون بدن‌درد، فعالیت بدنی سبک تا متوسط معمولاً مجاز است؛ مشروط بر کنترل انتقال بیماری به همکلاسی‌ها.',
+          errorTitle: 'تمرین پرفشار یا نادیده‌گرفتن انتقال عفونت تنفسی به همکلاسی‌ها',
+          errorDesc: 'تبدیل فعالیت سبک به تمرین سنگین یا رعایت‌نکردن فاصله و بهداشت فردی (دستمال، شست‌وشوی دست و قمقمه جدا) می‌تواند هم به کودک فشار بیاورد و هم بیماری را منتقل کند.',
+          kidCueOk: 'رمز بالای گردن: «اگر تب و بدن‌درد نداری، حرکت سبک مجاز است ولی بهداشت را رعایت کن!»',
+          kidCueErr: 'خطا: هنگام علائم تنفسی، از فشار زیاد و تماس نزدیک با همکلاسی‌ها پرهیز کن!',
+          criteria: [
+            'اطمینان کامل از نبود تب (کمتر از ۳۸ درجه) و نبود بدن‌درد',
+            'انتخاب فعالیت سبک تا متوسط و توقف فوری در صورت احساس خستگی',
+            'رعایت آداب سرفه و عطسه، شست‌وشوی دست و عدم اشتراک قمقمه',
+            'اطلاع‌رسانی به معلم تربیت‌بدنی پیش از آغاز کلاس'
+          ],
+          errors: [
+            'اجرای دویدن‌های سنگین و پرفشار هنگام کسالت تنفسی',
+            'اشتراک بطری آب یا حوله با همکلاسی‌ها در زمان آبریزش بینی',
+            'مصرف قرص تب‌بر برای پنهان‌کردن تب و شرکت در مسابقه',
+            'بی‌توجهی به تشدید علائم به سمت قفسه سینه'
+          ]
+        },
+        neck_below: {
+          badge: '۲. قانون بیماری — پایین گردن و تب (منطقه قرمز)',
+          specs: ['تب بالای ۳۸ درجه', 'سرفه عمیق، درد سینه، اسهال/استفراغ', 'ممنوعیت مطلق ورزش'],
+          correctTitle: 'منطقه قرمز (پایین گردن و تب): ممنوعیت مطلق ورزش و استراحت کامل',
+          correctDesc: 'در تب بالای ۳۸ درجه، سرفه عمیق، درد قفسه سینه، تپش قلب، بدن‌درد، استفراغ یا اسهال، ورزش کاملاً ممنوع است تا از خطرات جدی مانند التهاب عضله قلب و گرمازدگی پیشگیری شود.',
+          errorTitle: 'دویدن و بازی کردن با وجود تب یا علائم قفسه سینه و گوارشی',
+          errorDesc: 'فعالیت بدنی حین بیماری تب‌دار یا اسهال و استفراغ توان تنظیم دمای بدن را مختل کرده و خطر گرمازدگی و فشار خطرناک بر قلب را به‌شدت افزایش می‌دهد.',
+          kidCueOk: 'قانون طلایی بازگشت: «حداقل ۲۴ ساعت بدون تب (بدون تب‌بر) و ۲۴–۴۸ ساعت پس از رفع استفراغ/اسهال!»',
+          kidCueErr: 'خطر فوری: با تب بالای ۳۸ درجه یا درد قفسه سینه هرگز ورزش نکن!',
+          criteria: [
+            'توقف مطلق ورزش و استراحت در خانه هنگام تب یا علائم زیر گردن',
+            'بازگشت فقط پس از حداقل ۲۴ ساعت بدون تب (بدون مصرف استامینوفن/ایبوپروفن)',
+            'در استفراغ یا اسهال: گذشت ۲۴ تا ۴۸ ساعت از آخرین نوبت پیش از ورزش',
+            'مراجعه فوری به پزشک در صورت درد سینه، تپش قلب یا تنگی نفس در استراحت'
+          ],
+          errors: [
+            'شرکت در زنگ ورزش با تب، سرفه عمیق یا بدن‌درد شدید',
+            'فرستادن کودک به ورزش صرفاً چون با شربت تب‌بر تبش موقتاً پایین آمده است',
+            'نادیده‌گرفتن کم‌آبی شدید ناشی از اسهال و استفراغ',
+            'ادامه دویدن هنگام احساس تنگی نفس، سرگیجه یا فشار قفسه سینه'
+          ]
+        },
+        neck_asthma: {
+          badge: '۲. قانون بیماری — تنگی نفس و آسم ورزشی',
+          specs: ['خس‌خس بازدمی ۵–۱۰ دقیقه بعد از دویدن', 'افشانه سالبوتامول ۱۵–۳۰ دقیقه قبل', 'مشارکت فعال با نظارت پزشک'],
+          correctTitle: 'مشارکت ایمن و فعال کودک دارای آسم ورزشی تحت کنترل',
+          correctDesc: 'کودک مبتلا به آسم ورزشی تحت کنترل نباید از زنگ ورزش محروم شود؛ بلکه پس از ارزیابی پزشک و مصرف افشانه سالبوتامول ۱۵ تا ۳۰ دقیقه پیش از ورزش و گرم‌کردن تدریجی می‌تواند فعالانه بازی کند.',
+          errorTitle: 'محروم‌کردن کامل کودک از ورزش یا شروع دویدن شدید بدون افشانه و گرم‌کردن',
+          errorDesc: 'همراه‌نداشتن افشانه تجویزی یا شروع ناگهانی دویدن پرفشار در هوای سرد و خشک می‌تواند باعث سرفه، فشار سینه و خس‌خس بازدمی شود.',
+          kidCueOk: 'رمز آسم ورزشی: «افشانه تجویزی ۱۵–۳۰ دقیقه قبل + گرم‌کردن آرام = بازی ایمن و پرنشاط!»',
+          kidCueErr: 'خطا: دویدن شدید بدون افشانه تجویزی یا نادیده‌گرفتن تنگی نفس!',
+          criteria: [
+            'ارزیابی منظم توسط پزشک و اطلاع معلم تربیت‌بدنی از برنامه مراقبتی',
+            'مصرف افشانه سالبوتامول حدود ۱۵ تا ۳۰ دقیقه پیش از شروع ورزش (طبق نسخه)',
+            'اجرای گرم‌کردن تدریجی و پرهیز از ورزش‌هایی مثل غواصی',
+            'توقف فوری و استفاده از افشانه در صورت بروز خس‌خس یا فشار سینه'
+          ],
+          errors: [
+            'حذف کامل کودک دارای آسم کنترل‌شده از تمام فعالیت‌های ورزشی',
+            'فراموش‌کردن افشانه تجویزی در کیف ورزش',
+            'شروع ناگهانی دویدن با شدت حداکثری بدون گرم‌کردن',
+            'اشتباه‌گرفتن صدای سوت دمی حنجره (EILO) با عفونت بدون ارزیابی پزشک'
+          ]
+        },
+        injury_head: {
+          badge: '۳. نقاط آسیب — سر، مغز و چشم',
+          specs: ['پیشگیری از ضربه مغزی (Concussion)', 'کلاه ایمنی اندازه + عینک محافظ', 'خروج فوری در ضربه مشکوک'],
+          correctTitle: 'محافظت از سر و چشم با تجهیزات اندازه و بازی بدون برخورد سر',
+          correctDesc: 'کلاه ایمنی استاندارد از شکستگی جمجمه می‌کاهد (البته هیچ کلاهی «ضدضربه مغزی مطلق» نیست) و عینک محافظ ورزشی در رشته‌های توپی و راکتی از چشم‌ها محافظت می‌کند.',
+          errorTitle: 'برخورد سر بدون محافظ یا ادامه بازی پس از ضربه مشکوک به سر',
+          errorDesc: 'علائم ضربه مغزی (سردرد، گیجی، تهوع، حساسیت به نور و صدا، اختلال تعادل) ممکن است با تأخیر ظاهر شوند؛ بازگشت به بازی در همان روز پس از ضربه مشکوک کاملاً ممنوع است.',
+          kidCueOk: 'رمز ایمنی سر: «کلاه اندازه، عینک محافظ، و خروج فوری در هر ضربه مشکوک به سر!»',
+          kidCueErr: 'خطر جدی: ادامه بازی بعد از ضربه به سر یا سردرد و گیجی ممنوع است!',
+          criteria: [
+            'استفاده از کلاه ایمنی کاملاً اندازه در دوچرخه‌سواری و ورزش‌های پرخطر',
+            'استفاده از عینک محافظ ورزشی در رشته‌های توپی و راکتی',
+            'خروج فوری دانش‌آموز از بازی در صورت هرگونه ضربه مشکوک به سر',
+            'پایش علائم تأخیری ضربه مغزی و مراجعه به پزشک'
+          ],
+          errors: [
+            'ادامه بازی پس از برخورد سر با جمله «چیزی نیست، خوبم!»',
+            'استفاده از کلاه ایمنی شل، شکسته یا نامناسب با سایز سر',
+            'پرتاب توپ یا وسایل سخت به سمت سر و صورت همکلاسی‌ها',
+            'نادیده‌گرفتن علائمی مثل سردرد تشدیدشونده، دوبینی یا خواب‌آلودگی'
+          ]
+        },
+        injury_spine: {
+          badge: '۳. نقاط آسیب — ستون فقرات و شانه‌ها',
+          specs: ['پیشگیری از قوز پشت و گودی کمر', 'تناسب ارتفاع میز و صندلی', 'اصلاح وضعیت از پایه ۲ تا ۴'],
+          correctTitle: 'راستای خنثی ستون فقرات، شانه‌های متقارن و تقویت عضلات مرکزی',
+          correctDesc: 'حفظ راستای صاف سر، شانه و لگن هنگام ایستادن و نشستن روی میز و صندلی متناسب با قد کودک، از بروز سر به جلو، قوز پشت و گودی کمر جلوگیری می‌کند.',
+          errorTitle: 'قوزکردن طولانی، سر به جلو و نشستن روی میز نامتناسب',
+          errorDesc: 'کم‌تحرکی، ضعف عضلات تنه، اضافه‌وزن و خم‌شدن طولانی روی میز یا موبایل، انحناهای طبیعی ستون فقرات را تشدید کرده و باعث خستگی و ناهنجاری اسکلتی می‌شود.',
+          kidCueOk: 'رمز ستون فقرات: «گوش، شانه و لگن در یک خط عمودی؛ هر نیم‌ساعت بلند شو و حرکت کن!»',
+          kidCueErr: 'خطا: سر به جلو و قوزکردن طولانی انحناهای ستون فقرات را خراب می‌کند!',
+          criteria: [
+            'تناسب ارتفاع میز و صندلی با قد دانش‌آموز و تکیه‌دادن کمر',
+            'تغییر منظم وضعیت بدنی و تحرک روزانه برای تقویت عضلات تنه',
+            'حفظ سر در امتداد ستون فقرات هنگام راه رفتن و دویدن',
+            'حمل کوله سبک و متقارن روی هر دو شانه'
+          ],
+          errors: [
+            'خم‌کردن طولانی سر و شانه‌ها به جلو روی میز یا تبلت',
+            'قوزکردن و افتادگی شانه هنگام ایستادن و نشستن',
+            'بی‌تحرکی طولانی و اضافه‌وزن تشدیدکننده گودی کمر',
+            'بلندکردن وسایل سنگین با کمر خمیده به‌جای خم‌کردن زانو'
+          ]
+        },
+        injury_knee: {
+          badge: '۳. نقاط آسیب — مفصل زانو (درد رشد زیر زانو و زانوی ضربدری)',
+          specs: ['صفحه رشد باز درشت‌نی', 'فرود با زانوی هم‌راستا', 'تعدیل حجم پرش هنگام درد'],
+          correctTitle: 'کنترل راستای زانو در فرود و تعدیل فشار روی صفحه رشد',
+          correctDesc: 'در سنین رشد، کشش تکراری تاندون کشکک روی صفحه رشد استخوان درشت‌نی می‌تواند باعث درد جلو زانو (درد رشد زیر زانو) شود. فرود نرم با زانوی هم‌راستا با پنجه پا، فشار را به‌درستی پخش می‌کند.',
+          errorTitle: 'انحراف زانوها به داخل (زانوی ضربدری) و پرش‌های پرفشار با درد',
+          errorDesc: 'انحراف زانوها به داخل هنگام فرود یا تحمیل ناگهانی حجم بالای دویدن و پرش روی زانوی دردناک، فشار زیادی به صفحه رشد وارد می‌کند و در موارد شدید خطر آسیب استخوانی دارد.',
+          kidCueOk: 'رمز ایمنی زانو: «زانو همیشه در جهت پنجه پا خم شود؛ روی درد شدید پرش نکن!»',
+          kidCueErr: 'خطا: داخل رفتن زانوها در فرود و ادامه پرش با درد جلو زانو خطرناک است!',
+          criteria: [
+            'فرود نرم روی سینه پا با خم‌شدن زانو در امتداد پنجه پا',
+            'تعدیل حجم دویدن و پرش هنگام احساس درد در برجستگی زیر کشکک',
+            'تقویت کنترل حرکتی ران و لگن و مدیریت وزن مناسب',
+            'افزایش تدریجی شدت تمرین به‌جای فشار ناگهانی'
+          ],
+          errors: [
+            'جمع‌شدن زانوها به سمت داخل (ضربدری) هنگام پرش و فرود',
+            'ادامه تمرینات پرشی سنگین با وجود درد و تورم زیر کشکک',
+            'فرود خشک روی پاشنه با زانوی کاملاً قفل‌شده',
+            'شروع ناگهانی تمرینات پرفشار بدون آماده‌سازی در کودک دارای اضافه‌وزن'
+          ]
+        },
+        injury_heel: {
+          badge: '۳. نقاط آسیب — پاشنه و مچ پا (درد رشد پاشنه و پیچ‌خوردگی)',
+          specs: ['شایع‌ترین درد پاشنه ۷–۱۴ سال', 'کشش آشیل روی صفحه رشد پاشنه', 'کفش حمایت‌گر + جوراب رطوبت‌زدا'],
+          correctTitle: 'حمایت از پاشنه و مچ با کفش استاندارد و کشش ساق',
+          correctDesc: 'درد پاشنه در سن رشد شایع‌ترین علت پاشنه‌درد در کودکان ۷ تا ۱۴ سال است و بر اثر کشش تاندون آشیل روی صفحه رشد پاشنه رخ می‌دهد. کفش ورزشی استاندارد، کشش ملایم ساق و خشک‌نگه‌داشتن پا از پاشنه و مچ محافظت می‌کند.',
+          errorTitle: 'لنگیدن یا راه‌رفتن روی پنجه با کفش فرسوده و سطح ناهموار',
+          errorDesc: 'پوشیدن کفش تنگ یا دارای کفی فرسوده، دویدن روی زمین ناهموار و نادیده‌گرفتن درد پشت پاشنه باعث تشدید درد پاشنه، پیچ‌خوردگی مچ و با جوراب نخی خیس باعث قارچ پای ورزشکار می‌شود.',
+          kidCueOk: 'رمز پاشنه و مچ: «کفش بنددار استاندارد، جوراب رطوبت‌زدا و توقف بازی در صورت لنگیدن!»',
+          kidCueErr: 'خطا: راه رفتن روی پنجه از درد پاشنه یا بازی با کفش فرسوده و جوراب خیس!',
+          criteria: [
+            'پوشیدن کفش ورزشی اندازه با کفی ضربه‌گیر و بند محکم',
+            'انجام کشش ملایم عضله ساق و کاهش موقت پرش‌ها هنگام درد پاشنه',
+            'استفاده از جوراب ترکیبی رطوبت‌زدا و خشک‌کردن کامل لای انگشتان پا',
+            'پوشیدن دمپایی در استخر و رختکن برای پیشگیری از قارچ پا'
+          ],
+          errors: [
+            'ادامه دویدن و پریدن هنگام درد پاشنه یا لنگیدن واضح',
+            'بازی با کفش تنگ، بدون بند یا دارای کفی ساییده‌شده',
+            'پوشیدن جوراب ۱۰۰٪ نخی خیس از عرق برای ساعات طولانی',
+            'راه رفتن پابرهنه در محیط‌های مرطوب رختکن و استخر'
+          ]
+        },
+        safety_attire: {
+          badge: '۴. ایمنی — پوشش مناسب و اشیای ممنوعه',
+          specs: ['ممنوعیت مطلق انگشتر و زیورآلات', 'حذف بند آزاد کلاه و کمر', 'کفش توری + جوراب رطوبت‌زدا'],
+          correctTitle: 'پوشش ورزشی ایمن بدون زیورآلات و بدون بندهای آزاد',
+          correctDesc: 'باز کردن کامل انگشتر، ساعت، گردنبند، گوشواره و گیره سر و همچنین نبود بند آزاد در ناحیه گردن هودی و کمر لباس، از گیرکردن، پارگی پوست و حوادث خفگی پیشگیری می‌کند.',
+          errorTitle: 'ورزش با انگشتر، ساعت، گردنبند، بند آزاد هودی و کفش باز',
+          errorDesc: 'گزارش‌های ایمنی کودکان نشان می‌دهد گیرکردن بند هودی و لباس می‌تواند حوادث بسیار خطرناکی ایجاد کند؛ انگشتر و زیورآلات نیز هنگام اصابت توپ یا برخورد، آسیب بافتی جدی ایجاد می‌کنند.',
+          kidCueOk: 'چک‌لیست پیش از زنگ ورزش: «زیورآلات باز، بند کلاه حذف، بند کفش محکم!»',
+          kidCueErr: 'خطر ایمنی: انگشتر، ساعت، بند آزاد هودی و بند کفش باز در زنگ ورزش ممنوع است!',
+          criteria: [
+            'باز کردن تمام انگشترها، ساعت، دستبند، گردنبند و سنجاق سر پیش از بازی',
+            'پوشاندن کامل پلاک پزشکی غیرقابل بازشدن با چسب محافظ',
+            'حذف کامل بند کلاه هودی و گره‌نزدن بندهای بلند در کمر',
+            'کفش ورزشی بنددار محکم با رویه توری و جوراب رطوبت‌زدا'
+          ],
+          errors: [
+            'بازی توپی یا طناب‌کشی با انگشتر، ساعت یا گردنبند',
+            'پوشیدن هودی با بند بلند آویزان در ناحیه گردن',
+            'بازی با بند کفش باز یا دمپایی و کفش غیرورزشی',
+            'استفاده از گیره و سنجاق سر فلزی تیز در بازی‌های پرتحرک'
+          ]
+        },
+        safety_env: {
+          badge: '۴. ایمنی — محیط حیاط، وسایل و همبازی متناسب',
+          specs: ['مهار محکم دروازه‌ها به زمین', 'ابزار پرتابی ایمن + تشک پرش', 'پرهیز از سطح بسیار داغ'],
+          correctTitle: 'محیط بازی استاندارد با دروازه مهارشده و ابزار ایمن',
+          correctDesc: 'دروازه‌های فوتبال متحرک باید کاملاً به زمین مهار شوند، زیر پرش‌ها تشک ایمنی پهن شود، ابزارهای پرتابی سخت با مدل‌های ایمن مقوایی/پارچه‌ای جایگزین شوند و همبازی‌ها هم‌تراز انتخاب شوند.',
+          errorTitle: 'دروازه مهارنشده در حال واژگونی، ابزار تیز و زمین بسیار داغ',
+          errorDesc: 'سقوط دروازه‌های مهارنشده یکی از خطرناک‌ترین حوادث ورزشی کودکان است؛ همچنین بازی روی چمن مصنوعی بسیار داغ زیر آفتاب مستقیم و اختلاف جثه شدید میان همبازی‌ها ریسک آسیب را بالا می‌برد.',
+          kidCueOk: 'رمز محیط ایمن: «دروازه مهارشده، تشک زیر پرش، سایه در گرما و جمع‌آوری وسایل!»',
+          kidCueErr: 'خطر محیطی: آویزان‌شدن از دروازه مهارنشده یا استفاده از وسایل تیز ممنوع است!',
+          criteria: [
+            'مهار کامل و محکم تمام دروازه‌های فوتبال به زمین پیش از استفاده',
+            'پهن‌کردن تشک ایمنی کوتاه در تمرینات پرش و جایگزینی نیزه با ابزار ایمن',
+            'انتقال بازی به ساعات خنک‌تر یا فضای سایه‌دار هنگام گرمای شدید',
+            'گروه‌بندی هم‌تراز همبازی‌ها و جمع‌آوری منظم وسایل پس از پایان کلاس'
+          ],
+          errors: [
+            'بازی کنار دروازه متحرک بدون مهار یا آویزان‌شدن از تیرک دروازه',
+            'استفاده از وسایل پرتابی تیز و سخت در حیاط مدرسه',
+            'تمرین سنگین روی چمن مصنوعی بسیار داغ زیر آفتاب مستقیم',
+            'برخورد فیزیکی شدید بین دانش‌آموزان با جثه و سن بسیار متفاوت'
+          ]
+        }
+      };
+
+      /* ================= 2. UI STATE & SYNC ================= */
+      var activeSkill = 'fuel';
+      var activeMode = 'correct';
+      var fuelTool = 'pre3h', neckTool = 'above', injuryTool = 'head', safetyTool = 'attire';
+      var simPlaying = true, simSpeed = 1.0, showGuides = true, showJoints = false;
+      var updateScenePropsHook = function () {};
+      var setJointsHook = function () {};
+
+      function getCurrentDataKey() {
+        if (activeSkill === 'fuel') return 'fuel_' + fuelTool;
+        if (activeSkill === 'neck') return 'neck_' + neckTool;
+        if (activeSkill === 'injury') return 'injury_' + injuryTool;
+        return 'safety_' + safetyTool;
+      }
+
+      function syncSkillUI() {
+        var key = getCurrentDataKey();
+        var data = MOD_DATA[key];
+        var isErr = (activeMode === 'error');
+
+        document.getElementById('fuelSubBox').classList.toggle('is-visible', activeSkill === 'fuel');
+        document.getElementById('neckSubBox').classList.toggle('is-visible', activeSkill === 'neck');
+        document.getElementById('injurySubBox').classList.toggle('is-visible', activeSkill === 'injury');
+        document.getElementById('safetySubBox').classList.toggle('is-visible', activeSkill === 'safety');
+
+        document.getElementById('simPatternBadge').textContent = data.badge + (isErr ? ' — اشتباه رایج' : ' — روش درست');
+        document.getElementById('simStatusDot').style.background = isErr ? '#EF4444' : '#16B364';
+        document.getElementById('lessonBar').classList.toggle('is-error', isErr);
+        document.getElementById('activeLessonTitle').textContent = isErr ? data.errorTitle : data.correctTitle;
+        document.getElementById('activeLessonDesc').textContent = isErr ? data.errorDesc : data.correctDesc;
+        document.getElementById('activeKidCue').textContent = isErr ? data.kidCueErr : data.kidCueOk;
+        document.getElementById('pointsHeading').textContent = isErr ? '۴ خطای رایج و راه اصلاح' : '۴ نکته طلایی اجرای درست';
+
+        document.getElementById('activeSpecRow').innerHTML = data.specs.map(function (sp) {
+          return '<span class="meta-pill">' + sp + '</span>';
+        }).join('');
+
+        var list = isErr ? data.errors : data.criteria;
+        document.getElementById('activePointsList').innerHTML = list.map(function (item) {
+          return '<li><span class="' + (isErr ? 'dot-err' : 'dot-ok') + '"></span><span>' + item + '</span></li>';
+        }).join('');
+
+        document.querySelectorAll('#skillList .skill-btn').forEach(function (b) {
+          b.classList.toggle('active-chip', b.dataset.skill === activeSkill);
+        });
+        document.querySelectorAll('#modeSwitch .btn').forEach(function (b) {
+          b.classList.remove('active-success', 'active-error');
+          if (b.dataset.mode === activeMode) b.classList.add(isErr ? 'active-error' : 'active-success');
+        });
+        updateScenePropsHook();
+      }
+
+      document.querySelectorAll('#skillList .skill-btn').forEach(function (b) {
+        b.addEventListener('click', function () { activeSkill = b.dataset.skill; syncSkillUI(); });
+      });
+      document.querySelectorAll('#modeSwitch .btn').forEach(function (b) {
+        b.addEventListener('click', function () { activeMode = b.dataset.mode; syncSkillUI(); });
+      });
+      document.querySelectorAll('#fuelToolGroup .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          fuelTool = b.dataset.fuelTool;
+          document.querySelectorAll('#fuelToolGroup .seg-btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          syncSkillUI();
+        });
+      });
+      document.querySelectorAll('#neckToolGroup .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          neckTool = b.dataset.neckTool;
+          document.querySelectorAll('#neckToolGroup .seg-btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          syncSkillUI();
+        });
+      });
+      document.querySelectorAll('#injuryToolGroup .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          injuryTool = b.dataset.injuryTool;
+          document.querySelectorAll('#injuryToolGroup .seg-btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          syncSkillUI();
+        });
+      });
+      document.querySelectorAll('#safetyToolGroup .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          safetyTool = b.dataset.safetyTool;
+          document.querySelectorAll('#safetyToolGroup .seg-btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+          syncSkillUI();
+        });
+      });
+
+      document.querySelectorAll('#speedGroup .seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          simSpeed = parseFloat(b.dataset.speed) || 1;
+          document.querySelectorAll('#speedGroup .seg-btn').forEach(function (x) { x.classList.toggle('active-chip', x === b); });
+        });
+      });
+
+      function updatePlayUI() {
+        var icon = document.getElementById('playPauseIcon');
+        if (!icon) return;
+        icon.innerHTML = simPlaying
+          ? '<rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/>'
+          : '<polygon points="7,4.5 20,12 7,19.5"/>';
+      }
+      var playBtn = document.getElementById('playPauseBtn');
+      if (playBtn) playBtn.addEventListener('click', function () { simPlaying = !simPlaying; updatePlayUI(); });
+      document.getElementById('toggleGuidesBtn').addEventListener('click', function () {
+        showGuides = !showGuides;
+        this.classList.toggle('active-chip', showGuides);
+      });
+      document.getElementById('toggleJointsBtn').addEventListener('click', function () {
+        showJoints = !showJoints;
+        this.classList.toggle('active-chip', showJoints);
+        setJointsHook(showJoints);
+      });
+
+      window.addEventListener('keydown', function (e) {
+        if (e.code === 'Space' && isSimTabActive && document.activeElement.tagName !== 'INPUT') {
+          e.preventDefault();
+          simPlaying = !simPlaying;
+          updatePlayUI();
+        }
+      });
+
+      /* ================= 3. THREE.JS 3D HEALTH & SAFETY LAB ================= */
+      function bootSimulator() {
+        var wrap = document.getElementById('simCanvasWrap');
+        var canvas = document.getElementById('simCanvas');
+        var fallback = document.getElementById('simFallback');
+        if (!wrap || !canvas || typeof THREE === 'undefined' || typeof THREE.OrbitControls === 'undefined' || typeof window.createAthleteCharacter !== 'function') {
+          if (fallback) fallback.classList.add('is-visible');
+          return;
+        }
+
+        var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        if (THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
+        else if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+
+        var contextLost = false, rafId = 0;
+        canvas.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); contextLost = true; if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } });
+        canvas.addEventListener('webglcontextrestored', function () { contextLost = false; syncSimLoopState(); });
+
+        var scene = new THREE.Scene();
+        scene.background = new THREE.Color('#CBE8FA');
+        scene.fog = new THREE.Fog('#DCEEFB', 15, 34);
+
+        var camera = new THREE.PerspectiveCamera(40, 1.45, 0.1, 70);
+        camera.position.set(2.9, 2.35, 5.1);
+
+        var controls = new THREE.OrbitControls(camera, canvas);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.065;
+        controls.maxPolarAngle = Math.PI * 0.485;
+        controls.minPolarAngle = 0.14;
+        controls.minDistance = 2.0;
+        controls.maxDistance = 11.5;
+        controls.target.set(0.15, 0.92, 0.0);
+
+        /* ---- Golden-Hour 3-Point Studio + Pavilion Lighting ---- */
+        scene.add(new THREE.HemisphereLight('#F0F9FF', '#C4A484', 0.85));
+
+        var sunLight = new THREE.DirectionalLight('#FFF6E5', 1.38);
+        sunLight.position.set(6.5, 10.5, 6.2);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.set(2048, 2048);
+        sunLight.shadow.camera.near = 1;
+        sunLight.shadow.camera.far = 28;
+        sunLight.shadow.camera.left = -8;
+        sunLight.shadow.camera.right = 8;
+        sunLight.shadow.camera.top = 8;
+        sunLight.shadow.camera.bottom = -8;
+        sunLight.shadow.bias = -0.00045;
+        scene.add(sunLight);
+
+        var fillLight = new THREE.DirectionalLight('#BAE6FD', 0.42);
+        fillLight.position.set(-6.0, 4.5, -4.0);
+        scene.add(fillLight);
+
+        var rimLight = new THREE.DirectionalLight('#FEF3C7', 0.28);
+        rimLight.position.set(0.0, 3.8, -6.5);
+        scene.add(rimLight);
+
+        var COURT_Y = 0;
+        var _vTmp = new THREE.Vector3(), _vHand = new THREE.Vector3();
+
+        function makeCanvasTex(w, h, drawFn, repX, repY) {
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          var ctx = c.getContext('2d');
+          drawFn(ctx, w, h);
+          var tex = new THREE.CanvasTexture(c);
+          if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+          else if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
+          if (repX || repY) {
+            tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(repX || 1, repY || 1);
+          }
+          tex.anisotropy = 4;
+          return tex;
+        }
+
+        /* ---- Procedural PBR Textures (Sports Floor, Wood, Brick, Wall, Tile Frieze) ---- */
+        var floorPBR = (function () {
+          var map = makeCanvasTex(1024, 1024, function (ctx, w, h) {
+            // Warm athletic polyurethane + subtle tile grid
+            var g = ctx.createLinearGradient(0, 0, w, h);
+            g.addColorStop(0, '#5E728A');
+            g.addColorStop(0.5, '#687C94');
+            g.addColorStop(1, '#586C84');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, w, h);
+            // Micro rubber speckle for PBR realism
+            for (var i = 0; i < 6500; i++) {
+              var rx = (i * 197) % w, ry = (i * 353) % h;
+              ctx.fillStyle = (i % 2 === 0) ? 'rgba(255,255,255,0.045)' : 'rgba(15,23,42,0.055)';
+              ctx.fillRect(rx, ry, 2, 2);
+            }
+            // Interlocking sports court tiles
+            var step = 128;
+            ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+            ctx.lineWidth = 2;
+            for (var x = 0; x <= w; x += step) {
+              ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+            for (var y = 0; y <= h; y += step) {
+              ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+            // Subtle warm inner variation per tile
+            for (var tx = 0; tx < w; tx += step) {
+              for (var ty = 0; ty < h; ty += step) {
+                var shade = ((tx / step + ty / step) % 2 === 0) ? 'rgba(255,255,255,0.025)' : 'rgba(15,23,42,0.025)';
+                ctx.fillStyle = shade;
+                ctx.fillRect(tx + 2, ty + 2, step - 4, step - 4);
+              }
+            }
+          }, 5, 5);
+
+          var bump = makeCanvasTex(512, 512, function (ctx, w, h) {
+            ctx.fillStyle = '#808080';
+            ctx.fillRect(0, 0, w, h);
+            for (var i = 0; i < 4500; i++) {
+              var rx = (i * 173) % w, ry = (i * 293) % h;
+              ctx.fillStyle = (i % 2 === 0) ? '#969696' : '#6A6A6A';
+              ctx.fillRect(rx, ry, 2, 2);
+            }
+            ctx.strokeStyle = '#4A4A4A';
+            ctx.lineWidth = 3;
+            for (var k = 0; k <= w; k += 64) {
+              ctx.beginPath(); ctx.moveTo(k, 0); ctx.lineTo(k, h); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(0, k); ctx.lineTo(w, k); ctx.stroke();
+            }
+          }, 5, 5);
+
+          return { map: map, bump: bump };
+        })();
+
+        var woodTex = makeCanvasTex(512, 512, function (ctx, w, h) {
+          ctx.fillStyle = '#C88A4B';
+          ctx.fillRect(0, 0, w, h);
+          for (var y = 0; y < h; y += 3) {
+            var v = Math.sin(y * 0.08) * 10 + ((y * 37) % 9);
+            ctx.fillStyle = v > 5 ? 'rgba(120,62,20,0.16)' : 'rgba(255,224,180,0.12)';
+            ctx.fillRect(0, y, w, 2);
+          }
+          ctx.strokeStyle = 'rgba(92,45,14,0.22)';
+          ctx.lineWidth = 2;
+          for (var p = 0; p < h; p += 64) {
+            ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(w, p); ctx.stroke();
+          }
+        }, 2, 1);
+
+        var brickTex = makeCanvasTex(512, 512, function (ctx, w, h) {
+          ctx.fillStyle = '#D6C7B2';
+          ctx.fillRect(0, 0, w, h);
+          var bw = 64, bh = 32;
+          for (var row = 0; row < h / bh; row++) {
+            var off = (row % 2) * (bw / 2);
+            for (var col = -1; col <= w / bw; col++) {
+              var shade = ((row * 7 + col * 13) % 3);
+              ctx.fillStyle = shade === 0 ? '#C77A52' : (shade === 1 ? '#B86B45' : '#CE865D');
+              ctx.fillRect(col * bw + off + 2, row * bh + 2, bw - 4, bh - 4);
+            }
+          }
+        }, 7, 2);
+
+        var plasterTex = makeCanvasTex(512, 512, function (ctx, w, h) {
+          ctx.fillStyle = '#EFE5D5';
+          ctx.fillRect(0, 0, w, h);
+          for (var i = 0; i < 4000; i++) {
+            ctx.fillStyle = (i % 2 === 0) ? 'rgba(255,255,255,0.08)' : 'rgba(130,105,75,0.05)';
+            ctx.fillRect((i * 131) % w, (i * 257) % h, 3, 3);
+          }
+        }, 4, 2);
+
+        var tileFriezeTex = makeCanvasTex(512, 64, function (ctx, w, h) {
+          ctx.fillStyle = '#0F766E';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#14B8A6';
+          ctx.fillRect(0, 6, w, h - 12);
+          for (var x = 16; x < w; x += 32) {
+            ctx.fillStyle = '#F8FAFC';
+            ctx.beginPath();
+            ctx.moveTo(x, 12); ctx.lineTo(x + 12, 32); ctx.lineTo(x, 52); ctx.lineTo(x - 12, 32);
+            ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#F59E0B';
+            ctx.beginPath(); ctx.arc(x, 32, 4.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }, 10, 1);
+
+        /* ---- Rich Sunlit Iranian School Sports & Wellness Pavilion Environment ---- */
+        (function buildPavilionEnvironment() {
+          // Outer terracotta apron
+          var apron = new THREE.Mesh(
+            new THREE.PlaneGeometry(28, 28),
+            new THREE.MeshStandardMaterial({ map: brickTex, roughness: 0.88, metalness: 0.02 })
+          );
+          apron.rotation.x = -Math.PI / 2;
+          apron.position.y = COURT_Y - 0.015;
+          apron.receiveShadow = true;
+          scene.add(apron);
+
+          // Main athletic court
+          var court = new THREE.Mesh(
+            new THREE.BoxGeometry(11.6, 0.03, 9.4),
+            new THREE.MeshStandardMaterial({
+              map: floorPBR.map,
+              bumpMap: floorPBR.bump,
+              bumpScale: 0.014,
+              roughness: 0.72,
+              metalness: 0.04
+            })
+          );
+          court.position.set(0, COURT_Y - 0.015, 0.2);
+          court.receiveShadow = true;
+          scene.add(court);
+
+          // Golden-yellow court border lines (crisp, zero z-fighting)
+          var borderMat = new THREE.MeshStandardMaterial({ color: '#F59E0B', roughness: 0.55 });
+          [
+            [11.3, 0.09, 0, -4.35],
+            [11.3, 0.09, 0, 4.75],
+            [0.09, 9.15, -5.65, 0.2],
+            [0.09, 9.15, 5.65, 0.2]
+          ].forEach(function (b) {
+            var m = new THREE.Mesh(new THREE.PlaneGeometry(b[0], b[1]), borderMat);
+            m.rotation.x = -Math.PI / 2;
+            m.position.set(b[2], COURT_Y + 0.004, b[3]);
+            m.receiveShadow = true;
+            scene.add(m);
+          });
+
+          // Center wellness podium circle line
+          var centerArc = new THREE.Mesh(
+            new THREE.RingGeometry(1.72, 1.79, 64),
+            new THREE.MeshStandardMaterial({ color: '#E2E8F0', roughness: 0.6, side: THREE.DoubleSide })
+          );
+          centerArc.rotation.x = -Math.PI / 2;
+          centerArc.position.set(0, COURT_Y + 0.004, 0);
+          scene.add(centerArc);
+
+          // Full U-shaped enclosing schoolyard pavilion walls (so camera NEVER sees ugly floating cut-offs!)
+          var wallMat = new THREE.MeshStandardMaterial({ map: plasterTex, roughness: 0.86 });
+          var dadoMat = new THREE.MeshStandardMaterial({ color: '#14B8A6', roughness: 0.65 });
+          var capMat  = new THREE.MeshStandardMaterial({ color: '#C2410C', roughness: 0.72 });
+          var friezeMat = new THREE.MeshStandardMaterial({ map: tileFriezeTex, roughness: 0.42 });
+
+          function addWallSegment(w, h, x, z, rotY, hasWindows) {
+            var g = new THREE.Group();
+            g.position.set(x, 0, z);
+            g.rotation.y = rotY;
+            var mainW = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.28), wallMat);
+            mainW.position.y = h / 2; mainW.receiveShadow = true; g.add(mainW);
+            var dado = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, 0.62, 0.30), dadoMat);
+            dado.position.y = 0.31; g.add(dado);
+            var frieze = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, 0.22, 0.31), friezeMat);
+            frieze.position.y = h - 0.36; g.add(frieze);
+            var cap = new THREE.Mesh(new THREE.BoxGeometry(w + 0.06, 0.14, 0.38), capMat);
+            cap.position.y = h + 0.07; g.add(cap);
+
+            if (hasWindows) {
+              var winCount = Math.floor(w / 3.4);
+              var startX = -((winCount - 1) * 3.1) / 2;
+              for (var i = 0; i < winCount; i++) {
+                var wx = startX + i * 3.1;
+                var frame = new THREE.Mesh(new THREE.BoxGeometry(1.72, 1.52, 0.12), new THREE.MeshStandardMaterial({ color: '#0F766E', roughness: 0.45 }));
+                frame.position.set(wx, 2.05, 0.14); g.add(frame);
+                var glass = new THREE.Mesh(new THREE.BoxGeometry(1.52, 1.32, 0.14), new THREE.MeshStandardMaterial({ color: '#BAE6FD', roughness: 0.15, metalness: 0.35 }));
+                glass.position.set(wx, 2.05, 0.15); g.add(glass);
+                var barV = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.34, 0.16), new THREE.MeshStandardMaterial({ color: '#0F766E' }));
+                barV.position.set(wx, 2.05, 0.16); g.add(barV);
+                var barH = new THREE.Mesh(new THREE.BoxGeometry(1.54, 0.06, 0.16), new THREE.MeshStandardMaterial({ color: '#0F766E' }));
+                barH.position.set(wx, 2.05, 0.16); g.add(barH);
+              }
+            }
+            scene.add(g);
+          }
+
+          // Back wall (school building facade with sunlit windows)
+          addWallSegment(16.0, 3.6, 0, -5.2, 0, true);
+          // Left courtyard wall
+          addWallSegment(13.0, 2.6, -7.8, 1.2, Math.PI / 2, false);
+          // Right courtyard wall
+          addWallSegment(13.0, 2.6, 7.8, 1.2, -Math.PI / 2, false);
+
+          // Decorative wooden slat backdrop behind center wellness stage
+          var slatGroup = new THREE.Group();
+          slatGroup.position.set(0, 1.85, -5.01);
+          var slatBack = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.3, 0.05), new THREE.MeshStandardMaterial({ color: '#1E293B', roughness: 0.8 }));
+          slatGroup.add(slatBack);
+          var slatMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.65 });
+          for (var si = -16; si <= 16; si++) {
+            var sl = new THREE.Mesh(new THREE.BoxGeometry(0.065, 2.24, 0.09), slatMat);
+            sl.position.set(si * 0.112, 0, 0.03);
+            slatGroup.add(sl);
+          }
+          scene.add(slatGroup);
+
+          // Lush multi-tiered corner planters (4 corners, realistic foliage)
+          function addPlanter(px, pz, scale) {
+            var pg = new THREE.Group();
+            pg.position.set(px, COURT_Y, pz);
+            pg.scale.setScalar(scale || 1);
+            var pot = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.34, 0.56, 16), new THREE.MeshStandardMaterial({ color: '#C2592E', roughness: 0.78 }));
+            pot.position.y = 0.28; pot.castShadow = true; pot.receiveShadow = true; pg.add(pot);
+            var rim = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.045, 10, 20), new THREE.MeshStandardMaterial({ color: '#B44B24', roughness: 0.72 }));
+            rim.rotation.x = Math.PI / 2; rim.position.y = 0.55; pg.add(rim);
+            var soil = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.04, 14), new THREE.MeshStandardMaterial({ color: '#5C3A21', roughness: 0.95 }));
+            soil.position.y = 0.54; pg.add(soil);
+            var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.08, 0.95, 10), new THREE.MeshStandardMaterial({ color: '#784421', roughness: 0.9 }));
+            trunk.position.y = 0.98; trunk.castShadow = true; pg.add(trunk);
+            var leafColors = ['#15803D', '#16A34A', '#22C55E', '#10B981'];
+            [
+              [0, 1.55, 0, 0.52], [-0.28, 1.38, 0.18, 0.36], [0.28, 1.42, -0.15, 0.38],
+              [0.12, 1.88, 0.12, 0.36], [-0.15, 1.75, -0.2, 0.32]
+            ].forEach(function (lf, idx) {
+              var m = new THREE.Mesh(new THREE.IcosahedronGeometry(lf[3], 2), new THREE.MeshStandardMaterial({ color: leafColors[idx % leafColors.length], roughness: 0.72 }));
+              m.position.set(lf[0], lf[1], lf[2]); m.castShadow = true; pg.add(m);
+            });
+            scene.add(pg);
+          }
+          addPlanter(-4.8, -4.3, 1.15);
+          addPlanter(4.8, -4.3, 1.12);
+          addPlanter(-5.4, 2.8, 0.9);
+          addPlanter(5.4, 2.8, 0.9);
+
+          // Schoolyard wooden bench on far left
+          var yardBench = new THREE.Group();
+          yardBench.position.set(-4.3, COURT_Y, -2.5);
+          yardBench.rotation.y = Math.PI * 0.22;
+          var ybSeat = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.07, 0.48), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.65 }));
+          ybSeat.position.y = 0.46; ybSeat.castShadow = true; ybSeat.receiveShadow = true; yardBench.add(ybSeat);
+          var ybBack = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.34, 0.06), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.65 }));
+          ybBack.position.set(0, 0.74, -0.22); ybBack.rotation.x = -0.14; ybBack.castShadow = true; yardBench.add(ybBack);
+          [-0.74, 0.74].forEach(function (lx) {
+            var leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.46, 0.42), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.45, metalness: 0.4 }));
+            leg.position.set(lx, 0.23, 0); leg.castShadow = true; yardBench.add(leg);
+          });
+          scene.add(yardBench);
+        })();
+
+        /* ---- Sleek Text-Free 3D Architectural Wall Display (Analog Clock + Glowing Check/Warning Medallion + LED Bar) ---- */
+        var wallDisplay = new THREE.Group();
+        wallDisplay.position.set(0, 2.18, -4.90);
+
+        // 1) Crisp 3D Analog School Hall Clock (Left side of wood-slat backdrop)
+        var clockGroup = new THREE.Group();
+        clockGroup.position.set(-0.92, 0.02, 0.04);
+        var clockRim = new THREE.Mesh(
+          new THREE.TorusGeometry(0.46, 0.045, 16, 40),
+          new THREE.MeshStandardMaterial({ color: '#0F172A', roughness: 0.3, metalness: 0.55 })
+        );
+        clockGroup.add(clockRim);
+        var clockFace = new THREE.Mesh(
+          new THREE.CircleGeometry(0.44, 40),
+          new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.25 })
+        );
+        clockGroup.add(clockFace);
+        // 12 crisp hour ticks (no text!)
+        for (var hi = 0; hi < 12; hi++) {
+          var ang = (hi / 12) * Math.PI * 2;
+          var isMajor = (hi % 3 === 0);
+          var tickM = new THREE.Mesh(
+            new THREE.BoxGeometry(isMajor ? 0.028 : 0.015, isMajor ? 0.075 : 0.042, 0.012),
+            new THREE.MeshStandardMaterial({ color: isMajor ? '#0F172A' : '#64748B', roughness: 0.4 })
+          );
+          tickM.position.set(Math.sin(ang) * 0.355, Math.cos(ang) * 0.355, 0.012);
+          tickM.rotation.z = -ang;
+          clockGroup.add(tickM);
+        }
+        // Colored time-window arc wedge on clock face
+        var clockWedge = new THREE.Mesh(
+          new THREE.RingGeometry(0.10, 0.31, 28, 1, 0, Math.PI * 0.5),
+          new THREE.MeshBasicMaterial({ color: '#10B981', transparent: true, opacity: 0.28, side: THREE.DoubleSide })
+        );
+        clockWedge.position.z = 0.008;
+        clockGroup.add(clockWedge);
+
+        var hourHandPivot = new THREE.Group(); hourHandPivot.position.z = 0.022;
+        var hourHand = new THREE.Mesh(new THREE.BoxGeometry(0.030, 0.23, 0.014), new THREE.MeshStandardMaterial({ color: '#0F172A', roughness: 0.35 }));
+        hourHand.position.y = 0.10; hourHandPivot.add(hourHand);
+        clockGroup.add(hourHandPivot);
+
+        var minHandPivot = new THREE.Group(); minHandPivot.position.z = 0.030;
+        var minHand = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.33, 0.014), new THREE.MeshStandardMaterial({ color: '#0D9488', roughness: 0.35 }));
+        minHand.position.y = 0.15; minHandPivot.add(minHand);
+        clockGroup.add(minHandPivot);
+
+        var clockPin = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.026, 16), new THREE.MeshStandardMaterial({ color: '#F59E0B', metalness: 0.5, roughness: 0.3 }));
+        clockPin.rotation.x = Math.PI / 2; clockPin.position.z = 0.036;
+        clockGroup.add(clockPin);
+        wallDisplay.add(clockGroup);
+
+        // 2) Sleek 3D Status Medallion (Right side: Glowing Green Check ✓ vs Red Cross/Alert ✕ — ZERO TEXT!)
+        var medalGroup = new THREE.Group();
+        medalGroup.position.set(0.86, 0.14, 0.04);
+        var medalOuter = new THREE.Mesh(
+          new THREE.TorusGeometry(0.42, 0.042, 16, 40),
+          new THREE.MeshStandardMaterial({ color: '#10B981', emissive: '#10B981', emissiveIntensity: 0.45, roughness: 0.25, metalness: 0.3 })
+        );
+        medalGroup.add(medalOuter);
+        var medalDisc = new THREE.Mesh(
+          new THREE.CircleGeometry(0.40, 36),
+          new THREE.MeshStandardMaterial({ color: '#0F2937', roughness: 0.35, metalness: 0.2 })
+        );
+        medalGroup.add(medalDisc);
+
+        // Bold 3D Green Checkmark (Correct mode)
+        var checkIcon = new THREE.Group();
+        checkIcon.position.z = 0.025;
+        var ckMat = new THREE.MeshStandardMaterial({ color: '#34D399', emissive: '#10B981', emissiveIntensity: 0.55, roughness: 0.25 });
+        var ckShort = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.22, 0.035), ckMat);
+        ckShort.position.set(-0.095, -0.045, 0); ckShort.rotation.z = 0.72; checkIcon.add(ckShort);
+        var ckLong = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.40, 0.035), ckMat);
+        ckLong.position.set(0.075, 0.035, 0); ckLong.rotation.z = -0.78; checkIcon.add(ckLong);
+        medalGroup.add(checkIcon);
+
+        // Bold 3D Red Cross X (Error mode)
+        var crossIcon = new THREE.Group();
+        crossIcon.position.z = 0.025;
+        crossIcon.visible = false;
+        var crMat = new THREE.MeshStandardMaterial({ color: '#FCA5A5', emissive: '#EF4444', emissiveIntensity: 0.65, roughness: 0.25 });
+        var crA = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.44, 0.035), crMat);
+        crA.rotation.z = Math.PI / 4; crossIcon.add(crA);
+        var crB = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.44, 0.035), crMat);
+        crB.rotation.z = -Math.PI / 4; crossIcon.add(crB);
+        medalGroup.add(crossIcon);
+        wallDisplay.add(medalGroup);
+
+        // 3) Clean 5-Segment Glowing LED Energy/Safety Bar below Medallion (Pure visual gauge, zero text!)
+        var ledBarGroup = new THREE.Group();
+        ledBarGroup.position.set(0.86, -0.44, 0.05);
+        var ledBack = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.16, 0.04), new THREE.MeshStandardMaterial({ color: '#0F172A', roughness: 0.4 }));
+        ledBarGroup.add(ledBack);
+        var ledSegments = [];
+        for (var li = 0; li < 5; li++) {
+          var segMat = new THREE.MeshStandardMaterial({ color: '#10B981', emissive: '#10B981', emissiveIntensity: 0.5, roughness: 0.25 });
+          var seg = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.095, 0.03), segMat);
+          seg.position.set(-0.42 + li * 0.21, 0, 0.022);
+          ledBarGroup.add(seg);
+          ledSegments.push(seg);
+        }
+        wallDisplay.add(ledBarGroup);
+        scene.add(wallDisplay);
+
+        var _lastBoardKey = '';
+        function updateStatusBoard(title, sub, level, isErr, clockText) {
+          var key = title + '|' + sub + '|' + Math.round(level * 10) + '|' + isErr + '|' + clockText;
+          if (key === _lastBoardKey) return;
+          _lastBoardKey = key;
+
+          // Update 3D Medallion (Green Check vs Red Cross)
+          checkIcon.visible = !isErr;
+          crossIcon.visible = isErr;
+          medalOuter.material.color.set(isErr ? '#EF4444' : '#10B981');
+          medalOuter.material.emissive.set(isErr ? '#EF4444' : '#10B981');
+          medalDisc.material.color.set(isErr ? '#3B0F18' : '#0B2B33');
+
+          // Update 5-segment LED bar
+          var litCount = Math.max(1, Math.round(Math.max(0, Math.min(1, level)) * 5));
+          for (var i = 0; i < ledSegments.length; i++) {
+            var on = (i < litCount);
+            var col = !on ? '#1E293B' : (isErr ? '#EF4444' : '#10B981');
+            ledSegments[i].material.color.set(col);
+            ledSegments[i].material.emissive.set(on ? col : '#000000');
+            ledSegments[i].material.emissiveIntensity = on ? 0.65 : 0;
+          }
+
+          // Update 3D Analog Clock hands cleanly by scenario
+          clockWedge.material.color.set(isErr ? '#EF4444' : '#10B981');
+          if (activeSkill === 'fuel' && fuelTool === 'pre3h') {
+            hourHandPivot.rotation.z = Math.PI * 0.5;   // 9:00 (-3h before 12:00)
+            minHandPivot.rotation.z = 0;
+          } else if (activeSkill === 'fuel' && fuelTool === 'pre30m') {
+            hourHandPivot.rotation.z = Math.PI * 0.12;  // 11:30 (-30m)
+            minHandPivot.rotation.z = Math.PI;
+          } else if (activeSkill === 'fuel' && fuelTool === 'during') {
+            hourHandPivot.rotation.z = -Math.PI * 0.05; // 12:15 (during)
+            minHandPivot.rotation.z = -Math.PI * 0.5;
+          } else if (activeSkill === 'fuel' && fuelTool === 'post') {
+            hourHandPivot.rotation.z = -Math.PI * 0.15; // 12:45 (+45m recovery)
+            minHandPivot.rotation.z = Math.PI * 0.5;
+          } else {
+            hourHandPivot.rotation.z = -Math.PI * 0.35; // 10:10 neutral classy clock pose
+            minHandPivot.rotation.z = Math.PI * 0.35;
+          }
+
+          // Keep crisp Vazirmatn HTML HUD pills synced!
+          var mb = document.getElementById('simMetricBadge');
+          var pb = document.getElementById('simPhaseBadge');
+          if (mb) mb.textContent = clockText || (isErr ? 'هشدار ایمنی ✕' : 'استاندارد و ایمن ✓');
+          if (pb) pb.textContent = sub || title;
+        }
+
+        /* ---- Athlete Rig ---- */
+        var athlete = window.createAthleteCharacter(THREE, {
+          scene: scene, showJoints: false, castShadow: true, enableContactShadows: true,
+          jerseyColor: '#0284C7', jerseySideColor: '#0369A1', jerseyStripeColor: '#FFFFFF', jerseyAccentColor: '#FEF08A',
+          shortsColor: '#1E293B', shortsStripeColor: '#FFFFFF', shoeColor: '#0EA5E9', shoeAccentColor: '#FFFFFF'
+        });
+        scene.add(athlete.root);
+
+        // 5-Finger Articulated Hands (Ported directly from Module 11!)
+        (function attachArticulatedHands(ch) {
+          var skinMat = new THREE.MeshStandardMaterial({ color: '#F6C7A3', roughness: 0.56 });
+          var bandMat = new THREE.MeshStandardMaterial({ color: '#0EA5E9', roughness: 0.46 });
+          var rigs = {};
+          [{ key: 'left', w: ch.joints.leftWrist, side: -1 }, { key: 'right', w: ch.joints.rightWrist, side: 1 }].forEach(function (cfg) {
+            var rem = [];
+            cfg.w.children.forEach(function (c) { if (c.isMesh) rem.push(c); });
+            rem.forEach(function (c) { cfg.w.remove(c); });
+            var wb = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.025, 0.024, 10), bandMat);
+            wb.position.y = 0.007; wb.castShadow = true; cfg.w.add(wb);
+            var palmGroup = new THREE.Group();
+            palmGroup.position.set(0, -0.038, 0.004);
+            var palmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.019, 0.058, 0.054), skinMat);
+            palmMesh.castShadow = true; palmGroup.add(palmMesh);
+            // Hold-pocket center positioned OUTSIDE inner palm so fingers wrap cleanly around bottle/inhaler without clipping!
+            var palmProbe = new THREE.Object3D();
+            palmProbe.position.set(-cfg.side * 0.046, -0.034, 0.008);
+            palmGroup.add(palmProbe);
+            var fingers = [];
+            for (var fi = 0; fi < 4; fi++) {
+              var zOff = (1.5 - fi) * 0.014;
+              var fLen = (fi === 1 || fi === 2) ? 0.028 : 0.023;
+              var fBase = new THREE.Group(); fBase.position.set(0, -0.028, zOff);
+              var ph1 = new THREE.Mesh(new THREE.BoxGeometry(0.010, fLen, 0.010), skinMat);
+              ph1.position.y = -fLen * 0.5; ph1.castShadow = true; fBase.add(ph1);
+              var fTip = new THREE.Group(); fTip.position.y = -fLen;
+              var ph2 = new THREE.Mesh(new THREE.BoxGeometry(0.0085, fLen * 0.8, 0.0085), skinMat);
+              ph2.position.y = -fLen * 0.4; fTip.add(ph2);
+              fBase.add(fTip); palmGroup.add(fBase);
+              fingers.push({ base: fBase, tip: fTip });
+            }
+            var tb = new THREE.Group(); tb.position.set(0, -0.006, 0.027);
+            var t1 = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.026, 0.011), skinMat);
+            t1.position.y = -0.013; tb.add(t1); palmGroup.add(tb);
+            cfg.w.add(palmGroup);
+            rigs[cfg.key] = { side: cfg.side, palmGroup: palmGroup, palmProbe: palmProbe, fingers: fingers, thumbBase: tb };
+          });
+          ch._palmRigs = rigs;
+          ch.setHandPose = function (rightMode, leftMode) {
+            var modes = { right: rightMode || 'open', left: leftMode || rightMode || 'open' };
+            ['left', 'right'].forEach(function (k) {
+              var rig = rigs[k], s = rig.side, m = modes[k];
+              for (var i = 0; i < 4; i++) {
+                if (m === 'grip') {
+                  // Natural C-shaped wrap around outer surface of bottle/inhaler
+                  rig.fingers[i].base.rotation.set(0, 0, -s * 0.68);
+                  rig.fingers[i].tip.rotation.set(0, 0, -s * 0.85);
+                } else {
+                  rig.fingers[i].base.rotation.set(0, 0, -s * 0.14);
+                  rig.fingers[i].tip.rotation.set(0, 0, -s * 0.16);
+                }
+              }
+              rig.thumbBase.rotation.set(-0.35, 0, m === 'grip' ? -s * 0.55 : -s * 0.14);
+            });
+          };
+          ch.getPalm = function (side, outVec) {
+            ch.root.updateMatrixWorld(true);
+            ch._palmRigs[side].palmProbe.getWorldPosition(outVec);
+            return outVec;
+          };
+          ch.setHandPose('open');
+        })(athlete);
+        var basePelvisY = athlete.joints.pelvis.position.y;
+        athlete._soleProbes = [];
+        [athlete.joints.leftAnkle, athlete.joints.rightAnkle].forEach(function (ak) {
+          [[0, -0.070, -0.043], [0, -0.070, 0.042], [-0.028, -0.070, 0.125], [0.028, -0.070, 0.125]].forEach(function (pt) {
+            var p = new THREE.Object3D(); p.position.set(pt[0], pt[1], pt[2]); ak.add(p); athlete._soleProbes.push(p);
+          });
+        });
+
+        setJointsHook = function (on) {
+          if (athlete.setJointHighlights) athlete.setJointHighlights(on);
+        };
+
+        function resetPose(ch) {
+          var J = ch.joints;
+          J.pelvis.position.set(0, basePelvisY, 0);
+          ch.root.position.set(0, 0, 0);
+          ch.root.rotation.set(0, 0, 0);
+          J.pelvis.rotation.set(0, 0, 0); J.torso.rotation.set(0, 0, 0);
+          J.neck.rotation.set(0, 0, 0); J.head.rotation.set(0, 0, 0);
+          ['left', 'right'].forEach(function (s) {
+            J[s + 'Shoulder'].rotation.set(0, 0, s === 'left' ? -0.10 : 0.10);
+            J[s + 'Elbow'].rotation.set(-0.18, 0, 0);
+            J[s + 'Wrist'].rotation.set(0, 0, 0);
+            J[s + 'Hip'].rotation.set(0, 0, 0);
+            J[s + 'Knee'].rotation.set(0.05, 0, 0);
+            J[s + 'Ankle'].rotation.set(0, 0, 0);
+          });
+          if (ch.setHandPose) ch.setHandPose('open');
+        }
+        function groundFeet(ch) {
+          ch.root.updateMatrixWorld(true);
+          var my = Infinity;
+          for (var i = 0; i < ch._soleProbes.length; i++) {
+            ch._soleProbes[i].getWorldPosition(_vTmp);
+            if (_vTmp.y < my) my = _vTmp.y;
+          }
+          if (isFinite(my)) ch.root.position.y += (COURT_Y - my);
+        }
+        function applySmoothJog(ch, phase, intensity) {
+          var amt = intensity || 0.85;
+          var J = ch.joints;
+          var s = Math.sin(phase);
+          ch.root.position.y = Math.abs(s) * 0.035 * amt;
+          J.torso.rotation.set(0.14 * amt, s * 0.10 * amt, 0);
+          J.leftHip.rotation.set(s * 0.42 * amt, 0, -0.03);
+          J.rightHip.rotation.set(-s * 0.42 * amt, 0, 0.03);
+          J.leftKnee.rotation.set(0.18 + Math.max(0, -s) * 0.46 * amt, 0, 0);
+          J.rightKnee.rotation.set(0.18 + Math.max(0, s) * 0.46 * amt, 0, 0);
+          J.leftShoulder.rotation.set(-s * 0.44 * amt, 0, -0.12);
+          J.rightShoulder.rotation.set(s * 0.44 * amt, 0, 0.12);
+          J.leftElbow.rotation.set(-0.88 * amt, 0, 0);
+          J.rightElbow.rotation.set(-0.88 * amt, 0, 0);
+          groundFeet(ch);
+        }
+
+        /* =====================================================================
+           DETAILED 3D STORYTELLING PROPS FOR ALL 4 PILLARS
+           ===================================================================== */
+
+        /* ---- PILLAR 1 PROPS: Nutrition Station (Realistic Meal, Banana, Burger/Fries, Sports Bottle, Energy Can, Recovery Glass, Bench) ---- */
+        var fuelGroup = new THREE.Group();
+
+        // Crafted wooden dining/nutrition table with placemat
+        var nTable = new THREE.Group();
+        nTable.position.set(1.05, COURT_Y, 0.12);
+        var ntTop = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.065, 0.72), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.55 }));
+        ntTop.position.y = 0.74; ntTop.castShadow = true; ntTop.receiveShadow = true; nTable.add(ntTop);
+        var ntMat = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.012, 0.52), new THREE.MeshStandardMaterial({ color: '#E0F2FE', roughness: 0.85 }));
+        ntMat.position.set(-0.08, 0.778, 0); nTable.add(ntMat);
+        [[-0.58, -0.26], [0.58, -0.26], [-0.58, 0.26], [0.58, 0.26]].forEach(function (l) {
+          var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.025, 0.74, 10), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.45, metalness: 0.4 }));
+          leg.position.set(l[0], 0.37, l[1]); leg.castShadow = true; nTable.add(leg);
+        });
+        fuelGroup.add(nTable);
+
+        // Balanced Meal Plate (pre3h Correct: Rice + Saffron + Grilled Chicken + Broccoli + Cucumber)
+        var healthyMealGroup = new THREE.Group();
+        healthyMealGroup.position.set(0.96, 0.785, 0.12);
+        var plateRim = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.19, 0.026, 28), new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.22 }));
+        plateRim.castShadow = true; healthyMealGroup.add(plateRim);
+        var rice = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), new THREE.MeshStandardMaterial({ color: '#FEFCE8', roughness: 0.75 }));
+        rice.position.set(-0.06, 0.01, -0.02); rice.scale.set(1.1, 0.65, 1.0); healthyMealGroup.add(rice);
+        var saffron = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.5), new THREE.MeshStandardMaterial({ color: '#F59E0B', roughness: 0.65 }));
+        saffron.position.set(-0.06, 0.055, -0.02); saffron.scale.set(1.0, 0.4, 0.9); healthyMealGroup.add(saffron);
+        var chicken = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.035, 0.085), new THREE.MeshStandardMaterial({ color: '#B45309', roughness: 0.62 }));
+        chicken.position.set(0.08, 0.03, 0.03); chicken.rotation.y = 0.25; healthyMealGroup.add(chicken);
+        [[-0.02, 0.08], [0.04, -0.09], [0.11, -0.06]].forEach(function (v) {
+          var veg = new THREE.Mesh(new THREE.DodecahedronGeometry(0.034, 1), new THREE.MeshStandardMaterial({ color: '#16A34A', roughness: 0.7 }));
+          veg.position.set(v[0], 0.035, v[1]); healthyMealGroup.add(veg);
+        });
+        fuelGroup.add(healthyMealGroup);
+
+        // Heavy Fast-Food Error Meal (Giant Burger + Fries Box)
+        var fastFoodGroup = new THREE.Group();
+        fastFoodGroup.position.set(0.96, 0.785, 0.12);
+        var bBottom = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.105, 0.035, 20), new THREE.MeshStandardMaterial({ color: '#D97706', roughness: 0.72 }));
+        bBottom.position.set(-0.07, 0.02, 0.02); fastFoodGroup.add(bBottom);
+        var bPatty = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.032, 20), new THREE.MeshStandardMaterial({ color: '#451A03', roughness: 0.85 }));
+        bPatty.position.set(-0.07, 0.052, 0.02); fastFoodGroup.add(bPatty);
+        var bCheese = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.012, 0.20), new THREE.MeshStandardMaterial({ color: '#FACC15', roughness: 0.45 }));
+        bCheese.position.set(-0.07, 0.072, 0.02); bCheese.rotation.y = 0.4; fastFoodGroup.add(bCheese);
+        var bTop = new THREE.Mesh(new THREE.SphereGeometry(0.112, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), new THREE.MeshStandardMaterial({ color: '#EA580C', roughness: 0.6 }));
+        bTop.position.set(-0.07, 0.076, 0.02); bTop.scale.set(1, 0.65, 1); fastFoodGroup.add(bTop);
+        var friesBox = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.13, 0.06), new THREE.MeshStandardMaterial({ color: '#DC2626', roughness: 0.45 }));
+        friesBox.position.set(0.12, 0.065, -0.04); friesBox.rotation.y = -0.25; fastFoodGroup.add(friesBox);
+        for (var fi = -3; fi <= 3; fi++) {
+          var fry = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.09, 0.014), new THREE.MeshStandardMaterial({ color: '#FDE047', roughness: 0.5 }));
+          fry.position.set(0.12 + fi * 0.014, 0.145 + (fi % 2) * 0.015, -0.04); fry.rotation.z = fi * 0.05; fastFoodGroup.add(fry);
+        }
+        fuelGroup.add(fastFoodGroup);
+
+        // Quick Snack (pre30m Correct: Curved Banana + Bowl of Dates)
+        var quickSnackGroup = new THREE.Group();
+        quickSnackGroup.position.set(0.96, 0.785, 0.12);
+        var banana = new THREE.Mesh(new THREE.TorusGeometry(0.10, 0.024, 10, 20, Math.PI * 0.78), new THREE.MeshStandardMaterial({ color: '#FACC15', roughness: 0.42 }));
+        banana.position.set(-0.06, 0.04, 0.04); banana.rotation.set(Math.PI / 2, 0.2, 0.5); banana.castShadow = true; quickSnackGroup.add(banana);
+        var bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.06, 0.055, 18), new THREE.MeshStandardMaterial({ color: '#0EA5E9', roughness: 0.35 }));
+        bowl.position.set(0.11, 0.03, -0.04); quickSnackGroup.add(bowl);
+        for (var di = 0; di < 5; di++) {
+          var dt = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), new THREE.MeshStandardMaterial({ color: '#78350F', roughness: 0.5 }));
+          dt.scale.set(1.3, 0.8, 0.8);
+          dt.position.set(0.11 + Math.cos(di * 1.25) * 0.035, 0.06, -0.04 + Math.sin(di * 1.25) * 0.035);
+          quickSnackGroup.add(dt);
+        }
+        fuelGroup.add(quickSnackGroup);
+
+        // Recovery Milk/Yogurt Glass with Straw (post Correct)
+        var recoveryGlass = new THREE.Group();
+        recoveryGlass.position.set(1.35, 0.785, 0.12);
+        var rCup = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.042, 0.16, 18), new THREE.MeshStandardMaterial({ color: '#F8FAFC', transparent: true, opacity: 0.55, roughness: 0.12 }));
+        rCup.position.y = 0.08; recoveryGlass.add(rCup);
+        var rMilk = new THREE.Mesh(new THREE.CylinderGeometry(0.049, 0.038, 0.13, 18), new THREE.MeshStandardMaterial({ color: '#92400E', roughness: 0.35 }));
+        rMilk.position.y = 0.07; recoveryGlass.add(rMilk);
+        var rStraw = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.22, 8), new THREE.MeshStandardMaterial({ color: '#10B981', roughness: 0.4 }));
+        rStraw.position.set(0.015, 0.13, 0); rStraw.rotation.z = -0.22; recoveryGlass.add(rStraw);
+        fuelGroup.add(recoveryGlass);
+
+        // Ergonomic Sports Water Bottle (held by athlete or on table)
+        var waterBottle = new THREE.Group();
+        var wbBody = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.20, 18), new THREE.MeshStandardMaterial({ color: '#0284C7', transparent: true, opacity: 0.85, roughness: 0.18, metalness: 0.1 }));
+        wbBody.castShadow = true; waterBottle.add(wbBody);
+        var wbWater = new THREE.Mesh(new THREE.CylinderGeometry(0.030, 0.030, 0.13, 16), new THREE.MeshStandardMaterial({ color: '#38BDF8', roughness: 0.15 }));
+        wbWater.position.y = -0.02; waterBottle.add(wbWater);
+        var wbGrip = new THREE.Mesh(new THREE.CylinderGeometry(0.037, 0.037, 0.055, 18), new THREE.MeshStandardMaterial({ color: '#0F172A', roughness: 0.7 }));
+        waterBottle.add(wbGrip);
+        var wbCap = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.030, 0.042, 14), new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.35 }));
+        wbCap.position.y = 0.125; waterBottle.add(wbCap);
+        var wbNozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.013, 0.03, 10), new THREE.MeshStandardMaterial({ color: '#10B981', roughness: 0.35 }));
+        wbNozzle.position.y = 0.155; waterBottle.add(wbNozzle);
+        fuelGroup.add(waterBottle);
+
+        // Forbidden Energy Drink Can (Bright Red/Black + Yellow Lightning Bolt Canvas Texture!)
+        var energyTex = makeCanvasTex(256, 256, function (ctx, w, h) {
+          ctx.fillStyle = '#111827';
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#DC2626';
+          ctx.fillRect(0, 22, w, 46);
+          ctx.fillRect(0, h - 52, w, 34);
+          // Yellow lightning bolt
+          ctx.fillStyle = '#FACC15';
+          ctx.beginPath();
+          ctx.moveTo(140, 72); ctx.lineTo(96, 134); ctx.lineTo(126, 134);
+          ctx.lineTo(106, 198); ctx.lineTo(164, 122); ctx.lineTo(132, 122);
+          ctx.closePath(); ctx.fill();
+        });
+        var energyCan = new THREE.Group();
+        var ecBody = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.18, 20), new THREE.MeshStandardMaterial({ map: energyTex, roughness: 0.25, metalness: 0.65 }));
+        ecBody.castShadow = true; energyCan.add(ecBody);
+        var ecTop = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.034, 0.014, 18), new THREE.MeshStandardMaterial({ color: '#E2E8F0', metalness: 0.85, roughness: 0.2 }));
+        ecTop.position.y = 0.105; energyCan.add(ecTop);
+        fuelGroup.add(energyCan);
+
+        // Ice-Cold Jug (for pre30m Error: gulping 2°C ice water)
+        var iceJug = new THREE.Group();
+        var ijBody = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.040, 0.19, 18), new THREE.MeshStandardMaterial({ color: '#E0F2FE', transparent: true, opacity: 0.75, roughness: 0.1 }));
+        iceJug.add(ijBody);
+        for (var ic = 0; ic < 4; ic++) {
+          var cube = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.032, 0.032), new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.08 }));
+          cube.position.set((ic % 2 ? 0.02 : -0.02), 0.04 - ic * 0.022, (ic > 1 ? 0.02 : -0.02));
+          cube.rotation.set(ic, ic * 0.7, 0); iceJug.add(cube);
+        }
+        fuelGroup.add(iceJug);
+
+        // Heartbeat / Energy Shockwave Ring (for Energy Drink arrhythmia or Recovery sparkles)
+        var chestWaveRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.10, 0.14, 32),
+          new THREE.MeshBasicMaterial({ color: '#EF4444', side: THREE.DoubleSide, transparent: true, opacity: 0.88 })
+        );
+        fuelGroup.add(chestWaveRing);
+        scene.add(fuelGroup);
+
+        /* ---- PILLAR 2 PROPS: Neck Rule (Anatomical Neck Disc, Giant Clinical Thermometer, Rest Bench, Blue Inhaler + Mist) ---- */
+        var neckGroup = new THREE.Group();
+
+        // Glowing Neck Boundary Ring
+        var neckPlane = new THREE.Mesh(
+          new THREE.RingGeometry(0.15, 0.44, 36),
+          new THREE.MeshBasicMaterial({ color: '#10B981', side: THREE.DoubleSide, transparent: true, opacity: 0.62 })
+        );
+        neckPlane.rotation.x = Math.PI / 2;
+        neckGroup.add(neckPlane);
+
+        // Giant Clinical Thermometer Stand (Unmistakable Visual Cue for Fever > 38°C!)
+        var thermoGroup = new THREE.Group();
+        thermoGroup.position.set(-1.35, COURT_Y, -0.35);
+        var thBase = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.07, 20), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.45 }));
+        thBase.position.y = 0.035; thermoGroup.add(thBase);
+        var thBody = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.48, 0.10), new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.25 }));
+        thBody.position.y = 0.80; thBody.castShadow = true; thermoGroup.add(thBody);
+        var thBulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 18, 16), new THREE.MeshStandardMaterial({ color: '#10B981', roughness: 0.2, emissive: '#10B981', emissiveIntensity: 0.35 }));
+        thBulb.position.set(0, 0.26, 0.04); thermoGroup.add(thBulb);
+        var thMercury = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 1.0, 14), new THREE.MeshStandardMaterial({ color: '#10B981', roughness: 0.2, emissive: '#10B981', emissiveIntensity: 0.45 }));
+        thMercury.position.set(0, 0.78, 0.04); thermoGroup.add(thMercury);
+        // Scale ticks
+        for (var tk = 0; tk < 7; tk++) {
+          var tick = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.015, 0.02), new THREE.MeshStandardMaterial({ color: '#475569' }));
+          tick.position.set(0.07, 0.42 + tk * 0.14, 0.055); thermoGroup.add(tick);
+        }
+        neckGroup.add(thermoGroup);
+
+        // Cozy Rest Bench with Soft Teal Cushion
+        var restBench = new THREE.Group();
+        restBench.position.set(0.95, COURT_Y, -0.55);
+        var rbFrame = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.08, 0.56), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.6 }));
+        rbFrame.position.y = 0.44; rbFrame.castShadow = true; rbFrame.receiveShadow = true; restBench.add(rbFrame);
+        var rbCushion = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.07, 0.50), new THREE.MeshStandardMaterial({ color: '#0D9488', roughness: 0.85 }));
+        rbCushion.position.y = 0.51; rbCushion.castShadow = true; restBench.add(rbCushion);
+        [[-0.65, -0.2], [0.65, -0.2], [-0.65, 0.2], [0.65, 0.2]].forEach(function (l) {
+          var leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.44, 0.06), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.5 }));
+          leg.position.set(l[0], 0.22, l[1]); restBench.add(leg);
+        });
+        neckGroup.add(restBench);
+
+        // Blue L-Shaped Asthma Inhaler (MDI) + Translucent Aerosol Mist Particles
+        var inhalerGroup = new THREE.Group();
+        var inhBody = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.11, 14), new THREE.MeshStandardMaterial({ color: '#0284C7', roughness: 0.3 }));
+        inhalerGroup.add(inhBody);
+        var inhCan = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.055, 14), new THREE.MeshStandardMaterial({ color: '#E2E8F0', metalness: 0.8, roughness: 0.2 }));
+        inhCan.position.y = 0.072; inhalerGroup.add(inhCan);
+        var inhMouth = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.042, 0.075), new THREE.MeshStandardMaterial({ color: '#0369A1', roughness: 0.3 }));
+        inhMouth.position.set(0, -0.042, 0.036); inhalerGroup.add(inhMouth);
+        neckGroup.add(inhalerGroup);
+
+        var mistParticles = [];
+        for (var mp = 0; mp < 6; mp++) {
+          var sp = new THREE.Mesh(new THREE.SphereGeometry(0.022 + mp * 0.005, 10, 8), new THREE.MeshBasicMaterial({ color: '#7DD3FC', transparent: true, opacity: 0.65 }));
+          sp.visible = false;
+          neckGroup.add(sp);
+          mistParticles.push(sp);
+        }
+
+        // Chest Alert Pulse Ring (for fever myocarditis / asthma attack)
+        var chestAlertRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.11, 0.16, 32),
+          new THREE.MeshBasicMaterial({ color: '#EF4444', side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+        );
+        neckGroup.add(chestAlertRing);
+        scene.add(neckGroup);
+
+        /* ---- PILLAR 3 PROPS: Injury Map (Helmet, Dizzy Stars, Backpack, Spine Curve, Knee Alignment Lasers, Heel Hotspot) ---- */
+        var injuryGroup = new THREE.Group();
+
+        // Detailed Sports Helmet
+        var helmetGroup = new THREE.Group();
+        var helmShell = new THREE.Mesh(new THREE.SphereGeometry(0.185, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.56), new THREE.MeshStandardMaterial({ color: '#0EA5E9', roughness: 0.25, metalness: 0.15 }));
+        helmShell.castShadow = true; helmetGroup.add(helmShell);
+        var helmRim = new THREE.Mesh(new THREE.TorusGeometry(0.178, 0.018, 10, 24), new THREE.MeshStandardMaterial({ color: '#0F172A', roughness: 0.55 }));
+        helmRim.rotation.x = Math.PI / 2; helmRim.position.y = 0.01; helmetGroup.add(helmRim);
+        var helmVisor = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.022, 0.09), new THREE.MeshStandardMaterial({ color: '#0F172A', roughness: 0.4 }));
+        helmVisor.position.set(0, 0.02, 0.16); helmVisor.rotation.x = 0.18; helmetGroup.add(helmVisor);
+        injuryGroup.add(helmetGroup);
+
+        // Orbiting Dizzy Stars (for Head Concussion Error!)
+        var dizzyGroup = new THREE.Group();
+        for (var ds = 0; ds < 4; ds++) {
+          var star = new THREE.Mesh(new THREE.OctahedronGeometry(0.036, 0), new THREE.MeshStandardMaterial({ color: ds % 2 === 0 ? '#FACC15' : '#EF4444', emissive: '#F59E0B', emissiveIntensity: 0.6 }));
+          star.position.set(Math.cos(ds * Math.PI / 2) * 0.26, 0, Math.sin(ds * Math.PI / 2) * 0.26);
+          dizzyGroup.add(star);
+        }
+        injuryGroup.add(dizzyGroup);
+
+        // School Backpack (Light vs Overloaded One-Shoulder)
+        var backpackGroup = new THREE.Group();
+        var bpBody = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.36, 0.15), new THREE.MeshStandardMaterial({ color: '#0D9488', roughness: 0.72 }));
+        bpBody.castShadow = true; backpackGroup.add(bpBody);
+        var bpPocket = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.06), new THREE.MeshStandardMaterial({ color: '#14B8A6', roughness: 0.75 }));
+        bpPocket.position.set(0, -0.07, -0.09); backpackGroup.add(bpPocket);
+        injuryGroup.add(backpackGroup);
+
+        // Glowing Spine Alignment Line (Green Straight vs Red Curved)
+        var spineBeads = [];
+        for (var sb = 0; sb < 6; sb++) {
+          var bead = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), new THREE.MeshBasicMaterial({ color: '#10B981' }));
+          injuryGroup.add(bead);
+          spineBeads.push(bead);
+        }
+
+        // Knee Alignment Laser Guides (Left & Right vertical alignment bars)
+        var kneeLaserL = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.72, 10), new THREE.MeshBasicMaterial({ color: '#10B981', transparent: true, opacity: 0.85 }));
+        var kneeLaserR = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.72, 10), new THREE.MeshBasicMaterial({ color: '#10B981', transparent: true, opacity: 0.85 }));
+        injuryGroup.add(kneeLaserL, kneeLaserR);
+
+        // Pulsing Anatomical Hotspot Ring
+        var hotspotRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.11, 0.16, 32),
+          new THREE.MeshBasicMaterial({ color: '#10B981', side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
+        );
+        injuryGroup.add(hotspotRing);
+
+        // Stretch Block for Sever's Heel Warm-Up
+        var stretchBlock = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.14, 0.34), new THREE.MeshStandardMaterial({ color: '#0284C7', roughness: 0.6 }));
+        stretchBlock.position.set(0, 0.07, 0.42); stretchBlock.castShadow = true; stretchBlock.receiveShadow = true;
+        injuryGroup.add(stretchBlock);
+
+        scene.add(injuryGroup);
+
+        /* ---- PILLAR 4 PROPS: Attire & Environment (Anchored vs Tipping Soccer Goal, Quilted Landing Mat, Drawstrings, Watch, Untied Laces, Puddle) ---- */
+        var safetyGroup = new THREE.Group();
+
+        // Soccer Goal Frame with Criss-Cross Net + Heavy Yellow Anchors
+        var goalFrame = new THREE.Group();
+        goalFrame.position.set(0, COURT_Y, -1.65);
+        var postMat = new THREE.MeshStandardMaterial({ color: '#F8FAFC', roughness: 0.28, metalness: 0.3 });
+        var gPostL = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 1.72, 14), postMat);
+        gPostL.position.set(-1.18, 0.86, 0); gPostL.castShadow = true; goalFrame.add(gPostL);
+        var gPostR = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 1.72, 14), postMat);
+        gPostR.position.set(1.18, 0.86, 0); gPostR.castShadow = true; goalFrame.add(gPostR);
+        var gCross = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 2.44, 14), postMat);
+        gCross.rotation.z = Math.PI / 2; gCross.position.set(0, 1.72, 0); gCross.castShadow = true; goalFrame.add(gCross);
+        // Back supports
+        [-1.18, 1.18].forEach(function (gx) {
+          var backBar = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 1.92, 10), postMat);
+          backBar.position.set(gx, 0.84, -0.46); backBar.rotation.x = 0.48; goalFrame.add(backBar);
+          var baseBar = new THREE.Mesh(new THREE.CylinderGeometry(0.030, 0.030, 0.92, 10), postMat);
+          baseBar.rotation.x = Math.PI / 2; baseBar.position.set(gx, 0.03, -0.46); goalFrame.add(baseBar);
+        });
+        // Net texture
+        var netTex = makeCanvasTex(256, 256, function (ctx, w, h) {
+          ctx.clearRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+          ctx.lineWidth = 3;
+          for (var i = 0; i <= w; i += 24) {
+            ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, h); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(w, i); ctx.stroke();
+          }
+        }, 3, 2);
+        var gNet = new THREE.Mesh(new THREE.PlaneGeometry(2.36, 1.70), new THREE.MeshBasicMaterial({ map: netTex, transparent: true, side: THREE.DoubleSide }));
+        gNet.position.set(0, 0.86, -0.48); gNet.rotation.x = 0.25; goalFrame.add(gNet);
+
+        // Heavy Yellow/Black Sandbag Anchors
+        var anchorBags = new THREE.Group();
+        [[-1.18, -0.78], [1.18, -0.78], [-1.18, -0.25], [1.18, -0.25]].forEach(function (ab) {
+          var bag = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.14, 0.22), new THREE.MeshStandardMaterial({ color: '#F59E0B', roughness: 0.65 }));
+          bag.position.set(ab[0], 0.07, ab[1]); bag.castShadow = true; anchorBags.add(bag);
+          var stripe = new THREE.Mesh(new THREE.BoxGeometry(0.33, 0.04, 0.08), new THREE.MeshStandardMaterial({ color: '#0F172A' }));
+          stripe.position.set(ab[0], 0.10, ab[1]); anchorBags.add(stripe);
+        });
+        goalFrame.add(anchorBags);
+        safetyGroup.add(goalFrame);
+
+        // Thick Quilted Gymnastics Landing Mat
+        var matTex = makeCanvasTex(256, 256, function (ctx, w, h) {
+          ctx.fillStyle = '#0284C7';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(8, 8, w - 16, h - 16);
+          ctx.beginPath(); ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h); ctx.stroke();
+        });
+        var landingMat = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.12, 1.35), new THREE.MeshStandardMaterial({ map: matTex, roughness: 0.72 }));
+        landingMat.position.set(0, 0.06, 0.2); landingMat.castShadow = true; landingMat.receiveShadow = true;
+        safetyGroup.add(landingMat);
+
+        // Wet Slippery Puddle + Loose Rocks (Environment Error!)
+        var hazardPuddle = new THREE.Group();
+        var puddleMesh = new THREE.Mesh(new THREE.CircleGeometry(0.58, 28), new THREE.MeshStandardMaterial({ color: '#38BDF8', roughness: 0.08, metalness: 0.35, transparent: true, opacity: 0.78 }));
+        puddleMesh.rotation.x = -Math.PI / 2; puddleMesh.position.set(0.35, COURT_Y + 0.008, 0.35); hazardPuddle.add(puddleMesh);
+        [[-0.35, 0.45], [0.55, -0.15], [-0.15, -0.25]].forEach(function (rk) {
+          var rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.065, 0), new THREE.MeshStandardMaterial({ color: '#64748B', roughness: 0.9 }));
+          rock.position.set(rk[0], 0.045, rk[1]); rock.castShadow = true; hazardPuddle.add(rock);
+        });
+        safetyGroup.add(hazardPuddle);
+
+        // Attire Hazard Visuals (Swinging Red Hoodie Drawstrings + Flashing Watch + Untied Shoelaces)
+        var badDrawstring = new THREE.Group();
+        [-0.045, 0.045].forEach(function (dx) {
+          var str = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.28, 8), new THREE.MeshStandardMaterial({ color: '#EF4444', emissive: '#EF4444', emissiveIntensity: 0.45 }));
+          str.position.set(dx, -0.12, 0); badDrawstring.add(str);
+        });
+        var strRing = new THREE.Mesh(new THREE.RingGeometry(0.11, 0.145, 24), new THREE.MeshBasicMaterial({ color: '#EF4444', side: THREE.DoubleSide }));
+        strRing.position.set(0, -0.05, 0.04); badDrawstring.add(strRing);
+        safetyGroup.add(badDrawstring);
+
+        var badWatch = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.016, 10, 20), new THREE.MeshStandardMaterial({ color: '#EF4444', emissive: '#DC2626', emissiveIntensity: 0.55, metalness: 0.5 }));
+        safetyGroup.add(badWatch);
+
+        var badLaces = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.014, 8, 20), new THREE.MeshStandardMaterial({ color: '#EF4444', emissive: '#EF4444', emissiveIntensity: 0.5 }));
+        badLaces.rotation.x = Math.PI / 2;
+        safetyGroup.add(badLaces);
+
+        scene.add(safetyGroup);
+
+        /* ---- Ground Coaching Halo Ring ---- */
+        var guideRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.56, 0.65, 48),
+          new THREE.MeshBasicMaterial({ color: '#10B981', side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+        );
+        guideRing.rotation.x = -Math.PI / 2;
+        guideRing.position.y = COURT_Y + 0.008;
+        scene.add(guideRing);
+
+        var activeCamPreset = 'free';
+        function applyCamPreset(preset) {
+          activeCamPreset = preset;
+          if (preset === 'free')  { camera.position.set(2.9, 2.35, 5.1); controls.target.set(0.15, 0.92, 0.0); }
+          if (preset === 'front') { camera.position.set(0.1, 1.65, 4.6); controls.target.set(0.1, 0.95, 0.0); }
+          if (preset === 'close') { camera.position.set(1.45, 1.52, 2.55); controls.target.set(0.15, 1.02, 0.0); }
+          if (preset === 'side')  { camera.position.set(4.5, 1.75, 0.55); controls.target.set(0.0, 0.92, 0.0); }
+          controls.update();
+        }
+        document.querySelectorAll('#camBar button').forEach(function (b) {
+          b.addEventListener('click', function () {
+            document.querySelectorAll('#camBar button').forEach(function (x) { x.classList.remove('active-chip'); });
+            b.classList.add('active-chip');
+            applyCamPreset(b.dataset.cam);
+          });
+        });
+
+        function updateSkillSceneProps() {
+          fuelGroup.visible   = (activeSkill === 'fuel');
+          neckGroup.visible   = (activeSkill === 'neck');
+          injuryGroup.visible = (activeSkill === 'injury');
+          safetyGroup.visible = (activeSkill === 'safety');
+          guideRing.visible   = showGuides;
+          guideRing.material.color.set(activeMode === 'error' ? '#EF4444' : '#10B981');
+        }
+        updateScenePropsHook = updateSkillSceneProps;
+
+        /* ---- Expressive, Crystal-Clear 3D Animation Director ---- */
+        function evalScene(t) {
+          var isErr = (activeMode === 'error');
+          var J = athlete.joints;
+          resetPose(athlete);
+          guideRing.visible = showGuides;
+          guideRing.material.color.set(isErr ? '#EF4444' : '#10B981');
+
+          /* ========== PILLAR 1: FUEL & HYDRATION TIMELINE ========== */
+          if (activeSkill === 'fuel') {
+            healthyMealGroup.visible = false;
+            fastFoodGroup.visible = false;
+            quickSnackGroup.visible = false;
+            recoveryGlass.visible = false;
+            waterBottle.visible = false;
+            energyCan.visible = false;
+            iceJug.visible = false;
+            chestWaveRing.visible = false;
+
+            if (fuelTool === 'pre3h') {
+              nTable.visible = true;
+              if (!isErr) {
+                // Balanced meal 3-4h before + calm sipping water
+                healthyMealGroup.visible = true;
+                waterBottle.visible = true;
+                updateStatusBoard('تغذیه ۳ تا ۴ ساعت قبل', 'برنج + مرغ + سبزیجات + ۲۴۰ میلی‌لیتر آب', 0.92, false, '۳- ساعت');
+                athlete.root.position.set(-0.35, 0, 0.15);
+                athlete.root.rotation.y = 0.55;
+                var sip = 0.5 + 0.5 * Math.sin(t * 1.9);
+                // Natural inward arm curl bringing bottle nozzle cleanly to the mouth!
+                J.rightShoulder.rotation.set(-0.78 - sip * 0.42, -0.35 - sip * 0.22, -0.22 - sip * 0.18);
+                J.rightElbow.rotation.set(-1.18 - sip * 0.52, 0, 0);
+                J.rightWrist.rotation.set(0.0, 0.18, 0.08);
+                J.leftShoulder.rotation.set(-0.22, 0, -0.12);
+                J.leftElbow.rotation.set(-0.38, 0, 0);
+                J.head.rotation.set(-0.06 - sip * 0.16, -0.06, 0);
+                athlete.setHandPose('grip', 'open');
+                groundFeet(athlete);
+                athlete.getPalm('right', _vHand);
+                waterBottle.position.copy(_vHand);
+                waterBottle.rotation.set(-0.25 - sip * 0.45, athlete.root.rotation.y, 0.12);
+                guideRing.position.set(-0.35, COURT_Y + 0.008, 0.15);
+              } else {
+                // Heavy burger & fries right before running -> stomach cramp!
+                fastFoodGroup.visible = true;
+                updateStatusBoard('اشتباه: فست‌فود سنگین', 'دل‌درد و سنگینی معده حین ورزش ✕', 0.22, true, '۳۰- دقیقه!');
+                athlete.root.position.set(-0.42, 0, 0.22);
+                athlete.root.rotation.y = 0.35;
+                var pain = Math.sin(t * 4.2);
+                J.torso.rotation.set(0.48 + pain * 0.06, 0, 0.08 * pain);
+                J.head.rotation.set(0.24, 0, 0.08 * pain);
+                J.rightShoulder.rotation.set(-0.72, -0.45, 0.1);
+                J.rightElbow.rotation.set(-1.35, 0, 0);
+                J.leftShoulder.rotation.set(-0.72, 0.45, -0.1);
+                J.leftElbow.rotation.set(-1.35, 0, 0);
+                J.leftKnee.rotation.set(0.26, 0, 0);
+                J.rightKnee.rotation.set(0.26, 0, 0);
+                groundFeet(athlete);
+                guideRing.position.set(-0.42, COURT_Y + 0.008, 0.22);
+              }
+            } else if (fuelTool === 'pre30m') {
+              nTable.visible = true;
+              if (!isErr) {
+                quickSnackGroup.visible = true;
+                waterBottle.visible = true;
+                updateStatusBoard('میان‌وعده ۳۰ تا ۶۰ دقیقه قبل', 'موز و خرما (کربوهیدرات سریع‌الهضم) ✓', 0.88, false, '۴۵- دقیقه');
+                athlete.root.position.set(-0.32, 0, 0.15);
+                athlete.root.rotation.y = 0.42;
+                // Light happy warm-up bounce + reaching for banana/water
+                var hop = Math.abs(Math.sin(t * 3.4));
+                J.leftKnee.rotation.set(0.12 + hop * 0.18, 0, 0);
+                J.rightKnee.rotation.set(0.12 + hop * 0.18, 0, 0);
+                J.rightShoulder.rotation.set(-0.78 - hop * 0.22, 0.2, 0.14);
+                J.rightElbow.rotation.set(-0.95, 0, 0);
+                J.leftShoulder.rotation.set(-0.35 + hop * 0.25, 0, -0.16);
+                J.leftElbow.rotation.set(-0.75, 0, 0);
+                groundFeet(athlete);
+                waterBottle.position.set(1.36, 0.89, 0.12);
+                waterBottle.rotation.set(0, 0, 0);
+                guideRing.position.set(-0.32, COURT_Y + 0.008, 0.15);
+              } else {
+                iceJug.visible = true;
+                updateStatusBoard('اشتباه: آب یخ ۲ درجه یک‌باره', 'شوک معده و گرفتگی پهلو هنگام دویدن ✕', 0.26, true, '۲°C یخ!');
+                athlete.root.position.set(-0.38, 0, 0.18);
+                athlete.root.rotation.y = 0.35;
+                var gulp = Math.sin(t * 3.2);
+                J.torso.rotation.set(0.32 + Math.max(0, gulp) * 0.2, 0, -0.18);
+                J.rightShoulder.rotation.set(-1.12, -0.45, -0.32);
+                J.rightElbow.rotation.set(-1.55, 0, 0);
+                J.leftShoulder.rotation.set(-0.65, 0.4, -0.12);
+                J.leftElbow.rotation.set(-1.35, 0, 0);
+                athlete.setHandPose('grip', 'open');
+                groundFeet(athlete);
+                athlete.getPalm('right', _vHand);
+                iceJug.position.copy(_vHand);
+                iceJug.rotation.set(-0.55, athlete.root.rotation.y, 0.15);
+                guideRing.position.set(-0.38, COURT_Y + 0.008, 0.18);
+              }
+            } else if (fuelTool === 'during') {
+              nTable.visible = false;
+              if (!isErr) {
+                waterBottle.visible = true;
+                updateStatusBoard('آبرسانی حین ورزش', 'آب خنک ۱۰ تا ۱۵ درجه · هر ۱۵ تا ۲۰ دقیقه ✓', 0.94, false, 'حین ورزش');
+                var cyc = (t * 0.55) % 1;
+                if (cyc < 0.65) {
+                  applySmoothJog(athlete, t * 7.2, 0.85);
+                  athlete.root.position.x = Math.sin(t * 1.1) * 0.85;
+                  athlete.root.rotation.y = Math.cos(t * 1.1) > 0 ? 1.25 : -1.25;
+                  athlete.setHandPose('grip', 'open');
+                  athlete.getPalm('right', _vHand);
+                  waterBottle.position.copy(_vHand);
+                  waterBottle.rotation.set(0.45, athlete.root.rotation.y, 0);
+                } else {
+                  // Calm pause & 2 small sips directly to mouth
+                  athlete.root.position.set(0, 0, 0.2);
+                  athlete.root.rotation.y = 0.15;
+                  J.rightShoulder.rotation.set(-1.18, -0.52, -0.36);
+                  J.rightElbow.rotation.set(-1.62, 0, 0);
+                  J.head.rotation.set(-0.20, 0, 0);
+                  athlete.setHandPose('grip', 'open');
+                  groundFeet(athlete);
+                  athlete.getPalm('right', _vHand);
+                  waterBottle.position.copy(_vHand);
+                  waterBottle.rotation.set(-0.62, athlete.root.rotation.y, 0.12);
+                }
+                guideRing.position.set(athlete.root.position.x, COURT_Y + 0.008, athlete.root.position.z);
+              } else {
+                // Forbidden Energy Drink -> Rapid Arrhythmia & Dizziness!
+                energyCan.visible = true;
+                chestWaveRing.visible = true;
+                updateStatusBoard('ممنوعیت مطلق: نوشابه انرژی‌زا', 'خطر تپش قلب، بی‌نظمی ضربان و آسیب مینای دندان ✕', 0.12, true, 'ممنوع ✕');
+                var jitter = Math.sin(t * 18.0) * 0.04;
+                athlete.root.position.set(0, 0, 0.15);
+                athlete.root.rotation.y = jitter * 2.5;
+                J.torso.rotation.set(0.28 + Math.abs(jitter), jitter, jitter);
+                J.head.rotation.set(0.15, Math.sin(t * 6) * 0.25, jitter * 2);
+                J.leftShoulder.rotation.set(-0.95, 0.52, -0.1);
+                J.leftElbow.rotation.set(-1.45, 0, 0);
+                J.rightShoulder.rotation.set(-0.95, -0.1, 0.25);
+                J.rightElbow.rotation.set(-0.85, 0, 0);
+                J.leftKnee.rotation.set(0.22, 0, 0);
+                J.rightKnee.rotation.set(0.22, 0, 0);
+                athlete.setHandPose('grip', 'open');
+                groundFeet(athlete);
+                athlete.getPalm('right', _vHand);
+                energyCan.position.copy(_vHand);
+                energyCan.rotation.set(-0.25, athlete.root.rotation.y, 0.15);
+                // Rapid pulsing red heartbeat ring on chest
+                J.torso.getWorldPosition(_vTmp);
+                var hb = 1 + ((t * 3.8) % 1) * 1.4;
+                chestWaveRing.position.set(_vTmp.x, _vTmp.y + 0.12, _vTmp.z + 0.16);
+                chestWaveRing.scale.setScalar(hb);
+                chestWaveRing.material.opacity = 1 - ((t * 3.8) % 1);
+                chestWaveRing.lookAt(camera.position);
+                guideRing.position.set(0, COURT_Y + 0.008, 0.15);
+              }
+            } else {
+              // post (15-60 min golden recovery window)
+              nTable.visible = true;
+              if (!isErr) {
+                quickSnackGroup.visible = true;
+                recoveryGlass.visible = true;
+                updateStatusBoard('پنجره طلایی ریکاوری (۱۵–۶۰ دقیقه بعد)', 'شیرکاکائو/دوغ + میوه + کشش آرام ✓', 0.96, false, '۳۰+ دقیقه');
+                athlete.root.position.set(-0.35, 0, 0.15);
+                athlete.root.rotation.y = 0.25;
+                // Relaxed overhead cool-down stretch
+                var str = 0.5 + 0.5 * Math.sin(t * 1.8);
+                J.leftShoulder.rotation.set(-2.35 - str * 0.35, 0, -0.22);
+                J.rightShoulder.rotation.set(-2.35 - str * 0.35, 0, 0.22);
+                J.leftElbow.rotation.set(-0.22, 0, 0);
+                J.rightElbow.rotation.set(-0.22, 0, 0);
+                J.torso.rotation.set(-0.08 * str, 0, 0);
+                groundFeet(athlete);
+                guideRing.position.set(-0.35, COURT_Y + 0.008, 0.15);
+              } else {
+                updateStatusBoard('اشتباه: حذف وعده و آب بعد ورزش', 'تخلیه انرژی عضلات، کم‌آبی و خستگی شدید ✕', 0.15, true, 'بی‌آبی!');
+                athlete.root.position.set(-0.35, 0, 0.22);
+                athlete.root.rotation.y = 0.18;
+                var slump = Math.sin(t * 1.6) * 0.05;
+                J.torso.rotation.set(0.52 + slump, 0, 0);
+                J.head.rotation.set(0.45 + slump, 0, 0);
+                J.leftShoulder.rotation.set(0.28, 0, -0.06);
+                J.rightShoulder.rotation.set(0.28, 0, 0.06);
+                J.leftKnee.rotation.set(0.32, 0, 0);
+                J.rightKnee.rotation.set(0.32, 0, 0);
+                groundFeet(athlete);
+                guideRing.position.set(-0.35, COURT_Y + 0.008, 0.22);
+              }
+            }
+          }
+
+          /* ========== PILLAR 2: NECK RULE & ASTHMA ========== */
+          if (activeSkill === 'neck') {
+            neckPlane.visible = showGuides;
+            thermoGroup.visible = true;
+            restBench.visible = true;
+            inhalerGroup.visible = false;
+            chestAlertRing.visible = false;
+            mistParticles.forEach(function (sp) { sp.visible = false; });
+
+            if (neckTool === 'above') {
+              // Normal temperature 36.8°C
+              thBulb.material.color.set('#10B981'); thBulb.material.emissive.set('#10B981');
+              thMercury.material.color.set('#10B981'); thMercury.material.emissive.set('#10B981');
+              thMercury.scale.y = 0.46; thMercury.position.y = 0.54;
+              neckPlane.material.color.set(isErr ? '#EF4444' : '#10B981');
+
+              if (!isErr) {
+                updateStatusBoard('قانون گردن: علائم خفیف بالای گردن', 'بدون تب (۳۶٫۸°) · پیاده‌روی سبک مجاز ✓', 0.85, false, '۳۶٫۸°C ✓');
+                applySmoothJog(athlete, t * 3.8, 0.42);
+                athlete.root.position.x = Math.sin(t * 0.8) * 0.65;
+                athlete.root.rotation.y = Math.cos(t * 0.8) > 0 ? 1.1 : -1.1;
+              } else {
+                updateStatusBoard('اشتباه: دویدن سنگین و عطسه بدون دستمال', 'تشدید خستگی و انتقال ویروس به همکلاسی‌ها ✕', 0.25, true, 'خطر سرایت');
+                applySmoothJog(athlete, t * 10.5, 1.0);
+                J.head.rotation.set(0.32 * Math.abs(Math.sin(t * 5)), 0, 0);
+                athlete.root.position.x = Math.sin(t * 1.9) * 0.85;
+                athlete.root.rotation.y = Math.cos(t * 1.9) > 0 ? 1.3 : -1.3;
+              }
+              J.neck.getWorldPosition(_vTmp);
+              neckPlane.position.copy(_vTmp);
+              guideRing.position.set(athlete.root.position.x, COURT_Y + 0.008, athlete.root.position.z);
+            } else if (neckTool === 'below') {
+              // High Fever 39.2°C RED!
+              thBulb.material.color.set('#EF4444'); thBulb.material.emissive.set('#EF4444');
+              thMercury.material.color.set('#EF4444'); thMercury.material.emissive.set('#EF4444');
+              thMercury.scale.y = 0.96; thMercury.position.y = 0.80;
+              neckPlane.material.color.set('#EF4444');
+
+              if (!isErr) {
+                // Sitting calmly on the rest bench!
+                updateStatusBoard('قانون گردن: تب بالای ۳۸° و علائم زیر گردن', 'استراحت مطلق تا ۲۴ ساعت پس از قطع تب ✓', 0.90, false, '۳۹٫۲°C استراحت');
+                athlete.root.position.set(0.95, 0, -0.32);
+                athlete.root.rotation.y = -0.35;
+                J.leftHip.rotation.set(-1.42, 0, -0.05);
+                J.rightHip.rotation.set(-1.42, 0, 0.05);
+                J.leftKnee.rotation.set(1.42, 0, 0);
+                J.rightKnee.rotation.set(1.42, 0, 0);
+                J.torso.rotation.set(-0.08, 0, 0);
+                J.head.rotation.set(0.06 * Math.sin(t * 1.5), 0, 0);
+                J.leftShoulder.rotation.set(-0.32, 0, -0.14);
+                J.rightShoulder.rotation.set(-0.32, 0, 0.14);
+                J.leftElbow.rotation.set(-0.65, 0, 0);
+                J.rightElbow.rotation.set(-0.65, 0, 0);
+                groundFeet(athlete);
+                guideRing.position.set(0.95, COURT_Y + 0.008, -0.32);
+              } else {
+                // Dangerous running with fever -> chest clutch & myocarditis red pulse!
+                chestAlertRing.visible = true;
+                updateStatusBoard('خطر شدید: ورزش با تب ۳۹٫۲ درجه!', 'خطر التهاب عضله قلب و افت ناگهانی فشار ✕', 0.08, true, '۳۹٫۲°C خطر!');
+                var cough = Math.sin(t * 7.5);
+                athlete.root.position.set(-0.15, 0, 0.25);
+                J.torso.rotation.set(0.55 + Math.abs(cough) * 0.12, 0, cough * 0.06);
+                J.head.rotation.set(0.35, 0, 0);
+                J.leftShoulder.rotation.set(-1.05, 0.55, -0.08);
+                J.leftElbow.rotation.set(-1.5, 0, 0);
+                J.rightShoulder.rotation.set(-1.05, -0.55, 0.08);
+                J.rightElbow.rotation.set(-1.5, 0, 0);
+                J.leftKnee.rotation.set(0.35, 0, 0);
+                J.rightKnee.rotation.set(0.35, 0, 0);
+                groundFeet(athlete);
+                J.torso.getWorldPosition(_vTmp);
+                var pulse = 1 + ((t * 3.2) % 1) * 1.5;
+                chestAlertRing.position.set(_vTmp.x, _vTmp.y + 0.12, _vTmp.z + 0.18);
+                chestAlertRing.scale.setScalar(pulse);
+                chestAlertRing.material.opacity = 1 - ((t * 3.2) % 1);
+                chestAlertRing.lookAt(camera.position);
+                guideRing.position.set(-0.15, COURT_Y + 0.008, 0.25);
+              }
+              J.neck.getWorldPosition(_vTmp);
+              neckPlane.position.copy(_vTmp);
+            } else {
+              // Asthma EIB
+              thermoGroup.visible = false;
+              neckPlane.visible = false;
+              inhalerGroup.visible = true;
+              if (!isErr) {
+                updateStatusBoard('آسم ورزشی: استفاده از اسپری ۱۵–۳۰ دقیقه قبل', 'استفاده پیشگیرانه از اسپری + گرم‌کردن تدریجی ✓', 0.94, false, '۲۰- دقیقه ✓');
+                var phase = (t * 0.45) % 1;
+                if (phase < 0.45) {
+                  // Using inhaler gripped cleanly in right hand directly in front of mouth!
+                  athlete.root.position.set(0, 0, 0.15);
+                  J.rightShoulder.rotation.set(-1.12, -0.52, -0.36);
+                  J.rightElbow.rotation.set(-1.62, 0, 0);
+                  J.head.rotation.set(-0.08, 0, 0);
+                  athlete.setHandPose('grip', 'open');
+                  groundFeet(athlete);
+                  J.rightWrist.rotation.set(0.0, 0.22, 0.05);
+                  athlete.getPalm('right', _vHand);
+                  inhalerGroup.position.set(_vHand.x, _vHand.y + 0.015, _vHand.z);
+                  inhalerGroup.rotation.set(0, Math.PI, 0);
+                  // Puff soft cyan mist into mouth
+                  var puff = (phase / 0.45);
+                  mistParticles.forEach(function (sp, idx) {
+                    sp.visible = true;
+                    sp.position.set(_vHand.x + Math.sin(idx * 2) * 0.018, _vHand.y - 0.02 + idx * 0.008, _vHand.z - 0.045 - puff * 0.08);
+                    sp.material.opacity = Math.max(0, 0.72 - puff * 0.62);
+                  });
+                } else {
+                  // Happy safe jogging after inhaler!
+                  inhalerGroup.position.set(0.95, 0.60, -0.55);
+                  inhalerGroup.rotation.set(0, 0, 0);
+                  applySmoothJog(athlete, t * 6.8, 0.8);
+                  athlete.root.position.x = Math.sin(t * 1.1) * 0.65;
+                  athlete.root.rotation.y = Math.cos(t * 1.1) > 0 ? 1.1 : -1.1;
+                }
+                guideRing.position.set(athlete.root.position.x, COURT_Y + 0.008, athlete.root.position.z);
+              } else {
+                // Forgot inhaler -> Tripod wheezing position!
+                chestAlertRing.visible = true;
+                inhalerGroup.position.set(0.95, 0.60, -0.55);
+                updateStatusBoard('اشتباه: شروع ناگهانی بدون اسپری و گرم‌کردن', 'تنگی نفس، خس‌خس سینه و توقف ناگهانی ✕', 0.14, true, 'تنگی نفس!');
+                var wheeze = Math.sin(t * 5.2);
+                athlete.root.position.set(-0.2, 0, 0.25);
+                J.torso.rotation.set(0.68 + wheeze * 0.06, 0, 0);
+                J.head.rotation.set(-0.22, 0, 0);
+                J.leftHip.rotation.set(-0.35, 0, -0.08);
+                J.rightHip.rotation.set(-0.35, 0, 0.08);
+                J.leftKnee.rotation.set(0.42, 0, 0);
+                J.rightKnee.rotation.set(0.42, 0, 0);
+                // Hands braced on knees (classic tripod posture)
+                J.leftShoulder.rotation.set(-0.62, 0, -0.14);
+                J.rightShoulder.rotation.set(-0.62, 0, 0.14);
+                J.leftElbow.rotation.set(-0.12, 0, 0);
+                J.rightElbow.rotation.set(-0.12, 0, 0);
+                groundFeet(athlete);
+                J.torso.getWorldPosition(_vTmp);
+                chestAlertRing.position.set(_vTmp.x, _vTmp.y + 0.1, _vTmp.z + 0.18);
+                chestAlertRing.scale.setScalar(1.0 + Math.abs(wheeze) * 0.5);
+                chestAlertRing.material.opacity = 0.8;
+                chestAlertRing.lookAt(camera.position);
+                guideRing.position.set(-0.2, COURT_Y + 0.008, 0.25);
+              }
+            }
+          }
+
+          /* ========== PILLAR 3: ANATOMICAL INJURY PREVENTION ========== */
+          if (activeSkill === 'injury') {
+            helmetGroup.visible = false;
+            dizzyGroup.visible = false;
+            backpackGroup.visible = false;
+            spineBeads.forEach(function (b) { b.visible = false; });
+            kneeLaserL.visible = false;
+            kneeLaserR.visible = false;
+            stretchBlock.visible = false;
+            hotspotRing.visible = showGuides;
+            hotspotRing.material.color.set(isErr ? '#EF4444' : '#10B981');
+
+            if (injuryTool === 'head') {
+              if (!isErr) {
+                helmetGroup.visible = true;
+                updateStatusBoard('محافظت از سر و چشم', 'کلاه ایمنی استاندارد با بند بسته زیر چانه ✓', 0.95, false, 'ایمن ✓');
+                applySmoothJog(athlete, t * 5.6, 0.65);
+                J.head.getWorldPosition(_vTmp);
+                helmetGroup.position.set(_vTmp.x, _vTmp.y + 0.055, _vTmp.z);
+                helmetGroup.rotation.copy(athlete.root.rotation);
+                hotspotRing.position.set(_vTmp.x, _vTmp.y + 0.04, _vTmp.z + 0.2);
+                hotspotRing.scale.setScalar(1.1);
+                hotspotRing.lookAt(camera.position);
+              } else {
+                dizzyGroup.visible = true;
+                updateStatusBoard('خطر ضربه سر و ضربه مغزی', 'بازی بدون کلاه ایمنی · سرگیجه و خروج فوری ✕', 0.12, true, 'خطر ضربه مغزی!');
+                var sway = Math.sin(t * 3.8);
+                J.torso.rotation.set(0.18, sway * 0.25, sway * 0.16);
+                J.head.rotation.set(0.22, -sway * 0.3, sway * 0.18);
+                J.leftShoulder.rotation.set(-1.55, 0.35, -0.35);
+                J.leftElbow.rotation.set(-1.45, 0, 0);
+                J.rightShoulder.rotation.set(-1.55, -0.35, 0.35);
+                J.rightElbow.rotation.set(-1.45, 0, 0);
+                groundFeet(athlete);
+                J.head.getWorldPosition(_vTmp);
+                dizzyGroup.position.set(_vTmp.x, _vTmp.y + 0.24, _vTmp.z);
+                dizzyGroup.rotation.y = t * 3.8;
+                hotspotRing.position.set(_vTmp.x, _vTmp.y + 0.02, _vTmp.z + 0.22);
+                hotspotRing.scale.setScalar(1.1 + Math.abs(sway) * 0.35);
+                hotspotRing.lookAt(camera.position);
+              }
+              guideRing.position.set(0, COURT_Y + 0.008, 0);
+            } else if (injuryTool === 'spine') {
+              backpackGroup.visible = true;
+              spineBeads.forEach(function (b) { b.visible = showGuides; b.material.color.set(isErr ? '#EF4444' : '#10B981'); });
+              athlete.root.rotation.y = -1.25; // Side-back 3/4 view so spine & backpack are 100% visible!
+
+              if (!isErr) {
+                updateStatusBoard('ستون فقرات صاف و کوله استاندارد', 'کوله سبک (<۱۰٪ وزن) روی هر دو شانه ✓', 0.94, false, 'راستای سالم ✓');
+                applySmoothJog(athlete, t * 4.2, 0.45);
+                athlete.root.rotation.y = -1.25;
+                J.torso.rotation.set(0.04, 0, 0);
+                groundFeet(athlete);
+                J.torso.getWorldPosition(_vTmp);
+                backpackGroup.position.set(_vTmp.x + 0.17, _vTmp.y + 0.08, _vTmp.z + 0.05);
+                backpackGroup.rotation.set(0, -1.25, 0);
+                backpackGroup.scale.set(1, 1, 1);
+                for (var i = 0; i < spineBeads.length; i++) {
+                  spineBeads[i].position.set(_vTmp.x + 0.12, _vTmp.y - 0.14 + i * 0.085, _vTmp.z + 0.03);
+                }
+                hotspotRing.position.set(_vTmp.x + 0.16, _vTmp.y + 0.1, _vTmp.z + 0.06);
+                hotspotRing.lookAt(camera.position);
+              } else {
+                updateStatusBoard('اشتباه: کوله سنگین یک‌طرفه و قوز کمر', 'انحراف ستون فقرات، افتادگی شانه و کمردرد ✕', 0.18, true, 'قوز و انحراف!');
+                J.torso.rotation.set(0.46, 0, -0.18);
+                J.head.rotation.set(0.28, 0, 0.12);
+                J.leftShoulder.rotation.set(0.25, 0, -0.25);
+                J.rightShoulder.rotation.set(0.15, 0, 0.35);
+                J.leftKnee.rotation.set(0.18, 0, 0);
+                J.rightKnee.rotation.set(0.18, 0, 0);
+                groundFeet(athlete);
+                J.torso.getWorldPosition(_vTmp);
+                backpackGroup.position.set(_vTmp.x + 0.22, _vTmp.y - 0.02, _vTmp.z - 0.14);
+                backpackGroup.rotation.set(0.28, -1.25, -0.35);
+                backpackGroup.scale.set(1.25, 1.25, 1.4);
+                for (var j = 0; j < spineBeads.length; j++) {
+                  var curve = Math.sin((j / 5) * Math.PI) * 0.12;
+                  spineBeads[j].position.set(_vTmp.x + 0.10 + curve, _vTmp.y - 0.14 + j * 0.08, _vTmp.z + 0.03);
+                }
+                hotspotRing.position.set(_vTmp.x + 0.22, _vTmp.y + 0.08, _vTmp.z + 0.04);
+                hotspotRing.scale.setScalar(1.2 + Math.sin(t * 5) * 0.18);
+                hotspotRing.lookAt(camera.position);
+              }
+              guideRing.position.set(0, COURT_Y + 0.008, 0);
+            } else if (injuryTool === 'knee') {
+              kneeLaserL.visible = showGuides;
+              kneeLaserR.visible = showGuides;
+              kneeLaserL.material.color.set(isErr ? '#EF4444' : '#10B981');
+              kneeLaserR.material.color.set(isErr ? '#EF4444' : '#10B981');
+
+              var jmp = Math.max(0, Math.sin(t * 2.8));
+              var bend = 1 - jmp;
+              if (!isErr) {
+                updateStatusBoard('فرود نرم و هم‌راستایی زانو', 'زانوها موازی روی پنجه پا · جذب ضربه کامل ✓', 0.94, false, 'فرود ایمن ✓');
+                athlete.root.position.y = jmp * 0.28;
+                J.leftHip.rotation.set(-bend * 0.62, 0, -0.05);
+                J.rightHip.rotation.set(-bend * 0.62, 0, 0.05);
+                J.leftKnee.rotation.set(bend * 1.05, 0, 0);
+                J.rightKnee.rotation.set(bend * 1.05, 0, 0);
+                J.torso.rotation.set(bend * 0.24, 0, 0);
+                J.leftShoulder.rotation.set(-0.55 - jmp * 0.7, 0, -0.15);
+                J.rightShoulder.rotation.set(-0.55 - jmp * 0.7, 0, 0.15);
+                if (jmp < 0.04) groundFeet(athlete);
+                kneeLaserL.position.set(-0.14, 0.36, 0.16); kneeLaserL.rotation.z = 0;
+                kneeLaserR.position.set(0.14, 0.36, 0.16);  kneeLaserR.rotation.z = 0;
+              } else {
+                updateStatusBoard('اشتباه: فرود خشک با زانوی ضربدری (X)', 'فشار شدید روی صفحه رشد و رباط‌های حساس زانو ✕', 0.16, true, 'زانوی ضربدری!');
+                athlete.root.position.y = jmp * 0.22;
+                J.leftHip.rotation.set(-bend * 0.35, -bend * 0.25, bend * 0.22);
+                J.rightHip.rotation.set(-bend * 0.35, bend * 0.25, -bend * 0.22);
+                J.leftKnee.rotation.set(bend * 0.48, 0, -bend * 0.18);
+                J.rightKnee.rotation.set(bend * 0.48, 0, bend * 0.18);
+                J.torso.rotation.set(bend * 0.12, 0, 0);
+                if (jmp < 0.04) groundFeet(athlete);
+                kneeLaserL.position.set(-0.08, 0.36, 0.16); kneeLaserL.rotation.z = -0.22 * bend;
+                kneeLaserR.position.set(0.08, 0.36, 0.16);  kneeLaserR.rotation.z = 0.22 * bend;
+              }
+              J.rightKnee.getWorldPosition(_vTmp);
+              hotspotRing.position.set(_vTmp.x, _vTmp.y, _vTmp.z + 0.12);
+              hotspotRing.scale.setScalar(1.0 + Math.abs(Math.sin(t * 4.5)) * 0.25);
+              hotspotRing.lookAt(camera.position);
+              guideRing.position.set(0, COURT_Y + 0.008, 0);
+            } else {
+              // Heel (Sever's disease)
+              if (!isErr) {
+                stretchBlock.visible = true;
+                updateStatusBoard('پیشگیری از درد پاشنه در سن رشد', 'کشش ملایم ساق پا + کفش بالشتک‌دار ✓', 0.94, false, 'کشش ساق ✓');
+                athlete.root.rotation.y = 0.85;
+                var lean = 0.5 + 0.5 * Math.sin(t * 1.9);
+                J.leftHip.rotation.set(-0.42 - lean * 0.12, 0, -0.04);
+                J.leftKnee.rotation.set(0.58 + lean * 0.12, 0, 0);
+                J.rightHip.rotation.set(0.32 + lean * 0.12, 0, 0.04);
+                J.rightKnee.rotation.set(0.08, 0, 0);
+                J.rightAnkle.rotation.set(-0.22 - lean * 0.08, 0, 0);
+                J.torso.rotation.set(0.22 + lean * 0.08, 0, 0);
+                J.leftShoulder.rotation.set(-0.65, 0, -0.14);
+                J.rightShoulder.rotation.set(-0.65, 0, 0.14);
+                groundFeet(athlete);
+              } else {
+                updateStatusBoard('هشدار درد پاشنه: لنگش و راه‌رفتن روی پنجه', 'توقف فوری پرش روی کف سخت + ارزیابی پزشکی ✕', 0.18, true, 'درد پاشنه!');
+                var limp = Math.sin(t * 4.5);
+                athlete.root.rotation.y = 0.75;
+                J.leftHip.rotation.set(limp * 0.24, 0, -0.04);
+                J.leftKnee.rotation.set(0.18 + Math.max(0, -limp) * 0.28, 0, 0);
+                // Right heel lifted (tiptoe limp)
+                J.rightHip.rotation.set(-0.28, 0, 0.04);
+                J.rightKnee.rotation.set(0.45, 0, 0);
+                J.rightAnkle.rotation.set(0.48, 0, 0);
+                J.torso.rotation.set(0.18, 0, -0.12);
+                groundFeet(athlete);
+              }
+              J.rightAnkle.getWorldPosition(_vTmp);
+              hotspotRing.position.set(_vTmp.x, _vTmp.y - 0.02, _vTmp.z + 0.14);
+              hotspotRing.scale.setScalar(1.0 + Math.abs(Math.sin(t * 5)) * 0.3);
+              hotspotRing.lookAt(camera.position);
+              guideRing.position.set(0, COURT_Y + 0.008, 0);
+            }
+          }
+
+          /* ========== PILLAR 4: ATTIRE & ENVIRONMENT SAFETY ========== */
+          if (activeSkill === 'safety') {
+            goalFrame.visible = false;
+            landingMat.visible = false;
+            hazardPuddle.visible = false;
+            badDrawstring.visible = false;
+            badWatch.visible = false;
+            badLaces.visible = false;
+
+            if (safetyTool === 'attire') {
+              if (!isErr) {
+                updateStatusBoard('پوشش ورزشی استاندارد و ایمن', 'بدون بند هودی، بدون ساعت و بند کفش محکم ✓', 0.96, false, 'پوشش ایمن ✓');
+                applySmoothJog(athlete, t * 6.4, 0.75);
+                athlete.root.position.x = Math.sin(t * 1.0) * 0.55;
+                athlete.root.rotation.y = Math.cos(t * 1.0) > 0 ? 0.9 : -0.9;
+                guideRing.position.set(athlete.root.position.x, COURT_Y + 0.008, 0);
+              } else {
+                badDrawstring.visible = true;
+                badWatch.visible = true;
+                badLaces.visible = true;
+                updateStatusBoard('خطر پوشش غیرایمن در زنگ ورزش', 'بند هودی آویزان + ساعت فلزی + بند کفش باز ✕', 0.12, true, 'خطر گیرکردن!');
+                // Tripping forward stagger!
+                var trip = Math.max(0, Math.sin(t * 3.4));
+                J.torso.rotation.set(0.45 * trip, 0, 0.12 * trip);
+                J.leftShoulder.rotation.set(-1.1 * trip, 0, -0.45 * trip);
+                J.rightShoulder.rotation.set(-1.1 * trip, 0, 0.45 * trip);
+                J.leftHip.rotation.set(-0.35 * trip, 0, 0);
+                J.rightHip.rotation.set(0.32 * trip, 0, 0);
+                J.leftKnee.rotation.set(0.45 * trip, 0, 0);
+                groundFeet(athlete);
+
+                J.neck.getWorldPosition(_vTmp);
+                badDrawstring.position.set(_vTmp.x, _vTmp.y - 0.04, _vTmp.z + 0.11);
+                badDrawstring.rotation.z = Math.sin(t * 7.5) * 0.28;
+                J.leftWrist.getWorldPosition(_vTmp);
+                badWatch.position.copy(_vTmp);
+                J.rightAnkle.getWorldPosition(_vTmp);
+                badLaces.position.set(_vTmp.x, _vTmp.y - 0.02, _vTmp.z + 0.04);
+                guideRing.position.set(0, COURT_Y + 0.008, 0);
+              }
+            } else {
+              // Environment safety: Anchored vs Tipping Goal + Mat vs Puddle
+              goalFrame.visible = true;
+              if (!isErr) {
+                anchorBags.visible = true;
+                landingMat.visible = true;
+                goalFrame.rotation.x = 0;
+                updateStatusBoard('محیط حیاط و دروازه مهارشده ایمن', 'دروازه با کیسه‌های سنگین مهار شده + تشک فرود ✓', 0.96, false, 'محیط ایمن ✓');
+                // Safe athletic jumping jack / warm-up on landing mat
+                var jj = 0.5 + 0.5 * Math.sin(t * 4.5);
+                athlete.root.position.set(0, 0.12 + jj * 0.10, 0.2);
+                J.leftShoulder.rotation.set(0, 0, -0.25 - jj * 2.1);
+                J.rightShoulder.rotation.set(0, 0, 0.25 + jj * 2.1);
+                J.leftHip.rotation.set(0, 0, -0.05 - jj * 0.22);
+                J.rightHip.rotation.set(0, 0, 0.05 + jj * 0.22);
+                guideRing.position.set(0, COURT_Y + 0.128, 0.2);
+              } else {
+                anchorBags.visible = false;
+                hazardPuddle.visible = true;
+                // Unanchored goal tips forward dangerously!
+                var tip = 0.5 + 0.5 * Math.sin(t * 2.6);
+                goalFrame.rotation.x = 0.18 + tip * 0.58;
+                updateStatusBoard('خطر مرگبار: دروازه بی‌مهار + زمین خیس', 'خطر واژگونی دروازه روی دانش‌آموز و لیزخوردن ✕', 0.06, true, 'توقف فوری ✕');
+                // Athlete slipping and jumping backward in alarm!
+                athlete.root.position.set(0.1, 0, 0.45 + tip * 0.35);
+                J.torso.rotation.set(-0.28 * tip, 0, 0.16 * Math.sin(t * 6));
+                J.leftShoulder.rotation.set(-1.35, 0, -0.45);
+                J.rightShoulder.rotation.set(-1.35, 0, 0.45);
+                J.leftKnee.rotation.set(0.32, 0, 0);
+                J.rightKnee.rotation.set(0.32, 0, 0);
+                groundFeet(athlete);
+                guideRing.position.set(0.1, COURT_Y + 0.008, 0.45 + tip * 0.35);
+              }
+            }
+          }
+        }
+
+        function handleResize() {
+          var w = Math.max(300, wrap.clientWidth || 640);
+          var h = Math.max(340, wrap.clientHeight || 440);
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        window.addEventListener('resize', handleResize);
+        if (window.ResizeObserver) new ResizeObserver(handleResize).observe(wrap);
+        handleResize();
+        updateSkillSceneProps();
+
+        var simTime = 0;
+        var lastNow = performance.now();
+        function animate(now) {
+          rafId = requestAnimationFrame(animate);
+          if (contextLost || !isSimTabActive) { lastNow = now; return; }
+          var rawDt = Math.min((now - lastNow) / 1000, 0.05);
+          lastNow = now;
+          simTime += simPlaying ? rawDt * simSpeed : 0;
+
+          evalScene(simTime);
+          if (athlete.update) athlete.update(rawDt, { breathing: !simPlaying, floorY: COURT_Y });
+          controls.update();
+          renderer.render(scene, camera);
+        }
+
+        function syncSimLoopState() {
+          if (isSimTabActive && !document.hidden && !contextLost) {
+            handleResize(); lastNow = performance.now();
+            if (!rafId) rafId = requestAnimationFrame(animate);
+          } else if (rafId) {
+            cancelAnimationFrame(rafId); rafId = 0;
+          }
+        }
+        onSimVisibilityChange = syncSimLoopState;
+        document.addEventListener('visibilitychange', syncSimLoopState);
+        syncSimLoopState();
+      }
+
+      syncSkillUI();
+      bootSimulator();
+    })();
+  </script>
+</body>
+</html>
