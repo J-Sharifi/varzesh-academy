@@ -491,6 +491,13 @@
         padding: 8px 10px;
       }
     }
+  
+    /* مخفی‌سازی برچسب CYBER // روی کارت‌ها در هر دو تم */
+    html[data-theme] .module-card[data-mod-code]::after,
+    .module-card[data-mod-code]::after {
+      display: none !important;
+      content: none !important;
+    }
   </style>
   <link rel="stylesheet" href="./shared/academy-theme.css">
   <script src="./shared/academy-theme.js"></script>
@@ -891,7 +898,7 @@
         </a>
 
         <!-- 12 -->
-        <button type="button" class="module-card is-upcoming" data-grade="all" data-module-title="۱۲ | آکادمی سلامت، تغذیه، بهداشت و ایمنی ورزشی">
+        <a class="module-card is-active" href="./modules/12-health-safety/index.html" data-grade="all">
           <div>
             <div class="card-top">
               <div class="card-icon" aria-hidden="true">
@@ -902,19 +909,24 @@
               </div>
               <div class="card-badges">
                 <span class="grade-chip">همه پایه‌ها</span>
-                <span class="status-chip">به‌زودی</span>
+                <span class="status-chip">فعال</span>
               </div>
             </div>
             <div class="card-body" style="margin-top:14px;">
               <h2 class="module-title">۱۲ | آکادمی سلامت، تغذیه، بهداشت و ایمنی ورزشی</h2>
-              <p class="module-desc">راهنمای تغذیه سالم، آبرسانی به بدن و پیشگیری از آسیب</p>
+              <p class="module-desc">تغذیه ورزشی، آبرسانی هوشمند، بهداشت، قانون بیماری و ایمنی محیط بازی</p>
             </div>
           </div>
           <div class="card-footer">
-            <span class="state-label"><span class="state-dot"></span>در حال آماده‌سازی</span>
-            <span class="action-cue">در دست طراحی</span>
+            <span class="state-label"><span class="state-dot"></span>فعال و آماده اجرا</span>
+            <span class="action-cue">
+              <span>ورود به شبیه‌ساز</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+              </svg>
+            </span>
           </div>
-        </button>
+        </a>
 
       </section>
     </div>
