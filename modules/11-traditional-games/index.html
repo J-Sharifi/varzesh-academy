@@ -2700,7 +2700,7 @@
               applyThrowArm(pOrange, 0.55 + uF * 0.45, true);
               applyCatchPose(pPurple); getPalm(pPurple, 'right', _pCat);
               foamBall1.position.lerpVectors(_pRel, _pCat, uF);
-              foamBall1.position.y = lerp(_pRel.y, 0.42, Math.sin(uF * Math.PI) * 0.9) + (1 - Math.sin(uF * Math.PI)) * (lerp(_pRel.y, _pCat.y, uF) - _pRel.y);
+              foamBall1.position.y = lerp(_pRel.y, _pCat.y, uF) + Math.sin(uF * Math.PI) * 0.16;
               setPhase('فاز ۲: عبور توپ در ارتفاع پایین و جاخالی چابک داخل محدوده مرکزی ✓');
             } else if (cyc < 0.68) {
               var u2 = (cyc - 0.46) / 0.22;
@@ -2714,7 +2714,7 @@
               applyThrowArm(pPurple, 0.55 + uF2 * 0.45, true);
               applyCatchPose(pOrange); getPalm(pOrange, 'right', _pCat);
               foamBall1.position.lerpVectors(_pRel, _pCat, uF2);
-              foamBall1.position.y = lerp(_pRel.y, _pCat.y, uF2) - Math.sin(uF2 * Math.PI) * 0.16;
+              foamBall1.position.y = lerp(_pRel.y, _pCat.y, uF2) + Math.sin(uF2 * Math.PI) * 0.16;
               setPhase('فاز ۴: برگشت آرام توپ پایین بدن و ادامه بازی منصفانه داخل خط ✓');
             } else {
               applyCatchPose(pOrange); applyReadyPose(pPurple, t, 0.25);
@@ -2727,8 +2727,13 @@
           } else {
             // Error: High unsafe throw at face/chest + defender steps OUTSIDE line!
             var uE = smoothstep(0.0, 0.55, cyc);
-            pBlue.root.position.set(lerp(0, 0.35, uE), 0, lerp(0, -1.82, uE)); faceXZ(pBlue, 0, -2.85);
-            applyReadyPose(pBlue, t, 0.35);
+            var bxE = lerp(0, 0.35, uE), bzE = lerp(0, -1.82, uE);
+            if (cyc < 0.55) {
+              applySmoothJog(pBlue, bxE, bzE, Math.atan2(0.35, -1.82), t * 9.0, 0.9);
+            } else {
+              pBlue.root.position.set(bxE, 0, bzE); faceXZ(pBlue, 0, -2.85);
+              applyReadyPose(pBlue, t, 0.35); groundFeet(pBlue, COURT_Y);
+            }
             pBlue.joints.neck.rotation.x = -0.20;
             applyCatchPose(pPurple);
             if (cyc < 0.25) {
@@ -2766,9 +2771,15 @@
 
           if (!isErr) {
             var dodgeZ = Math.sin(cyc * Math.PI * 2) * 0.85;
+            var velZ = Math.cos(cyc * Math.PI * 2);
             pBlue.root.position.set(0, 0, dodgeZ);
-            pBlue.root.rotation.y = Math.sin(cyc * Math.PI * 2) * 0.55;
-            applyReadyPose(pBlue, t, 0.40);
+            pBlue.root.rotation.y = Math.sin(cyc * Math.PI * 2) * 0.45;
+            if (Math.abs(velZ) > 0.16) {
+              applySidestepPose(pBlue, t * 11.5, velZ > 0 ? 1 : -1, Math.min(1, Math.abs(velZ) * 1.35));
+            } else {
+              applyReadyPose(pBlue, t, 0.40);
+              groundFeet(pBlue, COURT_Y);
+            }
 
             if (cyc < 0.22) {
               var u = cyc / 0.22;
@@ -2783,13 +2794,13 @@
               applyThrowArm(pOrange, 0.55 + uF * 0.45, true);
               _pCat.set(2.90, 0.58, -0.55);
               foamBall1.position.lerpVectors(_pRel, _pCat, uF);
-              foamBall1.position.y = lerp(_pRel.y, _pCat.y, uF) - Math.sin(uF * Math.PI) * 0.10;
+              foamBall1.position.y = lerp(_pRel.y, _pCat.y, uF) + Math.sin(uF * Math.PI) * 0.16;
 
               applyThrowArm(pPurple, 0.55, true); getPalm(pPurple, 'right', _v1);
               applyThrowArm(pPurple, 0.55 + uF * 0.45, true);
               _v2.set(-2.90, 0.58, 0.55);
               foamBall2.position.lerpVectors(_v1, _v2, uF);
-              foamBall2.position.y = lerp(_v1.y, _v2.y, uF) - Math.sin(uF * Math.PI) * 0.10;
+              foamBall2.position.y = lerp(_v1.y, _v2.y, uF) + Math.sin(uF * Math.PI) * 0.16;
               setPhase('فاز ۲: پایش دوطرفه و جاخالی گروه مرکزی درون بخش میانی بدون خروج ✓');
             } else if (cyc < 0.78) {
               applyCatchPose(pOrange); applyCatchPose(pPurple);
@@ -2809,8 +2820,13 @@
             setMetric('تقسیم توجه دوطرفه داخل زمین ۱۸×۹ ✓', 'ok');
           } else {
             var uE = smoothstep(0.0, 0.55, cyc);
-            pBlue.root.position.set(lerp(0, -1.72, uE), 0, 0); faceXZ(pBlue, -2.9, 0);
-            applyReadyPose(pBlue, t, 0.35);
+            var bxE2 = lerp(0, -1.72, uE);
+            if (cyc < 0.55) {
+              applySmoothJog(pBlue, bxE2, 0, -Math.PI / 2, t * 9.0, 0.9);
+            } else {
+              pBlue.root.position.set(bxE2, 0, 0); faceXZ(pBlue, -2.9, 0);
+              applyReadyPose(pBlue, t, 0.35); groundFeet(pBlue, COURT_Y);
+            }
             applyThrowArm(pOrange, 0.60, false); applyThrowArm(pPurple, 0.60, true);
             getPalm(pOrange, 'right', _pRel);
             foamBall1.position.lerpVectors(_pRel, _v1.set(pBlue.root.position.x, 1.25, 0), clamp(cyc / 0.55, 0, 1));
@@ -2871,7 +2887,28 @@
           groundFeet(ch, COURT_Y);
         }
 
-                function applySidestepPose(ch, phase, dirSign, movingAmt) {
+                        function applySmoothJog(ch, px, pz, yaw, phase, intensity) {
+          var amt = clamp(intensity === undefined ? 1.0 : intensity, 0, 1);
+          var J = ch.joints;
+          var s = Math.sin(phase);
+          ch.root.position.set(px, Math.abs(s) * 0.042 * amt, pz);
+          ch.root.rotation.set(0, yaw, 0);
+          J.torso.rotation.set(0.16 * amt, s * 0.11 * amt, -s * 0.03 * amt);
+          // دویدن طبیعی و نرم (بدون بالا بردن بیش‌ازحد زانو یا رژه نظامی!)
+          J.leftHip.rotation.set(s * 0.44 * amt, 0, -0.05);
+          J.rightHip.rotation.set(-s * 0.44 * amt, 0, 0.05);
+          J.leftKnee.rotation.set(0.20 + Math.max(0, -s) * 0.52 * amt + Math.max(0, s) * 0.12 * amt, 0, 0);
+          J.rightKnee.rotation.set(0.20 + Math.max(0, s) * 0.52 * amt + Math.max(0, -s) * 0.12 * amt, 0, 0);
+          J.leftAnkle.rotation.set(-0.08 + s * 0.14 * amt, 0, 0);
+          J.rightAnkle.rotation.set(-0.08 - s * 0.14 * amt, 0, 0);
+          J.leftShoulder.rotation.set(-s * 0.48 * amt, 0, -0.12);
+          J.rightShoulder.rotation.set(s * 0.48 * amt, 0, 0.12);
+          J.leftElbow.rotation.set(-0.92 * amt - 0.15, 0, 0);
+          J.rightElbow.rotation.set(-0.92 * amt - 0.15, 0, 0);
+          groundFeet(ch, COURT_Y);
+        }
+
+        function applySidestepPose(ch, phase, dirSign, movingAmt) {
           var J = ch.joints;
           var amt = clamp(movingAmt || 0, 0, 1);
           var s = Math.sin(phase);
@@ -3190,8 +3227,13 @@
               pBlue.root.position.set(0.60, 0, 0.26); faceXZ(pBlue, 0, 0); applyCrouchStackPose(pBlue, 0.5);
               pBlue2.root.position.set(-1.60, 0, 1.20); faceXZ(pBlue2, 0, 0); groundFeet(pBlue2, COURT_Y);
               pOrange.root.position.set(-0.85, 0, -1.85); faceXZ(pOrange, 0, 0); groundFeet(pOrange, COURT_Y);
-              pPurple.root.position.set(lerp(1.55, 0.92, smoothstep(0.1, 0.55, u)), 0, lerp(-0.5, 0.26, smoothstep(0.1, 0.55, u)));
-              faceXZ(pPurple, 0.60, 0.26);
+              var uTag = smoothstep(0.1, 0.55, u);
+              var pxT = lerp(1.55, 0.92, uTag), pzT = lerp(-0.5, 0.26, uTag);
+              if (u > 0.1 && u < 0.55) {
+                applySmoothJog(pPurple, pxT, pzT, Math.atan2(0.60 - pxT, 0.26 - pzT), storyT * 24.0, 0.85);
+              } else {
+                pPurple.root.position.set(pxT, 0, pzT); faceXZ(pPurple, 0.60, 0.26);
+              }
               pPurple.joints.rightShoulder.rotation.x = -1.20; pPurple.joints.rightElbow.rotation.x = -0.15;
               placeBallInPalm(foamBall1, pPurple, 'right', 0.12); groundFeet(pPurple, COURT_Y);
               pPurple.setExpression('error'); pBlue.setExpression('error');
@@ -3374,11 +3416,11 @@
           setActivePlayers([pBlue]);
           foamBall1.visible = false; foamBall2.visible = false; sandbagMesh.visible = true;
           resetPose(pBlue);
-          var cyc = (t * 0.17) % 1.0;
+          var cyc = (t * 0.14) % 1.0;
           var hopSeq = [
             { x: 0, z: 2.55, feet: 2 },
             { x: 0, z: 2.00, feet: 1 },
-            { x: 0, z: 0.76, feet: 1 }, // Skips Box 2 containing sandbag!
+            { x: 0, z: 0.76, feet: 1 }, // عبور از روی خانه ۲ که کیسه شن داخل آن است
             { x: 0, z: 0.14, feet: 2 },
             { x: 0, z: -0.48, feet: 1 },
             { x: 0, z: -1.10, feet: 2 },
@@ -3387,17 +3429,17 @@
           ];
 
           if (cyc < 0.20) {
-            // Toss sandbag gently from right hand into center of Box 2 (0, 0.031, 1.38)
             var u = cyc / 0.20;
             pBlue.root.position.set(0, 0, 2.55); faceXZ(pBlue, 0, 1.38);
             applyThrowArm(pBlue, u, true);
+            groundFeet(pBlue, TILE_TOP_Y);
             if (u < 0.45) {
               placeBallInPalm(sandbagMesh, pBlue, 'right', 0.044);
             } else {
               var uf = (u - 0.45) / 0.55;
               applyThrowArm(pBlue, 0.45, true); getPalm(pBlue, 'right', _pRel);
               applyThrowArm(pBlue, u, true);
-              _pCat.set(0, TILE_TOP_Y + 0.022, 1.38);
+              _pCat.set(0, TILE_TOP_Y + 0.024, 1.38);
               sandbagMesh.position.lerpVectors(_pRel, _pCat, uf);
               sandbagMesh.position.y += Math.sin(uf * Math.PI) * 0.28;
             }
@@ -3406,52 +3448,77 @@
             okRing1.visible = showGuides; okRing1.position.set(0, 0.015, 1.38); okRing1.rotation.x = -Math.PI / 2;
             warnRing1.visible = false;
           } else {
-            sandbagMesh.position.set(0, TILE_TOP_Y + 0.022, 1.38);
+            sandbagMesh.position.set(0, TILE_TOP_Y + 0.024, 1.38);
             var hU = (cyc - 0.20) / 0.80;
             var segs = hopSeq.length - 1;
             var fi = Math.min(segs - 0.001, hU * segs);
             var idx = Math.floor(fi);
             var uf2 = fi - idx;
             var a = hopSeq[idx], b = hopSeq[idx + 1];
-            var hx = lerp(a.x, b.x, uf2) + (isErr ? 0.24 * smoothstep(0.0, 0.14, hU) : 0);
-            var hz = lerp(a.z, b.z, uf2);
-            var air = Math.sin(uf2 * Math.PI);
+
+            // ۳ فاز واقعی برای هر پرش لی‌لی: ۰..۰.۲۴ آماده‌سازی/خم‌شدن | ۰.۲۴..۰.۷۴ پرش نرم در هوا | ۰.۷۴..۱.۰۰ فرود و تعادل
+            var moveU = smoothstep(0.22, 0.74, uf2);
+            var air = (uf2 > 0.22 && uf2 < 0.74) ? Math.sin(((uf2 - 0.22) / 0.52) * Math.PI) : 0;
+            var dipPrep = (uf2 <= 0.22) ? Math.sin((uf2 / 0.22) * Math.PI) : 0;
+            var landAbsorb = (uf2 >= 0.74) ? Math.sin(((uf2 - 0.74) / 0.26) * Math.PI) : 0;
+
+            var hx = lerp(a.x, b.x, moveU) + (isErr ? 0.28 * smoothstep(0.0, 0.14, hU) : 0);
+            var hz = lerp(a.z, b.z, moveU);
             pBlue.root.position.set(hx, 0, hz); pBlue.root.rotation.y = Math.PI;
             var J = pBlue.joints;
 
             if (!isErr) {
-              var bend = 0.28 + (1 - air) * 0.34;
-              if (b.feet === 1) {
-                // Single-foot hop balance on right leg, left leg tucked neatly behind!
-                J.rightHip.rotation.set(-bend * 0.5, 0, 0); J.rightKnee.rotation.set(bend, 0, 0);
-                J.rightAnkle.rotation.set(air > 0.25 ? 0.24 : -bend * 0.5, 0, 0);
-                J.leftHip.rotation.set(-0.35, 0, -0.05); J.leftKnee.rotation.set(1.42, 0, 0);
+              var kneeFlex = 0.20 + dipPrep * 0.42 + landAbsorb * 0.46 + air * 0.18;
+              var isOneFoot = (uf2 < 0.22 ? a.feet === 1 : b.feet === 1);
+              J.torso.rotation.set(0.14 + (dipPrep + landAbsorb) * 0.14, 0, isOneFoot ? 0.04 : 0);
+              if (isOneFoot) {
+                // پرش و تعادل طبیعی روی پای راست؛ پای چپ آرام پشت خم شده
+                J.rightHip.rotation.set(-kneeFlex * 0.55, 0, 0.03);
+                J.rightKnee.rotation.set(kneeFlex, 0, 0);
+                J.rightAnkle.rotation.set(air > 0.1 ? 0.26 : -kneeFlex * 0.45, 0, 0);
+                J.leftHip.rotation.set(0.12 - air * 0.18, 0, -0.06);
+                J.leftKnee.rotation.set(1.18 + air * 0.18, 0, 0);
+                J.leftAnkle.rotation.set(0.25, 0, 0);
               } else {
-                J.leftHip.rotation.set(-bend * 0.5, 0, -0.18); J.rightHip.rotation.set(-bend * 0.5, 0, 0.18);
-                J.leftKnee.rotation.set(bend, 0, 0); J.rightKnee.rotation.set(bend, 0, 0);
-                J.leftAnkle.rotation.set(air > 0.25 ? 0.22 : -bend * 0.5, 0, 0); J.rightAnkle.rotation.set(J.leftAnkle.rotation.x, 0, 0);
+                // فرود دوپا در خانه‌های جفت (۳-۴ و ۶-۷)
+                J.leftHip.rotation.set(-kneeFlex * 0.55, 0, -0.16);
+                J.rightHip.rotation.set(-kneeFlex * 0.55, 0, 0.16);
+                J.leftKnee.rotation.set(kneeFlex, 0, 0);
+                J.rightKnee.rotation.set(kneeFlex, 0, 0);
+                J.leftAnkle.rotation.set(air > 0.1 ? 0.22 : -kneeFlex * 0.45, 0, 0);
+                J.rightAnkle.rotation.set(J.leftAnkle.rotation.x, 0, 0);
               }
-              J.leftShoulder.rotation.set(0, 0, -0.95); J.rightShoulder.rotation.set(0, 0, 0.95);
-              J.leftElbow.rotation.set(-0.35, 0, 0); J.rightElbow.rotation.set(-0.35, 0, 0);
+              // حرکت طبیعی دست‌ها برای تعادل (خم از آرنج، نه حالت T خشک!)
+              var armLift = 0.42 + air * 0.34 - dipPrep * 0.18;
+              J.leftShoulder.rotation.set(-0.22 + dipPrep * 0.35 - air * 0.28, 0, -armLift);
+              J.rightShoulder.rotation.set(-0.22 + dipPrep * 0.35 - air * 0.28, 0, armLift);
+              J.leftElbow.rotation.set(-0.62, 0, 0);
+              J.rightElbow.rotation.set(-0.62, 0, 0);
+
               groundFeet(pBlue, TILE_TOP_Y);
-              pBlue.root.position.y += air * 0.16;
+              pBlue.root.position.y += air * 0.24;
               pBlue.setExpression('happy');
               okRing1.visible = showGuides; okRing1.position.set(b.x, 0.015, b.z); okRing1.rotation.x = -Math.PI / 2;
               warnRing1.visible = false;
-              setPhase('فاز ۲: لی‌لی کنترل‌شده روی یک پا با عبور از خانه ۲ و فرود نرم سینه پا ✓');
-              setMetric('تعادل تک‌پا و فرود زانوی نرم ✓', 'ok');
+              setPhase('فاز ۲: لی‌لی کنترل‌شده روی یک پا با خم‌کردن نرم زانو و تعادل دست‌ها ✓');
+              setMetric('تعادل تک‌پا و فرود نرم سینه پا ✓', 'ok');
             } else {
-              // Error: Stiff straight-knee heel slam directly onto the box border line!
-              J.leftHip.rotation.set(0.05, 0, -0.04); J.rightHip.rotation.set(0.05, 0, 0.04);
-              J.leftKnee.rotation.set(0.08, 0, 0); J.rightKnee.rotation.set(0.08, 0, 0);
-              J.leftAnkle.rotation.set(-0.24, 0, 0); J.rightAnkle.rotation.set(-0.24, 0, 0);
+              // خطا: فرود خشک با زانوی قفل روی خط مرزی جدول و برهم‌خوردن تعادل
+              var wobble = Math.sin(t * 9.0) * (1 - air);
+              J.torso.rotation.set(-0.08, 0, wobble * 0.26);
+              J.leftHip.rotation.set(-0.06, 0, -0.08); J.rightHip.rotation.set(-0.06, 0, 0.08);
+              J.leftKnee.rotation.set(0.04, 0, 0); J.rightKnee.rotation.set(0.04, 0, 0);
+              J.leftAnkle.rotation.set(-0.18, 0, 0); J.rightAnkle.rotation.set(-0.18, 0, 0);
+              J.leftShoulder.rotation.set(-0.45 + wobble * 0.3, 0, -1.15);
+              J.rightShoulder.rotation.set(-0.45 - wobble * 0.3, 0, 1.15);
+              J.leftElbow.rotation.set(-0.18, 0, 0); J.rightElbow.rotation.set(-0.18, 0, 0);
               groundFeet(pBlue, TILE_TOP_Y);
               pBlue.root.position.y += air * 0.14;
               pBlue.setExpression('error');
               warnRing1.visible = showGuides; warnRing1.position.set(hx, 0.02, hz); warnRing1.rotation.x = -Math.PI / 2;
               okRing1.visible = false;
-              setPhase('اشتباه رایج: فرود خشک پاشنه با زانوی قفل و گذاشتن پا روی خطوط جدول!');
-              setMetric('خطای لمس خط + فرود سفت روی پاشنه!', 'error');
+              setPhase('اشتباه رایج: فرود خشک با زانوی قفل و گذاشتن پا روی خطوط جدول!');
+              setMetric('زانوی قفل + پا روی خط جدول!', 'error');
             }
           }
         }
@@ -3461,51 +3528,46 @@
           setActivePlayers([pBlue, pBlue2, pOrange]);
           foamBall1.visible = false; foamBall2.visible = false; sandbagMesh.visible = false;
           resetPose(pBlue); resetPose(pBlue2); resetPose(pOrange);
-          var cyc = (t * 0.22) % 1.0;
+          var cyc = (t * 0.20) % 1.0;
 
           if (cyc < 0.24) {
-            // Rhythmic call-and-response stance behind safe pen line!
-            pBlue.root.position.set(-1.15, 0, -2.10); faceXZ(pBlue, 0, 1.8); applyReadyPose(pBlue, t, 0.35);
-            pBlue2.root.position.set( 1.15, 0, -2.10); faceXZ(pBlue2, 0, 1.8); applyReadyPose(pBlue2, t, 0.35);
-            pOrange.root.position.set(0, 0, 1.80); faceXZ(pOrange, 0, -2.10); applyReadyPose(pOrange, t, 0.35);
+            pBlue.root.position.set(-1.15, 0, -2.10); faceXZ(pBlue, 0, 1.8); applyReadyPose(pBlue, t, 0.35); groundFeet(pBlue, COURT_Y);
+            pBlue2.root.position.set( 1.15, 0, -2.10); faceXZ(pBlue2, 0, 1.8); applyReadyPose(pBlue2, t, 0.35); groundFeet(pBlue2, COURT_Y);
+            pOrange.root.position.set(0, 0, 1.80); faceXZ(pOrange, 0, -2.10); applyReadyPose(pOrange, t, 0.35); groundFeet(pOrange, COURT_Y);
             okRing1.visible = showGuides; okRing1.position.set(0, 0.015, -1.65); okRing1.rotation.x = -Math.PI / 2;
             warnRing1.visible = false;
             setPhase('فاز ۱: گفت‌وگوی آهنگین («گرگم و گله می‌برم…») پیش از آغاز تعقیب');
             setMetric('آمادگی پشت خط آغل امن ✓', 'warm');
           } else {
             var uR = (cyc - 0.24) / 0.76;
-            var nSt = 8, stL = 0.42;
-            var fi = Math.min(nSt - 0.001, uR * nSt);
-            var si = Math.floor(fi), us = fi - si;
-            var isL = (si % 2 === 0);
-
             if (!isErr) {
-              // Curved non-overlapping paths (min dist >= 1.1m!)
-              var bx1 = lerp(-1.15, -1.85, Math.sin(uR * Math.PI)), bz1 = lerp(-2.0, 1.9, Math.sin(uR * Math.PI * 0.85));
-              var bx2 = lerp( 1.15,  1.85, Math.sin(uR * Math.PI)), bz2 = lerp(-2.0, 1.6, Math.sin(uR * Math.PI * 0.85));
+              // دویدن طبیعی و روان بدون حرکت اسبی/رژه‌ای!
+              var bx1 = lerp(-1.15, -1.85, Math.sin(uR * Math.PI)), bz1 = lerp(-2.0, 1.85, Math.sin(uR * Math.PI * 0.85));
+              var bx2 = lerp( 1.15,  1.85, Math.sin(uR * Math.PI)), bz2 = lerp(-2.0, 1.55, Math.sin(uR * Math.PI * 0.85));
               var ox  = Math.sin(uR * Math.PI * 2) * 0.72, oz = lerp(1.80, -0.45, Math.sin(uR * Math.PI));
-              var yB1 = Math.atan2(0.01, 1.0);
-              applyLockedStep(pBlue,  bx1, bz1 - (us - 0.5) * stL, bx1, bz1, us, stL, isL, COURT_Y, yB1, 0.58);
-              applyLockedStep(pBlue2, bx2, bz2 - (us - 0.5) * stL, bx2, bz2, us, stL, !isL, COURT_Y, yB1, 0.58);
-              applyLockedStep(pOrange, ox, oz + (us - 0.5) * stL, ox, oz, us, stL, isL, COURT_Y, Math.atan2(bx1 - ox, bz1 - oz), 0.58);
-              pBlue.setExpression('happy'); pOrange.setExpression('happy');
+              var yawB1 = Math.atan2(-0.70 * Math.cos(uR * Math.PI), 3.2 * Math.cos(uR * Math.PI * 0.85));
+              var yawB2 = Math.atan2( 0.70 * Math.cos(uR * Math.PI), 3.0 * Math.cos(uR * Math.PI * 0.85));
+              var yawO = Math.atan2(bx1 - ox, bz1 - oz);
+              applySmoothJog(pBlue, bx1, bz1, yawB1, t * 9.5, 0.92);
+              applySmoothJog(pBlue2, bx2, bz2, yawB2, t * 9.5 + 1.4, 0.92);
+              applySmoothJog(pOrange, ox, oz, yawO, t * 10.0 + 0.6, 0.95);
+              pBlue.setExpression('happy'); pBlue2.setExpression('happy'); pOrange.setExpression('happy');
               okRing1.visible = showGuides; okRing1.position.set(ox, 0.015, oz); okRing1.rotation.x = -Math.PI / 2;
               warnRing1.visible = false;
               setPhase('فاز ۲: تغییر جهت چابک گله و تعقیب ایمن گرگ بدون برخورد بدنی ✓');
-              setMetric('تعقیب با فاصله امن و گام روان ✓', 'ok');
+              setMetric('تعقیب با فاصله امن و دویدن روان ✓', 'ok');
             } else {
-              // Error: Wolf smoothly chases into close proximity from pen line, then shoves forward (ZERO teleport!)
-              var uApp = smoothstep(0.0, 0.52, uR);
-              var bxE = lerp(-1.15, -0.32, uApp), bzE = lerp(-2.10, -0.10, uApp);
-              var bx2E = lerp(1.15, 1.55, uApp), bz2E = lerp(-2.10, -1.25, uApp);
-              var oxE = lerp(0.0, 0.32, uApp), ozE = lerp(1.80, 0.42, uApp);
+              var uCh = smoothstep(0.0, 0.52, uR);
+              var bxE = lerp(-1.15, -0.05, uCh), bzE = lerp(-2.10, -0.15, uCh);
+              var bx2E = lerp(1.15, 1.65, uCh), bz2E = lerp(-2.10, 0.45, uCh);
+              var oxE = lerp(0.0, 0.05, uCh), ozE = lerp(1.80, 0.42, uCh);
               if (uR < 0.52) {
-                applyLockedStep(pBlue,  bxE, bzE, bxE, bzE, us, stL, isL, COURT_Y, Math.atan2(oxE - bxE, ozE - bzE), 0.52);
-                applyLockedStep(pBlue2, bx2E, bz2E, bx2E, bz2E, us, stL, !isL, COURT_Y, Math.atan2(0 - bx2E, 0 - bz2E), 0.50);
-                applyLockedStep(pOrange, oxE, ozE, oxE, ozE, us, stL, isL, COURT_Y, Math.atan2(bxE - oxE, bzE - ozE), 0.54);
+                applySmoothJog(pBlue, bxE, bzE, Math.atan2(1.1, 1.95), t * 9.5, 0.92);
+                applySmoothJog(pBlue2, bx2E, bz2E, Math.atan2(0.5, 2.55), t * 9.5 + 1.2, 0.88);
+                applySmoothJog(pOrange, oxE, ozE, Math.atan2(bxE - oxE, bzE - ozE), t * 10.2, 0.95);
               } else {
-                pBlue.root.position.set(bxE, 0, bzE); faceXZ(pBlue, oxE, ozE); applyReadyPose(pBlue, t, 0.28);
-                pBlue2.root.position.set(bx2E, 0, bz2E); faceXZ(pBlue2, 0, 0); applyReadyPose(pBlue2, t, 0.25);
+                pBlue.root.position.set(bxE, 0, bzE); faceXZ(pBlue, oxE, ozE); applyReadyPose(pBlue, t, 0.28); groundFeet(pBlue, COURT_Y);
+                pBlue2.root.position.set(bx2E, 0, bz2E); faceXZ(pBlue2, 0, 0); applyReadyPose(pBlue2, t, 0.25); groundFeet(pBlue2, COURT_Y);
                 pOrange.root.position.set(oxE, 0, ozE); faceXZ(pOrange, bxE, bzE);
                 var Jo = pOrange.joints;
                 Jo.torso.rotation.set(0.24, 0, 0);
@@ -3530,32 +3592,27 @@
           [pBlue, pBlue2, pOrange].forEach(function (pl) { pl._tailPivot.visible = true; pl._tailKnot.visible = false; });
           pulledTail.visible = false;
 
-          var cyc = (t * 0.22) % 1.0;
+          var cyc = (t * 0.20) % 1.0;
           var ang = cyc * Math.PI * 2;
-          var stLen = 0.38;
-          var fi = (cyc * 10) % 10, si = Math.floor(fi), us = fi - si;
 
           if (!isErr) {
-            // Smooth circle run inside R=2.62m keeping >=0.85m clearance!
             var ox = Math.cos(ang) * 1.45, oz = Math.sin(ang) * 1.45;
             var oYaw = Math.atan2(-Math.sin(ang), Math.cos(ang));
-            applyLockedStep(pOrange, ox, oz, ox, oz, us, stLen, si % 2 === 0, COURT_Y, oYaw, 0.52);
+            applySmoothJog(pOrange, ox, oz, oYaw, t * 9.5, 0.90);
 
             var b2a = ang + 2.3;
             var b2x = Math.cos(b2a) * 1.55, b2z = Math.sin(b2a) * 1.55;
-            applyLockedStep(pBlue2, b2x, b2z, b2x, b2z, us, stLen, si % 2 === 1, COURT_Y, Math.atan2(-Math.sin(b2a), Math.cos(b2a)), 0.52);
+            applySmoothJog(pBlue2, b2x, b2z, Math.atan2(-Math.sin(b2a), Math.cos(b2a)), t * 9.5 + 1.5, 0.88);
 
             var bAngle = ang - lerp(0.85, 0.55, smoothstep(0.30, 0.62, cyc));
             var bx = Math.cos(bAngle) * 1.45, bz = Math.sin(bAngle) * 1.45;
             var bYaw = Math.atan2(ox - bx, oz - bz);
-            applyLockedStep(pBlue, bx, bz, bx, bz, us, stLen, si % 2 === 0, COURT_Y, bYaw, 0.52);
+            applySmoothJog(pBlue, bx, bz, bYaw, t * 10.0 + 0.7, 0.94);
 
-            // Cloth tails flutter behind running hips!
             pBlue._tailPivot.rotation.x = 0.25 + Math.sin(t * 7) * 0.14;
             pBlue2._tailPivot.rotation.x = 0.25 + Math.cos(t * 7) * 0.14;
 
             if (cyc >= 0.58) {
-              // Reach right palm & cleanly pull loose ribbon free!
               pBlue.joints.rightShoulder.rotation.set(-1.38, 0, 0.08); pBlue.joints.rightElbow.rotation.set(-0.22, 0, 0);
               pBlue.setHandPose('grip');
               pOrange._tailPivot.visible = false;
@@ -3567,20 +3624,21 @@
               pOrange._tailPivot.rotation.x = 0.30 + Math.sin(t * 7.5) * 0.16;
               setPhase('فاز ۱: چرخش چابک درون دایره با نوار پارچه‌ای آزاد پشت کمر (بدون گره) ✓');
             }
-            pBlue.setExpression('happy'); pOrange.setExpression('happy');
+            pBlue.setExpression('happy'); pBlue2.setExpression('happy'); pOrange.setExpression('happy');
             okRing1.visible = showGuides; okRing1.position.set(ox, 0.015, oz); okRing1.rotation.x = -Math.PI / 2;
             warnRing1.visible = false;
-            setMetric('نوار آزاد بدون گره داخل دایره ✓', 'ok');
+            setMetric('پارچه آزاد بدون گره + دویدن روان ✓', 'ok');
           } else {
-            // Error: Knot tied tightly around waist (red knot ring!) -> tug pulls waist awkwardly sideways!
-            pOrange.root.position.set(0.38, 0, 0); pOrange.root.rotation.set(0, -0.45, -0.22);
+            // خطا: گره‌زدن پارچه دور کمر و کشیده‌شدن خطرناک کمر به پهلو
+            var tugW = Math.sin(t * 5.5) * 0.10;
+            pOrange.root.position.set(0.38, 0, 0); pOrange.root.rotation.set(0, -0.45, -0.22 + tugW);
             pBlue.root.position.set(-0.48, 0, -0.35); faceXZ(pBlue, 0.38, 0);
             pBlue2.root.position.set(1.65, 0, 1.15); faceXZ(pBlue2, 0, 0); applyReadyPose(pBlue2, t, 0.24);
             applyReadyPose(pOrange, t, 0.30);
             pOrange._tailKnot.visible = true;
             pOrange._tailPivot.rotation.set(0.1, 0, 0.35);
             pBlue.joints.rightShoulder.rotation.set(-1.35, 0, 0.10); pBlue.joints.rightElbow.rotation.set(-0.18, 0, 0); pBlue.setHandPose('grip');
-            groundFeet(pBlue, COURT_Y); groundFeet(pOrange, COURT_Y);
+            groundFeet(pBlue, COURT_Y); groundFeet(pOrange, COURT_Y); groundFeet(pBlue2, COURT_Y);
             pBlue.setExpression('error'); pOrange.setExpression('error');
             warnRing1.visible = showGuides; pOrange.joints.pelvis.getWorldPosition(warnRing1.position); warnRing1.lookAt(camera.position);
             okRing1.visible = false;
@@ -3598,20 +3656,33 @@
 
           if (!isErr) {
             var defX = Math.sin(cyc * Math.PI * 3) * 0.55;
-            pOrange.root.position.set(defX, 0, -0.78); faceXZ(pOrange, 0, 0.85); applyReadyPose(pOrange, t, 0.34);
+            var defVel = Math.cos(cyc * Math.PI * 3);
+            pOrange.root.position.set(defX, 0, -0.78); faceXZ(pOrange, 0, 0.85);
+            if (Math.abs(defVel) > 0.16) {
+              applySidestepPose(pOrange, t * 10.5, defVel > 0 ? 1 : -1, Math.min(1, Math.abs(defVel) * 1.3));
+            } else {
+              applyReadyPose(pOrange, t, 0.34);
+              groundFeet(pOrange, COURT_Y);
+            }
 
-            // Attacker positions: ball-holder NEVER moves feet! Off-ball teammate moves smoothly!
+            // Attacker positions: ball-holder NEVER moves feet! Off-ball teammate runs with real stride!
             var p1X = -1.35, p1Z = 0.90;
-            var p2X = 1.35, p2Z = (cyc < 0.38 ? 0.65 : (cyc < 0.56 ? lerp(0.65, -0.95, smoothstep(0.38, 0.56, cyc)) : -0.95));
+            var isCutting = (cyc >= 0.38 && cyc < 0.56);
+            var cutU = isCutting ? smoothstep(0.38, 0.56, cyc) : (cyc >= 0.56 ? 1.0 : 0.0);
+            var p2X = 1.35, p2Z = lerp(0.65, -0.95, cutU);
 
             pBlue.root.position.set(p1X, 0, p1Z); faceXZ(pBlue, p2X, p2Z);
-            pBlue2.root.position.set(p2X, 0, p2Z);
-            var yawToMate = Math.atan2(p1X - p2X, p1Z - p2Z);
-            var yawToRim = Math.atan2(RIM_POS.x - p2X, RIM_POS.z - p2Z);
-            var turnU = cyc >= 0.60 ? smoothstep(0.60, 0.69, cyc) : 0;
-            // Shortest angle lerp from teammate to rim (zero instant 180 spin!)
-            var dYaw = ((yawToRim - yawToMate + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-            pBlue2.root.rotation.y = yawToMate + dYaw * turnU;
+            if (isCutting) {
+              applyRunStride(pBlue2, 1.35, 0.65, 1.35, -0.95, cutU, 2.2);
+            } else {
+              pBlue2.root.position.set(p2X, 0, p2Z);
+              var yawToMate = Math.atan2(p1X - p2X, p1Z - p2Z);
+              var yawToRim = Math.atan2(RIM_POS.x - p2X, RIM_POS.z - p2Z);
+              var turnU = cyc >= 0.60 ? smoothstep(0.60, 0.69, cyc) : 0;
+              var dYaw = ((yawToRim - yawToMate + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+              pBlue2.root.rotation.y = yawToMate + dYaw * turnU;
+              groundFeet(pBlue2, COURT_Y);
+            }
 
             if (cyc < 0.20) {
               // PASS 1: pBlue (feet LOCKED!) -> pBlue2
@@ -3691,7 +3762,7 @@
               var uT = cyc / 0.52;
               var fi = Math.min(nSt - 0.001, uT * nSt), si = Math.floor(fi), us = fi - si;
               var tx = lerp(-1.35, -0.15, uT), tz = lerp(1.05, -0.35, uT);
-              applyLockedStep(pBlue, tx, tz, tx, tz, us, stL, si % 2 === 0, COURT_Y, Math.atan2(1.2, -1.4), 0.48);
+              applySmoothJog(pBlue, tx, tz, Math.atan2(1.2, -1.4), t * 9.5, 0.90);
               pBlue.joints.leftShoulder.rotation.set(-1.12, 0.15, -0.08); pBlue.joints.rightShoulder.rotation.set(-1.12, -0.15, 0.08);
               pBlue.joints.leftElbow.rotation.set(-0.62, 0, 0); pBlue.joints.rightElbow.rotation.set(-0.62, 0, 0);
               placeBallInPalm(foamBall1, pBlue, 'right', 0.115);
